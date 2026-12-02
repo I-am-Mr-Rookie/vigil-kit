@@ -58,14 +58,14 @@ Gate: G3 when SK-10 to SK-45 are merged and all of P-SK-1 to P-SK-19 pass at the
 
 ## F. i18n (G3)
 
-- [ ] **SK-50 P0** Catalog, translator, review status, `missingKeys`, `pendingReview`, language switch state kept in meta. Dep: SK-02. Req: R12.1, R12.2, R12.3, R12.5, R16.2. Prop: P-SK-20. Acceptance: tests pass.
-- [ ] **SK-51 P0** Digit style and number formatting. Dep: SK-16, SK-50. Req: R12.4. Acceptance: unit tests.
+- [x] **SK-50 P0** Catalog, translator, review status, `missingKeys`, `pendingReview`, language switch state kept in meta. Dep: SK-02. Req: R12.1, R12.2, R12.3, R12.5, R16.2. Prop: P-SK-20. Acceptance: tests pass.
+- [x] **SK-51 P0** Digit style and number formatting. Dep: SK-16, SK-50. Req: R12.4. Acceptance: unit tests.
 
 ## G. UI primitives (G3 to G4)
 
-- [ ] **SK-60 P0** Theme tokens, `applyTheme`, `contrastReport`, neutral test theme, severity shape markers. Dep: SK-04. Req: R11.3, R11.4. Prop: P-SK-21. Acceptance: contrast test passes for the neutral theme.
+- [x] **SK-60 P0** Theme tokens, `applyTheme`, `contrastReport`, neutral test theme, severity shape markers. Dep: SK-04. Req: R11.3, R11.4. Prop: P-SK-21. Acceptance: contrast test passes for the neutral theme.
 - [ ] **SK-61 P0** `AppShell`, always-visible `HelpButton` slot, `AlertStack` and `AlertBanner`, `WhyView`. Dep: SK-24, SK-60. Req: R4.4, R4.5, R11.1, R11.2, R16.6. Acceptance: help slot above bottom nav, 56 px, theme toggle; Playwright: urgent alert pinned above content on every route; touch targets measured.
-- [ ] **SK-62 P0** `Timer`, `LogButton`, `LogSheet`, `UndoBar`. Dep: SK-14, SK-60. Req: R1.5, R11.1, R11.2. Acceptance: tap logs with no keyboard; undo within 10 s.
+- [x] **SK-62 P0** `Timer`, `LogButton`, `LogSheet`, `UndoBar`. Dep: SK-14, SK-60. Req: R1.5, R11.1, R11.2. Acceptance: tap logs with no keyboard; undo within 10 s.
 - [ ] **SK-63 P0** `PlanForm`, `DoseSheet`, override reason flow. Dep: SK-31, SK-62. Req: R5.1, R5.3, R5.4. Acceptance: Playwright: block shows who, when, next allowed time.
 - [ ] **SK-64 P0** `HandoffView` (copy, share, print), `Transfer` (file export, import with report), `LanguageToggle`, `DigitStyleToggle`, `ReviewNotice`. Dep: SK-41, SK-42, SK-50. Req: R6.3, R7.1, R7.3, R12.3. Acceptance: copy works offline.
 - [ ] **SK-65 P0** `FirstRun`, `About`, `DeleteAll`, offline and closed-app notice, persistence request. Dep: SK-12, SK-61. Req: R8.5, R8.6, R8.7, clinical-safety first run. Acceptance: texts come from `config.firstRun`.
