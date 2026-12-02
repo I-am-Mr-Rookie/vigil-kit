@@ -1,6 +1,7 @@
 import { render } from "preact";
 import type { AppConfig } from "../src/app/appConfig.js";
 import { makeTranslator, type Translate } from "../src/i18n/catalog.js";
+import { withCore } from "../src/i18n/core.js";
 import { AppShell } from "./AppShell.js";
 import { registerServiceWorker } from "./registerSw.js";
 import { shellCss } from "./styles.js";
@@ -39,7 +40,7 @@ export function mountApp(config: AppConfig, root: HTMLElement): Promise<void> {
   doc.head.appendChild(style);
   doc.documentElement.lang = config.defaultLang;
 
-  const t = makeTranslator(config.defaultLang, config.catalogs, () => undefined);
+  const t = makeTranslator(config.defaultLang, withCore(config.catalogs), () => undefined);
   const draw = (onUpdate: (() => void) | null): void => {
     render(
       <AppShell config={config} t={t} onUpdate={onUpdate}>
