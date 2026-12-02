@@ -63,7 +63,7 @@ Projection: export interface Projection { lastOf(sel: EventSelector): VigilEvent
 REFRESH_TICK_MS: const REFRESH_TICK_MS: number
 ReviewStatus: export type ReviewStatus = "source-verbatim" | "reviewed" | "draft";
 RuleLoadError: export type RuleLoadError = | { code: "missing_citation_field"; ruleId: string; field: keyof Citation } | { code: "unverified_citation"; ruleId: string } | { code: "duplicate_id"; ruleId: string } | { code: "unknown_kind"; ruleId: string } | { code: "unknown_message_key"; ruleId: string; key: string };
-RuleSpec: export type RuleSpec = RuleBase & ( | { kind: "elapsed"; event: EventSelector; after: Param<Duration> } | { kind: "interval"; event: EventSelector; minGap: Param<Duration> } | { kind: "count"; event: EventSelector; window: Duration; op: "gte" | "lte"; n: number } | { kind: "threshold"; event: EventSelector; field: string; op: "gte" | "lte" | "eq"; value: number } | { kind: "checklist"; event: EventSelector; itemIds: readonly string[]; op: "any" | "all" } | { kind: "phase"; anchor: EventSelector; phases: ReadonlyArray<{ id: string; from: Duration; to: Duration | null; alertSeverity?: Severity }>; } );
+RuleSpec: export type RuleSpec = RuleBase & ( | { kind: "elapsed"; event: EventSelector | readonly EventSelector[]; after: Param<Duration> } | { kind: "interval"; event: EventSelector; minGap: Param<Duration> } | { kind: "count"; event: EventSelector; window: Duration; op: "gte" | "lte"; n: number } | { kind: "threshold"; event: EventSelector; field: string; op: "gte" | "lte" | "eq"; value: number } | { kind: "checklist"; event: EventSelector; itemIds: readonly string[]; op: "any" | "all"; /** Event data field holding the answers. Default "answers". */ field?: string; /** "bool": the field lists checked item ids. "tri": it maps item id to "yes" | "no" | "unsure". Default "bool". */ answers?: "bool" | "tri"; /** Tri answers that count as a hit. Default ["yes"]. */ match?: readonly ("yes" | "unsure")[]; } | { kind: "phase"; anchor: EventSelector; phases: ReadonlyArray<{ id: string; from: Duration; to: Duration | null; alertSeverity?: Severity }>; } );
 Scenario: export interface Scenario { readonly id: string; readonly titleKey: string; /** ISO instant in UTC; the demo clock starts here. */ readonly startAt: string; readonly events: ReadonlyArray<Omit<VigilEvent, "watchId" | "recordedAt" | "tzOffsetMin"> & { atOffsetMin: number }>; readonly caregiverParams: CaregiverParams; readonly moments: ReadonlyArray<{ id: string; labelKey: string; atOffsetMin: number }>; readonly steps: readonly Duration[]; }
 ScreenContext: export interface ScreenContext { readonly vigil: Vigil; readonly snapshot: WatchSnapshot; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; }
 ScreenRegistry: export interface ScreenRegistry { readonly home: (ctx: ScreenContext) => VNode; readonly extraTabs?: ReadonlyArray<{ id: string; labelKey: string; render: (ctx: ScreenContext) => VNode }>; readonly signature: (ctx: ScreenContext) => VNode; }
@@ -91,12 +91,12 @@ asInstant: const asInstant: (ms: number) => Instant
 asWatchId: const asWatchId: (s: string) => WatchId
 buildHandoff: export function buildHandoff(_input: { rules: LoadedRules; events: readonly VigilEvent[]; watchId: WatchId; now: Instant; caregiverParams: CaregiverParams; periodStart?: Instant; }): HandoffSummary
 canonicalJson: export function canonicalJson(_v: JsonValue): string
-checkDose: export function checkDose(_input: { plan: MedicinePlan; events: readonly VigilEvent[]; proposedAt: Instant; }): DoseCheck
+checkDose: export function checkDose(input: { plan: MedicinePlan; events: readonly VigilEvent[]; proposedAt: Instant }): DoseCheck
 compareEvents: export function compareEvents(a: VigilEvent, b: VigilEvent): number
 createVigil: export function createVigil(_deps: { config: AppConfig; store: EventStore; clock: Clock; ids: IdSource; }): Promise<Vigil>
 decodeBundle: export function decodeBundle(_text: string): Promise<BundleResult>
 deviceIdSource: export function deviceIdSource(_deviceId: string, _clock: Clock, _counter: CounterStore): IdSource
-doseViolations: export function doseViolations(_plan: MedicinePlan, _events: readonly VigilEvent[]): readonly DoseViolation[]
+doseViolations: export function doseViolations(plan: MedicinePlan, events: readonly VigilEvent[]): readonly DoseViolation[]
 effectiveEvents: export function effectiveEvents(_all: readonly VigilEvent[]): readonly VigilEvent[]
 encodeBundle: export function encodeBundle(_b: Bundle): string
 evaluate: export function evaluate(_input: { rules: LoadedRules; events: readonly VigilEvent[]; watchId: WatchId; now: Instant; caregiverParams: CaregiverParams; }): EvalResult
@@ -110,7 +110,7 @@ missingKeys: export function missingKeys(catalogs: Catalogs): readonly { lang: L
 openIdbStore: export function openIdbStore(_dbName: string, _migrations: readonly Migration[]): Promise<EventStore>
 pendingReview: export function pendingReview(catalogs: Catalogs, lang: Lang, keysShown: readonly string[]): boolean
 planImport: export function planImport( _local: ReadonlyArray<{ watchId: WatchId; events: readonly VigilEvent[] }>, _bundle: Bundle, ): ImportPlan
-plansOf: export function plansOf(_events: readonly VigilEvent[]): readonly MedicinePlan[]
+plansOf: export function plansOf(events: readonly VigilEvent[]): readonly MedicinePlan[]
 projectionAt: export function projectionAt(_effective: readonly VigilEvent[], _now: Instant): Projection
 renderHandoffText: export function renderHandoffText( _s: HandoffSummary, _fmt: Formatter, _t: Translate, _opts: { tzOffsetMin: number }, ): string
 seededIdSource: export function seededIdSource(_seed: string): IdSource
