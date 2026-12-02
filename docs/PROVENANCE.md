@@ -24,4 +24,22 @@ Everything after the first commit was built in Kiro: designs, task plans, code, 
 
 ## Later additions
 
-Append any further outside input here, with its date and scope. None is expected. Koushik's voiceover for the demo video is recorded outside this repository.
+Append any further outside input here, with its date and scope. Koushik's voiceover for the demo video is recorded outside this repository.
+
+| Item | Where | Prepared by | When (Asia/Dhaka) | What Kiro does with it |
+|---|---|---|---|---|
+| Tools steering, added mid-run at Koushik's request | `.kiro/steering/tools.md`, plus one exception line in `.kiro/steering/autonomy.md` | The omp agent (Anthropic Claude Opus 5.5), under Koushik's direction | 2026-12-03, about 05:00 | Follows it as steering when choosing MCP servers and skills |
+| Tool setup on the build laptop, outside this repo | MCP servers `context7`, `exa`, `playwright` in Kiro Crew's registry; `mobbin` in Kiro's user MCP settings, signed in by Koushik | Koushik, with the same assistant | 2026-12-03 | Uses them as data and reference tools. None of them writes code |
+
+### Third-party skills available to Kiro
+
+Read-only instruction files in `~/.kiro/skills/` on the build laptop, not copied into this repo. Kiro reads them as guidance and writes its own code. It does not run their scripts.
+
+| Skills | Source | License |
+|---|---|---|
+| `accessibility`, `bengali-nlp`, `browser-qa`, `coding-standards`, `e2e-testing`, `frontend-patterns`, `react-patterns`, `search-first`, `security-review`, `tdd-workflow`, `verification-loop` | [everything-claude-code](https://github.com/affaan-m/everything-claude-code), Kiro bundle and skills folder, commit 4adeee6 | MIT |
+| `frontend-design` | Anthropic skills | Apache 2.0 (bundled `LICENSE.txt`) |
+| `playwright` | OpenAI Codex skills | Apache 2.0 (bundled `LICENSE.txt`) |
+| `web-design-guidelines` | Vercel's web interface guidelines skill | As published by Vercel |
+| `design-taste-frontend` | Third-party "taste-skill", installed earlier by Koushik; upstream commit not recorded locally | As published by its author |
+| `myfront`, `stress-test-and-patch` | Koushik's own skills | Koushik's |
