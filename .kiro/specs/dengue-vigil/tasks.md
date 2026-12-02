@@ -4,12 +4,14 @@ Status: G1 plan by the dengue-vigil spec steward, 2026-12-03. Requirement ids ar
 
 Legend: **P0/P1/P2** priority. **[MIN]** is in the minimal P0 compression set (build-system: timeline, warning-sign check, urine and vomiting alerts, Go_Now with the clinic card, both languages). Each task is sized for one 30 to 60 minute dispatch. Dev work starts at G2 (apps lane), so most tasks depend on the skeleton interface freeze (SK-02, SK-08). "Dep" lists task ids that must be done first. Owned paths are under `apps/dengue-vigil/` unless noted. Never edit `/skeleton`; ask for it through the skeleton requests.
 
+DV-02 is first among the clinical tasks: it has no dependency and unblocks G5 (the warning-sign check needs one verified quote per item). It must be dispatched before or alongside DV-01, and DV-16 and DV-64 depend on it.
+
 Every task ends with: the fast tests pass, a devlog entry is appended, and the merge gate is green.
 
 ## A. Clinical gate (blocking safety items first)
 
-- [ ] **DV-01 P0 [MIN]** Citation generator. `tools/gen-citations` reads `docs/clinical/quotes.json` and writes `src/data/citations.ts` (id, source id, locator, quote, URL, `verified`, derivation). Fails if a quote id used in data is missing. Dep: SK-02. Req: R17.1. Prop: P-DV-6. Acceptance: unit test; regenerating after flipping a quote to false changes the output.
 - [ ] **DV-02 P0 [MIN]** Clinical request (owner: Clinical lane, tracked here). Ask for one verified quote per WHO warning-sign item from S-001 (abdominal pain, breathing, bleeding, restlessness, blood in vomit or stool, thirst, skin, weakness), plus blood in vomit, urine 4-6 h (Q-017 route), WHO defervescence (Q-020), 999 and 16263 on official `.gov.bd` pages, and any official Bangla line. Output: new rows in `quotes.json`, or a written "not reachable" note per item. No code change. Dep: none. Req: R4.1, R5.2, R9.3, R13.2. Acceptance: a list in `docs/run/runs/DV-02.md` with verified or unreachable per item.
+- [ ] **DV-01 P0 [MIN]** Citation generator. `tools/gen-citations` reads `docs/clinical/quotes.json` and writes `src/data/citations.ts` (id, source id, locator, quote, URL, `verified`, derivation). Fails if a quote id used in data is missing. Dep: SK-02. Req: R17.1. Prop: P-DV-6. Acceptance: unit test; regenerating after flipping a quote to false changes the output.
 - [ ] **DV-03 P0 [MIN]** Disabled register. `src/data/disabled.ts` typed list from design section 6, with a unit test that it equals the rows with `enabled: false` in rules, warning signs and emergency data. Dep: DV-01. Req: R17.4, R17.5. Prop: P-DV-6. Acceptance: test passes; flipping a row without updating the register fails.
 
 ## B. Data and pure logic
