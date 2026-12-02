@@ -6,6 +6,7 @@ BUNDLE_SCHEMA_VERSION: const BUNDLE_SCHEMA_VERSION: 1
 Bundle: export interface Bundle { readonly schema: number; readonly app: string; readonly exportedAt: Instant; readonly exporter: string; readonly watches: ReadonlyArray<{ watch: Watch; events: readonly VigilEvent[] }>; /** Hex SHA-256 of the canonical JSON of everything above. */ readonly sha256: string; }
 BundleError: export type BundleError = "malformed" | "integrity" | "schema_unsupported" | "wrong_app";
 BundleResult: export type BundleResult = { ok: true; bundle: Bundle } | { ok: false; code: BundleError; detail: string };
+CHANNEL_MAX: const CHANNEL_MAX: 255
 CaregiverParamDef: export interface CaregiverParamDef { readonly key: string; readonly labelKey: string; readonly unitKey: string; readonly min: number; readonly max: number; readonly fromLabelKey: string; }
 CaregiverParams: export interface CaregiverParams { readonly [key: string]: number | undefined; }
 Catalog: export type Catalog = Readonly<Record<string, CatalogEntry>>;
@@ -31,6 +32,7 @@ FakeClock: class FakeClock { private t: Instant;; private tz: number;; construct
 FieldDef: export type FieldDef = | { name: string; kind: "choice"; options: readonly string[]; labelKey: string; required: boolean } | { name: string; kind: "count"; min: number; max: number; labelKey: string; required: boolean } | { name: string; kind: "value"; min: number; max: number; unitKey: string; labelKey: string; required: boolean } | { name: string; kind: "flag"; labelKey: string } | { name: string; kind: "checklist"; itemIds: readonly string[]; labelKey: string };
 FirstRunConfig: export interface FirstRunConfig { readonly titleKey: string; readonly doesKeys: readonly string[]; readonly doesNotKeys: readonly string[]; readonly seekCareKey: string; }
 Formatter: export interface Formatter { relative(from: Instant, now: Instant): string; absolute(at: Instant, tzOffsetMin: number): string; duration(d: Duration): string; number(n: number): string; }
+HEX_BASE: const HEX_BASE: 16
 HandoffSummary: export interface HandoffSummary { readonly watchId: WatchId; readonly asOf: Instant; readonly periodStart: Instant; readonly periodEnd: Instant; readonly lastByType: ReadonlyArray<{ type: string; event: VigilEvent }>; readonly counts: ReadonlyArray<{ type: string; count: number }>; readonly plans: ReadonlyArray<{ plan: MedicinePlan; lastDose: VigilEvent | null; nextAllowedAt: Instant | null }>; readonly overrides: readonly VigilEvent[]; /** Every open or acknowledged alert, regardless of period. */ readonly alerts: readonly Alert[]; readonly phases: readonly PhaseState[]; }
 HelpConfig: export interface HelpConfig { readonly buttonLabelKey: string; readonly titleKey: string; /** Cited list shown on the help screen. */ readonly items: ReadonlyArray<{ id: string; textKey: string; citation: Citation | null }>; /** Phone numbers shown only when verified on an official source. */ readonly numbers: ReadonlyArray<{ labelKey: string; number: string; citation: Citation }>; /** Shown when `numbers` is empty. */ readonly fallbackKey: string; }
 IdSource: export interface IdSource { nextEventId(): EventId; nextWatchId(): WatchId; }
@@ -43,6 +45,8 @@ LoadedRules: export interface LoadedRules { readonly _brand: "LoadedRules"; read
 LogError: export type LogError = | { code: "future"; maxAllowed: Instant } | { code: "invalid"; field: string; messageKey: string } | { code: "unknown_type"; type: string } | { code: "unknown_watch" } | { code: "reserved_type" } | { code: "dose_blocked"; check: DoseCheck } | { code: "storage"; message: string };
 LogResult: export type LogResult<T> = { ok: true; value: T } | { ok: false; error: LogError };
 MAX_BUNDLE_QR_CHUNK: const MAX_BUNDLE_QR_CHUNK: 1000
+MINUTES_PER_HOUR: const MINUTES_PER_HOUR: 60
+MONTH_OFFSET: const MONTH_OFFSET: 1
 MS_PER_HOUR: const MS_PER_HOUR: 3600000
 MS_PER_MINUTE: const MS_PER_MINUTE: 60000
 MS_PER_SECOND: const MS_PER_SECOND: 1000
@@ -52,6 +56,7 @@ MergeResult: export interface MergeResult { readonly events: readonly VigilEvent
 Migration: export interface Migration { readonly to: number; run(tx: MigrationTx): void; }
 MigrationTx: export interface MigrationTx { readonly fromVersion: number; }
 NewEvent: export interface NewEvent { readonly watchId: WatchId; readonly type: string; readonly occurredAt?: Instant; readonly data: EventData; }
+PAD_WIDTH: const PAD_WIDTH: 2
 Param: export type Param<T> = | { readonly kind: "fixed"; readonly value: T } | { readonly kind: "caregiver"; readonly key: string };
 PhaseState: export interface PhaseState { readonly ruleId: string; readonly phaseId: string | null; readonly anchorEventId: EventId | null; readonly sinceAnchor: Duration | null; readonly phaseStartedAt: Instant | null; readonly phaseEndsAt: Instant | null; }
 Projection: export interface Projection { lastOf(sel: EventSelector): VigilEvent | null; /** Events in (now - window, now]. */ countIn(sel: EventSelector, window: Duration): number; sinceLast(sel: EventSelector): Duration | null; sumField(sel: EventSelector, field: string, window: Duration): number; }
@@ -64,6 +69,7 @@ ScreenContext: export interface ScreenContext { readonly vigil: Vigil; readonly 
 ScreenRegistry: export interface ScreenRegistry { readonly home: (ctx: ScreenContext) => VNode; readonly extraTabs?: ReadonlyArray<{ id: string; labelKey: string; render: (ctx: ScreenContext) => VNode }>; readonly signature: (ctx: ScreenContext) => VNode; }
 Severity: export type Severity = "info" | "due" | "urgent";
 SystemClock: const SystemClock: Clock
+TIMER_RING_FULL_MS: const TIMER_RING_FULL_MS: 3600000
 TOUCH_PRIMARY_PX: const TOUCH_PRIMARY_PX: 56
 TOUCH_SECONDARY_PX: const TOUCH_SECONDARY_PX: 48
 ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
@@ -71,6 +77,11 @@ Translate: export type Translate = (key: string, params?: Readonly<Record<string
 UNDO_WINDOW_MS: const UNDO_WINDOW_MS: number
 Vigil: export interface Vigil { readonly config: AppConfig; readonly clock: Clock; watches(): Promise<readonly Watch[]>; createWatch(label: string): Promise<Watch>; log(e: NewEvent): Promise<LogResult<VigilEvent>>; logDose(e: { watchId: WatchId; planId: string; occurredAt?: Instant; override?: { reason: string }; }): Promise<LogResult<VigilEvent>>; undo(id: EventId): Promise<LogResult<VigilEvent>>; acknowledge(watchId: WatchId, alertId: string): Promise<LogResult<VigilEvent>>; savePlan( watchId: WatchId, p: Omit<MedicinePlanData, "planId"> & { planId?: string }, ): Promise<LogResult<VigilEvent>>; setCaregiverParam(watchId: WatchId, key: string, value: number): Promise<void>; snapshot(watchId: WatchId): Promise<WatchSnapshot>; watch$(watchId: WatchId, fn: (s: WatchSnapshot) => void): () => void; handoff(watchId: WatchId, periodStart?: Instant): Promise<HandoffSummary>; confirmHandoff(h: HandoffSummary): Promise<LogResult<VigilEvent>>; exportBundle(watchIds: readonly WatchId[]): Promise<Bundle>; importBundle(text: string): Promise<ImportReport>; lastReceivedFrom(watchId: WatchId): Promise<ReadonlyArray<{ caregiver: string; at: Instant }>>; deleteAllData(): Promise<void>; startDemo(scenarioId: string, at?: string): Promise<DemoSession>; }
 VigilEvent: export interface VigilEvent { readonly id: EventId; readonly watchId: WatchId; /** App types, or a reserved "core." type. */ readonly type: string; readonly occurredAt: Instant; readonly recordedAt: Instant; /** Recording device offset from UTC, minutes. */ readonly tzOffsetMin: number; readonly caregiver: string; readonly data: EventData; }
+WCAG_AA_TEXT: const WCAG_AA_TEXT: 4.5
+WCAG_AA_UI: const WCAG_AA_UI: 3
+WCAG_FLARE: const WCAG_FLARE: 0.05
+WCAG_LUMA: const WCAG_LUMA: readonly [0.2126, 0.7152, 0.0722]
+WCAG_SRGB: const WCAG_SRGB: { readonly threshold: 0.04045; readonly divisor: 12.92; readonly offset: 0.055; readonly scale: 1.055; readonly exponent: 2.4; }
 Watch: export interface Watch { readonly id: WatchId; readonly label: string; readonly createdAt: Instant; readonly isDemo: boolean; }
 WatchId: export type WatchId = string & { readonly __brand: "WatchId" };
 WatchSnapshot: export interface WatchSnapshot { readonly watch: Watch; readonly now: Instant; readonly events: readonly VigilEvent[]; readonly eval: EvalResult; readonly plans: readonly MedicinePlan[]; readonly lastReceived: ReadonlyArray<{ caregiver: string; at: Instant }>; }
@@ -91,7 +102,7 @@ encodeBundle: export function encodeBundle(_b: Bundle): string
 evaluate: export function evaluate(_input: { rules: LoadedRules; events: readonly VigilEvent[]; watchId: WatchId; now: Instant; caregiverParams: CaregiverParams; }): EvalResult
 exportBundle: export function exportBundle(_input: { app: string; watches: ReadonlyArray<{ watch: Watch; events: readonly VigilEvent[] }>; exporter: string; now: Instant; }): Promise<Bundle>
 loadRules: export function loadRules( _specs: readonly RuleSpec[], _ctx: { catalogKeys: ReadonlySet<string>; allowUnverified?: false }, ): { ok: true; rules: LoadedRules } | { ok: false; errors: readonly RuleLoadError[] }
-makeFormatter: export function makeFormatter(_lang: Lang, _digits: "native" | "western", _t: Translate): Formatter
+makeFormatter: export function makeFormatter(lang: Lang, digits: "native" | "western", t: Translate): Formatter
 makeTranslator: export function makeTranslator(lang: Lang, catalogs: Catalogs, onMissing: (key: string) => void): Translate
 memoryStore: export function memoryStore(): EventStore
 mergeLogs: export function mergeLogs(_a: readonly VigilEvent[], _b: readonly VigilEvent[]): MergeResult
@@ -106,12 +117,24 @@ seededIdSource: export function seededIdSource(_seed: string): IdSource
 validateEvent: export function validateEvent(_def: EventTypeDef, _data: EventData): LogResult<EventData>
 ## ui/index.ts
 AppShell: export function AppShell(props: { config: AppConfig; t: Translate; children?: ComponentChildren; /** Set when a new service worker is waiting. Call to apply it. */ onUpdate?: (() => void) | null; })
+DIGITS_META_KEY: const DIGITS_META_KEY: "core.digits"
+DigitStyle: export type DigitStyle = "native" | "western";
 HelpButton: export function HelpButton(props: { label: string; onPress: () => void })
+LANG_META_KEY: const LANG_META_KEY: "core.lang"
+LangPrefs: export interface LangPrefs { readonly lang: Lang; readonly digits: DigitStyle; }
+MetaStore: export interface MetaStore { getMeta<T extends JsonValue>(key: string): Promise<T | null>; setMeta(key: string, v: JsonValue): Promise<void>; }
+SEVERITY_SHAPE: const SEVERITY_SHAPE: Readonly<Record<Severity, { glyph: string; path: string; }>>
 ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
 applyTheme: export function applyTheme(t: ThemeTokens, root: HTMLElement): void
-contrastReport: export function contrastReport(_t: ThemeTokens): ReadonlyArray<{ pair: string; ratio: number; pass: boolean }>
+contrastRatio: export function contrastRatio(a: string, b: string): number
+contrastReport: export function contrastReport(t: ThemeTokens): ReadonlyArray<{ pair: string; ratio: number; pass: boolean }>
+coreCatalogs: const coreCatalogs: Readonly<Record<import("C:/Users/HP/Documents/Hackathon/Kiroween/vigil-kit/.worktrees/SK-C/skeleton/src/index").Lang, Readonly<Record<string, import("C:/Users/HP/Documents/Hackathon/Kiroween/vigil-kit/.worktrees/SK-C/skeleton/src/index").CatalogEntry>>>>
+loadLangPrefs: export async function loadLangPrefs(store: MetaStore, defaultLang: Lang): Promise<LangPrefs>
 mountApp: export function mountApp(config: AppConfig, root: HTMLElement): Promise<void>
 neutralTheme: const neutralTheme: ThemeTokens
+saveDigits: export function saveDigits(store: MetaStore, digits: DigitStyle): Promise<void>
+saveLang: export function saveLang(store: MetaStore, lang: Lang): Promise<void>
+withCore: export function withCore(app: Catalogs): Catalogs
 ## pwa/index.ts
 PwaIcon: export interface PwaIcon { /** Path relative to the app's public folder, for example "icon.svg". */ readonly src: string; readonly sizes: string; readonly type: string; readonly purpose?: string; }
 PwaOptions: export interface PwaOptions { readonly appId: string; readonly name: string; readonly shortName: string; readonly themeColor: string; readonly backgroundColor: string; readonly icons: readonly PwaIcon[]; }
