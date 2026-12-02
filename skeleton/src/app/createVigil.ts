@@ -1,13 +1,13 @@
-import { FUTURE_SKEW_MS } from "../constants.js";
-import { notImplemented, VOID_TARGET_FIELD } from "../internal.js";
+import { FUTURE_SKEW_MS, REFRESH_TICK_MS } from "../constants.js";
+import { ACK_ALERT_FIELD, notImplemented, VOID_TARGET_FIELD } from "../internal.js";
 import type { Bundle } from "../bundle/bundle.js";
 import type { DemoSession } from "../demo/scenario.js";
-import type { MedicinePlan, MedicinePlanData } from "../dose/guard.js";
+import { checkDose, plansOf, type MedicinePlan, type MedicinePlanData } from "../dose/guard.js";
 import type { HandoffSummary } from "../handoff/summary.js";
-import { validateEvent, type LogError, type LogResult, type NewEvent } from "../log/eventLog.js";
+import { effectiveEvents, validateEvent, type LogError, type LogResult, type NewEvent } from "../log/eventLog.js";
 import type { IdSource } from "../model/ids.js";
 import { asInstant, type EventId, type Instant, type VigilEvent, type Watch, type WatchId } from "../model/types.js";
-import type { EvalResult } from "../rules/types.js";
+import { evaluate, loadRules, type CaregiverParams, type EvalResult, type LoadedRules } from "../rules/types.js";
 import type { EventStore } from "../storage/store.js";
 import type { Clock } from "../time/clock.js";
 import type { AppConfig } from "./appConfig.js";
@@ -59,6 +59,7 @@ export interface Vigil {
 }
 
 const CAREGIVER_META = "caregiver";
+const PARAMS_META = "params:";
 
 const fail = (error: LogError): { ok: false; error: LogError } => ({ ok: false, error });
 
@@ -108,6 +109,34 @@ export function createVigil(_deps: {
     return null;
   };
 
+  /** shortcut: a rule that fails loadRules is dropped here, not reported in the UI; the build-time citation check is the gate. */
+  let rules: LoadedRules | null = null;
+  const getRules = (): LoadedRules => {
+    if (rules !== null) return rules;
+    const specs = config.rules;
+    const keys = new Set(Object.keys(config.catalogs[config.defaultLang]));
+    const first = loadRules(specs, { catalogKeys: keys });
+    if (first.ok) return (rules = first.rules);
+    const bad = new Set(first.errors.map((e) => e.ruleId));
+    const second = loadRules(specs.filter((s) => !bad.has(s.id)), { catalogKeys: keys });
+    return (rules = second.ok ? second.rules : { _brand: "LoadedRules", all: [] });
+  };
+  const snapshot = async (watchId: WatchId): Promise<WatchSnapshot> => {
+    const watch = (await store.watches()).find((w) => w.id === watchId);
+    if (watch === undefined) throw new Error("unknown watch");
+    const events = await store.eventsOf(watchId);
+    const now = clock.now();
+    const caregiverParams: CaregiverParams = (await store.getMeta<{ [k: string]: number }>(PARAMS_META + watchId)) ?? {};
+    return {
+      watch,
+      now,
+      events: effectiveEvents(events),
+      eval: evaluate({ rules: getRules(), events, watchId, now, caregiverParams }),
+      plans: plansOf(events),
+      lastReceived: [],
+    };
+  };
+
   const vigil: Vigil = {
     config,
     clock,
@@ -142,12 +171,72 @@ export function createVigil(_deps: {
       return persist(await stamp(target.watchId, "core.void", clock.now(), { [VOID_TARGET_FIELD]: id }));
     },
     deleteAllData: () => store.deleteAll(),
-    logDose: () => notImplemented("logDose"),
-    acknowledge: () => notImplemented("acknowledge"),
-    savePlan: () => notImplemented("savePlan"),
-    setCaregiverParam: () => notImplemented("setCaregiverParam"),
-    snapshot: () => notImplemented("snapshot"),
-    watch$: () => notImplemented("watch$"),
+    logDose: async (d) => {
+      const events = await store.eventsOf(d.watchId);
+      const plan = plansOf(events).find((p) => p.planId === d.planId);
+      if (plan === undefined || plan.archived) return fail({ code: "invalid", field: "planId", messageKey: "dose.invalid.plan" });
+      const now = clock.now();
+      const occurredAt = d.occurredAt ?? now;
+      if (!Number.isInteger(occurredAt)) return fail({ code: "invalid", field: "occurredAt", messageKey: "log.invalid.time" });
+      const maxAllowed = asInstant(now + FUTURE_SKEW_MS);
+      if (occurredAt > maxAllowed) return fail({ code: "future", maxAllowed });
+      const check = checkDose({ plan, events, proposedAt: occurredAt });
+      const reason = d.override?.reason.trim() ?? "";
+      if (!check.allowed && d.override === undefined) return fail({ code: "dose_blocked", check });
+      if (d.override !== undefined && reason === "") return fail({ code: "invalid", field: "override", messageKey: "dose.invalid.reason" });
+      const data = d.override === undefined ? { planId: d.planId } : { planId: d.planId, override: { reason } };
+      return persist(await stamp(d.watchId, "core.dose", occurredAt, data));
+    },
+    acknowledge: async (watchId, alertId) => {
+      const s = await snapshot(watchId);
+      if (!s.eval.alerts.some((a) => a.id === alertId)) return fail({ code: "invalid", field: "alertId", messageKey: "core.ack.unknown" });
+      return persist(await stamp(watchId, "core.ack", clock.now(), { [ACK_ALERT_FIELD]: alertId }));
+    },
+    savePlan: async (watchId, p) => {
+      if (!(await store.watches()).some((w) => w.id === watchId)) return fail({ code: "unknown_watch" });
+      const isCount = (v: number): boolean => Number.isInteger(v) && v >= 1;
+      if (p.name.trim() === "") return fail({ code: "invalid", field: "name", messageKey: "plan.invalid.name" });
+      if (!isCount(p.minGapMin)) return fail({ code: "invalid", field: "minGapMin", messageKey: "plan.invalid.gap" });
+      if (!isCount(p.maxPer24h)) return fail({ code: "invalid", field: "maxPer24h", messageKey: "plan.invalid.max" });
+      const data = {
+        planId: p.planId ?? String(ids.nextEventId()),
+        name: p.name.trim(),
+        minGapMin: p.minGapMin,
+        maxPer24h: p.maxPer24h,
+        ...(p.archived === true ? { archived: true } : {}),
+      };
+      return persist(await stamp(watchId, "core.plan", clock.now(), data));
+    },
+    setCaregiverParam: async (watchId, key, value) => {
+      const def = config.caregiverParams.find((c) => c.key === key);
+      if (def === undefined || !Number.isFinite(value) || value < def.min || value > def.max) {
+        throw new Error(`invalid caregiver parameter: ${key}`);
+      }
+      const cur = (await store.getMeta<{ [k: string]: number }>(PARAMS_META + watchId)) ?? {};
+      await store.setMeta(PARAMS_META + watchId, { ...cur, [key]: value });
+    },
+    snapshot: (watchId) => snapshot(watchId),
+    watch$: (watchId, fn) => {
+      let live = true;
+      let seq = 0;
+      const push = (): void => {
+        const mine = ++seq;
+        void snapshot(watchId).then(
+          (s) => {
+            if (live && mine === seq) fn(s);
+          },
+          () => undefined,
+        );
+      };
+      const unsub = store.subscribe(push);
+      const timer = setInterval(push, REFRESH_TICK_MS);
+      push();
+      return () => {
+        live = false;
+        unsub();
+        clearInterval(timer);
+      };
+    },
     handoff: () => notImplemented("handoff"),
     confirmHandoff: () => notImplemented("confirmHandoff"),
     exportBundle: () => notImplemented("exportBundle"),
