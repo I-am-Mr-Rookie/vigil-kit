@@ -240,3 +240,5 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 2026-12-03 04:10 | R10.3, R10.4 | Added a copy lint for reassurance, "likely", and dose units, and the alerts-only-while-open statement. | Clinical-safety "Forbidden" list; skeleton R8.6. | P-WH-10.
 2026-12-03 04:10 | R11.2, R11.5, R11.6 | Fixed the placeholder name, link format, and demo isolation. | Skeleton R14. | Scenario data (design 9).
 2026-12-03 04:10 | R12 (new) | Added app-level quality bars. | The tech steering bars apply to each app; they had no requirement id. | Tasks WH-30 to WH-32.
+
+2026-12-03 04:15 (Asia/Dhaka) | R1.5, R6.2, R7.1 | Skeleton requests SK-REQ-1, 3, 5, 6, 7, 8 accepted (skeleton R16); SK-REQ-2 (note carrier) and SK-REQ-4 (activeAfter) declined, so notes stay P2 and wh.wet_diaper_min stays disabled. | Critic G1: handoffExtras must exist before SK-08 freeze. | WH-xx tasks use skeleton design 3.14; no change to P0 scope.

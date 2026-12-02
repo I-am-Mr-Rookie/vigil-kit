@@ -498,7 +498,7 @@ export interface AppConfig {
   readonly help: HelpConfig;                      // APP-owned escalation content, referenced by the persistent button
   readonly firstRun: FirstRunConfig;              // what it does / does not do / "If in doubt, seek care now."
   readonly scenarios: readonly Scenario[];        // demo scenarios
-  readonly handoffLabels?: readonly string[];     // optional extra lines for handoff
+  readonly handoffLabels?: readonly string[];     // optional extra lines for handoff\n  readonly handoffExtras?: HandoffExtras;         // 3.14\n  readonly langs?: readonly Lang[];               // 3.14; default all
 }
 
 export type Lang = "en" | "bn";
@@ -602,6 +602,32 @@ export function mountApp(config: AppConfig, root: HTMLElement): Promise<void>;
 
 `mountApp` builds the store, the `Vigil`, the router, registers the service worker, applies the theme, and renders. An app's `main.ts` is three lines. This is what keeps the walking skeleton cheap: an empty `AppConfig` mounts.
 
+### 3.14 App extension hooks (R16; accepted interface requests)
+
+```ts
+export type HandoffExtras = (input: {
+  events: readonly VigilEvent[]; periodStart: Instant; periodEnd: Instant; t: Instant; fmt: Formatter; tr: Translate;
+}) => readonly string[];                         // pure; lines sort after core lines, before notes; budget shared with core lines
+
+export interface HelpConfig {
+  readonly blocks: ReadonlyArray<{ titleKey: string; itemKeys: readonly string[]; citation?: Citation }>;
+  readonly fixedLineKey: string;                 // e.g. "If in doubt, seek care now."
+  readonly emergencyLabelKey: string;            // shown when no verified number exists
+  readonly emergencyNumbers?: ReadonlyArray<{ labelKey: string; dial: string; citation: Citation }>; // only verified, official
+  readonly tone?: "urgent" | "calm";
+}
+export interface FirstRunConfig {
+  readonly doesKey: string; readonly doesNotKey: string; readonly fixedLineKey: string; readonly aboutKeys: readonly string[];
+}
+// FieldDef gains: | { name: string; kind: "date"; labelKey: string }   (Instant at local-day midnight)
+// elapsed:   event: EventSelector | readonly EventSelector[]
+// checklist: answers: "bool" | "tri" ("yes"|"no"|"unsure"); op: "any"|"all"; match?: readonly ("yes"|"unsure")[]
+//            Alert.cause includes `itemIds` of the triggering items.
+```
+
+Rules: `handoffExtras` must not throw (errors are caught and the lines omitted, the core lines stay). Plan lines and open Alert lines are never dropped for budget. `AppShell` helpSlot sits above bottom navigation, minimum 56 x 56 px, and accepts a `tone` token. `quickLog` types log on one tap; the undo bar and backdate sheet open without an extra tap (confirms witching-hour SK-REQ-8). `plansOf` and `checkDose` are exported from `@vigil/core` (SK-REQ-5). The theme toggle shows when `themes` has more than one entry.
+
+Declined (see requirements review log): core note type, `activeAfter`, banner-only phase Alerts, shared citation tool inside skeleton, timer markers, negative scenario offsets, per-entry quote links.
 ## 4. Behaviors that need a decision
 
 | Topic | Decision |

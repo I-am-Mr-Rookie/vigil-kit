@@ -2,20 +2,22 @@
 
 Tags: **P0** required, **P1** wanted, **P2** if ahead. Each task is sized for one 30 to 60 minute dispatch. `Dep` lists task ids that must be merged first. `Req` links to `requirements.md`. `Prop` links to `design.md` section 6. Lane: Core owns `/skeleton/**`; Guardrails owns `tools/**`, CI, e2e, `.kiro/hooks/**`; Release owns deploy.
 
+Baseline plan (default, not a fallback): drop all skeleton P2 tasks (SK-81, SK-82) and use file export and import as the phone-to-phone transfer (SK-72 QR stays P1 and is the first P1 cut). Serialize SK-01 to SK-08 first; run Playwright and full property runs one at a time on this host.
+
 Order: walking skeleton first (A), then core logic (B to F), UI (G), transfer and extras (H), proof and docs (I).
 
 ## A. Walking skeleton (G2)
 
 - [ ] **SK-01 P0** Workspace and tooling. Root `package.json` with workspaces (`skeleton`, `apps/*`, `tools`), `.nvmrc`, `engines`, `tsconfig.base.json` (strict set from design 1), ESLint with the ban list (`any`, ts-ignore, `Date.now`, `Math.random`, cross-imports), Vitest, fast-check, `FC_RUNS` env. Scripts: `typecheck`, `test:fast`, `test:full`, `build`, `check`. Dep: none. Req: R13.1, tech steering. Acceptance: fresh clone, `npm ci`, `npm run typecheck` and `npm run test:fast` pass on an empty skeleton.
-- [ ] **SK-02 P0** Public interface stubs. Create `skeleton/src/**` with the exact types and function signatures of design section 3 (bodies throw `not implemented` only where unavoidable), and `index.ts`. `constants.ts`. Dep: SK-01. Req: R13.2. Acceptance: `tsc` passes; both app stewards can import `@vigil/core` types.
+- [ ] **SK-02 P0** Public interface stubs. Create `skeleton/src/**` with the exact types and function signatures of design section 3 (bodies throw `not implemented` only where unavoidable), and `index.ts`. `constants.ts`. Dep: SK-01. Req: R13.2, R16. Acceptance: signatures include design 3.14 (`handoffExtras`, `langs`, `date`, selector lists, tri-state checklist, `HelpConfig`, `FirstRunConfig`); `tsc` passes; both app stewards can import `@vigil/core` types.
 - [ ] **SK-03 P0** Vocabulary, number, and import check in `tools/checks` (Guardrails lane). `forbidden-words.json`, TypeScript-API scanner, planted-word and planted-number fixtures proving the check fails (labeled as tests of the check). Wire to `npm run check`. Dep: SK-01. Req: R13.1. Prop: none. Acceptance: passes on skeleton, fails on fixtures.
 - [ ] **SK-04 P0** `mountApp` shell with an empty `AppConfig`, Preact, one placeholder screen, theme variables, and a neutral test theme. Dep: SK-02. Req: R11.4, R13.2. Acceptance: a stub app renders in a browser.
 - [ ] **SK-05 P0** PWA plugin and service worker: precache manifest from the Vite build, offline fallback, update-ready flow, manifest and icon slots supplied by the app. Dep: SK-04. Req: R8.1, R8.2, R8.4. Acceptance: Playwright loads the stub app, goes offline, reloads, still works.
 - [ ] **SK-06 P0** Static serving and health: `tools/serve` (tiny Node static server with cache headers: hashed assets immutable, `index.html` and `sw.js` no-cache, `/healthz`). Dep: SK-04. Req: tech steering Hosting. Acceptance: `npm run preview` works; used by the Release lane for Railway.
 - [ ] **SK-07 P0** Size check `tools/checks/size.mjs` (≤200 KB gz first-load JS per app) and CI workflow `ci.yml` (typecheck, tests fast, checks, build both apps). Dep: SK-03, SK-04. Req: tech steering Performance, Reproducibility. Acceptance: green run on GitHub.
-- [ ] **SK-08 P0** Interface freeze note: add `skeleton/CONTRACT.md` listing exported names and version `1`; a test (`api-surface.test.ts`) snapshots the exported names so a change fails loudly. Dep: SK-02. Req: build-system G2. Acceptance: snapshot test passes.
+- [ ] **SK-08 P0** Interface freeze note: add `skeleton/CONTRACT.md` listing exported names and version `1`; a test (`api-surface.test.ts`) snapshots the exported names so a change fails loudly. Dep: SK-02. Req: R13.2, R16.7. Acceptance: snapshot test passes. Freeze includes the section 3.14 hooks.
 
-Gate: G2 when SK-01 to SK-08 are merged and the Release lane has both shells deployed.
+Gate: G2 minimum list: SK-01, SK-02, SK-04, SK-05, SK-06, SK-08 merged and the Release lane has both shells deployed. SK-03 and SK-07 (Guardrails lane) follow as soon as ready and must be green before G3.
 
 ## B. Time, model, log (G3)
 
@@ -31,7 +33,7 @@ Gate: G2 when SK-01 to SK-08 are merged and the Release lane has both shells dep
 
 - [ ] **SK-20 P0** Rule types and `loadRules` (citation completeness, unverified, duplicate ids, unknown message key, enabled flag). Dep: SK-02. Req: R3.2, R3.6. Prop: P-SK-15. Acceptance: property test rejects any empty field and names it.
 - [ ] **SK-21 P0** Rule kinds `elapsed`, `interval`, `count` with episodes. Dep: SK-15, SK-20. Req: R3.1, R4.1, R4.3. Prop: P-SK-5, P-SK-11, P-SK-12. Acceptance: tests pass.
-- [ ] **SK-22 P0** Rule kinds `threshold`, `checklist`, `phase`. Dep: SK-21. Req: R3.1. Prop: P-SK-5. Acceptance: tests pass.
+- [ ] **SK-22 P0** Rule kinds `threshold`, `checklist`, `phase`. Dep: SK-21. Req: R3.1, R16.4, R16.5. Prop: P-SK-5. Acceptance: tests pass, including selector lists and tri-state checklist with cause ids.
 - [ ] **SK-23 P0** Reference model `testing/reference.ts` and the engine-vs-reference property across all kinds. Dep: SK-21, SK-22. Req: R3.3. Prop: P-SK-5. Acceptance: ≥1,000 cases pass; a deliberately planted engine bug is caught (mutation check done once and logged).
 - [ ] **SK-24 P0** `evaluate`: ordering, caregiver-param binding and `needsInput`, ack from `core.ack` events, `acknowledge` in the facade. Dep: SK-21, SK-14. Req: R3.4, R4.1, R4.2, R4.6. Prop: P-SK-15, P-SK-16. Acceptance: tests pass.
 - [ ] **SK-25 P0** Watch isolation and void re-evaluation properties. Dep: SK-24. Req: R3.5, R10.3. Prop: P-SK-10, P-SK-17. Acceptance: pass at 1,000.
@@ -47,7 +49,7 @@ Gate: G2 when SK-01 to SK-08 are merged and the Release lane has both shells dep
 
 - [ ] **SK-40 P0** `mergeLogs`, `canonicalJson`. Dep: SK-13. Req: R7.2. Prop: P-SK-3, P-SK-1. Acceptance: pass at 1,000.
 - [ ] **SK-41 P0** Bundle export and decode with SHA-256 (WebCrypto and Node), schema check, wrong-app check, file export and import in the facade (single transaction), `lastReceivedFrom`. Dep: SK-40, SK-12. Req: R7.1, R7.3, R7.5. Prop: P-SK-2, P-SK-13. Acceptance: tampered bundle rejected with no change.
-- [ ] **SK-42 P0** `buildHandoff` and `renderHandoffText`, `confirmHandoff`. Dep: SK-24, SK-31. Req: R6.1, R6.2, R6.4, R6.5. Prop: P-SK-8, P-SK-9. Acceptance: no alert dropped at 1,000 runs.
+- [ ] **SK-42 P0** `buildHandoff` and `renderHandoffText`, `confirmHandoff`. Dep: SK-24, SK-31. Req: R6.1, R6.2, R6.4, R6.5, R16.1. Prop: P-SK-8, P-SK-9. Acceptance: no alert dropped at 1,000 runs, also when `handoffExtras` returns many lines or throws.
 - [ ] **SK-43 P0** Performance test over 5,000 events and a representative neutral rule set. Dep: SK-42. Req: R2.3. Prop: P-SK-19. Acceptance: median under 100 ms.
 - [ ] **SK-44 P0** Counterexample archive and replay test. Dep: SK-23. Req: R15.3. Prop: P-SK-18. Acceptance: any failing property writes a JSON file; a planted example replays.
 - [ ] **SK-45 P0** Full-gate scripts: `test:full` sets `FC_RUNS=1000`, prints seed and shrunk counterexample on failure. Dep: SK-44. Req: R15.2. Acceptance: documented in `README` of `skeleton/`.
@@ -56,13 +58,13 @@ Gate: G3 when SK-10 to SK-45 are merged and all of P-SK-1 to P-SK-19 pass at the
 
 ## F. i18n (G3)
 
-- [ ] **SK-50 P0** Catalog, translator, review status, `missingKeys`, `pendingReview`, language switch state kept in meta. Dep: SK-02. Req: R12.1, R12.2, R12.3, R12.5. Prop: P-SK-20. Acceptance: tests pass.
+- [ ] **SK-50 P0** Catalog, translator, review status, `missingKeys`, `pendingReview`, language switch state kept in meta. Dep: SK-02. Req: R12.1, R12.2, R12.3, R12.5, R16.2. Prop: P-SK-20. Acceptance: tests pass.
 - [ ] **SK-51 P0** Digit style and number formatting. Dep: SK-16, SK-50. Req: R12.4. Acceptance: unit tests.
 
 ## G. UI primitives (G3 to G4)
 
 - [ ] **SK-60 P0** Theme tokens, `applyTheme`, `contrastReport`, neutral test theme, severity shape markers. Dep: SK-04. Req: R11.3, R11.4. Prop: P-SK-21. Acceptance: contrast test passes for the neutral theme.
-- [ ] **SK-61 P0** `AppShell`, always-visible `HelpButton` slot, `AlertStack` and `AlertBanner`, `WhyView`. Dep: SK-24, SK-60. Req: R4.4, R4.5, R11.1, R11.2. Acceptance: Playwright: urgent alert pinned above content on every route; touch targets measured.
+- [ ] **SK-61 P0** `AppShell`, always-visible `HelpButton` slot, `AlertStack` and `AlertBanner`, `WhyView`. Dep: SK-24, SK-60. Req: R4.4, R4.5, R11.1, R11.2, R16.6. Acceptance: help slot above bottom nav, 56 px, theme toggle; Playwright: urgent alert pinned above content on every route; touch targets measured.
 - [ ] **SK-62 P0** `Timer`, `LogButton`, `LogSheet`, `UndoBar`. Dep: SK-14, SK-60. Req: R1.5, R11.1, R11.2. Acceptance: tap logs with no keyboard; undo within 10 s.
 - [ ] **SK-63 P0** `PlanForm`, `DoseSheet`, override reason flow. Dep: SK-31, SK-62. Req: R5.1, R5.3, R5.4. Acceptance: Playwright: block shows who, when, next allowed time.
 - [ ] **SK-64 P0** `HandoffView` (copy, share, print), `Transfer` (file export, import with report), `LanguageToggle`, `DigitStyleToggle`, `ReviewNotice`. Dep: SK-41, SK-42, SK-50. Req: R6.3, R7.1, R7.3, R12.3. Acceptance: copy works offline.
@@ -82,7 +84,7 @@ Gate: G3 when SK-10 to SK-45 are merged and all of P-SK-1 to P-SK-19 pass at the
 - [ ] **SK-80 P0** Neutral test app in `skeleton/testing/example` used by Playwright (two neutral event types, one rule, one plan). Dep: SK-61 to SK-65. Req: R13.2. Acceptance: all primitives exercised end to end offline.
 - [ ] **SK-81 P2** "Build your own vigil app" guide `docs/BUILD-YOUR-OWN.md`. Dep: SK-80. Req: R13.3.
 - [ ] **SK-82 P2** Minimal third non-clinical example app. Dep: SK-81. Req: R13.4.
-- [ ] **SK-83 P0** Devlog entries per merged task (Kiro features used, property counterexamples with seeds). Dep: ongoing. Req: kiro-evidence steering.
+- [ ] **SK-83 P0** Devlog entries per merged task (Kiro features used, property counterexamples with seeds). Dep: ongoing. Req: R15.3, kiro-evidence steering.
 
 ## Traceability (requirement to task to property)
 
@@ -107,3 +109,5 @@ Gate: G3 when SK-10 to SK-45 are merged and all of P-SK-1 to P-SK-19 pass at the
 ## Kiro review log
 
 2026-12-03 04:20 (Asia/Dhaka) | tasks created from design 1.0 | Walking skeleton (A) first to meet G2 at 10:00; core logic split so each property lands with the code it proves.
+
+2026-12-03 04:15 (Asia/Dhaka) | tasks (all) | Added Req ids to SK-08 (R13.2, R16.7) and SK-83 (R15.3); added R16 links to SK-02, SK-22, SK-42, SK-50, SK-61. Added the default compression plan and the G2 minimum list (SK-01, 02, 04, 05, 06, 08). | Critic G1 fixes 3 and 4: freeze must include the hooks WH and DV need; G3 is the tightest gate. | Conductor dispatches in that order; SK-03 and SK-07 move after G2 but before G3.

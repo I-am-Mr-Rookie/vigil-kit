@@ -270,6 +270,22 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 2. THE full suite SHALL run each property with at least 1,000 generated cases, with shrinking. On failure it SHALL report the seed and the shrunk counterexample.
 3. THE test suite SHALL keep every shrunk counterexample found as a permanent regression test.
 
+### Requirement 16: App extension hooks
+
+**Priority:** P0
+
+**User Story:** As an app author, I want a small set of declared hooks in the contract, so that an app never has to fork shared screens or work around the core.
+
+#### Acceptance Criteria
+
+1. THE AppConfig SHALL accept an optional `handoffExtras` function that returns app-computed text lines. THE `renderHandoffText` function SHALL place them after the core lines and before notes, count them toward the line budget, and never drop plan lines or open Alert lines to make room.
+2. THE AppConfig SHALL accept an optional `langs` list. `missingKeys` SHALL check only the listed languages (default: all).
+3. THE `FieldDef` kinds SHALL include `date` (stored as an Instant at local-day midnight).
+4. THE `elapsed` rule `event` SHALL accept a list of selectors (the latest qualifying event of any of them anchors the episode).
+5. THE `checklist` rule SHALL support answers `yes`, `no`, and `unsure`, and an `any` test over a chosen subset of answers. THE Alert `cause` SHALL list the ids of the items that triggered it.
+6. THE `AppShell` SHALL render the help slot above any bottom navigation, at least 56 by 56 CSS px, with a `tone` token. THE shell SHALL offer a theme variant toggle when `AppConfig.themes` has more than one entry.
+7. THE contract SHALL define `HelpConfig` and `FirstRunConfig` field lists (design 3.14).
+8. Requests that have an app-side workaround with no safety cost SHALL be declined and logged in the Kiro review log.
 ## Kiro review log
 
 Kiro appends one row per meaningful refinement: `date time (Asia/Dhaka) | requirement ids | change | why | impact on design or tasks`.
@@ -287,3 +303,5 @@ Kiro appends one row per meaningful refinement: `date time (Asia/Dhaka) | requir
 2026-12-03 04:10 (Asia/Dhaka) | R5.4, R5.6 | Overridden doses are exempt from violation alerts but count in later checks. | Avoid a permanent alert after a reasoned override while keeping later doses safe. | doseViolations.
 2026-12-03 04:10 (Asia/Dhaka) | R1.4 | Future-time check applies to local entry, not imports. | Sender clock may differ. | design section 4.
 2026-12-03 04:10 (Asia/Dhaka) | Clinical safety | No requirement weakened. Free text limited to caregiver label, plan name, override reason, void reason. No caregiver parameter has a default. | Keep steering intact. | none.
+
+2026-12-03 04:15 (Asia/Dhaka) | R16 (new) | Added App extension hooks: handoffExtras, langs, date field, elapsed selector list, three-state checklist with cause ids, help slot placement and tone, theme toggle, HelpConfig and FirstRunConfig definitions. | Accepted from witching-hour design 10 (SK-REQ-1, 3, 5, 6, 7, 8) and dengue-vigil design 8 (SR-1, 3, 4, 8, 10) before the SK-08 freeze. Declined: SK-REQ-2 (core note type; notes are P2, free text stays limited to R-listed places), SK-REQ-4 (activeAfter; rule stays disabled), SR-2 (banner from PhaseState), SR-5 (clinical-guardrails owns the citation check for both apps), SR-6 (app-owned timer), SR-7 (workaround: startAt on day 1), SR-9 (parallel map). | design 3.14, 3.10; tasks SK-02, SK-22, SK-42, SK-50, SK-61.
