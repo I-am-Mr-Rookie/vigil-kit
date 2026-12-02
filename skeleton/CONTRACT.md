@@ -45,3 +45,7 @@ No app vocabulary, no clinical numbers, numeric constants only in `src/constants
 
 loadRules, evaluate, plansOf, checkDose, doseViolations and the facade methods savePlan, logDose, cknowledge, setCaregiverParam, snapshot, watch\$ are real. Types changed (design 3.14, R16.4 and R16.5, already accepted): elapsed.event may be a list of selectors; checklist got optional ield (default nswers), nswers (ool lists checked ids, 	ri maps id to yes, 
 o or unsure) and match. Caregiver rule parameters are minutes. A core.ack event carries { alertId }; a core.dose event carries { planId, override?: { reason } }. Core raises urgent alerts with rule id core.dose.violation (citation source caregiver-plan). Snapshot: skeleton/api-surface.snap.txt. 	esting/reference.ts is internal to tests and not exported.
+
+## Contract note 2026-12-03 (SK-E, merge, bundle, handoff)
+
+mergeLogs, canonicalJson, exportBundle, encodeBundle, decodeBundle, planImport, buildHandoff, renderHandoffText and the facade methods handoff, confirmHandoff, exportBundle, importBundle, lastReceivedFrom are real. Additions: AppConfig.handoffExtras (type HandoffExtras, design 3.14; errors are caught, lines omitted), HandoffSummary.extraLines (optional, set by the facade). decodeBundle checks malformed, schema, then integrity; wrong_app is checked by importBundle. Import refuses a reused event id with different content (code integrity) before any write. New core catalog keys core.handoff.* (Bangla draft). Snapshot updated.
