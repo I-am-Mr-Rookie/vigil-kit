@@ -1,0 +1,56 @@
+// P-DV-10 catalog completeness and draft flag, P-DV-13 digits, P-DV-2 forbidden words on watch keys.
+import fc from "fast-check";
+import { describe, expect, it } from "vitest";
+import { makeFormatter, makeTranslator, missingKeys, pendingReview } from "@vigil/core";
+import { fcRuns } from "@vigil/core/testing";
+import { bn } from "../src/i18n/bn.js";
+import { en } from "../src/i18n/en.js";
+
+const FORBIDDEN = /\b(safe|safely|normal|fine|nothing to worry|no need|likely|unlikely|mg|ml|recover(ed|y) is|all clear)\b/i;
+const DOSE = /\d\s?(mg|ml|mcg)\b/i;
+
+describe("catalogs", () => {
+  it("bn has every en key and none extra", () => {
+    expect(missingKeys({ en, bn })).toEqual([]);
+    expect(Object.keys(bn).sort()).toEqual(Object.keys(en).sort());
+  });
+  it("every clinical bn key is draft, none is source-verbatim", () => {
+    for (const [k, e] of Object.entries(bn)) {
+      expect(e.status, k).toBe("draft");
+    }
+  });
+  it("pendingReview is true when a draft clinical key is shown", () => {
+    expect(pendingReview({ en, bn }, "bn", ["help.button"])).toBe(true);
+  });
+  it("no forbidden word, dose unit or em dash in app words (quotes excluded)", () => {
+    for (const [k, e] of Object.entries(en)) {
+      if (e.status === "source-verbatim") continue;
+      expect(e.text, k).not.toMatch(FORBIDDEN);
+      expect(e.text, k).not.toMatch(DOSE);
+      expect(e.text, k).not.toContain("\u2014");
+    }
+    for (const [k, e] of Object.entries(bn)) expect(e.text, k).not.toContain("\u2014");
+  });
+  it("watch keys carry no reassurance", () => {
+    for (const k of Object.keys(en).filter((x) => x.startsWith("dv.watch.") || x.startsWith("dv.break."))) {
+      expect(en[k]?.text, k).not.toMatch(FORBIDDEN);
+    }
+  });
+});
+
+describe("P-DV-13 digits", () => {
+  const BN = "\u09E6\u09E7\u09E8\u09E9\u09EA\u09EB\u09EC\u09ED\u09EE\u09EF";
+  const t = makeTranslator("bn", { en, bn }, () => undefined);
+  it("Bangla digits convert back to the same integer; western stays western", () => {
+    const native = makeFormatter("bn", "native", t);
+    const western = makeFormatter("bn", "western", t);
+    fc.assert(
+      fc.property(fc.nat(1_000_000), (n) => {
+        const back = [...native.number(n)].map((c) => (BN.includes(c) ? String(BN.indexOf(c)) : c)).join("");
+        expect(back).toBe(String(n));
+        expect(western.number(n)).toBe(String(n));
+      }),
+      { numRuns: fcRuns() },
+    );
+  });
+});
