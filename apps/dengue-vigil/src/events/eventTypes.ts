@@ -28,7 +28,11 @@ export const EVENT_TYPES: readonly EventTypeDef[] = [
     labelKey: "ev.signCheck",
     iconId: "lantern",
     quickLog: false,
-    fields: [{ name: "answers", kind: "checklist", itemIds: ENABLED_SIGN_ITEM_IDS, labelKey: "ev.signCheck" }],
+    // `answers` lists every flagged item (yes or not sure); `unsure` is the subset the caregiver was unsure about.
+    fields: [
+      { name: "answers", kind: "checklist", itemIds: ENABLED_SIGN_ITEM_IDS, labelKey: "ev.signCheck" },
+      { name: "unsure", kind: "checklist", itemIds: ENABLED_SIGN_ITEM_IDS, labelKey: "sign.answerUnsure" },
+    ],
   },
   { type: "urine", labelKey: "ev.urine", iconId: "drop", quickLog: true, fields: [] },
   {

@@ -5,7 +5,8 @@ import { RULES } from "./data/rules.js";
 import { EVENT_TYPES } from "./events/eventTypes.js";
 import { bn } from "./i18n/bn.js";
 import { en } from "./i18n/en.js";
-import { ClinicCard, Home, Watch } from "./screens/screens.js";
+import { emergencyNumbers } from "./data/emergency.js";
+import { ClinicCard, Home, SignsScreen, Watch } from "./screens/screens.js";
 import { dayTheme, nightTheme } from "./theme.js";
 
 const MS_PER_MINUTE = 60_000;
@@ -29,7 +30,10 @@ export const config: AppConfig = {
   screens: {
     home: Home,
     signature: Watch,
-    extraTabs: [{ id: "card", labelKey: "dv.card.title", render: ClinicCard }],
+    extraTabs: [
+      { id: "signs", labelKey: "sign.checkTitle", render: SignsScreen },
+      { id: "card", labelKey: "dv.card.title", render: ClinicCard },
+    ],
   },
   help: {
     buttonLabelKey: "help.button",
@@ -38,7 +42,8 @@ export const config: AppConfig = {
       { id: "seek-care", textKey: "sign.seekCare", citation: CITATIONS["Q-003"] ?? null },
       { id: "watch", textKey: "sign.watch", citation: CITATIONS["Q-004"] ?? null },
     ],
-    numbers: [],
+    // Only entries whose quote is verified (R9.3). Empty while Q-022 and Q-023 are unverified.
+    numbers: emergencyNumbers(),
     fallbackKey: "help.fallback",
   },
   firstRun: {
