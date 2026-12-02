@@ -6,6 +6,7 @@ import { EVENT_TYPES } from "./events/eventTypes.js";
 import { bn } from "./i18n/bn.js";
 import { en } from "./i18n/en.js";
 import { emergencyNumbers } from "./data/emergency.js";
+import { MedsScreen } from "./screens/meds.js";
 import { ClinicCard, Home, SignsScreen, Watch } from "./screens/screens.js";
 import { dayTheme, nightTheme } from "./theme.js";
 
@@ -32,6 +33,7 @@ export const config: AppConfig = {
     signature: Watch,
     extraTabs: [
       { id: "signs", labelKey: "sign.checkTitle", render: SignsScreen },
+      { id: "meds", labelKey: "dv.med.title", render: MedsScreen },
       { id: "card", labelKey: "dv.card.title", render: ClinicCard },
     ],
   },

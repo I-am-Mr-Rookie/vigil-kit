@@ -111,4 +111,20 @@ export const en: Catalog = {
   "dv.card.reasons": r("Reasons recorded: {n}"),
   "dv.card.copy": r("Copy card text"),
   "dv.card.copied": r("Copied"),
+
+  // Medicines: the caregiver's own plan. No default, no preset.
+  "dv.med.title": r("Medicines"),
+  "dv.med.add": r("Add a medicine plan"),
+  "dv.med.fromLabel": r("Copy these from your prescription or label."),
+  "dv.med.name": r("Name on the label"),
+  "dv.med.gap": r("Minutes between doses, from your prescription or label"),
+  "dv.med.max": r("Most doses in 24 hours, from your prescription or label"),
+  "dv.med.invalid": r("Fill in all three with whole numbers."),
+  "dv.med.maxShort": r("Most in 24 hours: {n}"),
+  "dv.med.log": r("Log a dose now"),
+  "dv.med.blocked": r("This dose is too soon or over the most in 24 hours, by your plan."),
+  "dv.med.nextAllowed": r("Next allowed time"),
+  "dv.med.lastBy": r("Last dose logged by"),
+  "dv.med.reason": r("Why log it anyway?"),
+  "dv.med.override": r("Log it anyway"),
 };
