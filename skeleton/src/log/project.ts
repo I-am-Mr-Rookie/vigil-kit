@@ -1,5 +1,5 @@
-import { stableJson } from "../internal.js";
-import { asDuration, compareEvents, type Duration, type Instant, type JsonValue, type VigilEvent } from "../model/types.js";
+import { matchesSelector as matches } from "../internal.js";
+import { asDuration, compareEvents, type Duration, type Instant, type VigilEvent } from "../model/types.js";
 import type { EventSelector } from "../rules/types.js";
 
 export interface Projection {
@@ -8,10 +8,6 @@ export interface Projection {
   countIn(sel: EventSelector, window: Duration): number;
   sinceLast(sel: EventSelector): Duration | null;
   sumField(sel: EventSelector, field: string, window: Duration): number;
-}
-function matches(e: VigilEvent, sel: EventSelector): boolean {
-  if (e.type !== sel.type) return false;
-  return (sel.where ?? []).every((w) => stableJson(e.data[w.field] ?? null) === stableJson(w.equals as JsonValue));
 }
 
 /**
