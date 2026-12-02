@@ -1,5 +1,4 @@
-import { mountApp } from "@vigil/core/ui";
-import { config } from "./config.js";
+import { start } from "./app.js";
 
 const root = document.getElementById("app");
-if (root) void mountApp(config, root);
+if (root) void start(root);
