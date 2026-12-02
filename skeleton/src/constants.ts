@@ -21,3 +21,27 @@ export const TOUCH_PRIMARY_PX = 56;
 export const TOUCH_SECONDARY_PX = 48;
 /** Max characters per QR chunk; a transport limit. */
 export const MAX_BUNDLE_QR_CHUNK = 1000;
+
+// --- SK-C additions: formatting and WCAG 2.2 maths (accessibility standard values, not clinical) ---
+/** Time unit for formatting. */
+export const MINUTES_PER_HOUR = 60;
+/** Zero padding width for clock and minute fields. */
+export const PAD_WIDTH = 2;
+/** WCAG 2.2 AA minimum contrast for normal text. */
+export const WCAG_AA_TEXT = 4.5;
+/** WCAG 2.2 AA minimum contrast for large text and UI components. */
+export const WCAG_AA_UI = 3;
+/** WCAG relative luminance weights (red, green, blue). */
+export const WCAG_LUMA = [0.2126, 0.7152, 0.0722] as const;
+/** WCAG sRGB linearisation constants. */
+export const WCAG_SRGB = { threshold: 0.04045, divisor: 12.92, offset: 0.055, scale: 1.055, exponent: 2.4 } as const;
+/** WCAG contrast flare term. */
+export const WCAG_FLARE = 0.05;
+/** 8-bit colour channel maximum. */
+export const CHANNEL_MAX = 255;
+/** Hex digit base and short-hex width. */
+export const HEX_BASE = 16;
+/** Months are 1-based in dates. */
+export const MONTH_OFFSET = 1;
+/** Ring timer: seconds of progress shown as a full ring; a UI scale (one hour). */
+export const TIMER_RING_FULL_MS = 3_600_000;
