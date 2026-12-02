@@ -38,6 +38,8 @@ Read-only instruction files in `~/.kiro/skills/` on the build laptop, not copied
 | Skills | Source | License |
 |---|---|---|
 | `accessibility`, `bengali-nlp`, `browser-qa`, `coding-standards`, `e2e-testing`, `frontend-patterns`, `react-patterns`, `search-first`, `security-review`, `tdd-workflow`, `verification-loop` | [everything-claude-code](https://github.com/affaan-m/everything-claude-code), Kiro bundle and skills folder, commit 4adeee6 | MIT |
+| `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review` | [Superpowers](https://github.com/obra/superpowers) plugin 7.0.1, by Jesse Vincent | MIT |
+| `ponytail`, `ponytail-review`, `ponytail-audit` | [ponytail](https://github.com/DietrichGebert/ponytail) plugin 5.2.0 | MIT |
 | `frontend-design` | Anthropic skills | Apache 2.0 (bundled `LICENSE.txt`) |
 | `playwright` | OpenAI Codex skills | Apache 2.0 (bundled `LICENSE.txt`) |
 | `web-design-guidelines` | Vercel's web interface guidelines skill | As published by Vercel |
