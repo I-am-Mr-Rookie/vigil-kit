@@ -1,0 +1,189 @@
+import { useEffect, useMemo, useState } from "preact/hooks";
+import type { AppConfig, ScreenContext } from "../src/app/appConfig.js";
+import type { Vigil, WatchSnapshot } from "../src/app/createVigil.js";
+import { makeTranslator } from "../src/i18n/catalog.js";
+import { withCore } from "../src/i18n/core.js";
+import { saveDigits, saveLang, type DigitStyle, type MetaStore } from "../src/i18n/prefs.js";
+import type { LogResult } from "../src/log/eventLog.js";
+import type { VigilEvent, WatchId } from "../src/model/types.js";
+import type { Alert } from "../src/rules/types.js";
+import { makeFormatter, type Lang } from "../src/time/format.js";
+import { AlertStack, WhyView } from "./Alerts.js";
+import { AppShell } from "./AppShell.js";
+import { VigilContext, type VigilUi } from "./context.js";
+import { UndoBar } from "./Log.js";
+import { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle } from "./Settings.js";
+
+export const FIRST_RUN_META_KEY = "core.firstrun.done";
+const SETTINGS_TAB = "core.settings";
+
+type View = { k: "tab"; id: string } | { k: "why"; alert: Alert } | { k: "about" };
+
+export interface AppProps {
+  readonly config: AppConfig;
+  readonly vigil: Vigil;
+  readonly meta: MetaStore;
+  readonly watchId: WatchId;
+  readonly lang: Lang;
+  readonly digits: DigitStyle;
+  readonly firstRun: boolean;
+  readonly offlineReady: boolean;
+  readonly onUpdate: (() => void) | null;
+}
+
+/** Everything `mountApp` renders. Exported for tests. */
+export function App(props: AppProps) {
+  const { config, meta } = props;
+  const [lang, setLang] = useState(props.lang);
+  const [digits, setDigits] = useState(props.digits);
+  const [watchId, setWatchId] = useState(props.watchId);
+  const [firstRun, setFirstRun] = useState(props.firstRun);
+  const [view, setView] = useState<View>({ k: "tab", id: "home" });
+  const [snap, setSnap] = useState<WatchSnapshot | null>(null);
+  const [undo, setUndo] = useState<VigilEvent | null>(null);
+  const [noticeShown, setNoticeShown] = useState(true);
+
+  const t = useMemo(() => makeTranslator(lang, withCore(config.catalogs), () => undefined), [config, lang]);
+  const fmt = useMemo(() => makeFormatter(lang, digits, t), [lang, digits, t]);
+
+  // The app's screens get a Vigil whose log calls drive the undo bar.
+  const vigil = useMemo<Vigil>(() => {
+    const raw = props.vigil;
+    const note = (r: LogResult<VigilEvent>): LogResult<VigilEvent> => {
+      if (r.ok) setUndo(r.value);
+      return r;
+    };
+    return {
+      ...raw,
+      log: async (e) => note(await raw.log(e)),
+      logDose: async (e) => note(await raw.logDose(e)),
+    };
+  }, [props.vigil]);
+
+  useEffect(() => {
+    setSnap(null);
+    return vigil.watch$(watchId, setSnap);
+  }, [vigil, watchId]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const ui: VigilUi = { vigil, watchId, t, fmt, lang, digits };
+  const ctx: ScreenContext | null = snap === null ? null : { vigil, snapshot: snap, t, fmt, lang };
+  const tabs: ReadonlyArray<{ id: string; label: string }> = [
+    { id: "home", label: t("core.nav.home") },
+    ...(config.screens.extraTabs ?? []).map((x) => ({ id: x.id, label: t(x.labelKey) })),
+    { id: SETTINGS_TAB, label: t("core.nav.settings") },
+  ];
+
+  const ack = (a: Alert): void => void vigil.acknowledge(watchId, a.id);
+  const done = (): void => {
+    setFirstRun(false);
+    void meta.setMeta(FIRST_RUN_META_KEY, true);
+  };
+  const wipe = async (): Promise<void> => {
+    await props.vigil.deleteAllData();
+    const w = await props.vigil.createWatch(t("core.watch.default"));
+    setUndo(null);
+    setView({ k: "tab", id: "home" });
+    setWatchId(w.id);
+    setFirstRun(true);
+  };
+
+  let body;
+  if (firstRun) {
+    body = <FirstRun config={config.firstRun} t={t} onStart={done} />;
+  } else if (view.k === "about") {
+    body = <About config={config.firstRun} t={t} onClose={() => setView({ k: "tab", id: SETTINGS_TAB })} />;
+  } else if (view.k === "why") {
+    body = <WhyView alert={view.alert} t={t} onBack={() => setView({ k: "tab", id: "home" })} />;
+  } else if (view.id === SETTINGS_TAB) {
+    const change = (l: Lang): void => {
+      setLang(l);
+      void saveLang(meta, l);
+    };
+    const changeDigits = (d: DigitStyle): void => {
+      setDigits(d);
+      void saveDigits(meta, d);
+    };
+    body = (
+      <>
+        <LanguageToggle lang={lang} t={t} onChange={change} />
+        <DigitStyleToggle digits={digits} t={t} onChange={changeDigits} />
+        <button type="button" class="vk-btn" onClick={() => setView({ k: "about" })}>
+          {t("core.settings.about")}
+        </button>
+        <DeleteAll t={t} onDelete={wipe} />
+      </>
+    );
+  } else if (ctx !== null) {
+    const extra = (config.screens.extraTabs ?? []).find((x) => x.id === view.id);
+    body = extra ? (
+      extra.render(ctx)
+    ) : (
+      <>
+        {config.screens.signature(ctx)}
+        {config.screens.home(ctx)}
+      </>
+    );
+  } else {
+    body = null;
+  }
+
+  return (
+    <VigilContext.Provider value={ui}>
+      <AppShell
+        config={config}
+        t={t}
+        onUpdate={props.onUpdate}
+        banner={
+          snap === null || firstRun ? null : (
+            <AlertStack alerts={snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />
+          )
+        }
+        notice={
+          <>
+            {props.offlineReady && noticeShown ? (
+              <div class="vk-undo" role="status">
+                <span>{t("core.offline.ready")}</span>
+                <button type="button" class="vk-btn" onClick={() => setNoticeShown(false)}>
+                  {t("core.ok")}
+                </button>
+              </div>
+            ) : null}
+            {undo === null ? null : (
+              <UndoBar
+                event={undo}
+                t={t}
+                onUndo={(e) => {
+                  setUndo(null);
+                  void vigil.undo(e.id);
+                }}
+                onExpire={() => setUndo(null)}
+              />
+            )}
+          </>
+        }
+        nav={
+          firstRun ? null : (
+            <nav class="vk-row vk-wrap" aria-label={t("core.nav.home")}>
+              {tabs.map((x) => (
+                <button
+                  key={x.id}
+                  type="button"
+                  class="vk-btn"
+                  aria-current={view.k === "tab" && view.id === x.id ? "page" : undefined}
+                  onClick={() => setView({ k: "tab", id: x.id })}
+                >
+                  {x.label}
+                </button>
+              ))}
+            </nav>
+          )
+        }
+      >
+        {body}
+      </AppShell>
+    </VigilContext.Provider>
+  );
+}

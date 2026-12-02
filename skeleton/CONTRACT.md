@@ -45,3 +45,13 @@ No app vocabulary, no clinical numbers, numeric constants only in `src/constants
 
 loadRules, evaluate, plansOf, checkDose, doseViolations and the facade methods savePlan, logDose, cknowledge, setCaregiverParam, snapshot, watch\$ are real. Types changed (design 3.14, R16.4 and R16.5, already accepted): elapsed.event may be a list of selectors; checklist got optional ield (default nswers), nswers (ool lists checked ids, 	ri maps id to yes, 
 o or unsure) and match. Caregiver rule parameters are minutes. A core.ack event carries { alertId }; a core.dose event carries { planId, override?: { reason } }. Core raises urgent alerts with rule id core.dose.violation (citation source caregiver-plan). Snapshot: skeleton/api-surface.snap.txt. 	esting/reference.ts is internal to tests and not exported.
+
+## Contract note 2026-12-03 (SK-F, mountApp)
+
+mountApp(config, root, deps?) is real. It opens the IndexedDB store (memory store if IndexedDB is missing or fails), creates the Vigil with SystemClock, restores language and digit prefs, creates the first watch, and renders the shell. The optional third argument MountDeps { store?, clock? } is for tests only; apps pass two arguments.
+
+Shell: first run (once, then meta `core.firstrun.done`), tab row (Home, each `extraTabs` entry, Settings), alert stack from `watch$` with Got it and Why, `WhyView`, undo bar after every `vigil.log` or `vigil.logDose` made by a screen, help button on every screen (also during first run), "Ready to use without internet" notice, "Update ready" button, Settings (language, digits, About, Delete all; delete ends in first run with a fresh watch). The Home tab renders `screens.signature(ctx)` then `screens.home(ctx)`. Slots left for SK-E: handoff and transfer views are not mounted yet.
+
+For screens: the `ScreenContext` argument holds `vigil`, `snapshot`, `t`, `fmt`, `lang`. Nested components can call `useVigil()` (exported from `@vigil/core/ui` with `VigilContext` and type `VigilUi`): `{ vigil, watchId, t, fmt, lang, digits }`. Use the `vigil` you are handed, not another one, so the undo bar sees your logs.
+
+Additive changes: `AppShell` props `notice` and `nav`; `registerServiceWorker(onWaiting, onReady?)`; core catalog keys `core.watch.default`, `core.nav.home`, `core.nav.settings`, `core.settings.about`, `core.offline.ready` (Bangla draft). API snapshot updated.

@@ -1,38 +1,40 @@
 import { render } from "preact";
+import { createVigil } from "../src/app/createVigil.js";
 import type { AppConfig } from "../src/app/appConfig.js";
-import { makeTranslator, type Translate } from "../src/i18n/catalog.js";
+import { loadLangPrefs } from "../src/i18n/prefs.js";
+import { deviceIdSource } from "../src/model/ids.js";
+import { memoryStore, openIdbStore, type EventStore } from "../src/storage/store.js";
+import { SystemClock, type Clock } from "../src/time/clock.js";
+import { makeTranslator } from "../src/i18n/catalog.js";
 import { withCore } from "../src/i18n/core.js";
-import { AppShell } from "./AppShell.js";
+import { App, FIRST_RUN_META_KEY } from "./App.js";
 import { registerServiceWorker } from "./registerSw.js";
 import { shellCss } from "./styles.js";
 import { applyTheme } from "./theme.js";
 
-function Placeholder(props: { config: AppConfig; t: Translate }) {
-  const { firstRun } = props.config;
-  const t = props.t;
-  return (
-    <section>
-      <h1>{t(firstRun.titleKey)}</h1>
-      <ul>
-        {firstRun.doesKeys.map((k) => (
-          <li key={k}>{t(k)}</li>
-        ))}
-      </ul>
-      <ul>
-        {firstRun.doesNotKeys.map((k) => (
-          <li key={k}>{t(k)}</li>
-        ))}
-      </ul>
-      <p>{t(firstRun.seekCareKey)}</p>
-    </section>
-  );
+const DEVICE_META_KEY = "core.device";
+
+/** Test hooks. Apps call `mountApp(config, root)` only. */
+export interface MountDeps {
+  readonly store?: EventStore;
+  readonly clock?: Clock;
+}
+
+async function openStore(config: AppConfig): Promise<EventStore> {
+  // shortcut: no IndexedDB (private mode, old browser) means a memory store, so logs last until the tab closes.
+  if (typeof indexedDB === "undefined") return memoryStore();
+  try {
+    return await openIdbStore(config.appId, config.migrations);
+  } catch {
+    return memoryStore();
+  }
 }
 
 /**
- * Boot helper. SK-A shell: theme, translator, shell, service worker.
- * Store, Vigil facade and router are wired by later skeleton tasks.
+ * Boots an app: store, Vigil, language prefs, theme, shell with the app's screens, service worker.
+ * An empty-but-valid `AppConfig` mounts.
  */
-export function mountApp(config: AppConfig, root: HTMLElement): Promise<void> {
+export async function mountApp(config: AppConfig, root: HTMLElement, deps: MountDeps = {}): Promise<void> {
   const doc = root.ownerDocument;
   applyTheme(config.theme, doc.documentElement);
   const style = doc.createElement("style");
@@ -40,16 +42,51 @@ export function mountApp(config: AppConfig, root: HTMLElement): Promise<void> {
   doc.head.appendChild(style);
   doc.documentElement.lang = config.defaultLang;
 
-  const t = makeTranslator(config.defaultLang, withCore(config.catalogs), () => undefined);
-  const draw = (onUpdate: (() => void) | null): void => {
+  const store = deps.store ?? (await openStore(config));
+  const clock = deps.clock ?? SystemClock;
+  let device = await store.getMeta<string>(DEVICE_META_KEY);
+  if (typeof device !== "string") {
+    device = globalThis.crypto.randomUUID().slice(0, 8);
+    await store.setMeta(DEVICE_META_KEY, device);
+  }
+  // shortcut: the counter restarts per page load; ids stay unique because the clock is part of them. Persist it if two logs can share a millisecond.
+  let n = 0;
+  const ids = deviceIdSource(device, clock, { next: () => n++ });
+  const vigil = await createVigil({ config, store, clock, ids });
+  const prefs = await loadLangPrefs(store, config.defaultLang);
+  const known = await vigil.watches();
+  const watch =
+    known[0] ??
+    (await vigil.createWatch(makeTranslator(prefs.lang, withCore(config.catalogs), () => undefined)("core.watch.default")));
+  const firstRun = (await store.getMeta<boolean>(FIRST_RUN_META_KEY)) !== true;
+
+  let offlineReady = false;
+  let apply: (() => void) | null = null;
+  const draw = (): void => {
     render(
-      <AppShell config={config} t={t} onUpdate={onUpdate}>
-        <Placeholder config={config} t={t} />
-      </AppShell>,
+      <App
+        config={config}
+        vigil={vigil}
+        meta={store}
+        watchId={watch.id}
+        lang={prefs.lang}
+        digits={prefs.digits}
+        firstRun={firstRun}
+        offlineReady={offlineReady}
+        onUpdate={apply}
+      />,
       root,
     );
   };
-  draw(null);
-  registerServiceWorker((apply) => draw(apply));
-  return Promise.resolve();
+  draw();
+  registerServiceWorker(
+    (a) => {
+      apply = a;
+      draw();
+    },
+    () => {
+      offlineReady = true;
+      draw();
+    },
+  );
 }
