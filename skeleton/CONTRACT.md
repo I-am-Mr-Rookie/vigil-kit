@@ -1,6 +1,6 @@
 # @vigil/core contract
 
-Status: walking skeleton (SK-A), 2026-12-03. The types and signatures are the contract from `.kiro/specs/vigil-skeleton/design.md` section 3. After G2 they are frozen: a change needs conductor approval and one merge that updates both apps. The machine-checked surface is `skeleton/api-surface.snap.txt` (test: `skeleton/test/api-surface.test.ts`).
+Status: walking skeleton (SK-A), 2026-12-03. Contract note 2026-12-03 (SK-C, conductor approved, design section 3.11): `@vigil/core/ui` added AlertBanner, AlertStack, SeverityMark, WhyView, LogButton, LogSheet, Timer, UndoBar, FirstRun, About, DeleteAll, LanguageToggle, DigitStyleToggle, contrastRatio, SEVERITY_SHAPE, coreCatalogs, withCore, loadLangPrefs, saveLang, saveDigits and meta key constants; `AppShell` got optional `banner`. `makeFormatter` is real. Core UI strings use keys `core.*`; `mountApp` merges them under app catalogs. The types and signatures are the contract from `.kiro/specs/vigil-skeleton/design.md` section 3. After G2 they are frozen: a change needs conductor approval and one merge that updates both apps. The machine-checked surface is `skeleton/api-surface.snap.txt` (test: `skeleton/test/api-surface.test.ts`).
 
 ## Entry points
 
