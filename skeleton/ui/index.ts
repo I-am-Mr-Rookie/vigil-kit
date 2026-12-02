@@ -1,5 +1,8 @@
 // @vigil/core/ui: Preact primitives and theme helpers. Shell-level props are provisional until the primitive tasks land.
 export { AppShell, HelpButton } from "./AppShell.js";
+export { AlertBanner, AlertStack, SeverityMark, WhyView } from "./Alerts.js";
+export { LogButton, LogSheet, Timer, UndoBar } from "./Log.js";
+export { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle } from "./Settings.js";
 export { mountApp } from "./mountApp.js";
 export { applyTheme, contrastRatio, contrastReport, neutralTheme, SEVERITY_SHAPE } from "./theme.js";
 export { coreCatalogs, withCore } from "../src/i18n/core.js";
