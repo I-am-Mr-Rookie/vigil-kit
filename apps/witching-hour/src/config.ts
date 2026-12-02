@@ -1,47 +1,42 @@
-import type { AppConfig } from "@vigil/core";
-import { neutralTheme } from "@vigil/core/ui";
+import type { AppConfig, Catalog } from "@vigil/core";
+import { en } from "./copy/en.js";
+import { citedBlocks, enabledBlocks } from "./data/citedBlocks.js";
+import { eventTypes } from "./data/eventTypes.js";
+import { rules } from "./data/rules.js";
+import { candleTheme } from "./data/theme.js";
+import { screens } from "./screens/index.js";
 
-// Placeholder shell config (SK-A). The Witching Hour steward replaces this.
+// Get help items come from enabled cited blocks only. Disabled blocks never render.
+const helpItems = enabledBlocks("get_help").map((b) => ({ id: b.id, textKey: b.id, citation: b.citation }));
+const blockCatalog: Catalog = Object.fromEntries(
+  citedBlocks.flatMap((b) =>
+    b.enabled && b.citation ? [[b.id, { text: b.citation.quote, status: "source-verbatim" as const, clinical: true }]] : [],
+  ),
+);
+
 export const config: AppConfig = {
   appId: "witching-hour",
   schemaVersion: 1,
   migrations: [],
-  eventTypes: [],
-  rules: [],
+  eventTypes,
+  rules,
   caregiverParams: [],
-  catalogs: {
-    en: {
-      "app.title": { text: "Witching Hour", status: "reviewed" },
-      "app.does": { text: "Placeholder shell. Not ready for use.", status: "reviewed" },
-      "app.doesNot": { text: "It does not diagnose.", status: "reviewed" },
-      "app.seekCare": { text: "If in doubt, seek care now.", status: "reviewed" },
-      "help.button": { text: "Get help now", status: "reviewed" },
-      "help.title": { text: "Get help now", status: "reviewed" },
-      "help.fallback": { text: "Call your local emergency number.", status: "reviewed" },
-    },
-    bn: {},
-  },
+  // English only in v1 (SK-REQ-6): bn stays empty.
+  catalogs: { en: { ...en, ...blockCatalog }, bn: {} },
   defaultLang: "en",
-  theme: { ...neutralTheme, id: "witching-hour", color: { ...neutralTheme.color, accent: "#d9893a" } },
-  screens: {
-    home: () => {
-      throw new Error("not implemented");
-    },
-    signature: () => {
-      throw new Error("not implemented");
-    },
-  },
+  theme: candleTheme,
+  screens,
   help: {
     buttonLabelKey: "help.button",
     titleKey: "help.title",
-    items: [],
+    items: helpItems,
     numbers: [],
     fallbackKey: "help.fallback",
   },
   firstRun: {
     titleKey: "app.title",
-    doesKeys: ["app.does"],
-    doesNotKeys: ["app.doesNot"],
+    doesKeys: ["firstrun.does.1", "firstrun.does.2", "firstrun.does.3", "firstrun.does.4"],
+    doesNotKeys: ["firstrun.doesNot.1", "firstrun.doesNot.2", "firstrun.doesNot.3"],
     seekCareKey: "app.seekCare",
   },
   scenarios: [],
