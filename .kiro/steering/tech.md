@@ -77,3 +77,4 @@ npm run check:secrets     # secret scan (add -- --history for full history)
 npm run preview:wh        # serve apps/witching-hour/dist on PORT (default 8080); /healthz
 npm run preview:dv        # serve apps/dengue-vigil/dist
 ```
+2026-12-03 04:10 (Asia/Dhaka) | Railway: one service per app, deployed by 'railway up' of a temp staging dir (dist + tools/serve/server.mjs + railway.json with healthcheck /healthz); script scripts/deploy.mjs | Dockerfile, repo-root nixpacks build, GitHub-connected deploy | Smallest upload, no source files at app roots, deterministic, matches local-CLI-only rule
