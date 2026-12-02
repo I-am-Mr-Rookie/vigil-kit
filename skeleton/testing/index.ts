@@ -5,3 +5,6 @@ export { FakeClock } from "../src/time/clock.js";
 export function fcRuns(): number {
   return Number(process.env["FC_RUNS"] ?? "50");
 }
+
+export * from "./arb.js";
+export { memoryStore } from "../src/storage/store.js";

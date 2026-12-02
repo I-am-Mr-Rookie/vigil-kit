@@ -154,4 +154,16 @@ PwaOptions: export interface PwaOptions { readonly appId: string; readonly name:
 vigilPwa: export function vigilPwa(o: PwaOptions): Plugin
 ## testing/index.ts
 FakeClock: class FakeClock { private t: Instant;; private tz: number;; constructor(start: Instant, tzOffsetMin = 0); advance(by: Duration): void; set(to: Instant): void; setTzOffsetMin(m: number): void; now(): Instant; tzOffsetMin(): number }
+RuleKind: export type RuleKind = RuleSpec["kind"];
+TEST_WATCH: const TEST_WATCH: WatchId
+arbDuration: const arbDuration: fc.Arbitrary<Duration>
+arbEvents: export function arbEvents(typeIds: readonly string[], maxN: number): fc.Arbitrary<VigilEvent[]>
+arbInstant: const arbInstant: fc.Arbitrary<Instant>
+arbPlan: const arbPlan: () => fc.Arbitrary<MedicinePlanData>
+arbRuleSpec: export function arbRuleSpec(kind: RuleKind): fc.Arbitrary<RuleSpec>
+arbShuffleOf: export function arbShuffleOf<T>(items: readonly T[]): fc.Arbitrary<T[]>
+arbTimeline: export function arbTimeline(typeIds: readonly string[], maxN: number): fc.Arbitrary<{ events: VigilEvent[]; probes: Instant[] }>
+arbTypeIds: const arbTypeIds: (n: number) => readonly string[]
+arbVoids: export function arbVoids(events: readonly VigilEvent[]): fc.Arbitrary<VigilEvent[]>
 fcRuns: export function fcRuns(): number
+memoryStore: export function memoryStore(): EventStore
