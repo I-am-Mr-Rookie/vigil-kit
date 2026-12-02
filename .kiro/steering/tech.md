@@ -44,6 +44,17 @@ Railway, on Koushik's Pro account, through the Railway CLI on this machine:
 
 Add one line per decision: `YYYY-MM-DD HH:MM (Asia/Dhaka) | decision | alternatives considered | reason`.
 
+2026-12-03 04:20 (Asia/Dhaka) | TypeScript 5 strict (no any/ts-ignore), npm workspaces, Node pinned in .nvmrc | JS with JSDoc, pnpm | Strict types required; npm needs no extra install step
+2026-12-03 04:20 (Asia/Dhaka) | Vite 6 build | webpack, esbuild only | Small, standard, tree-shakes for the 200 KB cap
+2026-12-03 04:20 (Asia/Dhaka) | Preact 10 for UI (only runtime dependency) | React, Svelte, vanilla | About 4 KB gz; familiar TSX; keeps budget for apps
+2026-12-03 04:20 (Asia/Dhaka) | Vitest + fast-check for unit and property tests | jsverify, Jest | Shrinking, seeds, Vite-native
+2026-12-03 04:20 (Asia/Dhaka) | Playwright (Chromium and WebKit) + axe-core for e2e, offline, network silence, a11y | Cypress | Offline and request logging built in; WebKit approximates iOS Safari
+2026-12-03 04:20 (Asia/Dhaka) | Hand-rolled service worker with build-time precache manifest | vite-plugin-pwa/Workbox | Fewer dependencies, auditable, deterministic
+2026-12-03 04:20 (Asia/Dhaka) | Hand-rolled IndexedDB wrapper; SHA-256 via WebCrypto | idb, Dexie, crypto libraries | No runtime dependency; atomic transactions are enough
+2026-12-03 04:20 (Asia/Dhaka) | Event-sourced log; times as UTC epoch ms integers; core owns dose, ack, void, handoff event types | mutable records, app-owned dose type | Immutability, mergeable by id, guard cannot be bypassed
+2026-12-03 04:20 (Asia/Dhaka) | Skeleton vocabulary and number check in tools/checks via TypeScript compiler API | grep, regex | Token-aware (feed vs feedback), lists live outside /skeleton
+2026-12-03 04:20 (Asia/Dhaka) | QR transfer libraries deferred to task SK-72 (P1); file transfer is P0 | choose now | Keeps first-load JS small; decision recorded then
+
 ## Commands (recorded by Kiro)
 
 Once they exist, record the exact install, test (fast and full), build, preview, end-to-end, and deploy commands here. Every command listed must have been run successfully.
