@@ -1,5 +1,5 @@
 /** Registers ./sw.js (production only). Calls `onWaiting(apply)` when a new version is ready. */
-export function registerServiceWorker(onWaiting: (apply: () => void) => void): void {
+export function registerServiceWorker(onWaiting: (apply: () => void) => void, onReady?: () => void): void {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
   const sw = navigator.serviceWorker;
   void sw.register("./sw.js").then((reg) => {
@@ -10,7 +10,10 @@ export function registerServiceWorker(onWaiting: (apply: () => void) => void): v
     reg.addEventListener("updatefound", () => {
       const next = reg.installing;
       next?.addEventListener("statechange", () => {
-        if (next.state === "installed" && sw.controller) announce(next);
+        if (next.state === "installed") {
+          if (sw.controller) announce(next);
+          else onReady?.();
+        }
       });
     });
   });

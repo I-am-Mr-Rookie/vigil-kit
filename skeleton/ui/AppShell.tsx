@@ -49,6 +49,10 @@ export function AppShell(props: {
   onUpdate?: (() => void) | null;
   /** Pinned above the content on every screen, for example an `AlertStack`. */
   banner?: ComponentChildren;
+  /** Above the bottom bar: undo bar, offline notice. */
+  notice?: ComponentChildren;
+  /** Tab row above the bottom bar. */
+  nav?: ComponentChildren;
 }) {
   const [helpOpen, setHelpOpen] = useState(false);
   return (
@@ -61,6 +65,8 @@ export function AppShell(props: {
           props.children
         )}
       </main>
+      {props.notice}
+      {props.nav}
       <div class="vk-bar">
         {props.onUpdate ? (
           <button type="button" class="vk-btn" onClick={props.onUpdate}>
