@@ -1,0 +1,125 @@
+{
+    "_note":  "One rule per WHO severe-symptom list item (DV-02). Each cites its own verified quote (Q-026..Q-035). Item text is the quote, verbatim, in English. Add a row only with a verified quote.",
+    "rules":  [
+                  {
+                      "id":  "dv.sign.abdominal",
+                      "itemId":  "abdominal",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.abdominal",
+                      "citation":  {
+                                       "quoteId":  "Q-026",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.vomiting",
+                      "itemId":  "vomiting",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.vomiting",
+                      "citation":  {
+                                       "quoteId":  "Q-027",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.breathing",
+                      "itemId":  "breathing",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.breathing",
+                      "citation":  {
+                                       "quoteId":  "Q-028",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.bleeding",
+                      "itemId":  "bleeding",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.bleeding",
+                      "citation":  {
+                                       "quoteId":  "Q-029",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.fatigue",
+                      "itemId":  "fatigue",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.fatigue",
+                      "citation":  {
+                                       "quoteId":  "Q-030",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.restless",
+                      "itemId":  "restless",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.restless",
+                      "citation":  {
+                                       "quoteId":  "Q-031",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.blood",
+                      "itemId":  "blood",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.blood",
+                      "citation":  {
+                                       "quoteId":  "Q-032",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.thirst",
+                      "itemId":  "thirst",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.thirst",
+                      "citation":  {
+                                       "quoteId":  "Q-033",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.skin",
+                      "itemId":  "skin",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.skin",
+                      "citation":  {
+                                       "quoteId":  "Q-034",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  },
+                  {
+                      "id":  "dv.sign.weak",
+                      "itemId":  "weak",
+                      "status":  "enabled",
+                      "severity":  "urgent",
+                      "messageKey":  "dv.alert.sign",
+                      "textKey":  "sign.weak",
+                      "citation":  {
+                                       "quoteId":  "Q-035",
+                                       "listQuoteId":  "Q-003"
+                                   }
+                  }
+              ]
+}
