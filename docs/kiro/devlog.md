@@ -18,3 +18,5 @@ time | task id | Kiro features | output | why it mattered | link
 - 2026-12-03 04:10 | RD-05 | Crew dispatch (Release lane), spec task | Railway project vigil-kit, 2 services, scripts/deploy.mjs with live smoke | Walking-skeleton G2 needs both shells live | docs/run/runs/RD-A.md
 
 2026-12-03 05:10 | SK-B-fix | Guardrails check (check:skeleton) caught a real finding in skeleton/testing/arb.ts: a comment with a number and a unit | Reworded the comment, kept the checker unchanged; no MCP or skill used | Main CI green again without weakening the checker | branch sk-b-fix
+
+2026-12-03 05:20 | DV-A (DV-02 plus DV-01/03/14/16/20/21/30/31 parts) | Crew worker dispatch (Dengue Vigil lane); spec dengue-vigil tasks and design as the plan; steering clinical-safety and design-language; skeleton CONTRACT types | Per-item cited warning-sign rules (Q-026..Q-035), citation generator, rules, event types, en+bn catalogs (bn all draft), night/day theme, screen scaffolds, 7 data tests incl. AA contrast | Only verified quotes back enabled rules; unverified items ship disabled with the safe fallback; no skill or MCP used | branch dv-a; docs/run/runs/DV-A.md
