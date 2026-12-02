@@ -51,6 +51,11 @@ export const coreCatalogs: Catalogs = {
     "core.delete.title": e("Delete all data on this phone"),
     "core.delete.body": e("This removes every log on this phone. It cannot be undone."),
     "core.delete.confirm": e("Delete everything"),
+    "core.watch.default": e("Watch"),
+    "core.nav.home": e("Home"),
+    "core.nav.settings": e("Settings"),
+    "core.settings.about": e("About this app"),
+    "core.offline.ready": e("Ready to use without internet."),
   },
   bn: {
     "core.ok": d("ঠিক আছে"),
@@ -98,6 +103,11 @@ export const coreCatalogs: Catalogs = {
     "core.delete.title": d("এই ফোনের সব তথ্য মুছুন"),
     "core.delete.body": d("এই ফোনের সব লগ মুছে যাবে। ফেরানো যাবে না।"),
     "core.delete.confirm": d("সব মুছুন"),
+    "core.watch.default": d("নজরদারি"),
+    "core.nav.home": d("হোম"),
+    "core.nav.settings": d("সেটিংস"),
+    "core.settings.about": d("এই অ্যাপ সম্পর্কে"),
+    "core.offline.ready": d("ইন্টারনেট ছাড়াই ব্যবহার করা যাবে।"),
   },
 };
 

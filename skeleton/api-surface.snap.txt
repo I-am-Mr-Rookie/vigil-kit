@@ -119,7 +119,7 @@ validateEvent: export function validateEvent(_def: EventTypeDef, _data: EventDat
 About: export function About(props: { config: FirstRunConfig; t: Translate; onClose: () => void })
 AlertBanner: export function AlertBanner(props: { alert: Alert; t: Translate; onAck: (a: Alert) => void; onWhy: (a: Alert) => void })
 AlertStack: export function AlertStack(props: { alerts: readonly Alert[]; t: Translate; onAck: (a: Alert) => void; onWhy: (a: Alert) => void })
-AppShell: export function AppShell(props: { config: AppConfig; t: Translate; children?: ComponentChildren; /** Set when a new service worker is waiting. Call to apply it. */ onUpdate?: (() => void) | null; /** Pinned above the content on every screen, for example an `AlertStack`. */ banner?: ComponentChildren; })
+AppShell: export function AppShell(props: { config: AppConfig; t: Translate; children?: ComponentChildren; /** Set when a new service worker is waiting. Call to apply it. */ onUpdate?: (() => void) | null; /** Pinned above the content on every screen, for example an `AlertStack`. */ banner?: ComponentChildren; /** Above the bottom bar: undo bar, offline notice. */ notice?: ComponentChildren; /** Tab row above the bottom bar. */ nav?: ComponentChildren; })
 DIGITS_META_KEY: const DIGITS_META_KEY: "core.digits"
 DeleteAll: export function DeleteAll(props: { t: Translate; onDelete: () => Promise<void> })
 DigitStyle: export type DigitStyle = "native" | "western";
@@ -132,21 +132,25 @@ LanguageToggle: export function LanguageToggle(props: { lang: Lang; t: Translate
 LogButton: export function LogButton(props: { def: EventTypeDef; t: Translate; onLog: () => void; size?: "primary" | "secondary" })
 LogSheet: export function LogSheet(props: { def: EventTypeDef; t: Translate; onSubmit: (data: EventData) => void; onCancel: () => void })
 MetaStore: export interface MetaStore { getMeta<T extends JsonValue>(key: string): Promise<T | null>; setMeta(key: string, v: JsonValue): Promise<void>; }
+MountDeps: export interface MountDeps { readonly store?: EventStore; readonly clock?: Clock; }
 SEVERITY_SHAPE: const SEVERITY_SHAPE: Readonly<Record<Severity, { glyph: string; path: string; }>>
 SeverityMark: export function SeverityMark(props: { severity: Severity; t: Translate })
 ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
 Timer: export function Timer(props: { since: Instant; now: Instant; label: string; fmt: Formatter; shape?: "ring" | "bar"; tone: "calm" | "due" | "urgent"; })
 UndoBar: export function UndoBar(props: { event: VigilEvent; t: Translate; onUndo: (e: VigilEvent) => void; onExpire?: () => void })
+VigilContext: const VigilContext: import("C:/Users/HP/Documents/Hackathon/Kiroween/vigil-kit/node_modules/preact/src/index").Context<VigilUi | null>
+VigilUi: export interface VigilUi { readonly vigil: Vigil; readonly watchId: WatchId; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; readonly digits: DigitStyle; }
 WhyView: export function WhyView(props: { alert: Alert; t: Translate; onBack: () => void })
 applyTheme: export function applyTheme(t: ThemeTokens, root: HTMLElement): void
 contrastRatio: export function contrastRatio(a: string, b: string): number
 contrastReport: export function contrastReport(t: ThemeTokens): ReadonlyArray<{ pair: string; ratio: number; pass: boolean }>
 coreCatalogs: const coreCatalogs: Readonly<Record<import("<skeleton>/src/index").Lang, Readonly<Record<string, import("<skeleton>/src/index").CatalogEntry>>>>
 loadLangPrefs: export async function loadLangPrefs(store: MetaStore, defaultLang: Lang): Promise<LangPrefs>
-mountApp: export function mountApp(config: AppConfig, root: HTMLElement): Promise<void>
+mountApp: export async function mountApp(config: AppConfig, root: HTMLElement, deps: MountDeps = {}): Promise<void>
 neutralTheme: const neutralTheme: ThemeTokens
 saveDigits: export function saveDigits(store: MetaStore, digits: DigitStyle): Promise<void>
 saveLang: export function saveLang(store: MetaStore, lang: Lang): Promise<void>
+useVigil: export function useVigil(): VigilUi
 withCore: export function withCore(app: Catalogs): Catalogs
 ## pwa/index.ts
 PwaIcon: export interface PwaIcon { /** Path relative to the app's public folder, for example "icon.svg". */ readonly src: string; readonly sizes: string; readonly type: string; readonly purpose?: string; }
