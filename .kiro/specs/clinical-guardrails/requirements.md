@@ -70,6 +70,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 
 #### Acceptance Criteria
 
+0. THE Citation_Check SHALL fail the build IF any quote string in Clinical_Data (`quotes.json`, `QUOTE-AUDIT.md`, app citation data) contains U+FFFD (the replacement character) or is not valid UTF-8.
 1. THE Citation_Check SHALL fail the build IF any Rule:
    - lacks a complete Citation (source id, locator, verbatim quote, derivation note, accessed date, verification record id);
    - cites a source that is not in the Source_Registry, or not `verified`;
@@ -106,6 +107,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 2. THE Copy_Lint SHALL allow a flagged phrase only inside a Quote that is registered in Clinical_Data, matched by exact Normalized_Text, and only when the string is rendered as that Quote.
 3. THE Copy_Lint SHALL also fail on an em dash in UI text, the README, and the Devpost text.
 4. THE forbidden wordlists SHALL be data files, one per language, each entry with its category. The Bangla list SHALL be flagged draft until Koushik reviews it.
+4a. THE Copy_Lint wordlists SHALL be scoped per app: each app carries its own scope file, and a term is checked only against that app's strings. A unit field the app itself defines (for example the Witching Hour bottle `ml/oz` field) SHALL NOT trip the dose-unit pattern that Dengue Vigil uses. The dose-unit pattern still applies to every app's medicine and plan strings.
 5. THE Copy_Lint SHALL run in the merge gate, and on save through a Kiro hook, and SHALL report each match with file, line, matched text, and category.
 
 ### Requirement 6: Skeleton vocabulary check
@@ -119,7 +121,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 1. THE Skeleton_Vocab_Check SHALL implement the check required by `vigil-skeleton` Requirement 13: the build fails if app vocabulary or any Clinical_Number appears in `/skeleton`, in code, comments, tests, fixtures, and docs inside it.
 2. THE vocabulary list SHALL be a data file that includes at least the terms in the structure steering (feed, diaper, nappy, dengue, platelet, vomit, urine, fever). Matching SHALL be case-insensitive and whole-word.
 3. THE Skeleton_Vocab_Check SHALL run in the merge gate, and SHALL report each match with its file and line.
-4. A mechanism for a reviewed exception SHALL NOT exist. A needed word is removed from `/skeleton` instead.
+4. A mechanism for a reviewed exception SHALL NOT exist. The vocabulary check scans `/skeleton` only and is not affected by per-app Copy_Lint scope. A needed word is removed from `/skeleton` instead.
 
 ### Requirement 7: On-save property tests
 
@@ -236,3 +238,5 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 2026-12-03 04:00 | open | **Official Kiroween rules are unchecked.** The three Devpost pages returned 403 (see `docs/run/OFFICIAL-SOURCES.md`). This spec follows the steering as authority. Koushik, or an agent with a working browser, must compare the rules with this spec before G8. | No automated route to the pages exists. | `release-and-demo` task RD-01 tracks it.
 2026-12-03 04:00 | open | No quote is verified yet. This spec invents no clinical number or quote. | Clinical-safety steering. | Clinical sources lane fills `docs/clinical/`.
 2026-12-03 04:00 | open | Checker tools live in a new top-level folder `/tools/guardrails/`, which `structure.md` does not list. | The checks need a home that is neither `/skeleton` nor an app. | Conductor should log this in `docs/run/DECISIONS.md` or name another path.
+
+2026-12-03 04:15 (Asia/Dhaka) | 3.0, 5.4a, 6.4 | Added: U+FFFD or invalid UTF-8 in any quote fails the citation check. Copy_Lint wordlists scoped per app. Vocabulary check stays skeleton-only. | Critic G1 findings 3 and 7: Q-007 and Q-010 contain corrupt characters; WH bottle ml/oz could trip the DV mL lint. | design 3 and 2.6; tasks CG-05, CG-08; new property cases in P-CG-3 and P-CG-6.

@@ -337,3 +337,5 @@ Format: `date time (Asia/Dhaka) | requirement ids | change | why | impact on des
 2026-12-03 04:10 | R1.1, Glossary | Illness_Day is elapsed 24 h blocks from the fever-start instant, not calendar days | Skeleton core must not depend on the display time zone (P-SK-9) | P-DV-1 |
 2026-12-03 04:10 | R13.2 | All Bangla clinical strings stay `draft` at G1 | No official Bangla source verified (Q-021); BANGLA-DRAFT.md says so | Review notice on every screen with clinical text |
 2026-12-03 04:10 | R3.2 (re mojibake) | Fixed corrupted characters in the draft's urine candidate quote ("4-6 hours") | Encoding damage in the input draft | None |
+
+2026-12-03 04:15 (Asia/Dhaka) | tasks | DV-02 ordered first among clinical tasks; SR-1, 3, 4, 8, 10 accepted into the skeleton contract (R16), SR-2, 5, 6, 7, 9 declined with workarounds kept. | Critic G1 fix 2 and 4: warning-sign check has no enabled items until DV-02 lands. | tasks order; DV-16 depends on DV-02.
