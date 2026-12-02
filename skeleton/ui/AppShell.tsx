@@ -34,7 +34,7 @@ function HelpPanel(props: { config: AppConfig; t: Translate; onClose: () => void
         </ul>
       )}
       <button type="button" class="vk-btn" onClick={props.onClose}>
-        OK
+        {props.t("core.ok")}
       </button>
     </section>
   );
@@ -47,10 +47,13 @@ export function AppShell(props: {
   children?: ComponentChildren;
   /** Set when a new service worker is waiting. Call to apply it. */
   onUpdate?: (() => void) | null;
+  /** Pinned above the content on every screen, for example an `AlertStack`. */
+  banner?: ComponentChildren;
 }) {
   const [helpOpen, setHelpOpen] = useState(false);
   return (
     <div class="vk-shell">
+      {props.banner}
       <main class="vk-main">
         {helpOpen ? (
           <HelpPanel config={props.config} t={props.t} onClose={() => setHelpOpen(false)} />
@@ -61,7 +64,7 @@ export function AppShell(props: {
       <div class="vk-bar">
         {props.onUpdate ? (
           <button type="button" class="vk-btn" onClick={props.onUpdate}>
-            Update ready
+            {props.t("core.update")}
           </button>
         ) : null}
         <HelpButton label={props.t(props.config.help.buttonLabelKey)} onPress={() => setHelpOpen(true)} />
