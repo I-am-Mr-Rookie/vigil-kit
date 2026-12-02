@@ -141,7 +141,7 @@ WhyView: export function WhyView(props: { alert: Alert; t: Translate; onBack: ()
 applyTheme: export function applyTheme(t: ThemeTokens, root: HTMLElement): void
 contrastRatio: export function contrastRatio(a: string, b: string): number
 contrastReport: export function contrastReport(t: ThemeTokens): ReadonlyArray<{ pair: string; ratio: number; pass: boolean }>
-coreCatalogs: const coreCatalogs: Readonly<Record<import("C:/Users/HP/Documents/Hackathon/Kiroween/vigil-kit/.worktrees/SK-C/skeleton/src/index").Lang, Readonly<Record<string, import("C:/Users/HP/Documents/Hackathon/Kiroween/vigil-kit/.worktrees/SK-C/skeleton/src/index").CatalogEntry>>>>
+coreCatalogs: const coreCatalogs: Readonly<Record<import("<skeleton>/src/index").Lang, Readonly<Record<string, import("<skeleton>/src/index").CatalogEntry>>>>
 loadLangPrefs: export async function loadLangPrefs(store: MetaStore, defaultLang: Lang): Promise<LangPrefs>
 mountApp: export function mountApp(config: AppConfig, root: HTMLElement): Promise<void>
 neutralTheme: const neutralTheme: ThemeTokens
