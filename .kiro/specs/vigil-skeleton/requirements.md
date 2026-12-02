@@ -53,7 +53,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 4. IF an occurred-at time is more than 5 minutes later than the Clock's current time, THEN THE Vigil_Core SHALL reject the Event with a clear message.
 5. WHEN an Event is logged, THE App SHALL offer an undo for 10 seconds. Undo SHALL record a Void_Event.
 6. IF an Event fails validation for its type, THEN THE Vigil_Core SHALL reject it and leave the Event_Log unchanged.
-7. THE Vigil_Core SHALL keep every confirmed Event through App restarts, device restarts, and App updates.
+7. THE Vigil_Core SHALL keep every confirmed Event through App restarts, device restarts, and App updates, verified by reopening the store and by a browser reload.
 
 ### Requirement 2: Projections
 
@@ -65,7 +65,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 
 1. THE Vigil_Core SHALL compute every Projection deterministically from the Event_Log and the Clock alone.
 2. THE Vigil_Core SHALL treat a voided Event exactly as if it had never been logged.
-3. THE Vigil_Core SHALL compute all Projections and Rules for a Watch with 5,000 Events in under 100 ms on a mid-range phone profile.
+3. THE Vigil_Core SHALL compute all Projections, Rules, and the Handoff_Summary for a Watch with 5,000 Events and the App's full rule set in under 100 ms, measured as the median of 20 runs in the automated test.
 4. WHILE an App is open, THE Vigil_Core SHALL refresh time-dependent Projections and Alerts at least every 30 seconds, and within 1 second after any new Event.
 
 ### Requirement 3: Cited rule engine
@@ -98,7 +98,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 #### Acceptance Criteria
 
 1. WHEN a Rule's condition becomes true, THE Vigil_Core SHALL open an Alert with its severity, plain-language message, and the Rule's Citation.
-2. WHEN a caregiver acknowledges an Alert, THE Vigil_Core SHALL record who acknowledged it and when, and SHALL keep the Alert visible as acknowledged until its condition clears.
+2. WHEN a caregiver acknowledges an Alert, THE Vigil_Core SHALL record who acknowledged it and when, as a log Event (so it moves between devices), and SHALL keep the Alert visible as acknowledged until its condition clears.
 3. WHEN an Alert's condition clears, THE Vigil_Core SHALL mark it resolved and keep it in history.
 4. WHILE an urgent Alert is open, THE App SHALL pin it above all other content on every screen.
 5. WHEN a caregiver asks "Why am I seeing this?", THE App SHALL show the verbatim quote, source name, locator, link, and derivation note.
@@ -113,10 +113,10 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 #### Acceptance Criteria
 
 1. WHEN a caregiver creates a Medicine_Plan, THE Vigil_Core SHALL require a name, a minimum interval, and a maximum number of doses per 24 hours, labeled "from your prescription/label". It SHALL offer no defaults and no suggestions.
-2. THE Dose_Guard SHALL compute the next allowed time as the occurred-at time of the latest non-voided dose for that Medicine_Plan plus its minimum interval. It SHALL count doses from all caregivers and all imported Bundles.
+2. THE Dose_Guard SHALL treat a proposed dose at time p as too soon if any non-voided dose of that Medicine_Plan has an occurred-at time less than the minimum interval away from p, before or after p, and as over the maximum if any 24-hour window containing p would then hold more than the maximum number of doses. The next allowed time is the earliest instant at or after p where neither holds. It SHALL count doses from all caregivers and all imported Bundles.
 3. WHEN a caregiver logs a dose before the next allowed time, or beyond the 24-hour maximum, THE App SHALL block it by default and show who gave the last dose, when, and when the next dose is allowed.
 4. WHERE a caregiver overrides a block, THE Vigil_Core SHALL require a reason, record the override, and show it in history and in Handoff_Summaries.
-5. THE Vigil_Core SHALL never display, compute, or suggest a dose amount.
+5. THE Vigil_Core SHALL have no field, input, or output for a dose amount or strength, and the automated check SHALL fail if one is added.
 6. WHEN doses recorded on another device are merged in, THE Dose_Guard SHALL recompute, and SHALL open an Alert if the merged history breaks the interval or the 24-hour maximum.
 
 ### Requirement 6: Handoff_Summary
@@ -145,7 +145,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 2. WHEN a Bundle is imported, THE Vigil_Core SHALL merge by Event id so that merging is commutative, associative, and idempotent, and SHALL report how many Events were added.
 3. IF a Bundle fails its integrity check or has an unsupported schema version, THEN THE Vigil_Core SHALL reject it without changing any data and SHALL explain why.
 4. THE App SHALL move a Bundle from phone to phone through camera-scannable codes, without network access.
-5. THE App SHALL show, for each Watch, when data was last received from each other caregiver.
+5. THE App SHALL show, for each Watch, the time of the latest import that brought in Events from each other caregiver label.
 
 ### Requirement 8: Offline, installable, private
 
@@ -161,7 +161,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 4. WHEN a new App version is available, THE App SHALL update without losing data and SHALL migrate stored data between schema versions.
 5. WHEN a caregiver confirms "Delete all data", THE App SHALL erase every Watch on that device.
 6. THE App SHALL tell caregivers that alerts appear only while the App is open, unless closed-app reminders exist and are enabled.
-7. WHERE the platform allows it, THE App SHALL request persistent storage, and SHALL suggest an export when storage may be cleared.
+7. WHERE the platform allows it, THE App SHALL request persistent storage, and SHALL suggest an export after each confirmed handoff when persistence was not granted.
 
 ### Requirement 9: Time
 
@@ -220,7 +220,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 2. THE Vigil_Core SHALL track each string's review status: source-verbatim, reviewed, or draft.
 3. WHILE any displayed clinical string is a draft, THE App SHALL show a visible "translation pending review" notice.
 4. THE App SHALL format dates, times, and numbers for the selected language, with a setting for Bangla or Western digits.
-5. IF a string is missing in the selected language, THEN THE App SHALL show the English string, and the test suite SHALL fail on the missing string.
+5. IF a string is missing in the selected language, THEN THE App SHALL show the English string, and the test suite SHALL fail on the missing string (missingKeys is non-empty).
 
 ### Requirement 13: Domain-agnostic skeleton
 
@@ -245,7 +245,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 
 1. WHEN a demo link is opened, THE App SHALL load the named scenario into a Demo_Watch clearly labeled "Demo".
 2. WHILE a Demo_Watch is open, THE App SHALL let the viewer advance the Clock by preset steps and jump to scripted moments, both from on-screen controls and from the link.
-3. THE App SHALL render the same screens for the same scenario and Clock time, every time.
+3. THE App SHALL render identical output (same DOM text and same screenshot at 390x844) for the same scenario and Clock time, on repeated runs.
 4. WHEN a demo is reset or closed, THE App SHALL leave the device's real Watches untouched.
 5. THE App SHALL NOT offer Clock controls for real Watches.
 
@@ -273,3 +273,17 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 ## Kiro review log
 
 Kiro appends one row per meaningful refinement: `date time (Asia/Dhaka) | requirement ids | change | why | impact on design or tasks`.
+
+2026-12-03 04:10 (Asia/Dhaka) | R2.3 | Scope (rules plus handoff, full rule set) and method (median of 20 runs) defined. | "Mid-range phone profile" was not testable. | P-SK-19.
+2026-12-03 04:10 (Asia/Dhaka) | R5.2, R5.3 | Dose_Guard checks doses on both sides of the proposed time and every 24 h window containing it; next allowed time defined. | "Latest dose plus interval" lets a backdated or merged dose slip under the interval. "Never early under any order" needs the symmetric rule. | P-SK-6, P-SK-7; design 3.6.
+2026-12-03 04:10 (Asia/Dhaka) | R4.2 | Acknowledgement is a log Event. | Acks must sync between phones and survive merges. | Reserved type core.ack.
+2026-12-03 04:10 (Asia/Dhaka) | R5.5 | Now a structural limit (no dose-amount field) checked automatically. | "Never display or compute" was not testable. | Vocab/number check.
+2026-12-03 04:10 (Asia/Dhaka) | R14.3 | "Same screens" = identical DOM text and 390x844 screenshot. | Ambiguous. | E2E snapshot.
+2026-12-03 04:10 (Asia/Dhaka) | R1.7 | Persistence verified by store reopen and browser reload. | Needed a concrete test. | P-SK-13.
+2026-12-03 04:10 (Asia/Dhaka) | R7.5 | "Last received" = latest import time per other caregiver label. | No server, so no other definition. | Stored in meta.
+2026-12-03 04:10 (Asia/Dhaka) | R8.7 | Export suggestion triggered after handoff when persistence not granted. | Trigger was unspecified. | UI task.
+2026-12-03 04:10 (Asia/Dhaka) | R12.5 | Tied to missingKeys. | Testable hook. | P-SK-20.
+2026-12-03 04:10 (Asia/Dhaka) | R3.1, R4 | Rule kinds have closed-form episode semantics; resolved history derives from the log. | Alerts must be reproducible from events alone (R2.1). | design 3.4; P-SK-5.
+2026-12-03 04:10 (Asia/Dhaka) | R5.4, R5.6 | Overridden doses are exempt from violation alerts but count in later checks. | Avoid a permanent alert after a reasoned override while keeping later doses safe. | doseViolations.
+2026-12-03 04:10 (Asia/Dhaka) | R1.4 | Future-time check applies to local entry, not imports. | Sender clock may differ. | design section 4.
+2026-12-03 04:10 (Asia/Dhaka) | Clinical safety | No requirement weakened. Free text limited to caregiver label, plan name, override reason, void reason. No caregiver parameter has a default. | Keep steering intact. | none.
