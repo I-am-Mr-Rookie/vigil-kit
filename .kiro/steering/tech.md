@@ -18,13 +18,13 @@ Kiro chooses the frameworks, libraries, and internal design, and records each de
 
 | Area | Bar |
 |---|---|
-| Property tests | Every correctness property in the specs has a property-based test: ≥1,000 generated cases each in the full suite, fewer in on-save mode. Shrunk counterexamples are reported. |
+| Property tests | Every correctness property in the specs has a property-based test: â‰¥1,000 generated cases each in the full suite, fewer in on-save mode. Shrunk counterexamples are reported. |
 | Reference model | Rule-engine results match a deliberately simple reference model on generated inputs. |
 | End to end | Every P0 journey of both apps runs in a real browser engine, against local builds and the live URLs, including offline mode. |
 | Network silence | End-to-end tests assert zero third-party requests, and no requests after load except the app's own assets. |
 | Accessibility | An automated scan finds zero serious or critical violations on P0 screens; WCAG 2.2 AA text contrast in every theme. |
-| Performance | Per app: ≤200 KB compressed JavaScript on first load; interactive in under 3 s on a throttled mid-range mobile profile. Rule evaluation over 5,000 events takes under 100 ms. |
-| Reproducibility | Fresh clone → one documented install command → test → build. Runtime version and lockfile pinned. CI runs on every push to GitHub with visible status. |
+| Performance | Per app: â‰¤200 KB compressed JavaScript on first load; interactive in under 3 s on a throttled mid-range mobile profile. Rule evaluation over 5,000 events takes under 100 ms. |
+| Reproducibility | Fresh clone â†’ one documented install command â†’ test â†’ build. Runtime version and lockfile pinned. CI runs on every push to GitHub with visible status. |
 
 ## Hosting
 
@@ -68,7 +68,12 @@ npm run lint              # eslint ban list
 npm test                  # unit + property tests, fast mode (FC_RUNS=50)
 npm run test:full         # same, full mode (FC_RUNS=1000)
 npm run build             # builds both apps to apps/*/dist
-npm run check             # lint + check:skeleton + check:size (the last two are placeholders until SK-03/SK-07)
+npm run check             # lint + skeleton + copy + citations + repo + secrets + size (run `npm run build` first; size reads dist)
+npm run check:skeleton    # vocabulary, clinical-number and import check on /skeleton
+npm run check:copy        # copy lint (em dash, reassurance, dose, U+FFFD)
+npm run check:citations   # quote registry and rule citation check
+npm run check:repo        # MIT, .kiro tracked, layout
+npm run check:secrets     # secret scan (add -- --history for full history)
 npm run preview:wh        # serve apps/witching-hour/dist on PORT (default 8080); /healthz
 npm run preview:dv        # serve apps/dengue-vigil/dist
 ```

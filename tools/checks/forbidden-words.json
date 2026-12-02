@@ -1,0 +1,11 @@
+{
+  "_note": "Whole-word, case-insensitive. Words are matched after splitting camelCase, snake_case and kebab-case, so 'feed' is caught but 'feedback' is not. Source: structure steering plus the clinical lane's additions.",
+  "words": [
+    "feed", "feeds", "feeding", "feeds", "diaper", "diapers", "nappy", "nappies", "bottle", "breastfeed", "breastfeeding",
+    "dengue", "platelet", "platelets", "vomit", "vomiting", "urine", "urination", "fever", "febrile", "defervescence",
+    "newborn", "infant", "baby", "hospital", "paracetamol", "acetaminophen", "ibuprofen", "temperature",
+    "mg", "ml", "mcg", "kg"
+  ],
+  "unitPattern": "\\b\\d+(?:[.,]\\d+)?\\s*(?:mg|ml|mcg|kg|bpm|°\\s*[CF]|%|hours?|hrs?|days?|weeks?|months?|minutes?|mins?)\\b",
+  "forbiddenImports": ["/apps/", "@vigil/witching-hour", "@vigil/dengue-vigil"]
+}
