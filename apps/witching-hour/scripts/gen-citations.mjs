@@ -25,7 +25,7 @@ for (const id of IDS) {
     locator: q.locator,
     quote: q.quote,
     quoteLang: "en",
-    // Only rule citations show the clinical lane note; other quotes are shown whole, as a quote only.\n    derivation: id === "Q-010" ? q.derivation : "Shown as a quote only. No number is taken from it.",
+    derivation: id === "Q-010" ? q.derivation : "Shown as a quote only. No number is taken from it.",
     accessed: q.accessed,
     url: q.url,
     verified: true,
