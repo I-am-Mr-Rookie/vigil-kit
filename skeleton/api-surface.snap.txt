@@ -138,7 +138,7 @@ SeverityMark: export function SeverityMark(props: { severity: Severity; t: Trans
 ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
 Timer: export function Timer(props: { since: Instant; now: Instant; label: string; fmt: Formatter; shape?: "ring" | "bar"; tone: "calm" | "due" | "urgent"; })
 UndoBar: export function UndoBar(props: { event: VigilEvent; t: Translate; onUndo: (e: VigilEvent) => void; onExpire?: () => void })
-VigilContext: const VigilContext: import("C:/Users/HP/Documents/Hackathon/Kiroween/vigil-kit/node_modules/preact/src/index").Context<VigilUi | null>
+VigilContext: const VigilContext: Context<VigilUi | null>
 VigilUi: export interface VigilUi { readonly vigil: Vigil; readonly watchId: WatchId; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; readonly digits: DigitStyle; }
 WhyView: export function WhyView(props: { alert: Alert; t: Translate; onBack: () => void })
 applyTheme: export function applyTheme(t: ThemeTokens, root: HTMLElement): void

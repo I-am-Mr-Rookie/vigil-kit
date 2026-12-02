@@ -1,4 +1,4 @@
-import { createContext } from "preact";
+import { createContext, type Context } from "preact";
 import { useContext } from "preact/hooks";
 import type { Vigil } from "../src/app/createVigil.js";
 import type { Translate } from "../src/i18n/catalog.js";
@@ -16,7 +16,7 @@ export interface VigilUi {
   readonly digits: DigitStyle;
 }
 
-export const VigilContext = createContext<VigilUi | null>(null);
+export const VigilContext: Context<VigilUi | null> = createContext<VigilUi | null>(null);
 
 /** Vigil handle, translator, formatter and language for the current watch. Call inside a screen. */
 export function useVigil(): VigilUi {
