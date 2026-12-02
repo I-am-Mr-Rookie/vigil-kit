@@ -47,7 +47,8 @@ function surface(): string {
     }
     out.push(...names.sort());
   }
-  return out.join("\n") + "\n";
+  // Inferred types print absolute import paths; strip them so the snapshot is the same in every checkout or worktree.
+  return out.join("\n").replace(/import\("[^"]*\/skeleton\//g, 'import("<skeleton>/') + "\n";
 }
 
 it("public API surface matches the committed snapshot", async () => {
