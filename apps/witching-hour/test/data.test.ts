@@ -1,4 +1,10 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { ESLint } from "eslint";
+import { loadRules, validateEvent } from "@vigil/core";
 import { describe, expect, it } from "vitest";
 import { contrastReport } from "@vigil/core/ui";
 import { citedBlocks } from "../src/data/citedBlocks.js";
@@ -54,5 +60,56 @@ describe("theme", () => {
   it("passes the contrast report and uses no pure white", () => {
     for (const row of contrastReport(candleTheme)) expect(row.pass, row.pair).toBe(true);
     for (const v of Object.values(candleTheme.color)) expect(v.toUpperCase()).not.toBe("#FFFFFF");
+  });
+});
+
+describe("loadRules (WH-06)", () => {
+  it("accepts the shipped rules", () => {
+    const r = loadRules(rules, { catalogKeys: new Set(Object.keys(config.catalogs.en)) });
+    expect(r.ok).toBe(true);
+  });
+});
+
+describe("event type validation (WH-03)", () => {
+  const def = (type: string) => eventTypes.find((e) => e.type === type);
+  it("accepts a sample and rejects a bad value", () => {
+    const temp = def("wh.temp");
+    const bottle = def("wh.feed_bottle");
+    if (!temp || !bottle) throw new Error("missing type");
+    expect(validateEvent(temp, { tenthsC: 385, method: "ear", ageBand: "under3m" }).ok).toBe(true);
+    expect(validateEvent(temp, { tenthsC: 99999, method: "ear", ageBand: "under3m" }).ok).toBe(false);
+    expect(validateEvent(temp, { tenthsC: 385, method: "ear" }).ok).toBe(false);
+    expect(validateEvent(bottle, { amount: 90, unit: "ml" }).ok).toBe(true);
+    expect(validateEvent(bottle, { amount: 0, unit: "ml" }).ok).toBe(false);
+  });
+  it("has no free-text field", () => {
+    for (const e of eventTypes) for (const f of e.fields) expect(["count", "value", "choice", "flag", "checklist"]).toContain(f.kind);
+  });
+});
+
+describe("citation build step (WH-05)", () => {
+  it("fails when a referenced quote is not verified", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wh-cit-"));
+    const bad = quotes.map((q) => (q.id === "Q-010" ? { ...q, verified: false } : q));
+    fs.writeFileSync(path.join(dir, "q.json"), JSON.stringify(bad));
+    const run = () =>
+      execFileSync(process.execPath, [
+        fileURLToPath(new URL("../scripts/gen-citations.mjs", import.meta.url)),
+        `--quotes=${path.join(dir, "q.json")}`,
+        `--out=${path.join(dir, "out.ts")}`,
+      ], { stdio: "pipe" });
+    expect(run).toThrow(/not verified/);
+    expect(fs.existsSync(path.join(dir, "out.ts"))).toBe(false);
+  });
+});
+
+describe("import boundary (WH-02)", () => {
+  it("rejects a planted import from the other app and from skeleton internals", async () => {
+    const eslint = new ESLint({ cwd: fileURLToPath(new URL("../../../", import.meta.url)) });
+    const file = fileURLToPath(new URL("../src/planted.ts", import.meta.url));
+    for (const src of ['import "../../../apps/dengue-vigil/src/config";', 'import "../../../skeleton/src/index";']) {
+      const [res] = await eslint.lintText(src + "\n", { filePath: file });
+      expect(res?.messages.some((m) => m.ruleId === "no-restricted-imports")).toBe(true);
+    }
   });
 });
