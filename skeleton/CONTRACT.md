@@ -1,0 +1,42 @@
+# @vigil/core contract
+
+Status: walking skeleton (SK-A), 2026-12-03. The types and signatures are the contract from `.kiro/specs/vigil-skeleton/design.md` section 3. After G2 they are frozen: a change needs conductor approval and one merge that updates both apps. The machine-checked surface is `skeleton/api-surface.snap.txt` (test: `skeleton/test/api-surface.test.ts`).
+
+## Entry points
+
+| Import | Content | Status in SK-A |
+|---|---|---|
+| `@vigil/core` | Pure core: model, log, rules, dose, handoff, bundle, storage, i18n, demo, `AppConfig`, `Vigil`, constants. No DOM. | Types final. Real: `compareEvents`, `SystemClock`, `FakeClock`, `makeTranslator`, `missingKeys`, `pendingReview`. All other functions throw `not implemented: <name>`. |
+| `@vigil/core/ui` | `mountApp`, `AppShell`, `HelpButton`, `applyTheme`, `neutralTheme`, `contrastReport`. | `mountApp` renders theme, shell, first-run placeholder, help panel, service worker. `contrastReport` throws. |
+| `@vigil/core/pwa` | `vigilPwa(options)`: Vite plugin. Build time only. | Real. |
+| `@vigil/core/testing` | `FakeClock`, `fcRuns()`. | Arbitraries and reference model come with the property tasks. |
+
+Apps import only these four paths. Nothing under `skeleton/src/**` may be imported directly.
+
+## What an app supplies
+
+1. `AppConfig` (`skeleton/src/app/appConfig.ts`): event types, cited rules, catalogs (en, bn), theme, screens, help, first run, scenarios.
+2. `index.html` with `<div id="app">` and `src/main.ts` that calls `mountApp(config, root)`.
+3. `vite.config.ts` with `base: "./"`, the Preact JSX settings, and `vigilPwa({ appId, name, shortName, themeColor, backgroundColor, icons })`. Icons are files in the app's `public/` folder.
+4. Build script `vite build --configLoader runner` (needed so the config can import the TypeScript plugin from the workspace).
+
+Copy `apps/witching-hour` for a working example.
+
+## Additions to the design contract made in SK-A
+
+| Item | Reason |
+|---|---|
+| `HelpConfig` and `FirstRunConfig` got concrete shapes (design left them open). `HelpConfig.numbers` is empty unless verified on an official source; then `fallbackKey` shows. | `AppShell` must render the always-visible help button and panel. |
+| `AppShell` props are `config`, `t`, `children`, `onUpdate`. Provisional: the design's `vigil`, `watchId`, `helpSlot` props arrive with the primitive tasks. | `createVigil` is not implemented yet. |
+| `mountApp` does not yet open storage or create `Vigil`. | Same. |
+| `ThemeTokens` lives in `src/theme/tokens.ts` (pure type), re-exported from `@vigil/core` and `@vigil/core/ui`. | `AppConfig` needs it without importing DOM code. |
+| `Lang`, `Formatter` live in `src/time/format.ts`; `Catalogs` type added. | Avoids a cycle between `i18n` and `time`. |
+
+## Service worker and hosting
+
+- `sw.js` precaches every emitted file, serves cache first, falls back to `index.html` for navigation. The cache name hashes the file list, so a new build installs a new worker. The new worker waits; the shell shows "Update ready" and `skip-waiting` applies it, then the page reloads.
+- `tools/serve/server.mjs <dist>`: `PORT` env, `/healthz` returns 200, `/assets/*` is `immutable` for one year, everything else is `no-cache`, gzip when accepted, index fallback for extensionless paths.
+
+## Rules for skeleton code
+
+No app vocabulary, no clinical numbers, numeric constants only in `src/constants.ts`, no `any`, no `@ts-ignore`, no `as unknown as`, no `Date.now()`, no `Math.random()` (ESLint enforces the last four; the vocabulary and number check is SK-03).
