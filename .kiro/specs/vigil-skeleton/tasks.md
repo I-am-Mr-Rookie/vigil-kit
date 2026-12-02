@@ -50,9 +50,9 @@ Gate: G2 minimum list: SK-01, SK-02, SK-04, SK-05, SK-06, SK-08 merged and the R
 - [x] **SK-40 P0** `mergeLogs`, `canonicalJson`. Dep: SK-13. Req: R7.2. Prop: P-SK-3, P-SK-1. Acceptance: pass at 1,000.
 - [x] **SK-41 P0** Bundle export and decode with SHA-256 (WebCrypto and Node), schema check, wrong-app check, file export and import in the facade (single transaction), `lastReceivedFrom`. Dep: SK-40, SK-12. Req: R7.1, R7.3, R7.5. Prop: P-SK-2, P-SK-13. Acceptance: tampered bundle rejected with no change.
 - [x] **SK-42 P0** `buildHandoff` and `renderHandoffText`, `confirmHandoff`. Dep: SK-24, SK-31. Req: R6.1, R6.2, R6.4, R6.5, R16.1. Prop: P-SK-8, P-SK-9. Acceptance: no alert dropped at 1,000 runs, also when `handoffExtras` returns many lines or throws.
-- [ ] **SK-43 P0** Performance test over 5,000 events and a representative neutral rule set. Dep: SK-42. Req: R2.3. Prop: P-SK-19. Acceptance: median under 100 ms.
-- [ ] **SK-44 P0** Counterexample archive and replay test. Dep: SK-23. Req: R15.3. Prop: P-SK-18. Acceptance: any failing property writes a JSON file; a planted example replays.
-- [ ] **SK-45 P0** Full-gate scripts: `test:full` sets `FC_RUNS=1000`, prints seed and shrunk counterexample on failure. Dep: SK-44. Req: R15.2. Acceptance: documented in `README` of `skeleton/`.
+- [x] **SK-43 P0** Performance test over 5,000 events and a representative neutral rule set. Dep: SK-42. Req: R2.3. Prop: P-SK-19. Acceptance: median under 100 ms.
+- [x] **SK-44 P0** Counterexample archive and replay test. Dep: SK-23. Req: R15.3. Prop: P-SK-18. Acceptance: any failing property writes a JSON file; a planted example replays.
+- [x] **SK-45 P0** Full-gate scripts: `test:full` sets `FC_RUNS=1000`, prints seed and shrunk counterexample on failure. Dep: SK-44. Req: R15.2. Acceptance: documented in `README` of `skeleton/`.
 
 Gate: G3 when SK-10 to SK-45 are merged and all of P-SK-1 to P-SK-19 pass at the full count.
 
