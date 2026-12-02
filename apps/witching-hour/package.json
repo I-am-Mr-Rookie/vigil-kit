@@ -1,0 +1,12 @@
+{
+  "name": "@vigil/witching-hour",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build --configLoader runner",
+    "preview": "node ../../tools/serve/server.mjs dist"
+  },
+  "dependencies": { "@vigil/core": "*" }
+}
