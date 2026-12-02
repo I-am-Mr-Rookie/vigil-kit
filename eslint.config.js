@@ -7,7 +7,7 @@ const banned = [
 ];
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/node_modules/**", ".worktrees/**", "tools/**/*.mjs"] },
+  { ignores: ["**/dist/**", "**/node_modules/**", ".worktrees/**", "tools/**/*.mjs", "docs/**/*.mjs"] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
