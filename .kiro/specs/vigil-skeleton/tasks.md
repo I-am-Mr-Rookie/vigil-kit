@@ -21,13 +21,13 @@ Gate: G2 minimum list: SK-01, SK-02, SK-04, SK-05, SK-06, SK-08 merged and the R
 
 ## B. Time, model, log (G3)
 
-- [ ] **SK-10 P0** Clock, FakeClock, IdSource, `compareEvents`, brand constructors. Dep: SK-02. Req: R9.3, R1.1. Prop: P-SK-4 (clock spy part). Acceptance: unit tests, ESLint bans hold.
-- [ ] **SK-11 P0** `testing/` package: arbitraries (`arbEvents`, `arbShuffleOf`, `arbTimeline`, `arbRuleSpec`, `arbPlan`), `FakeClock` re-export, memory store re-export. Dep: SK-10. Req: R15.1. Acceptance: arbitraries generate boundary-heavy data; used by later tasks.
-- [ ] **SK-12 P0** Memory store and IndexedDB store with atomic `append`, meta, `subscribe`, migrations, `deleteAll`. Dep: SK-10. Req: R1.1, R1.7, R8.4, R8.5. Prop: P-SK-13. Acceptance: shared store contract tests run against both; IDB tested in Playwright and with `fake-indexeddb` (dev dependency) in Vitest.
-- [ ] **SK-13 P0** Event validation and `effectiveEvents` (voids, pending voids, ordering). Dep: SK-10. Req: R1.2, R1.3, R1.6, R2.2. Prop: P-SK-10, P-SK-14. Acceptance: both property tests pass at 1,000 runs.
-- [ ] **SK-14 P0** `createVigil` log path: `log`, `undo`, future-skew check, reserved-type rejection, undo window constant, `core.handoff`. Dep: SK-12, SK-13. Req: R1.1, R1.4, R1.5. Prop: P-SK-13, P-SK-14. Acceptance: tests pass; undo records a void.
-- [ ] **SK-15 P0** Projections (`projectionAt`) including future-skew clamp. Dep: SK-13. Req: R2.1, R2.2. Prop: P-SK-1, P-SK-4, P-SK-11 (countIn). Acceptance: property tests pass.
-- [ ] **SK-16 P0** Time formatting: relative and absolute strings, digit style, tz offset handling. Dep: SK-10. Req: R9.1, R9.2, R9.4, R12.4. Prop: P-SK-9 (formatting-only part). Acceptance: unit tests for English and Bangla digits.
+- [x] **SK-10 P0** Clock, FakeClock, IdSource, `compareEvents`, brand constructors. Dep: SK-02. Req: R9.3, R1.1. Prop: P-SK-4 (clock spy part). Acceptance: unit tests, ESLint bans hold.
+- [x] **SK-11 P0** `testing/` package: arbitraries (`arbEvents`, `arbShuffleOf`, `arbTimeline`, `arbRuleSpec`, `arbPlan`), `FakeClock` re-export, memory store re-export. Dep: SK-10. Req: R15.1. Acceptance: arbitraries generate boundary-heavy data; used by later tasks.
+- [x] **SK-12 P0** Memory store and IndexedDB store with atomic `append`, meta, `subscribe`, migrations, `deleteAll`. Dep: SK-10. Req: R1.1, R1.7, R8.4, R8.5. Prop: P-SK-13. Acceptance: shared store contract tests run against both; IDB tested in Playwright and with `fake-indexeddb` (dev dependency) in Vitest.
+- [x] **SK-13 P0** Event validation and `effectiveEvents` (voids, pending voids, ordering). Dep: SK-10. Req: R1.2, R1.3, R1.6, R2.2. Prop: P-SK-10, P-SK-14. Acceptance: both property tests pass at 1,000 runs.
+- [x] **SK-14 P0** `createVigil` log path: `log`, `undo`, future-skew check, reserved-type rejection, undo window constant, `core.handoff`. Dep: SK-12, SK-13. Req: R1.1, R1.4, R1.5. Prop: P-SK-13, P-SK-14. Acceptance: tests pass; undo records a void.
+- [x] **SK-15 P0** Projections (`projectionAt`) including future-skew clamp. Dep: SK-13. Req: R2.1, R2.2. Prop: P-SK-1, P-SK-4, P-SK-11 (countIn). Acceptance: property tests pass.
+- [x] **SK-16 P0** Time formatting: relative and absolute strings, digit style, tz offset handling. Dep: SK-10. Req: R9.1, R9.2, R9.4, R12.4. Prop: P-SK-9 (formatting-only part). Acceptance: unit tests for English and Bangla digits.
 
 ## C. Rules and alerts (G3)
 
