@@ -1,4 +1,5 @@
-import { notImplemented } from "../internal.js";
+import { evaluateRules } from "./engine.js";
+import { loadRuleSpecs } from "./load.js";
 import type { Duration, EventId, Instant, JsonValue, VigilEvent, WatchId } from "../model/types.js";
 
 export interface Citation {
@@ -36,11 +37,22 @@ interface RuleBase {
 
 export type RuleSpec = RuleBase &
   (
-    | { kind: "elapsed"; event: EventSelector; after: Param<Duration> }
+    | { kind: "elapsed"; event: EventSelector | readonly EventSelector[]; after: Param<Duration> }
     | { kind: "interval"; event: EventSelector; minGap: Param<Duration> }
     | { kind: "count"; event: EventSelector; window: Duration; op: "gte" | "lte"; n: number }
     | { kind: "threshold"; event: EventSelector; field: string; op: "gte" | "lte" | "eq"; value: number }
-    | { kind: "checklist"; event: EventSelector; itemIds: readonly string[]; op: "any" | "all" }
+    | {
+        kind: "checklist";
+        event: EventSelector;
+        itemIds: readonly string[];
+        op: "any" | "all";
+        /** Event data field holding the answers. Default "answers". */
+        field?: string;
+        /** "bool": the field lists checked item ids. "tri": it maps item id to "yes" | "no" | "unsure". Default "bool". */
+        answers?: "bool" | "tri";
+        /** Tri answers that count as a hit. Default ["yes"]. */
+        match?: readonly ("yes" | "unsure")[];
+      }
     | {
         kind: "phase";
         anchor: EventSelector;
@@ -101,7 +113,7 @@ export function loadRules(
   _specs: readonly RuleSpec[],
   _ctx: { catalogKeys: ReadonlySet<string>; allowUnverified?: false },
 ): { ok: true; rules: LoadedRules } | { ok: false; errors: readonly RuleLoadError[] } {
-  return notImplemented("loadRules");
+  return loadRuleSpecs(_specs, _ctx.catalogKeys);
 }
 
 /** Pure. Order: severity desc, firedAt desc, id. */
@@ -112,5 +124,5 @@ export function evaluate(_input: {
   now: Instant;
   caregiverParams: CaregiverParams;
 }): EvalResult {
-  return notImplemented("evaluate");
+  return evaluateRules(_input);
 }

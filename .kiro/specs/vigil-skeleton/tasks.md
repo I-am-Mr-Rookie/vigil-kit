@@ -31,19 +31,19 @@ Gate: G2 minimum list: SK-01, SK-02, SK-04, SK-05, SK-06, SK-08 merged and the R
 
 ## C. Rules and alerts (G3)
 
-- [ ] **SK-20 P0** Rule types and `loadRules` (citation completeness, unverified, duplicate ids, unknown message key, enabled flag). Dep: SK-02. Req: R3.2, R3.6. Prop: P-SK-15. Acceptance: property test rejects any empty field and names it.
-- [ ] **SK-21 P0** Rule kinds `elapsed`, `interval`, `count` with episodes. Dep: SK-15, SK-20. Req: R3.1, R4.1, R4.3. Prop: P-SK-5, P-SK-11, P-SK-12. Acceptance: tests pass.
-- [ ] **SK-22 P0** Rule kinds `threshold`, `checklist`, `phase`. Dep: SK-21. Req: R3.1, R16.4, R16.5. Prop: P-SK-5. Acceptance: tests pass, including selector lists and tri-state checklist with cause ids.
-- [ ] **SK-23 P0** Reference model `testing/reference.ts` and the engine-vs-reference property across all kinds. Dep: SK-21, SK-22. Req: R3.3. Prop: P-SK-5. Acceptance: ≥1,000 cases pass; a deliberately planted engine bug is caught (mutation check done once and logged).
-- [ ] **SK-24 P0** `evaluate`: ordering, caregiver-param binding and `needsInput`, ack from `core.ack` events, `acknowledge` in the facade. Dep: SK-21, SK-14. Req: R3.4, R4.1, R4.2, R4.6. Prop: P-SK-15, P-SK-16. Acceptance: tests pass.
-- [ ] **SK-25 P0** Watch isolation and void re-evaluation properties. Dep: SK-24. Req: R3.5, R10.3. Prop: P-SK-10, P-SK-17. Acceptance: pass at 1,000.
-- [ ] **SK-26 P0** Refresh loop: `watch$` with 30 s tick and change trigger under 1 s. Dep: SK-24. Req: R2.4. Acceptance: fake-timer test.
+- [x] **SK-20 P0** Rule types and `loadRules` (citation completeness, unverified, duplicate ids, unknown message key, enabled flag). Dep: SK-02. Req: R3.2, R3.6. Prop: P-SK-15. Acceptance: property test rejects any empty field and names it.
+- [x] **SK-21 P0** Rule kinds `elapsed`, `interval`, `count` with episodes. Dep: SK-15, SK-20. Req: R3.1, R4.1, R4.3. Prop: P-SK-5, P-SK-11, P-SK-12. Acceptance: tests pass.
+- [x] **SK-22 P0** Rule kinds `threshold`, `checklist`, `phase`. Dep: SK-21. Req: R3.1, R16.4, R16.5. Prop: P-SK-5. Acceptance: tests pass, including selector lists and tri-state checklist with cause ids.
+- [x] **SK-23 P0** Reference model `testing/reference.ts` and the engine-vs-reference property across all kinds. Dep: SK-21, SK-22. Req: R3.3. Prop: P-SK-5. Acceptance: ≥1,000 cases pass; a deliberately planted engine bug is caught (mutation check done once and logged).
+- [x] **SK-24 P0** `evaluate`: ordering, caregiver-param binding and `needsInput`, ack from `core.ack` events, `acknowledge` in the facade. Dep: SK-21, SK-14. Req: R3.4, R4.1, R4.2, R4.6. Prop: P-SK-15, P-SK-16. Acceptance: tests pass.
+- [x] **SK-25 P0** Watch isolation and void re-evaluation properties. Dep: SK-24. Req: R3.5, R10.3. Prop: P-SK-10, P-SK-17. Acceptance: pass at 1,000.
+- [x] **SK-26 P0** Refresh loop: `watch$` with 30 s tick and change trigger under 1 s. Dep: SK-24. Req: R2.4. Acceptance: fake-timer test.
 
 ## D. Dose_Guard (G3)
 
-- [ ] **SK-30 P0** `plansOf`, `savePlan`, plan validation (name, integer gap and max required, no defaults). Dep: SK-14. Req: R5.1. Acceptance: unit tests; no code path supplies a default.
-- [ ] **SK-31 P0** `checkDose`, `doseViolations`, `logDose` with override and reason. Dep: SK-30. Req: R5.2 to R5.4. Prop: P-SK-6, P-SK-7. Acceptance: both properties pass at 1,000 runs with merged histories.
-- [ ] **SK-32 P0** Core dose violation alert and citation form `caregiver-plan`, wired into `evaluate` and re-run after import. Dep: SK-31, SK-24. Req: R5.6, R4.6. Prop: P-SK-6, P-SK-16. Acceptance: merged history that breaks the interval yields an urgent alert.
+- [x] **SK-30 P0** `plansOf`, `savePlan`, plan validation (name, integer gap and max required, no defaults). Dep: SK-14. Req: R5.1. Acceptance: unit tests; no code path supplies a default.
+- [x] **SK-31 P0** `checkDose`, `doseViolations`, `logDose` with override and reason. Dep: SK-30. Req: R5.2 to R5.4. Prop: P-SK-6, P-SK-7. Acceptance: both properties pass at 1,000 runs with merged histories.
+- [x] **SK-32 P0** Core dose violation alert and citation form `caregiver-plan`, wired into `evaluate` and re-run after import. Dep: SK-31, SK-24. Req: R5.6, R4.6. Prop: P-SK-6, P-SK-16. Acceptance: merged history that breaks the interval yields an urgent alert.
 
 ## E. Merge, bundle, handoff (G3)
 

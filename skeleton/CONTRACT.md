@@ -40,3 +40,8 @@ Copy `apps/witching-hour` for a working example.
 ## Rules for skeleton code
 
 No app vocabulary, no clinical numbers, numeric constants only in `src/constants.ts`, no `any`, no `@ts-ignore`, no `as unknown as`, no `Date.now()`, no `Math.random()` (ESLint enforces the last four; the vocabulary and number check is SK-03).
+
+## Contract note 2026-12-03 (SK-D, rules and dose)
+
+loadRules, evaluate, plansOf, checkDose, doseViolations and the facade methods savePlan, logDose, cknowledge, setCaregiverParam, snapshot, watch\$ are real. Types changed (design 3.14, R16.4 and R16.5, already accepted): elapsed.event may be a list of selectors; checklist got optional ield (default nswers), nswers (ool lists checked ids, 	ri maps id to yes, 
+o or unsure) and match. Caregiver rule parameters are minutes. A core.ack event carries { alertId }; a core.dose event carries { planId, override?: { reason } }. Core raises urgent alerts with rule id core.dose.violation (citation source caregiver-plan). Snapshot: skeleton/api-surface.snap.txt. 	esting/reference.ts is internal to tests and not exported.
