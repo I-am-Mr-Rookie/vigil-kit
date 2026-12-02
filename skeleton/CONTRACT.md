@@ -55,3 +55,6 @@ Shell: first run (once, then meta `core.firstrun.done`), tab row (Home, each `ex
 For screens: the `ScreenContext` argument holds `vigil`, `snapshot`, `t`, `fmt`, `lang`. Nested components can call `useVigil()` (exported from `@vigil/core/ui` with `VigilContext` and type `VigilUi`): `{ vigil, watchId, t, fmt, lang, digits }`. Use the `vigil` you are handed, not another one, so the undo bar sees your logs.
 
 Additive changes: `AppShell` props `notice` and `nav`; `registerServiceWorker(onWaiting, onReady?)`; core catalog keys `core.watch.default`, `core.nav.home`, `core.nav.settings`, `core.settings.about`, `core.offline.ready` (Bangla draft). API snapshot updated.
+## Contract note 2026-12-03 (SK-E, merge, bundle, handoff)
+
+mergeLogs, canonicalJson, exportBundle, encodeBundle, decodeBundle, planImport, buildHandoff, renderHandoffText and the facade methods handoff, confirmHandoff, exportBundle, importBundle, lastReceivedFrom are real. Additions: AppConfig.handoffExtras (type HandoffExtras, design 3.14; errors are caught, lines omitted), HandoffSummary.extraLines (optional, set by the facade). decodeBundle checks malformed, schema, then integrity; wrong_app is checked by importBundle. Import refuses a reused event id with different content (code integrity) before any write. New core catalog keys core.handoff.* (Bangla draft). Snapshot updated.

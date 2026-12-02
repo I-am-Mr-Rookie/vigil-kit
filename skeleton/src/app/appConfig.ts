@@ -1,6 +1,7 @@
 import type { VNode } from "preact";
 import type { Catalogs } from "../i18n/catalog.js";
 import type { EventTypeDef } from "../log/eventLog.js";
+import type { Instant, VigilEvent } from "../model/types.js";
 import type { Scenario } from "../demo/scenario.js";
 import type { Migration } from "../storage/store.js";
 import type { RuleSpec, Citation } from "../rules/types.js";
@@ -52,6 +53,16 @@ export interface CaregiverParamDef {
   readonly fromLabelKey: string;
 }
 
+/** Pure. Extra handoff lines from the app; sorted after core lines. Errors are caught by the core and the lines omitted. */
+export type HandoffExtras = (input: {
+  events: readonly VigilEvent[];
+  periodStart: Instant;
+  periodEnd: Instant;
+  t: Instant;
+  fmt: Formatter;
+  tr: Translate;
+}) => readonly string[];
+
 export interface AppConfig {
   /** Used by Bundle and storage names. */
   readonly appId: string;
@@ -69,4 +80,5 @@ export interface AppConfig {
   readonly firstRun: FirstRunConfig;
   readonly scenarios: readonly Scenario[];
   readonly handoffLabels?: readonly string[];
+  readonly handoffExtras?: HandoffExtras;
 }

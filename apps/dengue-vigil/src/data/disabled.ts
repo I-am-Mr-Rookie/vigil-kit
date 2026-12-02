@@ -6,7 +6,6 @@ export interface DisabledItem {
 }
 
 export const DISABLED: readonly DisabledItem[] = [
-  { id: "dv.urine.gap", needs: "DV-64 (Q-017 verified, enable with test and Bangla row)", fallbackKey: "dv.urine.recordOnly" },
   { id: "dv.vomit.blood", needs: "a verified blood-in-vomit quote", fallbackKey: "dv.go.blood" },
   { id: "dv.fever-break.auto", needs: "Q-020 (not verified)", fallbackKey: "dv.break.manual" },
   { id: "dv.avoid.advice", needs: "Q-020 (not verified)", fallbackKey: "dv.avoid.none" },
@@ -16,4 +15,4 @@ export const DISABLED: readonly DisabledItem[] = [
 ];
 
 /** Rule ids that must be disabled in RULES. The other register rows have no rule row yet. */
-export const DISABLED_RULE_IDS: readonly string[] = ["dv.urine.gap", "dv.vomit.blood"];
+export const DISABLED_RULE_IDS: readonly string[] = ["dv.vomit.blood"];
