@@ -92,12 +92,12 @@ export const RULES: readonly RuleSpec[] = [
     event: { type: "sign_check" },
     after: { kind: "caregiver", key: SIGN_CHECK_PARAM },
   },
-  // DISABLED until DV-64: Q-017 is verified in quotes.json, but the Bangla row and test are not done yet.
+  // Enabled by DV-B (DV-64): Q-017 is verified, the Bangla draft row and test exist.
   // Earliest bound of "4-6 hours" is 4 h.
   {
     id: "dv.urine.gap",
     kind: "elapsed",
-    enabled: false,
+    enabled: true,
     severity: "urgent",
     messageKey: "dv.alert.urine",
     citation: cite("Q-017"),
