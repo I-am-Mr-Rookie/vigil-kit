@@ -41,8 +41,9 @@ describe("Dengue Vigil data", () => {
     for (const [k, e] of Object.entries(bn)) expect(e.status, k).toBe("draft");
   });
 
-  it("no urine alert ships and no caregiver parameter has a default", () => {
-    expect(RULES.find((r) => r.id === "dv.urine.gap")?.enabled).toBe(false);
+  it("urine rule is enabled only because Q-017 is verified, and no caregiver parameter has a default", () => {
+    expect(CITATIONS["Q-017"]?.verified).toBe(true);
+    expect(RULES.find((r) => r.id === "dv.urine.gap")?.enabled).toBe(true);
     for (const p of config.caregiverParams) expect(p).not.toHaveProperty("default");
   });
 
