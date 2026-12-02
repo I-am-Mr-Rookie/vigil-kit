@@ -1,4 +1,4 @@
-﻿# Kiro devlog (append-only)
+# Kiro devlog (append-only)
 
 time | task id | Kiro features | output | why it mattered | link
 
@@ -24,6 +24,7 @@ time | task id | Kiro features | output | why it mattered | link
 2026-12-03 05:20 | DV-A (DV-02 plus DV-01/03/14/16/20/21/30/31 parts) | Crew worker dispatch (Dengue Vigil lane); spec dengue-vigil tasks and design as the plan; steering clinical-safety and design-language; skeleton CONTRACT types | Per-item cited warning-sign rules (Q-026..Q-035), citation generator, rules, event types, en+bn catalogs (bn all draft), night/day theme, screen scaffolds, 7 data tests incl. AA contrast | Only verified quotes back enabled rules; unverified items ship disabled with the safe fallback; no skill or MCP used | branch dv-a; docs/run/runs/DV-A.md
 2026-12-03 05:05 | WH-A (WH-01, WH-04, WH-07; data for WH-03/05/06) | spec tasks, steering, property-style data test | App config, cited rules data (fever on, wet diaper off), blocks, candle theme, hand-made glyphs, en copy, generated citations from verified quotes | Keeps clinical text generated from quotes.json so it cannot drift | branch wh-a. No MCP or skill used.
 
+- 2026-12-03 06:00 (Asia/Dhaka) | SK-F | spec design 3.x mountApp, test-driven-development, ponytail skills | Real mountApp boot, App shell wiring, useVigil context, 4 happy-dom component tests (help button on every tab) | Both apps would otherwise duplicate boot | PR sk-f
 2026-12-03 05:40 | SK-E (SK-40..45) | Crew worker dispatch (Core lane); specs design 3.7/3.8 as plan; property-based tests with fast-check: P-SK-2 bundle round trip and tamper, P-SK-3 merge laws, P-SK-8 handoff keeps every alert (50 extra lines), P-SK-9 time zone independence, P-SK-18 archive replay, P-SK-19 perf (timing test); skills read: test-driven-development, ponytail (no code copied); no MCP used | mergeLogs, SHA-256 bundles, file import with atomic refusal, handoff summary and text, counterexample archive, test:full docs | Phone-to-phone file transfer and handoff are provable; a tampered or other-app bundle changes nothing | branch sk-e; PR 24; docs/run/runs/SK-E.md
 ## 2026-12-03 WH-B (Witching Hour wiring)
 Kiro features: spec tasks WH-02..19, property tests (fast-check, reference model), steering (clinical-safety: no defaults, no dose amounts), Crew dispatch WH-B. Output: app boot, ghost, dose guard screens, handoff text, 15 tests. Playwright MCP used for a local smoke run (plan, blocked dose, quick log). No skills or other MCP servers used. Why it mattered: first runnable Witching Hour with the double-dose block visible in a real browser.
