@@ -17,10 +17,11 @@ import type { MedicinePlanData } from "../src/dose/guard.js";
 import type { RuleSpec, Severity } from "../src/rules/types.js";
 import { VOID_TARGET_FIELD } from "../src/internal.js";
 
+/** Generic bounded test span in ms (not a clinical value), so shrinking stays fast. */
 const SPAN_MS = 60 * 24 * MS_PER_HOUR;
 export const TEST_WATCH: WatchId = asWatchId("w0");
 
-/** An instant within about 60 days; often a round minute or hour, and often equal to a neighbour (ties). */
+/** An instant within the bounded test span (SPAN_MS); often a round minute or hour, and often equal to a neighbour (ties). */
 export const arbInstant: fc.Arbitrary<Instant> = fc
   .oneof(
     { weight: 3, arbitrary: fc.integer({ min: 0, max: SPAN_MS }) },
