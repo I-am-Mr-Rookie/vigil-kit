@@ -18,3 +18,5 @@ time | task id | Kiro features | output | why it mattered | link
 - 2026-12-03 04:10 | RD-05 | Crew dispatch (Release lane), spec task | Railway project vigil-kit, 2 services, scripts/deploy.mjs with live smoke | Walking-skeleton G2 needs both shells live | docs/run/runs/RD-A.md
 
 2026-12-03 05:10 | SK-B-fix | Guardrails check (check:skeleton) caught a real finding in skeleton/testing/arb.ts: a comment with a number and a unit | Reworded the comment, kept the checker unchanged; no MCP or skill used | Main CI green again without weakening the checker | branch sk-b-fix
+
+2026-12-03 05:05 | WH-A (WH-01, WH-04, WH-07; data for WH-03/05/06) | spec tasks, steering, property-style data test | App config, cited rules data (fever on, wet diaper off), blocks, candle theme, hand-made glyphs, en copy, generated citations from verified quotes | Keeps clinical text generated from quotes.json so it cannot drift | branch wh-a. No MCP or skill used.
