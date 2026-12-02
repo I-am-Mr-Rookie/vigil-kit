@@ -1,7 +1,7 @@
 ## src/index.ts
 Alert: export interface Alert { /** `${ruleId}|${watchId}|${episodeKey}`, deterministic. */ readonly id: string; readonly ruleId: string; readonly watchId: WatchId; readonly severity: Severity; readonly messageKey: string; readonly citation: Citation; readonly state: AlertState; readonly firedAt: Instant; readonly resolvedAt: Instant | null; readonly acknowledgedBy: string | null; readonly acknowledgedAt: Instant | null; readonly cause: readonly EventId[]; }
 AlertState: export type AlertState = "open" | "acknowledged" | "resolved";
-AppConfig: export interface AppConfig { /** Used by Bundle and storage names. */ readonly appId: string; readonly schemaVersion: number; readonly migrations: readonly Migration[]; readonly eventTypes: readonly EventTypeDef[]; readonly rules: readonly RuleSpec[]; readonly caregiverParams: readonly CaregiverParamDef[]; readonly catalogs: Catalogs; readonly defaultLang: Lang; readonly theme: ThemeTokens; readonly themes?: Readonly<Record<string, ThemeTokens>>; readonly screens: ScreenRegistry; readonly help: HelpConfig; readonly firstRun: FirstRunConfig; readonly scenarios: readonly Scenario[]; readonly handoffLabels?: readonly string[]; }
+AppConfig: export interface AppConfig { /** Used by Bundle and storage names. */ readonly appId: string; readonly schemaVersion: number; readonly migrations: readonly Migration[]; readonly eventTypes: readonly EventTypeDef[]; readonly rules: readonly RuleSpec[]; readonly caregiverParams: readonly CaregiverParamDef[]; readonly catalogs: Catalogs; readonly defaultLang: Lang; readonly theme: ThemeTokens; readonly themes?: Readonly<Record<string, ThemeTokens>>; readonly screens: ScreenRegistry; readonly help: HelpConfig; readonly firstRun: FirstRunConfig; readonly scenarios: readonly Scenario[]; readonly handoffLabels?: readonly string[]; readonly handoffExtras?: HandoffExtras; }
 BUNDLE_SCHEMA_VERSION: const BUNDLE_SCHEMA_VERSION: 1
 Bundle: export interface Bundle { readonly schema: number; readonly app: string; readonly exportedAt: Instant; readonly exporter: string; readonly watches: ReadonlyArray<{ watch: Watch; events: readonly VigilEvent[] }>; /** Hex SHA-256 of the canonical JSON of everything above. */ readonly sha256: string; }
 BundleError: export type BundleError = "malformed" | "integrity" | "schema_unsupported" | "wrong_app";
@@ -33,7 +33,8 @@ FieldDef: export type FieldDef = | { name: string; kind: "choice"; options: read
 FirstRunConfig: export interface FirstRunConfig { readonly titleKey: string; readonly doesKeys: readonly string[]; readonly doesNotKeys: readonly string[]; readonly seekCareKey: string; }
 Formatter: export interface Formatter { relative(from: Instant, now: Instant): string; absolute(at: Instant, tzOffsetMin: number): string; duration(d: Duration): string; number(n: number): string; }
 HEX_BASE: const HEX_BASE: 16
-HandoffSummary: export interface HandoffSummary { readonly watchId: WatchId; readonly asOf: Instant; readonly periodStart: Instant; readonly periodEnd: Instant; readonly lastByType: ReadonlyArray<{ type: string; event: VigilEvent }>; readonly counts: ReadonlyArray<{ type: string; count: number }>; readonly plans: ReadonlyArray<{ plan: MedicinePlan; lastDose: VigilEvent | null; nextAllowedAt: Instant | null }>; readonly overrides: readonly VigilEvent[]; /** Every open or acknowledged alert, regardless of period. */ readonly alerts: readonly Alert[]; readonly phases: readonly PhaseState[]; }
+HandoffExtras: export type HandoffExtras = (input: { events: readonly VigilEvent[]; periodStart: Instant; periodEnd: Instant; t: Instant; fmt: Formatter; tr: Translate; }) => readonly string[];
+HandoffSummary: export interface HandoffSummary { readonly watchId: WatchId; readonly asOf: Instant; readonly periodStart: Instant; readonly periodEnd: Instant; readonly lastByType: ReadonlyArray<{ type: string; event: VigilEvent }>; readonly counts: ReadonlyArray<{ type: string; count: number }>; readonly plans: ReadonlyArray<{ plan: MedicinePlan; lastDose: VigilEvent | null; nextAllowedAt: Instant | null }>; readonly overrides: readonly VigilEvent[]; /** Every open or acknowledged alert, regardless of period. */ readonly alerts: readonly Alert[]; readonly phases: readonly PhaseState[]; /** Lines from the app's `handoffExtras`, set by the facade. */ readonly extraLines?: readonly string[]; }
 HelpConfig: export interface HelpConfig { readonly buttonLabelKey: string; readonly titleKey: string; /** Cited list shown on the help screen. */ readonly items: ReadonlyArray<{ id: string; textKey: string; citation: Citation | null }>; /** Phone numbers shown only when verified on an official source. */ readonly numbers: ReadonlyArray<{ labelKey: string; number: string; citation: Citation }>; /** Shown when `numbers` is empty. */ readonly fallbackKey: string; }
 IdSource: export interface IdSource { nextEventId(): EventId; nextWatchId(): WatchId; }
 ImportPlan: export interface ImportPlan { readonly perWatch: ReadonlyArray<{ watchId: WatchId; added: readonly VigilEvent[] }>; }
@@ -89,30 +90,30 @@ asDuration: const asDuration: (ms: number) => Duration
 asEventId: const asEventId: (s: string) => EventId
 asInstant: const asInstant: (ms: number) => Instant
 asWatchId: const asWatchId: (s: string) => WatchId
-buildHandoff: export function buildHandoff(_input: { rules: LoadedRules; events: readonly VigilEvent[]; watchId: WatchId; now: Instant; caregiverParams: CaregiverParams; periodStart?: Instant; }): HandoffSummary
-canonicalJson: export function canonicalJson(_v: JsonValue): string
+buildHandoff: export function buildHandoff(input: { rules: LoadedRules; events: readonly VigilEvent[]; watchId: WatchId; now: Instant; caregiverParams: CaregiverParams; periodStart?: Instant; }): HandoffSummary
+canonicalJson: export function canonicalJson(v: JsonValue): string
 checkDose: export function checkDose(input: { plan: MedicinePlan; events: readonly VigilEvent[]; proposedAt: Instant }): DoseCheck
 compareEvents: export function compareEvents(a: VigilEvent, b: VigilEvent): number
 createVigil: export function createVigil(_deps: { config: AppConfig; store: EventStore; clock: Clock; ids: IdSource; }): Promise<Vigil>
-decodeBundle: export function decodeBundle(_text: string): Promise<BundleResult>
+decodeBundle: export async function decodeBundle(text: string): Promise<BundleResult>
 deviceIdSource: export function deviceIdSource(_deviceId: string, _clock: Clock, _counter: CounterStore): IdSource
 doseViolations: export function doseViolations(plan: MedicinePlan, events: readonly VigilEvent[]): readonly DoseViolation[]
 effectiveEvents: export function effectiveEvents(_all: readonly VigilEvent[]): readonly VigilEvent[]
-encodeBundle: export function encodeBundle(_b: Bundle): string
+encodeBundle: export function encodeBundle(b: Bundle): string
 evaluate: export function evaluate(_input: { rules: LoadedRules; events: readonly VigilEvent[]; watchId: WatchId; now: Instant; caregiverParams: CaregiverParams; }): EvalResult
-exportBundle: export function exportBundle(_input: { app: string; watches: ReadonlyArray<{ watch: Watch; events: readonly VigilEvent[] }>; exporter: string; now: Instant; }): Promise<Bundle>
+exportBundle: export async function exportBundle(input: { app: string; watches: ReadonlyArray<{ watch: Watch; events: readonly VigilEvent[] }>; exporter: string; now: Instant; }): Promise<Bundle>
 loadRules: export function loadRules( _specs: readonly RuleSpec[], _ctx: { catalogKeys: ReadonlySet<string>; allowUnverified?: false }, ): { ok: true; rules: LoadedRules } | { ok: false; errors: readonly RuleLoadError[] }
 makeFormatter: export function makeFormatter(lang: Lang, digits: "native" | "western", t: Translate): Formatter
 makeTranslator: export function makeTranslator(lang: Lang, catalogs: Catalogs, onMissing: (key: string) => void): Translate
 memoryStore: export function memoryStore(): EventStore
-mergeLogs: export function mergeLogs(_a: readonly VigilEvent[], _b: readonly VigilEvent[]): MergeResult
+mergeLogs: export function mergeLogs(a: readonly VigilEvent[], b: readonly VigilEvent[]): MergeResult
 missingKeys: export function missingKeys(catalogs: Catalogs): readonly { lang: Lang; key: string }[]
 openIdbStore: export function openIdbStore(_dbName: string, _migrations: readonly Migration[]): Promise<EventStore>
 pendingReview: export function pendingReview(catalogs: Catalogs, lang: Lang, keysShown: readonly string[]): boolean
-planImport: export function planImport( _local: ReadonlyArray<{ watchId: WatchId; events: readonly VigilEvent[] }>, _bundle: Bundle, ): ImportPlan
+planImport: export function planImport( local: ReadonlyArray<{ watchId: WatchId; events: readonly VigilEvent[] }>, bundle: Bundle, ): ImportPlan
 plansOf: export function plansOf(events: readonly VigilEvent[]): readonly MedicinePlan[]
 projectionAt: export function projectionAt(_effective: readonly VigilEvent[], _now: Instant): Projection
-renderHandoffText: export function renderHandoffText( _s: HandoffSummary, _fmt: Formatter, _t: Translate, _opts: { tzOffsetMin: number }, ): string
+renderHandoffText: export function renderHandoffText(s: HandoffSummary, fmt: Formatter, t: Translate, opts: { tzOffsetMin: number }): string
 seededIdSource: export function seededIdSource(_seed: string): IdSource
 validateEvent: export function validateEvent(_def: EventTypeDef, _data: EventData): LogResult<EventData>
 ## ui/index.ts

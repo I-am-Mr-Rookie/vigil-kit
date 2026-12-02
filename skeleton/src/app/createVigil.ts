@@ -1,9 +1,13 @@
 import { FUTURE_SKEW_MS, REFRESH_TICK_MS } from "../constants.js";
 import { ACK_ALERT_FIELD, notImplemented, VOID_TARGET_FIELD } from "../internal.js";
-import type { Bundle } from "../bundle/bundle.js";
+import { decodeBundle, exportBundle as exportBundleFn, planImport, type Bundle } from "../bundle/bundle.js";
+import { withCore } from "../i18n/core.js";
+import { makeTranslator } from "../i18n/catalog.js";
+import { mergeLogs } from "../log/merge.js";
+import { makeFormatter } from "../time/format.js";
 import type { DemoSession } from "../demo/scenario.js";
 import { checkDose, plansOf, type MedicinePlan, type MedicinePlanData } from "../dose/guard.js";
-import type { HandoffSummary } from "../handoff/summary.js";
+import { buildHandoff, type HandoffSummary } from "../handoff/summary.js";
 import { effectiveEvents, validateEvent, type LogError, type LogResult, type NewEvent } from "../log/eventLog.js";
 import type { IdSource } from "../model/ids.js";
 import { asInstant, type EventId, type Instant, type VigilEvent, type Watch, type WatchId } from "../model/types.js";
@@ -60,6 +64,8 @@ export interface Vigil {
 
 const CAREGIVER_META = "caregiver";
 const PARAMS_META = "params:";
+const RECEIVED_META = "received:";
+type ReceivedList = Array<{ caregiver: string; at: number }>;
 
 const fail = (error: LogError): { ok: false; error: LogError } => ({ ok: false, error });
 
@@ -121,6 +127,8 @@ export function createVigil(_deps: {
     const second = loadRules(specs.filter((s) => !bad.has(s.id)), { catalogKeys: keys });
     return (rules = second.ok ? second.rules : { _brand: "LoadedRules", all: [] });
   };
+  const received = async (watchId: WatchId): Promise<ReadonlyArray<{ caregiver: string; at: Instant }>> =>
+    ((await store.getMeta<ReceivedList>(RECEIVED_META + watchId)) ?? []).map((c) => ({ caregiver: c.caregiver, at: asInstant(c.at) }));
   const snapshot = async (watchId: WatchId): Promise<WatchSnapshot> => {
     const watch = (await store.watches()).find((w) => w.id === watchId);
     if (watch === undefined) throw new Error("unknown watch");
@@ -133,7 +141,7 @@ export function createVigil(_deps: {
       events: effectiveEvents(events),
       eval: evaluate({ rules: getRules(), events, watchId, now, caregiverParams }),
       plans: plansOf(events),
-      lastReceived: [],
+      lastReceived: await received(watchId),
     };
   };
 
@@ -237,11 +245,90 @@ export function createVigil(_deps: {
         clearInterval(timer);
       };
     },
-    handoff: () => notImplemented("handoff"),
-    confirmHandoff: () => notImplemented("confirmHandoff"),
-    exportBundle: () => notImplemented("exportBundle"),
-    importBundle: () => notImplemented("importBundle"),
-    lastReceivedFrom: () => notImplemented("lastReceivedFrom"),
+    handoff: async (watchId, periodStart) => {
+      const watch = (await store.watches()).find((w) => w.id === watchId);
+      if (watch === undefined) throw new Error("unknown watch");
+      const events = await store.eventsOf(watchId);
+      const params = (await store.getMeta<{ [k: string]: number }>(PARAMS_META + watchId)) ?? {};
+      const now = clock.now();
+      const hasHandoff = events.some((e) => e.type === "core.handoff");
+      const start = periodStart ?? (hasHandoff ? undefined : watch.createdAt);
+      const s = buildHandoff({
+        rules: getRules(),
+        events,
+        watchId,
+        now,
+        caregiverParams: params,
+        ...(start === undefined ? {} : { periodStart: start }),
+      });
+      if (config.handoffExtras === undefined) return s;
+      try {
+        const tr = makeTranslator(config.defaultLang, withCore(config.catalogs), () => undefined);
+        const fmt = makeFormatter(config.defaultLang, "western", tr);
+        const lines = config.handoffExtras({
+          events: effectiveEvents(events),
+          periodStart: s.periodStart,
+          periodEnd: s.periodEnd,
+          t: now,
+          fmt,
+          tr,
+        });
+        return { ...s, extraLines: [...lines] };
+      } catch {
+        return s;
+      }
+    },
+    confirmHandoff: async (h) =>
+      persist(await stamp(h.watchId, "core.handoff", clock.now(), { periodStart: h.periodStart, periodEnd: h.periodEnd })),
+    exportBundle: async (watchIds) => {
+      const all = await store.watches();
+      const watches = await Promise.all(
+        all.filter((w) => watchIds.includes(w.id)).map(async (watch) => ({ watch, events: await store.eventsOf(watch.id) })),
+      );
+      return exportBundleFn({ app: config.appId, watches, exporter: await caregiver(), now: clock.now() });
+    },
+    importBundle: async (text) => {
+      const fail2 = (code: NonNullable<ImportReport["error"]>["code"], detail: string): ImportReport => ({
+        ok: false,
+        added: 0,
+        perWatch: [],
+        error: { code, detail },
+      });
+      const r = await decodeBundle(text);
+      if (!r.ok) return fail2(r.code, r.detail);
+      const { bundle } = r;
+      if (bundle.app !== config.appId) return fail2("wrong_app", bundle.app);
+      const local = await Promise.all(
+        bundle.watches.map(async (w) => ({ watchId: w.watch.id, events: await store.eventsOf(w.watch.id) })),
+      );
+      // Same id with different content would make the append throw; refuse before anything is written.
+      for (const w of bundle.watches) {
+        const mine = local.find((l) => l.watchId === w.watch.id)?.events ?? [];
+        if (mergeLogs(mine, w.events).conflicts.length > 0) return fail2("integrity", "event id reused with different content");
+      }
+      const plan = planImport(local, bundle);
+      const me = await caregiver();
+      try {
+        await store.append(plan.perWatch.flatMap((p) => p.added));
+        const known = new Set((await store.watches()).map((w) => w.id));
+        for (const w of bundle.watches) if (!known.has(w.watch.id)) await store.putWatch(w.watch);
+        for (const p of plan.perWatch) {
+          const key = RECEIVED_META + p.watchId;
+          const cur = (await store.getMeta<ReceivedList>(key)) ?? [];
+          const best = new Map(cur.map((c) => [c.caregiver, c.at]));
+          for (const e of p.added) {
+            if (e.caregiver === me) continue;
+            best.set(e.caregiver, Math.max(best.get(e.caregiver) ?? e.recordedAt, e.recordedAt));
+          }
+          if (p.added.length > 0) await store.setMeta(key, [...best].map(([c, at]) => ({ caregiver: c, at })));
+        }
+      } catch (err) {
+        return fail2("malformed", err instanceof Error ? err.message : String(err));
+      }
+      const perWatch = plan.perWatch.map((p) => ({ watchId: p.watchId, added: p.added.length }));
+      return { ok: true, added: perWatch.reduce((n, p) => n + p.added, 0), perWatch };
+    },
+    lastReceivedFrom: async (watchId) => received(watchId),
     startDemo: () => notImplemented("startDemo"),
   };
   return Promise.resolve(vigil);

@@ -1,4 +1,4 @@
-# Tasks: Vigil_Core (`/skeleton`)
+﻿# Tasks: Vigil_Core (`/skeleton`)
 
 Tags: **P0** required, **P1** wanted, **P2** if ahead. Each task is sized for one 30 to 60 minute dispatch. `Dep` lists task ids that must be merged first. `Req` links to `requirements.md`. `Prop` links to `design.md` section 6. Lane: Core owns `/skeleton/**`; Guardrails owns `tools/**`, CI, e2e, `.kiro/hooks/**`; Release owns deploy.
 
@@ -14,7 +14,7 @@ Order: walking skeleton first (A), then core logic (B to F), UI (G), transfer an
 - [ ] **SK-04 P0** `mountApp` shell with an empty `AppConfig`, Preact, one placeholder screen, theme variables, and a neutral test theme. Dep: SK-02. Req: R11.4, R13.2. Acceptance: a stub app renders in a browser.
 - [ ] **SK-05 P0** PWA plugin and service worker: precache manifest from the Vite build, offline fallback, update-ready flow, manifest and icon slots supplied by the app. Dep: SK-04. Req: R8.1, R8.2, R8.4. Acceptance: Playwright loads the stub app, goes offline, reloads, still works.
 - [ ] **SK-06 P0** Static serving and health: `tools/serve` (tiny Node static server with cache headers: hashed assets immutable, `index.html` and `sw.js` no-cache, `/healthz`). Dep: SK-04. Req: tech steering Hosting. Acceptance: `npm run preview` works; used by the Release lane for Railway.
-- [ ] **SK-07 P0** Size check `tools/checks/size.mjs` (≤200 KB gz first-load JS per app) and CI workflow `ci.yml` (typecheck, tests fast, checks, build both apps). Dep: SK-03, SK-04. Req: tech steering Performance, Reproducibility. Acceptance: green run on GitHub.
+- [ ] **SK-07 P0** Size check `tools/checks/size.mjs` (â‰¤200 KB gz first-load JS per app) and CI workflow `ci.yml` (typecheck, tests fast, checks, build both apps). Dep: SK-03, SK-04. Req: tech steering Performance, Reproducibility. Acceptance: green run on GitHub.
 - [ ] **SK-08 P0** Interface freeze note: add `skeleton/CONTRACT.md` listing exported names and version `1`; a test (`api-surface.test.ts`) snapshots the exported names so a change fails loudly. Dep: SK-02. Req: R13.2, R16.7. Acceptance: snapshot test passes. Freeze includes the section 3.14 hooks.
 
 Gate: G2 minimum list: SK-01, SK-02, SK-04, SK-05, SK-06, SK-08 merged and the Release lane has both shells deployed. SK-03 and SK-07 (Guardrails lane) follow as soon as ready and must be green before G3.
@@ -34,7 +34,7 @@ Gate: G2 minimum list: SK-01, SK-02, SK-04, SK-05, SK-06, SK-08 merged and the R
 - [x] **SK-20 P0** Rule types and `loadRules` (citation completeness, unverified, duplicate ids, unknown message key, enabled flag). Dep: SK-02. Req: R3.2, R3.6. Prop: P-SK-15. Acceptance: property test rejects any empty field and names it.
 - [x] **SK-21 P0** Rule kinds `elapsed`, `interval`, `count` with episodes. Dep: SK-15, SK-20. Req: R3.1, R4.1, R4.3. Prop: P-SK-5, P-SK-11, P-SK-12. Acceptance: tests pass.
 - [x] **SK-22 P0** Rule kinds `threshold`, `checklist`, `phase`. Dep: SK-21. Req: R3.1, R16.4, R16.5. Prop: P-SK-5. Acceptance: tests pass, including selector lists and tri-state checklist with cause ids.
-- [x] **SK-23 P0** Reference model `testing/reference.ts` and the engine-vs-reference property across all kinds. Dep: SK-21, SK-22. Req: R3.3. Prop: P-SK-5. Acceptance: ≥1,000 cases pass; a deliberately planted engine bug is caught (mutation check done once and logged).
+- [x] **SK-23 P0** Reference model `testing/reference.ts` and the engine-vs-reference property across all kinds. Dep: SK-21, SK-22. Req: R3.3. Prop: P-SK-5. Acceptance: â‰¥1,000 cases pass; a deliberately planted engine bug is caught (mutation check done once and logged).
 - [x] **SK-24 P0** `evaluate`: ordering, caregiver-param binding and `needsInput`, ack from `core.ack` events, `acknowledge` in the facade. Dep: SK-21, SK-14. Req: R3.4, R4.1, R4.2, R4.6. Prop: P-SK-15, P-SK-16. Acceptance: tests pass.
 - [x] **SK-25 P0** Watch isolation and void re-evaluation properties. Dep: SK-24. Req: R3.5, R10.3. Prop: P-SK-10, P-SK-17. Acceptance: pass at 1,000.
 - [x] **SK-26 P0** Refresh loop: `watch$` with 30 s tick and change trigger under 1 s. Dep: SK-24. Req: R2.4. Acceptance: fake-timer test.
@@ -47,12 +47,12 @@ Gate: G2 minimum list: SK-01, SK-02, SK-04, SK-05, SK-06, SK-08 merged and the R
 
 ## E. Merge, bundle, handoff (G3)
 
-- [ ] **SK-40 P0** `mergeLogs`, `canonicalJson`. Dep: SK-13. Req: R7.2. Prop: P-SK-3, P-SK-1. Acceptance: pass at 1,000.
-- [ ] **SK-41 P0** Bundle export and decode with SHA-256 (WebCrypto and Node), schema check, wrong-app check, file export and import in the facade (single transaction), `lastReceivedFrom`. Dep: SK-40, SK-12. Req: R7.1, R7.3, R7.5. Prop: P-SK-2, P-SK-13. Acceptance: tampered bundle rejected with no change.
-- [ ] **SK-42 P0** `buildHandoff` and `renderHandoffText`, `confirmHandoff`. Dep: SK-24, SK-31. Req: R6.1, R6.2, R6.4, R6.5, R16.1. Prop: P-SK-8, P-SK-9. Acceptance: no alert dropped at 1,000 runs, also when `handoffExtras` returns many lines or throws.
-- [ ] **SK-43 P0** Performance test over 5,000 events and a representative neutral rule set. Dep: SK-42. Req: R2.3. Prop: P-SK-19. Acceptance: median under 100 ms.
-- [ ] **SK-44 P0** Counterexample archive and replay test. Dep: SK-23. Req: R15.3. Prop: P-SK-18. Acceptance: any failing property writes a JSON file; a planted example replays.
-- [ ] **SK-45 P0** Full-gate scripts: `test:full` sets `FC_RUNS=1000`, prints seed and shrunk counterexample on failure. Dep: SK-44. Req: R15.2. Acceptance: documented in `README` of `skeleton/`.
+- [x] **SK-40 P0** `mergeLogs`, `canonicalJson`. Dep: SK-13. Req: R7.2. Prop: P-SK-3, P-SK-1. Acceptance: pass at 1,000.
+- [x] **SK-41 P0** Bundle export and decode with SHA-256 (WebCrypto and Node), schema check, wrong-app check, file export and import in the facade (single transaction), `lastReceivedFrom`. Dep: SK-40, SK-12. Req: R7.1, R7.3, R7.5. Prop: P-SK-2, P-SK-13. Acceptance: tampered bundle rejected with no change.
+- [x] **SK-42 P0** `buildHandoff` and `renderHandoffText`, `confirmHandoff`. Dep: SK-24, SK-31. Req: R6.1, R6.2, R6.4, R6.5, R16.1. Prop: P-SK-8, P-SK-9. Acceptance: no alert dropped at 1,000 runs, also when `handoffExtras` returns many lines or throws.
+- [x] **SK-43 P0** Performance test over 5,000 events and a representative neutral rule set. Dep: SK-42. Req: R2.3. Prop: P-SK-19. Acceptance: median under 100 ms.
+- [x] **SK-44 P0** Counterexample archive and replay test. Dep: SK-23. Req: R15.3. Prop: P-SK-18. Acceptance: any failing property writes a JSON file; a planted example replays.
+- [x] **SK-45 P0** Full-gate scripts: `test:full` sets `FC_RUNS=1000`, prints seed and shrunk counterexample on failure. Dep: SK-44. Req: R15.2. Acceptance: documented in `README` of `skeleton/`.
 
 Gate: G3 when SK-10 to SK-45 are merged and all of P-SK-1 to P-SK-19 pass at the full count.
 
