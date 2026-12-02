@@ -58,3 +58,17 @@ Add one line per decision: `YYYY-MM-DD HH:MM (Asia/Dhaka) | decision | alternati
 ## Commands (recorded by Kiro)
 
 Once they exist, record the exact install, test (fast and full), build, preview, end-to-end, and deploy commands here. Every command listed must have been run successfully.
+
+Run from the repo root (Node 24.18.0 from `.nvmrc`, npm 11). Each was run successfully on 2026-12-03 (SK-A). Not yet run: end-to-end and deploy commands (Guardrails and Release lanes add them).
+
+```
+npm ci                    # install (lockfile)
+npm run typecheck         # tsc strict, whole repo
+npm run lint              # eslint ban list
+npm test                  # unit + property tests, fast mode (FC_RUNS=50)
+npm run test:full         # same, full mode (FC_RUNS=1000)
+npm run build             # builds both apps to apps/*/dist
+npm run check             # lint + check:skeleton + check:size (the last two are placeholders until SK-03/SK-07)
+npm run preview:wh        # serve apps/witching-hour/dist on PORT (default 8080); /healthz
+npm run preview:dv        # serve apps/dengue-vigil/dist
+```

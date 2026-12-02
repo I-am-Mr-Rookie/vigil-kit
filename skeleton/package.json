@@ -1,0 +1,14 @@
+{
+  "name": "@vigil/core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./ui": "./ui/index.ts",
+    "./pwa": "./pwa/index.ts",
+    "./testing": "./testing/index.ts"
+  },
+  "dependencies": { "preact": "^10.25.4" }
+}
