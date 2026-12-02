@@ -23,7 +23,7 @@ Koushik (the owner) is away for most of the run. He reads Crew messages only on 
 - Upload or publish video, post on social media or blogs, or contact organizers or forums.
 - Purchase, upgrade plans, create accounts, or change account or billing settings.
 - Read, print, copy, or commit secrets: tokens, cookies, `.env` files, credentials, identity documents.
-- Open files outside this repository, except Kiro's own configuration when needed to keep the run alive.
+- Open files outside this repository, except Kiro's own configuration when needed to keep the run alive, and the read-only skill folders in `~/.kiro/skills/` listed in `tools.md`.
 - Use any AI coding tool or harness other than Kiro (IDE, CLI, Web, Crew). The only outside inputs are the disclosed drafts listed in `docs/PROVENANCE.md`.
 - Copy code from other hackathon entries or from pre-existing private projects.
 - Rewrite published Git history (no force-push), or delete the remote.
