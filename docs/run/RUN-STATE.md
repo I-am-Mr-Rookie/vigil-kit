@@ -8,7 +8,6 @@ Next: G1 Specs owned by Kiro, due 2026-12-03 07:00.
 
 ## Top alerts
 - Kiro credits: unknown (no tool shows it).
-- Official Devpost pages not fetched (HTTP 403). See `docs/run/OFFICIAL-SOURCES.md`.
 
 ## Lanes
 | Lane | State |
@@ -46,9 +45,12 @@ None.
 ## Next actions
 1. Conductor: accept G0-01, send preflight message.
 2. Spec steward: refine five specs (G1).
-3. Fetch the Devpost rules with a working browser.
+3. Apply the 'Difference vs steering' table in `docs/run/OFFICIAL-SOURCES.md` (YouTube, under 3 min, demo shots).
 
 ## Reviews for Koushik
-1. Devpost rules, checklist and stand-out pages blocked automated fetch (403). Please skim them, or install the Crew browser (Settings > Browser).
+1. Devpost rules now read via exa (see OFFICIAL-SOURCES.md). Decide bonus categories in the form (we leave them blank); upload the video to YouTube.
 2. Check Kiro credits balance; this run cannot see it.
 3. Keep the laptop awake and on until 2026-12-05 04:00 (yolo lasts until shutdown only).
+
+## Tools
+Tools: exa 2/~150 calls, Mobbin 0/~30 (workers cannot see @mobbin; not used), context7 0, playwright 0

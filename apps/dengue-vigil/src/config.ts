@@ -1,44 +1,43 @@
 import type { AppConfig } from "@vigil/core";
-import { neutralTheme } from "@vigil/core/ui";
+import { CITATIONS } from "./data/citations.js";
+import { MS_PER_HOUR, SIGN_CHECK_PARAM } from "./data/constants.js";
+import { RULES } from "./data/rules.js";
+import { EVENT_TYPES } from "./events/eventTypes.js";
+import { bn } from "./i18n/bn.js";
+import { en } from "./i18n/en.js";
+import { ClinicCard, Home, Watch } from "./screens/screens.js";
+import { dayTheme, nightTheme } from "./theme.js";
 
-// Placeholder shell config (SK-A). The Dengue Vigil steward replaces this.
+const MS_PER_MINUTE = 60_000;
+
+// Emergency numbers 999 and 16263 are not verified on an official source (Q-022, Q-023), so `numbers` stays empty
+// and the help panel shows "Call your local emergency number".
 export const config: AppConfig = {
   appId: "dengue-vigil",
   schemaVersion: 1,
   migrations: [],
-  eventTypes: [],
-  rules: [],
-  caregiverParams: [],
-  catalogs: {
-    en: {
-      "app.title": { text: "Dengue Vigil", status: "reviewed" },
-      "app.does": { text: "Placeholder shell. Not ready for use.", status: "reviewed" },
-      "app.doesNot": { text: "It does not diagnose.", status: "reviewed" },
-      "app.seekCare": { text: "If in doubt, seek care now.", status: "reviewed" },
-      "help.button": { text: "Go to hospital now", status: "reviewed" },
-      "help.title": { text: "Go to hospital now", status: "reviewed" },
-      "help.fallback": { text: "Call your local emergency number.", status: "reviewed" },
-    },
-    bn: {},
-  },
-  defaultLang: "en",
-  theme: {
-    ...neutralTheme,
-    id: "dengue-vigil",
-    color: { ...neutralTheme.color, bg: "#10142a", surface: "#1a2040", accent: "#cdbf9e", border: "#38406a" },
-  },
+  eventTypes: EVENT_TYPES,
+  rules: RULES,
+  caregiverParams: [
+    // Interval chosen by the caregiver. No default. Stored in ms; the chooser (DV-35) shows minutes. Range is an input sanity range, not a clinical threshold.
+    { key: SIGN_CHECK_PARAM, labelKey: "dv.check.interval", unitKey: "dv.unit.minutes", min: 5 * MS_PER_MINUTE, max: 24 * MS_PER_HOUR, fromLabelKey: "dv.check.fromLabel" },
+  ],
+  catalogs: { en, bn },
+  defaultLang: "bn",
+  theme: nightTheme,
+  themes: { night: nightTheme, day: dayTheme },
   screens: {
-    home: () => {
-      throw new Error("not implemented");
-    },
-    signature: () => {
-      throw new Error("not implemented");
-    },
+    home: Home,
+    signature: Watch,
+    extraTabs: [{ id: "card", labelKey: "dv.card.title", render: ClinicCard }],
   },
   help: {
     buttonLabelKey: "help.button",
     titleKey: "help.title",
-    items: [],
+    items: [
+      { id: "seek-care", textKey: "sign.seekCare", citation: CITATIONS["Q-003"] ?? null },
+      { id: "watch", textKey: "sign.watch", citation: CITATIONS["Q-004"] ?? null },
+    ],
     numbers: [],
     fallbackKey: "help.fallback",
   },
