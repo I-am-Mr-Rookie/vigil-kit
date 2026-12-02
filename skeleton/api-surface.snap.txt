@@ -1,0 +1,121 @@
+## src/index.ts
+Alert: export interface Alert { /** `${ruleId}|${watchId}|${episodeKey}`, deterministic. */ readonly id: string; readonly ruleId: string; readonly watchId: WatchId; readonly severity: Severity; readonly messageKey: string; readonly citation: Citation; readonly state: AlertState; readonly firedAt: Instant; readonly resolvedAt: Instant | null; readonly acknowledgedBy: string | null; readonly acknowledgedAt: Instant | null; readonly cause: readonly EventId[]; }
+AlertState: export type AlertState = "open" | "acknowledged" | "resolved";
+AppConfig: export interface AppConfig { /** Used by Bundle and storage names. */ readonly appId: string; readonly schemaVersion: number; readonly migrations: readonly Migration[]; readonly eventTypes: readonly EventTypeDef[]; readonly rules: readonly RuleSpec[]; readonly caregiverParams: readonly CaregiverParamDef[]; readonly catalogs: Catalogs; readonly defaultLang: Lang; readonly theme: ThemeTokens; readonly themes?: Readonly<Record<string, ThemeTokens>>; readonly screens: ScreenRegistry; readonly help: HelpConfig; readonly firstRun: FirstRunConfig; readonly scenarios: readonly Scenario[]; readonly handoffLabels?: readonly string[]; }
+BUNDLE_SCHEMA_VERSION: const BUNDLE_SCHEMA_VERSION: 1
+Bundle: export interface Bundle { readonly schema: number; readonly app: string; readonly exportedAt: Instant; readonly exporter: string; readonly watches: ReadonlyArray<{ watch: Watch; events: readonly VigilEvent[] }>; /** Hex SHA-256 of the canonical JSON of everything above. */ readonly sha256: string; }
+BundleError: export type BundleError = "malformed" | "integrity" | "schema_unsupported" | "wrong_app";
+BundleResult: export type BundleResult = { ok: true; bundle: Bundle } | { ok: false; code: BundleError; detail: string };
+CaregiverParamDef: export interface CaregiverParamDef { readonly key: string; readonly labelKey: string; readonly unitKey: string; readonly min: number; readonly max: number; readonly fromLabelKey: string; }
+CaregiverParams: export interface CaregiverParams { readonly [key: string]: number | undefined; }
+Catalog: export type Catalog = Readonly<Record<string, CatalogEntry>>;
+CatalogEntry: export interface CatalogEntry { readonly text: string; readonly status: ReviewStatus; readonly clinical?: boolean; }
+Catalogs: export type Catalogs = Readonly<Record<Lang, Catalog>>;
+Citation: export interface Citation { readonly sourceId: string; readonly sourceName: string; readonly locator: string; /** Verbatim. */ readonly quote: string; readonly quoteLang: "en" | "bn"; readonly derivation: string; /** ISO date YYYY-MM-DD. */ readonly accessed: string; readonly url: string; readonly verified: boolean; }
+Clock: export interface Clock { now(): Instant; /** Offset for `now()` on this device, minutes. */ tzOffsetMin(): number; }
+CoreEventType: export type CoreEventType = "core.void" | "core.ack" | "core.handoff" | "core.plan" | "core.dose";
+CounterStore: export interface CounterStore { next(): number; }
+DOSE_WINDOW_MS: const DOSE_WINDOW_MS: number
+DemoSession: export interface DemoSession { readonly watch: Watch; readonly clock: FakeClock; advance(by: Duration): void; jumpTo(momentId: string): void; reset(): void; close(): void; }
+DoseCheck: export interface DoseCheck { readonly allowed: boolean; readonly reasons: ReadonlyArray<"too_soon" | "max_in_24h">; readonly lastDose: VigilEvent | null; readonly nextAllowedAt: Instant | null; readonly conflictingDoses: readonly VigilEvent[]; }
+DoseViolation: export interface DoseViolation { readonly dose: VigilEvent; readonly kind: "too_soon" | "max_in_24h"; readonly against: readonly EventId[]; }
+Duration: export type Duration = number & { readonly __brand: "Duration" };
+EvalResult: export interface EvalResult { readonly alerts: readonly Alert[]; readonly phases: readonly PhaseState[]; readonly needsInput: readonly { ruleId: string; key: string }[]; }
+EventData: export type EventData = { readonly [key: string]: JsonValue };
+EventId: export type EventId = string & { readonly __brand: "EventId" };
+EventSelector: export interface EventSelector { readonly type: string; readonly where?: ReadonlyArray<{ field: string; equals: JsonValue }>; }
+EventStore: export interface EventStore { watches(): Promise<readonly Watch[]>; putWatch(w: Watch): Promise<void>; eventsOf(w: WatchId): Promise<readonly VigilEvent[]>; /** Atomic. Resolves after durable commit. Ignores ids that already exist with identical content. */ append(events: readonly VigilEvent[]): Promise<void>; deleteAll(): Promise<void>; getMeta<T extends JsonValue>(key: string): Promise<T | null>; setMeta(key: string, v: JsonValue): Promise<void>; subscribe(fn: () => void): () => void; readonly schemaVersion: number; }
+EventTypeDef: export interface EventTypeDef { readonly type: string; readonly labelKey: string; readonly iconId: string; readonly fields: readonly FieldDef[]; /** true: one tap logs it with no sheet. */ readonly quickLog: boolean; readonly singleton?: boolean; }
+FUTURE_SKEW_MS: const FUTURE_SKEW_MS: number
+FakeClock: class FakeClock { private t: Instant;; private tz: number;; constructor(start: Instant, tzOffsetMin = 0); advance(by: Duration): void; set(to: Instant): void; setTzOffsetMin(m: number): void; now(): Instant; tzOffsetMin(): number }
+FieldDef: export type FieldDef = | { name: string; kind: "choice"; options: readonly string[]; labelKey: string; required: boolean } | { name: string; kind: "count"; min: number; max: number; labelKey: string; required: boolean } | { name: string; kind: "value"; min: number; max: number; unitKey: string; labelKey: string; required: boolean } | { name: string; kind: "flag"; labelKey: string } | { name: string; kind: "checklist"; itemIds: readonly string[]; labelKey: string };
+FirstRunConfig: export interface FirstRunConfig { readonly titleKey: string; readonly doesKeys: readonly string[]; readonly doesNotKeys: readonly string[]; readonly seekCareKey: string; }
+Formatter: export interface Formatter { relative(from: Instant, now: Instant): string; absolute(at: Instant, tzOffsetMin: number): string; duration(d: Duration): string; number(n: number): string; }
+HandoffSummary: export interface HandoffSummary { readonly watchId: WatchId; readonly asOf: Instant; readonly periodStart: Instant; readonly periodEnd: Instant; readonly lastByType: ReadonlyArray<{ type: string; event: VigilEvent }>; readonly counts: ReadonlyArray<{ type: string; count: number }>; readonly plans: ReadonlyArray<{ plan: MedicinePlan; lastDose: VigilEvent | null; nextAllowedAt: Instant | null }>; readonly overrides: readonly VigilEvent[]; /** Every open or acknowledged alert, regardless of period. */ readonly alerts: readonly Alert[]; readonly phases: readonly PhaseState[]; }
+HelpConfig: export interface HelpConfig { readonly buttonLabelKey: string; readonly titleKey: string; /** Cited list shown on the help screen. */ readonly items: ReadonlyArray<{ id: string; textKey: string; citation: Citation | null }>; /** Phone numbers shown only when verified on an official source. */ readonly numbers: ReadonlyArray<{ labelKey: string; number: string; citation: Citation }>; /** Shown when `numbers` is empty. */ readonly fallbackKey: string; }
+IdSource: export interface IdSource { nextEventId(): EventId; nextWatchId(): WatchId; }
+ImportPlan: export interface ImportPlan { readonly perWatch: ReadonlyArray<{ watchId: WatchId; added: readonly VigilEvent[] }>; }
+ImportReport: export interface ImportReport { readonly ok: boolean; readonly added: number; readonly perWatch: ReadonlyArray<{ watchId: WatchId; added: number }>; readonly error?: { code: "malformed" | "integrity" | "schema_unsupported" | "wrong_app"; detail: string }; }
+Instant: export type Instant = number & { readonly __brand: "Instant" };
+JsonValue: export type JsonValue = | string | number | boolean | null | readonly JsonValue[] | { readonly [k: string]: JsonValue };
+Lang: export type Lang = "en" | "bn";
+LoadedRules: export interface LoadedRules { readonly _brand: "LoadedRules"; readonly all: readonly RuleSpec[]; }
+LogError: export type LogError = | { code: "future"; maxAllowed: Instant } | { code: "invalid"; field: string; messageKey: string } | { code: "unknown_type"; type: string } | { code: "unknown_watch" } | { code: "reserved_type" } | { code: "dose_blocked"; check: DoseCheck } | { code: "storage"; message: string };
+LogResult: export type LogResult<T> = { ok: true; value: T } | { ok: false; error: LogError };
+MAX_BUNDLE_QR_CHUNK: const MAX_BUNDLE_QR_CHUNK: 1000
+MS_PER_HOUR: const MS_PER_HOUR: 3600000
+MS_PER_MINUTE: const MS_PER_MINUTE: 60000
+MS_PER_SECOND: const MS_PER_SECOND: 1000
+MedicinePlan: export interface MedicinePlan { readonly planId: string; readonly name: string; readonly minGap: Duration; readonly maxPer24h: number; readonly archived: boolean; }
+MedicinePlanData: export interface MedicinePlanData { readonly planId: string; readonly name: string; readonly minGapMin: number; readonly maxPer24h: number; readonly archived?: boolean; }
+MergeResult: export interface MergeResult { readonly events: readonly VigilEvent[]; readonly added: number; readonly conflicts: readonly EventId[]; }
+Migration: export interface Migration { readonly to: number; run(tx: MigrationTx): void; }
+MigrationTx: export interface MigrationTx { readonly fromVersion: number; }
+NewEvent: export interface NewEvent { readonly watchId: WatchId; readonly type: string; readonly occurredAt?: Instant; readonly data: EventData; }
+Param: export type Param<T> = | { readonly kind: "fixed"; readonly value: T } | { readonly kind: "caregiver"; readonly key: string };
+PhaseState: export interface PhaseState { readonly ruleId: string; readonly phaseId: string | null; readonly anchorEventId: EventId | null; readonly sinceAnchor: Duration | null; readonly phaseStartedAt: Instant | null; readonly phaseEndsAt: Instant | null; }
+Projection: export interface Projection { lastOf(sel: EventSelector): VigilEvent | null; /** Events in (now - window, now]. */ countIn(sel: EventSelector, window: Duration): number; sinceLast(sel: EventSelector): Duration | null; sumField(sel: EventSelector, field: string, window: Duration): number; }
+REFRESH_TICK_MS: const REFRESH_TICK_MS: number
+ReviewStatus: export type ReviewStatus = "source-verbatim" | "reviewed" | "draft";
+RuleLoadError: export type RuleLoadError = | { code: "missing_citation_field"; ruleId: string; field: keyof Citation } | { code: "unverified_citation"; ruleId: string } | { code: "duplicate_id"; ruleId: string } | { code: "unknown_kind"; ruleId: string } | { code: "unknown_message_key"; ruleId: string; key: string };
+RuleSpec: export type RuleSpec = RuleBase & ( | { kind: "elapsed"; event: EventSelector; after: Param<Duration> } | { kind: "interval"; event: EventSelector; minGap: Param<Duration> } | { kind: "count"; event: EventSelector; window: Duration; op: "gte" | "lte"; n: number } | { kind: "threshold"; event: EventSelector; field: string; op: "gte" | "lte" | "eq"; value: number } | { kind: "checklist"; event: EventSelector; itemIds: readonly string[]; op: "any" | "all" } | { kind: "phase"; anchor: EventSelector; phases: ReadonlyArray<{ id: string; from: Duration; to: Duration | null; alertSeverity?: Severity }>; } );
+Scenario: export interface Scenario { readonly id: string; readonly titleKey: string; /** ISO instant in UTC; the demo clock starts here. */ readonly startAt: string; readonly events: ReadonlyArray<Omit<VigilEvent, "watchId" | "recordedAt" | "tzOffsetMin"> & { atOffsetMin: number }>; readonly caregiverParams: CaregiverParams; readonly moments: ReadonlyArray<{ id: string; labelKey: string; atOffsetMin: number }>; readonly steps: readonly Duration[]; }
+ScreenContext: export interface ScreenContext { readonly vigil: Vigil; readonly snapshot: WatchSnapshot; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; }
+ScreenRegistry: export interface ScreenRegistry { readonly home: (ctx: ScreenContext) => VNode; readonly extraTabs?: ReadonlyArray<{ id: string; labelKey: string; render: (ctx: ScreenContext) => VNode }>; readonly signature: (ctx: ScreenContext) => VNode; }
+Severity: export type Severity = "info" | "due" | "urgent";
+SystemClock: const SystemClock: Clock
+TOUCH_PRIMARY_PX: const TOUCH_PRIMARY_PX: 56
+TOUCH_SECONDARY_PX: const TOUCH_SECONDARY_PX: 48
+ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
+Translate: export type Translate = (key: string, params?: Readonly<Record<string, string | number>>) => string;
+UNDO_WINDOW_MS: const UNDO_WINDOW_MS: number
+Vigil: export interface Vigil { readonly config: AppConfig; readonly clock: Clock; watches(): Promise<readonly Watch[]>; createWatch(label: string): Promise<Watch>; log(e: NewEvent): Promise<LogResult<VigilEvent>>; logDose(e: { watchId: WatchId; planId: string; occurredAt?: Instant; override?: { reason: string }; }): Promise<LogResult<VigilEvent>>; undo(id: EventId): Promise<LogResult<VigilEvent>>; acknowledge(watchId: WatchId, alertId: string): Promise<LogResult<VigilEvent>>; savePlan( watchId: WatchId, p: Omit<MedicinePlanData, "planId"> & { planId?: string }, ): Promise<LogResult<VigilEvent>>; setCaregiverParam(watchId: WatchId, key: string, value: number): Promise<void>; snapshot(watchId: WatchId): Promise<WatchSnapshot>; watch$(watchId: WatchId, fn: (s: WatchSnapshot) => void): () => void; handoff(watchId: WatchId, periodStart?: Instant): Promise<HandoffSummary>; confirmHandoff(h: HandoffSummary): Promise<LogResult<VigilEvent>>; exportBundle(watchIds: readonly WatchId[]): Promise<Bundle>; importBundle(text: string): Promise<ImportReport>; lastReceivedFrom(watchId: WatchId): Promise<ReadonlyArray<{ caregiver: string; at: Instant }>>; deleteAllData(): Promise<void>; startDemo(scenarioId: string, at?: string): Promise<DemoSession>; }
+VigilEvent: export interface VigilEvent { readonly id: EventId; readonly watchId: WatchId; /** App types, or a reserved "core." type. */ readonly type: string; readonly occurredAt: Instant; readonly recordedAt: Instant; /** Recording device offset from UTC, minutes. */ readonly tzOffsetMin: number; readonly caregiver: string; readonly data: EventData; }
+Watch: export interface Watch { readonly id: WatchId; readonly label: string; readonly createdAt: Instant; readonly isDemo: boolean; }
+WatchId: export type WatchId = string & { readonly __brand: "WatchId" };
+WatchSnapshot: export interface WatchSnapshot { readonly watch: Watch; readonly now: Instant; readonly events: readonly VigilEvent[]; readonly eval: EvalResult; readonly plans: readonly MedicinePlan[]; readonly lastReceived: ReadonlyArray<{ caregiver: string; at: Instant }>; }
+asDuration: const asDuration: (ms: number) => Duration
+asEventId: const asEventId: (s: string) => EventId
+asInstant: const asInstant: (ms: number) => Instant
+asWatchId: const asWatchId: (s: string) => WatchId
+buildHandoff: export function buildHandoff(_input: { rules: LoadedRules; events: readonly VigilEvent[]; watchId: WatchId; now: Instant; caregiverParams: CaregiverParams; periodStart?: Instant; }): HandoffSummary
+canonicalJson: export function canonicalJson(_v: JsonValue): string
+checkDose: export function checkDose(_input: { plan: MedicinePlan; events: readonly VigilEvent[]; proposedAt: Instant; }): DoseCheck
+compareEvents: export function compareEvents(a: VigilEvent, b: VigilEvent): number
+createVigil: export function createVigil(_deps: { config: AppConfig; store: EventStore; clock: Clock; ids: IdSource; }): Promise<Vigil>
+decodeBundle: export function decodeBundle(_text: string): Promise<BundleResult>
+deviceIdSource: export function deviceIdSource(_deviceId: string, _clock: Clock, _counter: CounterStore): IdSource
+doseViolations: export function doseViolations(_plan: MedicinePlan, _events: readonly VigilEvent[]): readonly DoseViolation[]
+effectiveEvents: export function effectiveEvents(_all: readonly VigilEvent[]): readonly VigilEvent[]
+encodeBundle: export function encodeBundle(_b: Bundle): string
+evaluate: export function evaluate(_input: { rules: LoadedRules; events: readonly VigilEvent[]; watchId: WatchId; now: Instant; caregiverParams: CaregiverParams; }): EvalResult
+exportBundle: export function exportBundle(_input: { app: string; watches: ReadonlyArray<{ watch: Watch; events: readonly VigilEvent[] }>; exporter: string; now: Instant; }): Promise<Bundle>
+loadRules: export function loadRules( _specs: readonly RuleSpec[], _ctx: { catalogKeys: ReadonlySet<string>; allowUnverified?: false }, ): { ok: true; rules: LoadedRules } | { ok: false; errors: readonly RuleLoadError[] }
+makeFormatter: export function makeFormatter(_lang: Lang, _digits: "native" | "western", _t: Translate): Formatter
+makeTranslator: export function makeTranslator(lang: Lang, catalogs: Catalogs, onMissing: (key: string) => void): Translate
+memoryStore: export function memoryStore(): EventStore
+mergeLogs: export function mergeLogs(_a: readonly VigilEvent[], _b: readonly VigilEvent[]): MergeResult
+missingKeys: export function missingKeys(catalogs: Catalogs): readonly { lang: Lang; key: string }[]
+openIdbStore: export function openIdbStore(_dbName: string, _migrations: readonly Migration[]): Promise<EventStore>
+pendingReview: export function pendingReview(catalogs: Catalogs, lang: Lang, keysShown: readonly string[]): boolean
+planImport: export function planImport( _local: ReadonlyArray<{ watchId: WatchId; events: readonly VigilEvent[] }>, _bundle: Bundle, ): ImportPlan
+plansOf: export function plansOf(_events: readonly VigilEvent[]): readonly MedicinePlan[]
+projectionAt: export function projectionAt(_effective: readonly VigilEvent[], _now: Instant): Projection
+renderHandoffText: export function renderHandoffText( _s: HandoffSummary, _fmt: Formatter, _t: Translate, _opts: { tzOffsetMin: number }, ): string
+seededIdSource: export function seededIdSource(_seed: string): IdSource
+validateEvent: export function validateEvent(_def: EventTypeDef, _data: EventData): LogResult<EventData>
+## ui/index.ts
+AppShell: export function AppShell(props: { config: AppConfig; t: Translate; children?: ComponentChildren; /** Set when a new service worker is waiting. Call to apply it. */ onUpdate?: (() => void) | null; })
+HelpButton: export function HelpButton(props: { label: string; onPress: () => void })
+ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
+applyTheme: export function applyTheme(t: ThemeTokens, root: HTMLElement): void
+contrastReport: export function contrastReport(_t: ThemeTokens): ReadonlyArray<{ pair: string; ratio: number; pass: boolean }>
+mountApp: export function mountApp(config: AppConfig, root: HTMLElement): Promise<void>
+neutralTheme: const neutralTheme: ThemeTokens
+## pwa/index.ts
+PwaIcon: export interface PwaIcon { /** Path relative to the app's public folder, for example "icon.svg". */ readonly src: string; readonly sizes: string; readonly type: string; readonly purpose?: string; }
+PwaOptions: export interface PwaOptions { readonly appId: string; readonly name: string; readonly shortName: string; readonly themeColor: string; readonly backgroundColor: string; readonly icons: readonly PwaIcon[]; }
+vigilPwa: export function vigilPwa(o: PwaOptions): Plugin
+## testing/index.ts
+FakeClock: class FakeClock { private t: Instant;; private tz: number;; constructor(start: Instant, tzOffsetMin = 0); advance(by: Duration): void; set(to: Instant): void; setTzOffsetMin(m: number): void; now(): Instant; tzOffsetMin(): number }
+fcRuns: export function fcRuns(): number

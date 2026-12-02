@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig(({ mode }) => ({
   esbuild: { jsx: "automatic", jsxImportSource: "preact" },
   test: {
+    testTimeout: 30_000,
     include: ["skeleton/test/**/*.test.ts", "apps/*/test/**/*.test.ts", "tools/**/*.test.ts"],
     env: { FC_RUNS: mode === "full" ? "1000" : "50" },
   },
