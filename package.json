@@ -18,7 +18,11 @@
     "preview:dv": "node tools/serve/server.mjs apps/dengue-vigil/dist",
     "check:skeleton": "node tools/checks/skeleton.mjs",
     "check:size": "node tools/checks/size.mjs",
-    "check": "npm run lint && npm run check:skeleton && npm run check:size"
+    "check:copy": "node tools/checks/copy.mjs",
+    "check:citations": "node tools/checks/citations.mjs",
+    "check:repo": "node tools/checks/repo.mjs",
+    "check:secrets": "node tools/checks/secrets.mjs",
+    "check": "npm run lint && npm run check:skeleton && npm run check:copy && npm run check:citations && npm run check:repo && npm run check:secrets && npm run check:size"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
