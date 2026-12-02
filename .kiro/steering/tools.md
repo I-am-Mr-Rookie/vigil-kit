@@ -33,11 +33,15 @@ Read-only skill folders live in `~/.kiro/skills/`. Opening them is the one excep
 
 | Lane | Skills |
 |---|---|
-| Design | `design-taste-frontend`, `frontend-design`, `myfront` (Koushik's own visual preferences), `web-design-guidelines`, `accessibility` |
-| Core and apps | `coding-standards`, `frontend-patterns`, `react-patterns` (Preact uses the same API; check each rule against Preact), `tdd-workflow` |
+| Design | `frontend-design`, `design-taste-frontend`, `myfront` (Koushik's own visual preferences), `web-design-guidelines`, `accessibility` |
+| Core and apps | `ponytail` (smallest change that fully solves the task), `coding-standards`, `frontend-patterns`, `react-patterns` (Preact uses the same API; check each rule against Preact), `test-driven-development`, `tdd-workflow` |
 | Dengue Vigil | `bengali-nlp` (Unicode normalization, conjuncts, Bangla numerals). Use it for string handling only. It does not replace the human Bangla review |
-| Guardrails and QA | `e2e-testing`, `browser-qa`, `playwright`, `verification-loop`, `security-review`, `stress-test-and-patch` |
+| Debugging | `systematic-debugging`: on any failing test, CI failure, or unexpected behavior, find the root cause before changing code |
+| Review and critic | `requesting-code-review`, `receiving-code-review`, `ponytail-review` (one change), `ponytail-audit` (whole repo, at G4 and G6) |
+| Guardrails and QA | `e2e-testing`, `browser-qa`, `playwright`, `verification-before-completion`, `verification-loop`, `security-review`, `stress-test-and-patch` |
 | Clinical sources | `search-first` |
+
+Skills for planning, worktrees, branch finishing, and subagent dispatch (from the Superpowers plugin) are deliberately not installed: Kiro specs and Crew already own those steps.
 
 How to use a skill:
 
