@@ -43,6 +43,22 @@ describe.each(makers)("EventStore contract: %s (SK-12)", (_name, open) => {
     expect((await s.eventsOf(w)).map((e) => e.id)).toEqual(["a"]);
   });
 
+  it("deleteWatch removes that watch, its events and its meta, and nothing else", async () => {
+    const s = await open();
+    const other = asWatchId("w2");
+    await s.putWatch({ id: w, watchId: w, label: "a", createdAt: asInstant(1), isDemo: false } as never);
+    await s.putWatch({ id: other, watchId: other, label: "b", createdAt: asInstant(1), isDemo: false } as never);
+    await s.append([ev("a", 1), { ...ev("b", 2), watchId: other }]);
+    await s.setMeta(`params:${w}`, { k: 1 });
+    await s.setMeta(`params:${other}`, { k: 2 });
+    await s.deleteWatch(w);
+    expect((await s.watches()).map((x) => x.id)).toEqual([other]);
+    expect(await s.eventsOf(w)).toEqual([]);
+    expect((await s.eventsOf(other)).length).toBe(1);
+    expect(await s.getMeta(`params:${w}`)).toBeNull();
+    expect(await s.getMeta(`params:${other}`)).toEqual({ k: 2 });
+  });
+
   it("stored events are copies: mutating a result does not change the store", async () => {
     const s = await open();
     await s.append([ev("a", 1, { k: "v" })]);

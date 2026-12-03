@@ -19,6 +19,8 @@ export interface HandoffSummary {
   readonly phases: readonly PhaseState[];
   /** Lines from the app's `handoffExtras`, set by the facade. */
   readonly extraLines?: readonly string[];
+  /** Other watched people with open or acknowledged alerts. Set by the facade when `shell.subjects` is on. */
+  readonly others?: ReadonlyArray<{ watchId: WatchId; label: string; alerts: readonly Alert[] }>;
 }
 
 const isApp = (e: VigilEvent): boolean => !e.type.startsWith("core.");
@@ -85,6 +87,13 @@ export function renderHandoffText(s: HandoffSummary, fmt: Formatter, t: Translat
   for (const a of s.alerts) {
     const seen = a.state === "acknowledged" ? ` (${t("core.alert.acked")})` : "";
     lines.push(`- ${t(`core.sev.${a.severity}`)}: ${t(a.messageKey)}${seen}, ${at(a.firedAt)}`);
+  }
+  for (const o of s.others ?? []) {
+    lines.push("", `${t("core.handoff.others")}: ${o.label}`);
+    for (const a of o.alerts) {
+      const seen = a.state === "acknowledged" ? ` (${t("core.alert.acked")})` : "";
+      lines.push(`- ${t(`core.sev.${a.severity}`)}: ${t(a.messageKey)}${seen}, ${at(a.firedAt)}`);
+    }
   }
   if (s.plans.length > 0) lines.push("", t("core.handoff.plans"));
   for (const p of s.plans) {

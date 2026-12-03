@@ -13,6 +13,8 @@ export interface Migration {
 export interface EventStore {
   watches(): Promise<readonly Watch[]>;
   putWatch(w: Watch): Promise<void>;
+  /** Removes one watch, its events and its per-watch meta (keys that end with the watch id). */
+  deleteWatch(w: WatchId): Promise<void>;
   eventsOf(w: WatchId): Promise<readonly VigilEvent[]>;
   /** Atomic. Resolves after durable commit. Ignores ids that already exist with identical content. */
   append(events: readonly VigilEvent[]): Promise<void>;
@@ -52,6 +54,13 @@ export function memoryStore(): EventStore {
     watches: () => Promise.resolve([...watches.values()].map(clone)),
     putWatch: (w) => {
       watches.set(w.id, clone(w));
+      changed();
+      return Promise.resolve();
+    },
+    deleteWatch: (w) => {
+      watches.delete(w);
+      for (const [id, e] of events) if (e.watchId === w) events.delete(id);
+      for (const k of [...meta.keys()]) if (k.endsWith(`:${w}`)) meta.delete(k);
       changed();
       return Promise.resolve();
     },
@@ -167,6 +176,18 @@ export function openIdbStore(_dbName: string, _migrations: readonly Migration[])
       putWatch: async (w) => {
         const t = tx([WATCHES], "readwrite");
         t.objectStore(WATCHES).put(w);
+        await committed(t);
+        changed();
+      },
+      deleteWatch: async (w) => {
+        const keys = (await done(tx([EVENTS], "readonly").objectStore(EVENTS).index(BY_WATCH).getAllKeys(w))) as IDBValidKey[];
+        const metaKeys = ((await done(tx([META], "readonly").objectStore(META).getAllKeys())) as IDBValidKey[]).filter(
+          (k) => typeof k === "string" && k.endsWith(`:${w}`),
+        );
+        const t = tx([EVENTS, WATCHES, META], "readwrite");
+        t.objectStore(WATCHES).delete(w);
+        for (const k of keys) t.objectStore(EVENTS).delete(k);
+        for (const k of metaKeys) t.objectStore(META).delete(k);
         await committed(t);
         changed();
       },
