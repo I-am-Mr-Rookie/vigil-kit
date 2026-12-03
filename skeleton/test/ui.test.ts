@@ -123,3 +123,23 @@ describe("shell and settings", () => {
     expect(Object.keys(coreCatalogs.en)).toContain("core.update");
   });
 });
+
+describe("seen alerts", () => {
+  const go = (alerts: Alert[]): void => render(h(AlertStack, { alerts, t, onAck: () => undefined, onWhy: () => undefined }), root);
+  it("collapses a seen due alert to one line that expands again", () => {
+    go([mkAlert("a", "due", 1, "acknowledged")]);
+    expect(root.querySelector(".vk-alert-seen")).not.toBeNull();
+    expect(root.querySelector(".vk-alert-seen button")?.getAttribute("aria-expanded")).toBe("false");
+    act(() => (root.querySelector(".vk-alert-seen button") as HTMLButtonElement).click());
+    expect(root.querySelector(".vk-alert-seen")).toBeNull();
+    expect(root.textContent).toContain("Why am I seeing this?");
+  });
+  it("never collapses an urgent alert, and an escalated alert shows in full again", () => {
+    go([mkAlert("u", "urgent", 1, "acknowledged")]);
+    expect(root.querySelector(".vk-alert-seen")).toBeNull();
+    go([mkAlert("a", "due", 1, "acknowledged")]);
+    expect(root.querySelector(".vk-alert-seen")).not.toBeNull();
+    go([mkAlert("a", "urgent", 1, "acknowledged")]);
+    expect(root.querySelector(".vk-alert-seen")).toBeNull();
+  });
+});
