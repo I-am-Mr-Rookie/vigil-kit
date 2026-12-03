@@ -22,6 +22,18 @@ DS-WH, 2026-12-03, Mobbin MCP (iOS screens, 5 searches). Ideas only: no screen, 
 | sleep app onboarding welcome, dark | Headspace, How We Feel, Open | One mark above a serif title, short lists, a single pill primary at the bottom |
 | activity history list with undo | Insight Timer session log, Brainly history, Atoms undo sheet | History rows with a small marker, title plus time, hairline dividers, undo as a quiet row button |
 
+## DV medicines screen, 2026-12-04
+
+Mobbin MCP (`search_screens`, iOS, standard mode), 2 searches: "medication log screen in health app" and "dose reminder list in health app". Ideas only; no screen, icon, asset or brand mark was copied, and no image is committed. Proposal: `docs/design/ui-v2/proposals/dv-meds.md` (not approved by Koushik).
+
+| Reference | Idea taken |
+|---|---|
+| [Flo, pills card on the daily log](https://mobbin.com/screens/ebcc42f3-efa4-4020-8015-dcadeef823af) | Each medicine in its own white card, with the choices as small chips inside and one quiet action row under a hairline |
+| [Cal AI, weigh-in history](https://mobbin.com/screens/3dbfbc12-4478-4694-808c-fd4e2cc83cb1) | A single full-width dark pill button as the one primary action; history as a soft card below a small heading |
+| [Insight Timer, session log](https://mobbin.com/screens/a0a9ebb6-2328-4180-8089-451811759eeb) | Rows of title, then date and time in grey, with a small tag chip and hairline dividers |
+| [Cal AI, tracking reminders](https://mobbin.com/screens/6d5fa266-0c37-4046-8f09-5f66ba2ad8db) | A rounded card of rows: label on the left, the value in a small grey pill on the right (used for the gap and max chips; the on/off switches were not taken) |
+| [Flo, reminder setup](https://mobbin.com/screens/9881f0f5-c9eb-47f1-bfaf-87733e34ec2c) | A form as grouped rows with a short grey caption under the group that says what to enter |
+
 ## Dengue Vigil language switch (DV-LANG)
 
 DV-LANG, 2026-12-03, at Koushik's request. Mobbin MCP (`search_screens`, iOS, deep mode), 1 search. Ideas only; no screen, icon, asset or brand mark was copied.

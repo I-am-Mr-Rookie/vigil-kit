@@ -1,8 +1,0 @@
-{
-  "enabled": true,
-  "name": "copy-lint-on-save",
-  "description": "On save of app strings, README or demo text, flag em dashes, reassurance, dose amounts and broken characters.",
-  "version": "1",
-  "when": { "type": "fileEdited", "patterns": ["apps/*/src/**/*.json", "apps/*/src/**/*.ts", "apps/*/src/**/*.tsx", "README.md", "docs/devpost/**/*", "docs/demo/**/*"] },
-  "then": { "type": "runCommand", "command": "npm run check:copy" }
-}
