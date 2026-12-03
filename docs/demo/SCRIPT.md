@@ -1,6 +1,6 @@
 # Demo voiceover script (for Koushik to record)
 
-Target: 2:35 spoken, hard limit 2:45. YouTube rule: public, under 3 minutes, shows the app on a device. About 300 spoken words at a calm pace. Read it once aloud with a timer before recording. If you run long, drop the sentence about steering in shot 3 first, then the last sentence of shot 4.
+Target: 2:35 spoken, hard limit 2:45. YouTube rule: public, under 3 minutes, shows the app on a device. The voiceover is 263 words (counted), which leaves pauses for clicks. Read it once aloud with a timer before recording. If you run long, drop the sentence about steering in shot 3 first, then the last sentence of shot 4.
 
 Shot numbers match [`SHOT-LIST.md`](SHOT-LIST.md). Do not say anything the apps do not do. Do not call it a diagnosis tool.
 
