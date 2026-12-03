@@ -55,6 +55,8 @@ function Quote(props: { ctx: ScreenContext; id: string; textKey: string }) {
 }
 
 /** Bangla only: a link to the official source, or a DRAFT tag when the Bangla is our translation. */
+// A source missing from the registry table arrives as its raw id ("S-017"); show the official site's host instead.
+const sourceLabel = (name: string, url: string): string => (/^S-\d+$/.test(name) ? new URL(url).hostname : name);
 function SignSource(props: { ctx: ScreenContext; id: string }) {
   const { ctx, id } = props;
   if (ctx.lang !== "bn") return null;
@@ -64,7 +66,7 @@ function SignSource(props: { ctx: ScreenContext; id: string }) {
       <small class="dv-src">
         {" "}
         <a href={c.url} target="_blank" rel="noopener noreferrer">
-          {c.sourceName}
+          {sourceLabel(c.sourceName, c.url)}
         </a>
       </small>
     );
