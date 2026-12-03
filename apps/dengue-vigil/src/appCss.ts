@@ -68,7 +68,17 @@ strong{font-weight:700}
 pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 
 /* Layout. The page scrolls only inside main; banner (people, alerts), notices, tabs and the hospital bar never cover a control. */
-.vk-shell.vk-shell{height:calc(100dvh - var(--vk-bar-h,0px));min-height:0;overflow:hidden;display:flex;flex-direction:column;background:var(--vk-bg)}
+/* Top bar (DV-LANG): app name and the EN | Bangla switch, above the shell on every screen. Fixed height, so the shell subtracts it. */
+:root{--dv-top-h:64px}
+.dv-top{box-sizing:border-box;height:var(--dv-top-h);max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 8px 16px;background:var(--vk-surface);border-bottom:1px solid var(--dv-line)}
+.dv-top-name{font-weight:700;font-size:1.02rem;color:var(--vk-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Pill track with a raised thumb on the chosen side, and a check mark in the thumb, so the state is a shape, not only a color (refs: docs/design/references.md). */
+.dv-lang{display:flex;flex:none;gap:2px;padding:3px;border-radius:999px;background:var(--dv-line);box-shadow:inset 0 0 0 1px var(--vk-border)}
+.dv-lang>.vk-btn{min-height:48px;min-width:56px;padding:0 14px;gap:6px;border:0;border-radius:999px;background:transparent;color:var(--vk-textDim);font-weight:600;transition:background-color .16s,color .16s}
+.dv-lang>.vk-btn:hover{color:var(--vk-text);background:transparent}
+.dv-lang>.vk-btn[aria-pressed="true"]{background:var(--vk-surface);color:var(--vk-text);font-weight:700;box-shadow:var(--dv-shadow),inset 0 0 0 1.5px var(--vk-accent)}
+.dv-lang-check{flex:none;color:var(--vk-accent)}
+.vk-shell.vk-shell{height:calc(100dvh - var(--vk-bar-h,0px) - var(--dv-top-h));min-height:0;overflow:hidden;display:flex;flex-direction:column;background:var(--vk-bg)}
 .vk-shell>.vk-subjects,.vk-shell>.vk-stack,.vk-shell>section{flex:none}
 .vk-shell>.vk-stack{position:static;max-height:38dvh;overflow-y:auto;padding:10px 16px 18px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent)}
 .vk-shell .vk-main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 16px 28px;display:flex;flex-direction:column;gap:16px}
@@ -76,7 +86,7 @@ pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 .vk-shell>section[aria-label]{padding:4px 16px;display:flex;flex-direction:column;gap:6px}
 @media (min-width:600px){
  html,body{background:color-mix(in oklab,var(--vk-bg) 86%,var(--vk-text))}
- .vk-shell.vk-shell{border-inline:1px solid var(--dv-line)}
+ .vk-shell.vk-shell,.dv-top{border-inline:1px solid var(--dv-line)}
 }
 
 /* Buttons: one system. Secondary is a soft surface; primary is the solid accent; tiles are tinted; the hospital action is red. */
