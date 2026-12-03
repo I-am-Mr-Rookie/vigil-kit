@@ -16,6 +16,8 @@ export interface ScreenContext {
   readonly t: Translate;
   readonly fmt: Formatter;
   readonly lang: Lang;
+  /** Opens a tab by id: an app tab, or "core.subjects" for the people screen. */
+  readonly go?: (tabId: string) => void;
 }
 
 export interface ScreenRegistry {
@@ -148,6 +150,13 @@ export interface UiConfig {
   /** Exactly 4 items; the last has id "more". */
   readonly dock: readonly [DockItem, DockItem, DockItem, DockItem];
   readonly more: readonly MoreRow[];
+  /**
+   * Where the urgent pill sits (DV revision R2). "beside" (default): in the dock row. "above": centred above a full-width dock.
+   * (Named `dockPlacement` because `dock` is a tuple.)
+   */
+  readonly dockPlacement?: "beside" | "above";
+  /** The app draws its own people button in the top bar (it opens "core.subjects" with `ScreenContext.go`), so the core chip row is not drawn. */
+  readonly peopleInTopBar?: boolean;
   readonly urgent: UrgentPillConfig;
   /** Stroke path data, 24 x 24 grid, drawn with a 1.8 stroke and round caps. */
   readonly glyphs: Readonly<Record<string, string>>;

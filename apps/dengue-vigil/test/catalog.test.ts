@@ -9,6 +9,8 @@ import { bn } from "../src/i18n/bn.js";
 import { en } from "../src/i18n/en.js";
 
 const FORBIDDEN = /\b(safe|safely|normal|fine|nothing to worry|no need|likely|unlikely|mg|ml|recover(ed|y) is|all clear)\b/i;
+// dengue-vigil R3.4 requires the label "not a safe-after time" on the 24 h and 48 h marks (Q-001); it is the one allowed use of "safe".
+const REQUIRED_LABEL = "not a safe-after time";
 const DOSE = /\d\s?(mg|ml|mcg)\b/i;
 
 describe("catalogs", () => {
@@ -31,7 +33,7 @@ describe("catalogs", () => {
   it("no forbidden word, dose unit or em dash in app words (quotes excluded)", () => {
     for (const [k, e] of Object.entries(en)) {
       if (e.status === "source-verbatim") continue;
-      expect(e.text, k).not.toMatch(FORBIDDEN);
+      expect(e.text.replace(REQUIRED_LABEL, ""), k).not.toMatch(FORBIDDEN);
       expect(e.text, k).not.toMatch(DOSE);
       expect(e.text, k).not.toContain("\u2014");
     }

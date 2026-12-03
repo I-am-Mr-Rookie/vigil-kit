@@ -2,6 +2,8 @@
 
 > In this repository, the spec's `final/` folder is `docs/design/ui-v2/screens/` and its `motion/` folder is `docs/design/ui-v2/motion/`. The folders it says never to open are not in this repository.
 
+> **Dengue Vigil revision R2 (Koushik, 2026-12-03).** For Dengue Vigil, [DV-REVISION.md](DV-REVISION.md) overrides sections 3, 5.1 to 5.4 and the Dengue Vigil parts of 6, 7 and 12. Witching Hour is unchanged.
+
 Written 2026-12-03 (Asia/Dhaka). Koushik chose the direction from his own Mobbin research. Claude (Anthropic) drafted these mockups and this spec at his request. **Kiro writes all code.** This spec says what must be true and gives every number. Kiro decides how to build it.
 
 This version replaces the earlier v1 spec completely. Ignore any copy of v1 and the folders `screens/` and `lively/`.

@@ -22,16 +22,20 @@ export const EVENT_TYPES: readonly EventTypeDef[] = [
       { name: "unit", kind: "choice", options: ["C", "F"], labelKey: "ev.unit", required: true },
     ],
   },
-  { type: "fever_break", labelKey: "ev.feverBreak", iconId: "hourglass", quickLog: false, fields: [] },
+  { type: "fever_break", labelKey: "ev.feverBreak", iconId: "thermometer", quickLog: false, fields: [] },
   {
     type: "sign_check",
     labelKey: "ev.signCheck",
     iconId: "lantern",
     quickLog: false,
     // `answers` lists every flagged item (yes or not sure); `unsure` is the subset the caregiver was unsure about.
+    // UI v2 (U2-R31.6): `no` lists the items answered No; `complete` is true only when every item has an answer and
+    // the check was saved with Save. Older events have neither field (logic/checks.ts reads them).
     fields: [
       { name: "answers", kind: "checklist", itemIds: ENABLED_SIGN_ITEM_IDS, labelKey: "ev.signCheck" },
       { name: "unsure", kind: "checklist", itemIds: ENABLED_SIGN_ITEM_IDS, labelKey: "sign.answerUnsure" },
+      { name: "no", kind: "checklist", itemIds: ENABLED_SIGN_ITEM_IDS, labelKey: "sign.answerNo" },
+      { name: "complete", kind: "flag", labelKey: "dv.check.complete" },
     ],
   },
   { type: "urine", labelKey: "ev.urine", iconId: "drop", quickLog: true, fields: [] },

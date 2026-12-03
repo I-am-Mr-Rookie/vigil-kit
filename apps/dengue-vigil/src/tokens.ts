@@ -1,34 +1,48 @@
-// Dengue Vigil v2 design tokens (DESIGN-SPEC 3.1 to 3.3). Data only: theme.ts maps them onto the core ThemeTokens, and
-// tokenCss turns them into CSS variables per theme. test/ui2-contrast.test.ts checks every listed contrast ratio.
-// No pure white anywhere (lightest value #FFFDF6). Urgent red appears only where DESIGN-SPEC 3.1 allows it.
+// Dengue Vigil design tokens (DV-REVISION.md section 1, Koushik's revision R2 of 2026-12-03): grey page, white cards, black ink,
+// one amber flame, red only for the hospital. Data only: theme.ts maps them onto the core ThemeTokens, and tokenCss turns
+// them into CSS variables per theme. test/ui2-contrast.test.ts checks the listed contrast pairs.
+// #FFFFFF appears in day for the card, hero, tab bar, button ink, text on red and Bati's cut lines. This is the one file
+// the pure-white source check exempts. Red appears only where the revision allows it.
 
 export type ThemeMode = "day" | "night";
 
 export interface DvColors {
+  /** The page. */
   readonly bg: string;
+  /** Cards, tiles, top circles and the language pill. */
   readonly surface: string;
-  readonly s2: string;
-  readonly line: string;
-  readonly lineStrong: string;
+  /** The Today hero card (night is a gradient; its lightest stop is the first hex value). */
+  readonly hero: string;
+  /** Ink: text, ring arc, Bati body, timeline fill. */
   readonly text: string;
+  /** Secondary text. */
   readonly muted: string;
-  readonly accent: string;
-  readonly onAccent: string;
-  readonly accentTint: string;
-  readonly thread: string;
-  readonly stitch: string;
-  readonly gold: string;
-  readonly due: string;
-  readonly dueText: string;
-  readonly dueTint: string;
+  /** Non-text only: timeline ticks and today's outline. */
+  readonly ink3: string;
+  readonly line: string;
+  /** Chips. Chip text is always `text`. */
+  readonly chip: string;
+  readonly track: string;
+  /** Primary button and its ink. */
+  readonly btn: string;
+  readonly btnInk: string;
+  /** Bati's flame and the Spark only. */
+  readonly flame: string;
+  readonly flameCore: string;
+  /** Bati's cut lines. */
+  readonly cut: string;
+  /** The hospital red: pill, 22 px mark, day Go header. */
   readonly urgent: string;
+  /** Red-family text on the page or on the soft tint (night: the Go header ink). */
   readonly urgentText: string;
+  /** Text on the red. */
   readonly onUrgent: string;
+  /** Soft red: alerts, night Go header. */
   readonly urgentTint: string;
-  readonly toast: string;
-  readonly onToast: string;
-  readonly toastBtn: string;
   readonly scrim: string;
+  /** The Undo button on the toast: lighter than the toast by day, darker by night, so the toast text reads on it. */
+  readonly toastBtn: string;
+  /** Tab bar and the active tab pill. */
   readonly dock: string;
   readonly dockOn: string;
   readonly shadow: string;
@@ -36,91 +50,60 @@ export interface DvColors {
 }
 
 export const DAY: DvColors = {
-  bg: "#F3F1E8",
-  surface: "#FFFDF6",
-  s2: "#E7E4D6",
-  line: "#DCD7C4",
-  lineStrong: "#8F8872",
-  text: "#1B2119",
-  muted: "#59604F",
-  accent: "#2B7350",
-  onAccent: "#F7FBF4",
-  accentTint: "#DCEBDD",
-  thread: "#2B7350",
-  stitch: "#B5AE97",
-  gold: "#D9A23A",
-  due: "#D9A23A",
-  dueText: "#875800",
-  dueTint: "#F7E8C6",
-  urgent: "#B3261E",
-  urgentText: "#B3261E",
-  onUrgent: "#FFF6F4",
-  urgentTint: "#F7E1DD",
-  toast: "#1B2119",
-  onToast: "#F3F1E8",
-  toastBtn: "#2F382C",
-  scrim: "rgba(27,33,25,.42)",
-  dock: "#FFFDF6",
-  dockOn: "#DCEBDD",
-  shadow: "0 1px 2px rgba(27,33,25,.05), 0 8px 22px rgba(27,33,25,.06)",
-  dockShadow: "0 10px 28px rgba(27,33,25,.16)",
+  bg: "#EFF0F2",
+  surface: "#FFFFFF",
+  hero: "#FFFFFF",
+  text: "#141414",
+  muted: "#6B6B70",
+  ink3: "#B4B4B9",
+  line: "#E2E3E7",
+  chip: "#E3E4E8",
+  track: "#E7E8EB",
+  btn: "#141414",
+  btnInk: "#FFFFFF",
+  flame: "#F2A33A",
+  flameCore: "#FFD98C",
+  cut: "#FFFFFF",
+  urgent: "#D32F2F",
+  urgentText: "#CC2B2B",
+  onUrgent: "#FFFFFF",
+  urgentTint: "#FCE9E7",
+  scrim: "rgba(0,0,0,.3)",
+  toastBtn: "#3A3A3D",
+  dock: "rgba(255,255,255,.94)",
+  dockOn: "#ECEDF0",
+  shadow: "0 10px 30px rgba(20,20,20,.05)",
+  dockShadow: "0 8px 30px rgba(0,0,0,.08)",
 };
 
 export const NIGHT: DvColors = {
-  bg: "#10150F",
-  surface: "#191F18",
-  s2: "#242B22",
-  line: "#2E362C",
-  lineStrong: "#7A846F",
-  text: "#EAEDE3",
-  muted: "#A9B1A0",
-  accent: "#7CCB9F",
-  onAccent: "#10150F",
-  accentTint: "#1F3328",
-  thread: "#7CCB9F",
-  stitch: "#56604F",
-  gold: "#E8BE62",
-  due: "#E8BE62",
-  dueText: "#E8BE62",
-  dueTint: "#33291A",
-  urgent: "#FF8A7E",
-  urgentText: "#FF8A7E",
-  onUrgent: "#1F0A07",
+  bg: "#000000",
+  surface: "#1C1C1E",
+  hero: "linear-gradient(165deg,#343437,#1D1D1F)",
+  text: "#F2F2F3",
+  muted: "#A3A3A9",
+  ink3: "#55555A",
+  line: "#2E2E31",
+  chip: "#2C2C2E",
+  track: "#2C2C2F",
+  btn: "#EDEDEE",
+  btnInk: "#111111",
+  flame: "#F2A33A",
+  flameCore: "#FFD98C",
+  cut: "#2C2C2E",
+  urgent: "#D4382D",
+  urgentText: "#FF9A8C",
+  onUrgent: "#FFFEFE",
   urgentTint: "#3A1A16",
-  toast: "#EAEDE3",
-  onToast: "#10150F",
-  toastBtn: "#CBD2C4",
-  scrim: "rgba(0,0,0,.55)",
-  dock: "#191F18",
-  dockOn: "#1F3328",
+  scrim: "rgba(0,0,0,.3)",
+  toastBtn: "#D4D4D8",
+  dock: "rgba(28,28,30,.94)",
+  dockOn: "#3A3A3D",
   shadow: "none",
-  dockShadow: "0 10px 28px rgba(0,0,0,.5)",
+  dockShadow: "0 8px 30px rgba(0,0,0,.08)",
 };
 
 export const COLORS: Readonly<Record<ThemeMode, DvColors>> = { day: DAY, night: NIGHT };
-
-/** One color per record type. Always drawn with an icon and a word, never color alone. */
-export type CategoryId = "temperature" | "urine" | "vomit" | "medicine" | "check";
-export interface CategoryColor {
-  readonly text: string;
-  readonly tile: string;
-}
-export const CATEGORIES: Readonly<Record<ThemeMode, Readonly<Record<CategoryId, CategoryColor>>>> = {
-  day: {
-    temperature: { text: "#96480F", tile: "#FCE5CE" },
-    urine: { text: "#22678A", tile: "#DDEEF6" },
-    vomit: { text: "#5E4590", tile: "#ECE4F5" },
-    medicine: { text: "#22704B", tile: "#DFEFE2" },
-    check: { text: "#875800", tile: "#F7E8C6" },
-  },
-  night: {
-    temperature: { text: "#F5B27A", tile: "#3A2716" },
-    urine: { text: "#8DCBE6", tile: "#17303C" },
-    vomit: { text: "#C7B3F0", tile: "#2B2340" },
-    medicine: { text: "#8FD6AE", tile: "#1B3327" },
-    check: { text: "#E8BE62", tile: "#33291A" },
-  },
-};
 
 /** Radii in px (DESIGN-SPEC 3.3). */
 export const RADII = {
@@ -142,26 +125,30 @@ export const GUTTER = { normal: 16, narrow: 12 } as const;
 
 const kebab = (s: string): string => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
-function vars(c: DvColors, cats: Readonly<Record<CategoryId, CategoryColor>>): string {
+function vars(c: DvColors): string {
   const out: string[] = [];
   for (const [k, v] of Object.entries(c)) out.push(`--dv-${kebab(k)}:${v}`);
-  for (const [k, v] of Object.entries(cats)) out.push(`--dv-cat-${k}:${v.text}`, `--dv-cat-${k}-tile:${v.tile}`);
   // Core frame variables (skeleton/ui/styles.ts) read these names.
   out.push(
-    `--vk-s2:${c.s2}`,
+    `--vk-s2:${c.chip}`,
     `--vk-line:${c.line}`,
-    `--vk-line-strong:${c.lineStrong}`,
+    `--vk-line-strong:${c.ink3}`,
     `--vk-muted:${c.muted}`,
     `--vk-dock:${c.dock}`,
     `--vk-dock-on:${c.dockOn}`,
     `--vk-dock-shadow:${c.dockShadow}`,
     `--vk-scrim:${c.scrim}`,
-    `--vk-toast:${c.toast}`,
-    `--vk-on-toast:${c.onToast}`,
+    `--vk-toast:${c.text}`,
+    `--vk-on-toast:${c.btnInk}`,
     `--vk-toast-btn:${c.toastBtn}`,
     `--vk-on-urgent:${c.onUrgent}`,
     `--vk-urgent-text:${c.urgentText}`,
     `--vk-urgent-tint:${c.urgentTint}`,
+    // Controls and alert cards (SK-6, SK-7): due tint is the chip, note tint is the card.
+    `--vk-on-accent:${c.btnInk}`,
+    `--vk-due-tint:${c.chip}`,
+    `--vk-due-mark:${c.text}`,
+    `--vk-note-tint:${c.surface}`,
   );
   return out.join(";");
 }
@@ -175,6 +162,6 @@ const spaceVars = SPACE.map((v) => `--dv-space-${v}:${v}px`).join(";");
 export const tokenCss = `
 html{${radiusVars};${spaceVars};--dv-gutter:${GUTTER.normal}px}
 @media (max-width:380px){html{--dv-gutter:${GUTTER.narrow}px}}
-html[data-vk-theme="dengue-vigil"]{${vars(NIGHT, CATEGORIES.night)}}
-html[data-vk-theme="dengue-vigil-day"]{${vars(DAY, CATEGORIES.day)}}
+html[data-vk-theme="dengue-vigil"]{${vars(NIGHT)}}
+html[data-vk-theme="dengue-vigil-day"]{${vars(DAY)}}
 `;

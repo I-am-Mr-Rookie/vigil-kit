@@ -139,3 +139,17 @@ test.describe("reduced motion", () => {
     expect(await page.evaluate(() => globalThis.document.getAnimations().length)).toBe(0);
   });
 });
+
+test("DV revision R2: the hospital pill is 56 tall and centred above the dock", async ({ page }) => {
+  test.skip(appOf() !== "dengue-vigil", "Dengue Vigil only; Witching Hour keeps the pill beside the dock");
+  await openApp(page);
+  await startApp(page);
+  for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
+    await page.setViewportSize(vp);
+    const pill = await helpButton(page).boundingBox();
+    const dock = await page.locator("nav.vk-dock").boundingBox();
+    expect(Math.abs(pill.height - 56), `pill height at ${vp.width}`).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(pill.x + pill.width / 2 - (dock.x + dock.width / 2)), `pill centred at ${vp.width}`).toBeLessThanOrEqual(1);
+    expect(pill.y + pill.height, `pill above the dock at ${vp.width}`).toBeLessThanOrEqual(dock.y);
+  }
+});
