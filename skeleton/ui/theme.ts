@@ -52,6 +52,28 @@ export function applyTheme(t: ThemeTokens, root: HTMLElement): void {
   root.dataset["vkTheme"] = t.id;
 }
 
+/** The two looks an app can have. A saved choice may also be "auto" (see ThemeSwitch). */
+export type ThemeMode = "day" | "night";
+
+const MINUTES_PER_DAY = 1440;
+const MS_PER_MINUTE = 60_000;
+/** Night runs from 18:00 up to 06:00 local time. */
+const NIGHT_FROM_MIN = 18 * 60;
+const NIGHT_TO_MIN = 6 * 60;
+
+/** Auto theme (P-U2-11): night when the device prefers dark or the local time is from 18:00 up to 06:00. */
+export function autoTheme(prefersDark: boolean, minutes: number): ThemeMode {
+  if (prefersDark) return "night";
+  return minutes >= NIGHT_FROM_MIN || minutes < NIGHT_TO_MIN ? "night" : "day";
+}
+
+/** Minutes since local midnight, from an instant in ms and the device offset in minutes. */
+export function localMinutes(nowMs: number, tzOffsetMin: number): number {
+  const m = Math.floor(nowMs / MS_PER_MINUTE) + tzOffsetMin;
+  return ((m % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+}
+
+
 /** Parses "#rgb" or "#rrggbb". Returns null for anything else. */
 function parseHex(hex: string): readonly [number, number, number] | null {
   const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex);
@@ -114,3 +136,15 @@ export const SEVERITY_SHAPE: Readonly<Record<Severity, { glyph: string; path: st
   due: { glyph: "\u25B2", path: "M12 3L22 21H2z" },
   urgent: { glyph: "\u2BC3", path: "M8 2h8l6 6v8l-6 6H8l-6-6V8z" },
 };
+
+/** Crossfade length when the theme swaps on screen. */
+export const THEME_FADE_MS = 400;
+
+/** Swaps the theme with a 400 ms crossfade (instant under reduced motion). The class only lives for the fade. */
+export function applyThemeFaded(t: ThemeTokens, root: HTMLElement, reduced: boolean): void {
+  if (!reduced) {
+    root.classList.add("vk-theme-fade");
+    setTimeout(() => root.classList.remove("vk-theme-fade"), THEME_FADE_MS);
+  }
+  applyTheme(t, root);
+}

@@ -313,7 +313,7 @@ ViewBox `0 0 112 150`. Size 104 x 139 at left 143, top 158 (centered in the ring
 - **Fill:** `thread`, 7 px tall, radius 4, from 0 to the elapsed time.
 - **Markers at 24 h and 48 h:** a cross-stitch "✕" glyph (Baloo 2 15/800, `text`), centered on the track. Labels under them: "24 h", "48 h" (bn "২৪ ঘণ্টা", "৪৮ ঘণ্টা"), 12/600 `muted`. Left label "Fever came down" ("জ্বর কমেছে").
 - **Now dot:** 16 px circle, `surface` fill, 3.5 px `thread` ring, at the elapsed position.
-- Under it, the required label (R3.4, Q-001): "24 h and 48 h: typical window (CDC), not a safe-after time." (bn draft: "২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরে নিরাপদ বলে ধরে নেবেন না।"). The source name comes from the registry entry for Q-001 (S-003, CDC).
+- Under it, the required label (R3.4, Q-001): "24 h and 48 h: typical window (CDC), not a safe-after time." (bn draft: "২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরেও ঝুঁকি থাকতে পারে।"). The source name comes from the registry entry for Q-001 (S-003, CDC).
 - Worked examples: elapsed 31.2 h gives S = 60; 24 h at 40%, 48 h at 80%, now at 52%. Elapsed 52.3 h gives S = 64.3; 24 h at 37.3%, 48 h at 74.6%, now at 81.3%. The line never fills completely, so it never reads as "done".
 - **R3.8:** if Q-001 is not verified at build time, hide both markers, their labels and the label line, and show Q-004 instead.
 
@@ -780,7 +780,7 @@ No em dashes. Existing keys keep their text. Bangla in this table is a **draft**
 |---|---|---|
 | dv.nav.today / check / log / more | Today · Check · Log · More | আজ · লক্ষণ · লিখুন · আরও |
 | dv.today.since | since the fever came down, {weekday} {time} | জ্বর কমার পর, {weekday} {time} থেকে |
-| dv.today.window | 24 h and 48 h: typical window (CDC), not a safe-after time. | ২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরে নিরাপদ বলে ধরে নেবেন না। |
+| dv.today.window | 24 h and 48 h: typical window (CDC), not a safe-after time. | ২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরেও ঝুঁকি থাকতে পারে। |
 | dv.today.nextCheck | Next warning-sign check in {n} min | পরের বিপদ-লক্ষণ দেখা {n} মিনিট পরে |
 | dv.today.nextCheckShort | Next check in {n} min | পরের দেখা {n} মিনিট পরে |
 | dv.today.lastCheckLine | Last check {time} · every {n} min, your choice | শেষ দেখা {time} · আপনার ঠিক করা প্রতি {n} মিনিটে |

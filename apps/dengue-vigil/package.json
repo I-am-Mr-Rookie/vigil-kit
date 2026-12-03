@@ -9,8 +9,9 @@
     "preview": "node ../../tools/serve/server.mjs dist"
   },
   "dependencies": {
-    "@fontsource-variable/anek-bangla": "^5.3.0",
-    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@fontsource-variable/baloo-2": "^5.3.0",
+    "@fontsource-variable/baloo-da-2": "^5.3.0",
+    "@fontsource-variable/noto-sans-bengali": "^5.3.0",
     "@vigil/core": "*"
   }
 }

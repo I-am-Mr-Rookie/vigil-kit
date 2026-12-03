@@ -2,6 +2,7 @@
 // color-mix() of them, so day and night follow the theme switch. Red (--vk-urgent) is only for warning signs, urgent
 // alerts and the hospital action. Every icon is our own 24x24 line drawing, used as a CSS mask so it takes currentColor.
 import { fontCss } from "./fonts.js";
+import { tokenCss } from "./tokens.js";
 
 const ICON: Readonly<Record<string, string>> = {
   home: "M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
@@ -36,32 +37,44 @@ const iconVars = Object.entries(ICON)
 
 export const appCss = `
 ${fontCss}
+${tokenCss}
 :root{${iconVars}
---dv-tint:color-mix(in oklab,var(--vk-accent) 12%,var(--vk-surface));
---dv-tint-2:color-mix(in oklab,var(--vk-accent) 20%,var(--vk-surface));
---dv-line:color-mix(in oklab,var(--vk-text) 12%,var(--vk-surface));
---dv-line-2:color-mix(in oklab,var(--vk-text) 24%,var(--vk-surface));
---dv-raise:color-mix(in oklab,var(--vk-text) 4%,var(--vk-surface));
---dv-red-tint:color-mix(in oklab,var(--vk-urgent) 13%,var(--vk-surface));
---dv-shadow:0 1px 2px rgb(12 14 32 / .06),0 10px 28px -16px rgb(12 14 32 / .28);
---dv-r-lg:calc(var(--vk-radius) + 8px);--dv-r:var(--vk-radius);--dv-r-sm:calc(var(--vk-radius) - 4px);
+--dv-tint:var(--dv-accent-tint);
+--dv-tint-2:color-mix(in oklab,var(--dv-accent) 14%,var(--dv-accent-tint));
+--dv-line-2:var(--dv-line-strong);
+--dv-raise:var(--dv-surface);
+--dv-red-tint:var(--dv-urgent-tint);
+--dv-r-lg:var(--dv-radius-card);--dv-r:var(--dv-radius-answer);--dv-r-sm:var(--dv-radius-icon-tile);
 --dv-ease:cubic-bezier(.2,.7,.2,1);
 color-scheme:light dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{font-family:var(--vk-font-body);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1}
-:lang(bn){line-height:1.62}
+html,body{font-family:var(--vk-font-body);font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;font-synthesis:none;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1}
+:lang(bn){line-height:1.6;letter-spacing:0;text-transform:none;font-synthesis:none}
 body{background:var(--vk-bg);-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--dv-tint-2);color:var(--vk-text)}
 *{scrollbar-width:thin;scrollbar-color:var(--dv-line-2) transparent}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--dv-line-2);border-radius:8px;border:2px solid var(--vk-bg)}
 h1,h2,h3{font-family:var(--vk-font-display);color:var(--vk-text);margin:0;text-wrap:balance}
-h1{font-size:1.75rem;line-height:1.2;font-weight:700}
-h2{font-size:1.2rem;line-height:1.3;font-weight:650}
-h3{font-size:.8rem;line-height:1.4;font-weight:650;color:var(--vk-textDim);text-transform:uppercase;letter-spacing:.08em}
-:lang(bn) h3,h3:lang(bn){text-transform:none;letter-spacing:0;font-size:.92rem}
+/* Type scale (DESIGN-SPEC 3.2). Latin sizes first, Bangla overrides after. */
+h1{font-size:30px;line-height:1.1;font-weight:800}
+h2{font-size:20px;line-height:1.2;font-weight:800}
+h3{font-size:12px;line-height:1.4;font-weight:700;color:var(--vk-textDim);text-transform:uppercase;letter-spacing:.07em}
+h1:lang(bn){font-size:28px;line-height:1.3}
+h2:lang(bn){line-height:1.35}
+:lang(bn) h3,h3:lang(bn){text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+:lang(bn) h1,:lang(bn) h2,:lang(bn) .vk-btn{line-height:1.45}
+:lang(bn) h1{font-size:28px;line-height:1.3}
+:lang(bn) h2{line-height:1.35}
+small,.dv-src,.vk-help-extra small{font-size:13.5px;line-height:1.4}
+:lang(bn) small,:lang(bn) .dv-src{font-size:13.5px;line-height:1.45}
+cite,.dv-quote cite{font-size:12.5px;line-height:1.35;color:var(--vk-textDim)}
+:lang(bn) cite,:lang(bn) .dv-quote cite{line-height:1.45}
+.dv-digits{white-space:nowrap}
 :lang(en) h1{letter-spacing:-.015em}
 p{margin:0;text-wrap:pretty}
 a{color:var(--vk-accent);text-decoration-thickness:1px;text-underline-offset:3px;border-radius:6px}
+/* Bangla links: no underline (conjuncts break); color and the icon mark them. */
+a:lang(bn),:lang(bn) a{text-decoration:none}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--vk-focus);outline-offset:3px}
 ul,ol{padding-inline-start:1.2em;margin:0}
@@ -71,9 +84,7 @@ pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 
 /* Layout (UI v2 Run A): the core frame is the one scroll region (the page). The top bar is the core SK-8 bar; the dock,
    urgent pill, sheets and toast are core layers. Geometry is in the core CSS; only colours and type are set here. */
-:root{--vk-frame-max:480px;--vk-line:var(--dv-line);--vk-line-strong:var(--dv-line-2);--vk-s2:var(--dv-line);--vk-muted:var(--vk-textDim);
---vk-dock:var(--vk-surface);--vk-dock-on:var(--dv-tint-2);--vk-dock-shadow:0 10px 28px rgb(12 14 32 / .22);--vk-scrim:rgb(12 14 32 / .5);
---vk-toast:var(--vk-text);--vk-on-toast:var(--vk-bg);--vk-on-urgent:var(--vk-bg)}
+:root{--vk-frame-max:480px}
 .dv-wordmark{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--vk-accent)}
 .dv-wordmark svg{flex:none}
 /* DV-POL3: in Bangla the top bar has a second row for the draft mark, so the mark is on every Bangla screen. */
@@ -94,7 +105,8 @@ pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 .vk-urgent-filled:hover{background:color-mix(in oklab,var(--vk-urgent) 88%,var(--vk-text))}
 .vk-urgent-filled .vk-urgent-l1:lang(bn),.vk-urgent-filled .vk-urgent-l1:lang(en){font-family:var(--vk-font-display)}
 /* Toast countdown arc: mint on the dark day toast, deep green on the light night toast (non-text contrast at least 3:1). */
-html{--vk-toast-arc:#2B7350}
+html{--vk-toast-arc:var(--dv-accent-on-toast,#2B7350)}
+html[data-vk-theme="dengue-vigil"]{--vk-toast-arc:#2B7350}
 html[data-vk-theme="dengue-vigil-day"]{--vk-toast-arc:#7CCB9F}
 @media (min-width:600px){
  html,body{background:color-mix(in oklab,var(--vk-bg) 93%,var(--vk-text))}
@@ -118,13 +130,13 @@ html[data-vk-theme="dengue-vigil-day"]{--vk-toast-arc:#7CCB9F}
 }
 
 /* Buttons: one system. Secondary is a soft surface; primary is the solid accent; tiles are tinted; the hospital action is red. */
-.vk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 18px;border-radius:var(--dv-r);border:1px solid var(--dv-line-2);background:var(--dv-raise);color:var(--vk-text);font:inherit;font-weight:600;line-height:1.25;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;transition:background-color .18s var(--dv-ease),border-color .18s var(--dv-ease),transform .12s var(--dv-ease),box-shadow .18s var(--dv-ease)}
+.vk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 18px;border-radius:var(--dv-r);border:1px solid var(--dv-line-2);background:var(--dv-raise);color:var(--vk-text);font:inherit;font-family:var(--vk-font-display);font-weight:700;line-height:1.25;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;transition:background-color .18s var(--dv-ease),border-color .18s var(--dv-ease),transform .12s var(--dv-ease),box-shadow .18s var(--dv-ease)}
 .vk-btn:hover{background:var(--dv-tint);border-color:color-mix(in oklab,var(--vk-accent) 45%,var(--vk-surface))}
 .vk-btn:active{transform:scale(.98)}
 .vk-btn:focus-visible{outline:3px solid var(--vk-focus);outline-offset:3px}
 .vk-btn:disabled,.vk-btn:disabled:hover{opacity:.5;cursor:not-allowed;transform:none;background:var(--dv-raise);border-color:var(--dv-line-2)}
 .vk-btn[aria-pressed="true"]{background:var(--dv-tint-2);border-color:var(--vk-accent);color:var(--vk-text);box-shadow:inset 0 0 0 1px var(--vk-accent)}
-.vk-btn.vk-primary,.vk-btn.dv-cta{min-height:56px;background:var(--vk-accent);border-color:var(--vk-accent);color:var(--vk-bg);font-weight:700}
+.vk-btn.vk-primary,.vk-btn.dv-cta{min-height:56px;background:var(--vk-accent);border-color:var(--vk-accent);color:var(--dv-on-accent);font-weight:700}
 .vk-btn.vk-primary:hover,.vk-btn.dv-cta:hover{background:color-mix(in oklab,var(--vk-accent) 88%,var(--vk-text));border-color:transparent}
 .vk-btn.vk-primary:disabled{background:var(--dv-line-2);border-color:transparent;color:var(--vk-text)}
 .vk-primary-big,.dv .dv-tile.vk-primary{min-height:64px;width:100%;background:var(--dv-tint);border:1px solid color-mix(in oklab,var(--vk-accent) 40%,var(--vk-surface));color:var(--vk-text);font-weight:650;font-size:1.05rem}
@@ -212,7 +224,8 @@ section[aria-labelledby="vk-help-title"]{border-top:4px solid var(--vk-urgent)}
 .vk-help-extra li{margin:0}
 a[href^="tel:"]{gap:10px;margin-inline-start:6px;min-height:56px;padding:0 22px;border-radius:999px;background:var(--dv-red-tint);border:1.5px solid var(--vk-urgent);color:var(--vk-text);font-weight:750;font-size:1.25rem;text-decoration:none;font-variant-numeric:tabular-nums;--dv-icon:var(--dv-i-phone)}
 a[href^="tel:"]::before{color:var(--vk-urgent)}
-.vk-help-extra small{display:block;margin-top:2px;font-size:.82rem}
+.vk-help-extra small{display:block;margin-top:2px}
+.vk-help-extra small a{display:inline-flex;align-items:center;min-height:48px}
 .vk-help-extra .vk-primary-big{--dv-icon:var(--dv-i-card)}
 
 /* Handoff and transfer */
@@ -240,8 +253,8 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv-day .dv-shape{font-size:.7rem;line-height:1;opacity:.85}
 .dv-day .dv-num{font-family:var(--vk-font-numeric);font-size:1.3rem;font-weight:700;line-height:1.1;color:var(--vk-text);font-variant-numeric:tabular-nums}
 .dv-day .dv-cap{font-size:.72rem;white-space:nowrap;font-weight:600}
-.dv-today.dv-today{background:var(--vk-accent);color:var(--vk-bg);box-shadow:0 6px 18px -8px color-mix(in oklab,var(--vk-accent) 70%,transparent)}
-.dv-today .dv-num{color:var(--vk-bg);font-size:1.5rem}
+.dv-today.dv-today{background:var(--vk-accent);color:var(--dv-on-accent);box-shadow:0 6px 18px -8px color-mix(in oklab,var(--vk-accent) 70%,transparent)}
+.dv-today .dv-num{color:var(--dv-on-accent);font-size:1.5rem}
 .dv-day:not(.dv-today):has(~ .dv-today){background:var(--dv-tint)}
 .dv-today~.dv-day{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dv-line-2)}
 
@@ -351,6 +364,21 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv-card>.vk-btn{width:100%}
 @media (min-width:600px){.dv-card-cols{display:grid;grid-template-columns:1fr 1fr}}
 
+/* Kantha stitch (DESIGN-SPEC 3.3): dash 7, gap 6. Lines are gradients so the dash size is exact; boxes get a 1.5px dashed
+   inner border 4px inside at 30% of the tile's text color. Used from Run C on; defined here with the tokens. */
+.dv-stitch{display:block;height:2px;background:linear-gradient(90deg,var(--dv-stitch) 7px,transparent 7px) 0 0/13px 2px repeat-x}
+.dv-stitch-thread{background-image:linear-gradient(90deg,var(--dv-thread) 7px,transparent 7px)}
+.dv-stitch-gold{background-image:linear-gradient(90deg,color-mix(in srgb,var(--dv-gold) 80%,transparent) 7px,transparent 7px)}
+.dv-stitch-quote{display:block;width:3px;background:linear-gradient(180deg,var(--dv-gold) 7px,transparent 7px) 0 0/3px 13px repeat-y}
+.dv-stitch-box{position:relative}
+.dv-stitch-box::after{content:"";position:absolute;inset:4px;border:1.5px dashed color-mix(in srgb,var(--dv-tile-text,currentColor) 30%,transparent);border-radius:inherit;pointer-events:none}
+.dv-stitch-box-gold::after{border-color:color-mix(in srgb,var(--dv-gold) 55%,transparent)}
+/* Category tiles: color plus icon plus word, never color alone. */
+.dv-cat-temperature{--dv-tile-text:var(--dv-cat-temperature);color:var(--dv-cat-temperature);background:var(--dv-cat-temperature-tile)}
+.dv-cat-urine{--dv-tile-text:var(--dv-cat-urine);color:var(--dv-cat-urine);background:var(--dv-cat-urine-tile)}
+.dv-cat-vomit{--dv-tile-text:var(--dv-cat-vomit);color:var(--dv-cat-vomit);background:var(--dv-cat-vomit-tile)}
+.dv-cat-medicine{--dv-tile-text:var(--dv-cat-medicine);color:var(--dv-cat-medicine);background:var(--dv-cat-medicine-tile)}
+.dv-cat-check{--dv-tile-text:var(--dv-cat-check);color:var(--dv-cat-check);background:var(--dv-cat-check-tile)}
 @media (prefers-reduced-motion:reduce){.vk-btn:active{transform:none}}
 `;
 

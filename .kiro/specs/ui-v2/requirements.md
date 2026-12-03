@@ -416,7 +416,7 @@ The existing specs keep their rules. This spec adds presentation only. It never 
 3. Fill: `thread`, 7 px tall, radius 4, from 0 to Elapsed.
 4. Markers at 24 h and 48 h: a cross-stitch "✕" glyph (Baloo 2 15/800, `text`), centered on the track, with labels "24 h", "48 h" (bn "২৪ ঘণ্টা", "৪৮ ঘণ্টা"), 12/600 `muted`. Left label "Fever came down" ("জ্বর কমেছে").
 5. Now dot: 16 px circle, `surface` fill, 3.5 px `thread` ring, at the Elapsed position.
-6. Under it, the label required by dengue-vigil R3.4 (Q-001): "24 h and 48 h: typical window (CDC), not a safe-after time." (bn draft: "২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরে নিরাপদ বলে ধরে নেবেন না।"). The source name SHALL come from the registry entry for Q-001 (S-003, CDC).
+6. Under it, the label required by dengue-vigil R3.4 (Q-001): "24 h and 48 h: typical window (CDC), not a safe-after time." (bn draft: "২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরেও ঝুঁকি থাকতে পারে।"). The source name SHALL come from the registry entry for Q-001 (S-003, CDC).
 7. Examples: Elapsed 31.2 h gives S = 60; 24 h at 40%, 48 h at 80%, now at 52%. Elapsed 52.3 h gives S = 64.3; 24 h at 37.3%, 48 h at 74.6%, now at 81.3%. The line never fills completely, so it never reads as "done".
 8. WHERE Q-001 is not verified at build time, THE Timeline SHALL hide both markers, their labels and the label line, and show Q-004 instead (dengue-vigil R3.8).
 
@@ -968,7 +968,7 @@ Times are ms from the tap. "A" is the screen being left, "B" the screen arriving
 |---|---|---|
 | dv.nav.today / check / log / more | Today · Check · Log · More | আজ · লক্ষণ · লিখুন · আরও |
 | dv.today.since | since the fever came down, {weekday} {time} | জ্বর কমার পর, {weekday} {time} থেকে |
-| dv.today.window | 24 h and 48 h: typical window (CDC), not a safe-after time. | ২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরে নিরাপদ বলে ধরে নেবেন না। |
+| dv.today.window | 24 h and 48 h: typical window (CDC), not a safe-after time. | ২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরেও ঝুঁকি থাকতে পারে। |
 | dv.today.nextCheck | Next warning-sign check in {n} min | পরের বিপদ-লক্ষণ দেখা {n} মিনিট পরে |
 | dv.today.nextCheckShort | Next check in {n} min | পরের দেখা {n} মিনিট পরে |
 | dv.today.lastCheckLine | Last check {time} · every {n} min, your choice | শেষ দেখা {time} · আপনার ঠিক করা প্রতি {n} মিনিটে |
@@ -1004,8 +1004,7 @@ Times are ms from the tap. "A" is the screen being left, "B" the screen arriving
 | wh.legend | feeds · diapers · sleep | |
 
 3. Words never used: safe (except in the required "not a safe-after time"), normal (about the person), well, fine, all clear, recovered, likely, risk, score, diagnosis (except in "does not diagnose").
-4. THE Bangla `dv.today.window` line contains নিরাপদ ("safe") inside a negation, mirroring the English exception. It SHALL ship as DRAFT and be listed for Koushik's Bangla review; IF the dengue-vigil forbidden-word test (R15.3, P-DV-10) flags it, THEN the exception SHALL go through dengue-vigil change control, and the test SHALL NOT be weakened silently.
-5. New copy SHALL pass the copy lint and the citation check: no new clinical text outside the registry.
+4. New copy SHALL pass the copy lint and the citation check: no new clinical text outside the registry.
 
 ### Requirement U2-R60: References
 
@@ -1050,3 +1049,4 @@ Format: `date time (Asia/Dhaka) | requirement ids | change | why | impact on des
 2026-12-03 16:07 | U2-R31.6 | `answers` keeps its current meaning in code (every flagged item, Yes or Not sure, with `unsure` the subset), although DESIGN-SPEC describes it as "ids answered Yes". | DESIGN-SPEC itself says to keep the fields "with their current meaning"; `eventTypes.ts` documents that meaning. | P-U2-8; task U2-C06. DECISIONS 16:07.
 2026-12-03 16:07 | U2-R48.5, U2-R35.5 | Guard rails added: no oz conversion rule without an existing unit field; the temperature wheel stays in the existing field range. | witching-hour design 12 and dengue-vigil R3.1 forbid inventing a rounding or threshold. | Tasks U2-K01, U2-K06.
 2026-12-03 16:07 | U2-R59.4 | Noted the Bangla "safe" negation in `dv.today.window` for Koushik's review and for change control if the forbidden-word test flags it. | dengue-vigil R15.3 vs R3.4's mandated label. | Task U2-C05.
+2026-12-03 19:30 | U2-R59.4, dv.today.window | Replaced the Bangla draft "এর পরে নিরাপদ বলে ধরে নেবেন না।" with "এর পরেও ঝুঁকি থাকতে পারে।" (still DRAFT for Koushik's Bangla review; English unchanged). Removed U2-R59.4 (the নিরাপদ exception) and renumbered the old R59.5 to R59.4. No R15.3 exception is needed. | Koushik's decision 2026-12-03: avoid the R15.3 forbidden word নিরাপদ; same meaning. | DESIGN-SPEC 5.4 and 10, task U2-C05.
