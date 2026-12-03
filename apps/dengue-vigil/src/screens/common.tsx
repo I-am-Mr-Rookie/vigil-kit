@@ -2,10 +2,10 @@
 import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
 import type { Alert, EventData, ScreenContext, VigilEvent } from "@vigil/core";
-import { AlertStack, UndoBar, WhyView } from "@vigil/core/ui";
+import { AlertStack, WhyView } from "@vigil/core/ui";
 
-/** Wraps a screen: urgent alerts pinned above content, a Why view, and an undo bar for the last log. */
-export function Frame(props: { ctx: ScreenContext; undo: VigilEvent | null; onUndone: () => void; children: ComponentChildren }) {
+/** Wraps a screen: urgent alerts pinned above content, a Why view, and and nothing else: the shell shows the undo bar. */
+export function Frame(props: { ctx: ScreenContext; children: ComponentChildren }) {
   const { ctx } = props;
   const [why, setWhy] = useState<Alert | null>(null);
   const open = ctx.snapshot.eval.alerts.filter((a) => a.state !== "resolved" && a.severity !== "info");
@@ -19,9 +19,6 @@ export function Frame(props: { ctx: ScreenContext; undo: VigilEvent | null; onUn
         onWhy={setWhy}
       />
       {props.children}
-      {props.undo ? (
-        <UndoBar event={props.undo} t={ctx.t} onUndo={(e) => void ctx.vigil.undo(e.id).then(props.onUndone)} onExpire={props.onUndone} />
-      ) : null}
     </div>
   );
 }
