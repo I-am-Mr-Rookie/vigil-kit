@@ -1,15 +1,18 @@
 // Top bar on every screen, first run included: app name and the EN | Bangla switch. Each option is named in its own
 // language. It lives outside the core shell (the shell has no top slot), so it follows <html lang>, which the core
 // keeps in step with Settings. Picking here saves the core language pref and reloads, so the core boots in that language.
+// In Bangla it also carries the "Bangla draft, under review" mark (DV-POL3, clinical-safety: unreviewed Bangla is
+// flagged draft), so the mark is on every Bangla screen. Shape (pencil, dashed outline) plus words, not color.
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { makeTranslator, type Catalogs, type Lang } from "@vigil/core";
+import { makeTranslator, type Catalogs, type Lang, type Translate } from "@vigil/core";
 import { saveLang, type MetaStore } from "@vigil/core/ui";
 
 const htmlLang = (): Lang => (document.documentElement.lang === "bn" ? "bn" : "en");
 
-function LangBar(props: { meta: MetaStore; catalogs: Catalogs }) {
-  const tr = (l: Lang) => makeTranslator(l, props.catalogs, () => undefined);
+/** The language on <html>, kept in step with Settings and the top bar; also sets the document title. */
+export function useHtmlLang(catalogs: Catalogs): { lang: Lang; tr: (l: Lang) => Translate } {
+  const tr = (l: Lang) => makeTranslator(l, catalogs, () => undefined);
   const [lang, setLang] = useState<Lang>(htmlLang);
   useEffect(() => {
     const sync = (): void => {
@@ -22,6 +25,11 @@ function LangBar(props: { meta: MetaStore; catalogs: Catalogs }) {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     return () => mo.disconnect();
   }, []);
+  return { lang, tr };
+}
+
+function LangBar(props: { meta: MetaStore; catalogs: Catalogs }) {
+  const { lang, tr } = useHtmlLang(props.catalogs);
   const t = tr(lang);
   const pick = async (l: Lang): Promise<void> => {
     if (l === lang) return;
@@ -43,6 +51,11 @@ function LangBar(props: { meta: MetaStore; catalogs: Catalogs }) {
           </button>
         ))}
       </div>
+      {lang === "bn" ? (
+        <p class="dv-draftmark" lang="bn">
+          {t("dv.lang.draftMark")}
+        </p>
+      ) : null}
     </>
   );
 }

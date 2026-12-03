@@ -23,6 +23,8 @@ const ICON: Readonly<Record<string, string>> = {
   child: "M12 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 21v-6l-2-4 6-1 6 1-2 4v6",
   adult: "M12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 22v-7.5a5.5 5.5 0 0 1 11 0V22",
   undo: "M9 7L5 11l4 4M5 11h9a5 5 0 0 1 0 10h-2",
+  pencil: "M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5",
+  hourglass: "M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9",
 };
 const svg = (d: string): string =>
   `url("data:image/svg+xml,${encodeURIComponent(
@@ -70,7 +72,11 @@ pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 /* Layout. The page scrolls only inside main; banner (people, alerts), notices, tabs and the hospital bar never cover a control. */
 /* Top bar (DV-LANG): app name and the EN | Bangla switch, above the shell on every screen. Fixed height, so the shell subtracts it. */
 :root{--dv-top-h:64px}
-.dv-top{box-sizing:border-box;height:var(--dv-top-h);max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 8px 16px;background:var(--vk-surface);border-bottom:1px solid var(--dv-line)}
+.dv-top{box-sizing:border-box;height:var(--dv-top-h);max-width:480px;margin:0 auto;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 12px 8px 16px;background:var(--vk-surface);border-bottom:1px solid var(--dv-line)}
+/* DV-POL3: in Bangla the top bar grows by one slim row for the draft mark, so the mark is on every Bangla screen. */
+html[lang="bn"]{--dv-top-h:102px}
+.dv-draftmark{flex:1 0 100%;order:3;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:30px;margin:0;padding:2px 12px;border:1.5px dashed var(--dv-line-2);border-radius:999px;color:var(--vk-text);font-size:.8rem;font-weight:600;line-height:1.3}
+.dv-draftmark::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--dv-i-pencil) center/contain no-repeat;mask:var(--dv-i-pencil) center/contain no-repeat}
 .dv-top-name{font-weight:700;font-size:1.02rem;color:var(--vk-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Pill track with a raised thumb on the chosen side, and a check mark in the thumb, so the state is a shape, not only a color (refs: docs/design/references.md). */
 .dv-lang{display:flex;flex:none;gap:2px;padding:3px;border-radius:999px;background:var(--dv-line);box-shadow:inset 0 0 0 1px var(--vk-border)}
@@ -81,12 +87,33 @@ pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 .vk-shell.vk-shell{height:calc(100dvh - var(--vk-bar-h,0px) - var(--dv-top-h));min-height:0;overflow:hidden;display:flex;flex-direction:column;background:var(--vk-bg)}
 .vk-shell>.vk-subjects,.vk-shell>.vk-stack,.vk-shell>section{flex:none}
 .vk-shell>.vk-stack{position:static;max-height:38dvh;overflow-y:auto;padding:10px 16px 18px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent)}
+/* DV-POL3: on a short screen (360x640) the alert list gives way first (it scrolls inside), so main keeps room and the
+   two-row tab bar is never pushed under the hospital bar. */
+.vk-shell>.vk-stack{flex:0 1 auto;min-height:min(88px,38dvh)}
+.vk-shell .vk-main.vk-main{min-height:64px}
 .vk-shell .vk-main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 16px 28px;display:flex;flex-direction:column;gap:16px}
 .vk-shell .vk-main>*{flex:none;margin:0}
 .vk-shell>section[aria-label]{padding:4px 16px;display:flex;flex-direction:column;gap:6px}
 @media (min-width:600px){
- html,body{background:color-mix(in oklab,var(--vk-bg) 86%,var(--vk-text))}
+ html,body{background:color-mix(in oklab,var(--vk-bg) 93%,var(--vk-text))}
  .vk-shell.vk-shell,.dv-top{border-inline:1px solid var(--dv-line)}
+}
+/* Desktop context panel (DV-POL3), left of the phone-width app: a bone or ink paper card with the hourglass mark. */
+.dv-ctx{display:none}
+@media (min-width:1100px){
+ .dv-ctx{display:flex;flex-direction:column;gap:10px;position:fixed;top:40px;right:calc(50% + 264px);width:min(320px,calc(50% - 300px));max-height:calc(100dvh - 80px);overflow-y:auto;box-sizing:border-box;padding:24px;border-radius:var(--dv-r-lg);background:var(--vk-surface);border:1px solid var(--dv-line);border-top:4px solid var(--vk-accent);box-shadow:var(--dv-shadow);color:var(--vk-textDim);font-size:.92rem;line-height:1.55}
+ .dv-ctx::before{content:"";flex:none;width:36px;height:36px;background:var(--vk-accent);-webkit-mask:var(--dv-i-hourglass) center/contain no-repeat;mask:var(--dv-i-hourglass) center/contain no-repeat}
+ .dv-ctx>*{flex:none}
+ .dv-ctx h2{font-size:1.5rem;line-height:1.2}
+ .dv-ctx h3{margin-top:8px}
+ .dv-ctx p,.dv-ctx ul{margin:0}
+ .dv-ctx>p:first-of-type{color:var(--vk-text)}
+ .dv-ctx ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+ .dv-ctx li{margin:0}
+ .dv-ctx a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--dv-line-2);background:var(--dv-raise);color:var(--vk-text);font-weight:650;text-decoration:none}
+ .dv-ctx a:hover{background:var(--dv-tint);border-color:var(--vk-accent)}
+ .dv-ctx code{font-family:var(--vk-font-numeric);font-size:.8rem;font-weight:500;color:var(--vk-textDim)}
+ .dv-ctx-care{padding:12px 14px;border-radius:var(--dv-r);background:var(--dv-tint);border-inline-start:4px solid var(--vk-accent);color:var(--vk-text)}
 }
 
 /* Buttons: one system. Secondary is a soft surface; primary is the solid accent; tiles are tinted; the hospital action is red. */
@@ -136,15 +163,16 @@ input:not([type="file"]):focus-visible{outline:none;border-color:var(--vk-accent
 .vk-file:focus-within{outline:3px solid var(--vk-focus);outline-offset:3px}
 .vk-main>.vk-btn+.vk-field,.vk-main>.vk-field+.vk-btn{margin-top:0}
 
-/* Tabs (DS-DV2): one slim row. About four and a half tabs show at phone width; the row scrolls sideways and fades at
-   the edge so the rest read as "more". Labels stay on one line at 12px or more. A soft pill marks the open tab
-   (shape and weight, not color alone).
-   shortcut: a real "4 tabs + More" menu needs a core nav option; upgrade when core adds one. */
-.vk-nav.vk-nav{flex:none;display:flex;gap:2px;padding:4px 24px 4px 6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;background:var(--vk-surface);border-top:1px solid var(--dv-line);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
-.vk-nav::-webkit-scrollbar{display:none}
-.vk-tab.vk-tab{flex:0 0 auto;min-width:64px;min-height:54px;scroll-snap-align:start;border:0;border-radius:var(--dv-r);background:transparent;color:var(--vk-textDim);font-size:.76rem;line-height:1.2;font-weight:600;gap:3px;padding:5px 8px;box-shadow:none;white-space:nowrap}
+/* Tabs (DV-POL3): every tab shows its full one-line label (12px or more). The row wraps onto a second line instead
+   of scrolling sideways, so no tab is hidden off-screen at 360 or 390 px. A soft pill marks the open tab (shape and
+   weight, not color alone).
+   shortcut: a "4 tabs + More" menu would save one row, but it needs a core nav option (shared e2e opens Settings as the
+   last visible tab); upgrade when core adds one. */
+.vk-nav.vk-nav{flex:none;display:flex;flex-wrap:wrap;gap:2px;padding:4px 6px;overflow:visible;background:var(--vk-surface);border-top:1px solid var(--dv-line)}
+.vk-tab.vk-tab{flex:1 0 auto;min-width:64px;min-height:48px;border:0;border-radius:var(--dv-r);background:transparent;color:var(--vk-textDim);font-size:.76rem;line-height:1.2;font-weight:600;gap:2px;padding:3px 10px;box-shadow:none;white-space:nowrap}
+.vk-tab.vk-tab:lang(bn){line-height:1.25}
 .vk-tab svg{display:none}
-.vk-tab::before{width:22px;height:22px}
+.vk-tab::before{width:20px;height:20px}
 .vk-tab:nth-child(1){--dv-icon:var(--dv-i-home)}.vk-tab:nth-child(2){--dv-icon:var(--dv-i-shield)}.vk-tab:nth-child(3){--dv-icon:var(--dv-i-pill)}
 .vk-tab:nth-child(4){--dv-icon:var(--dv-i-card)}.vk-tab:nth-child(5){--dv-icon:var(--dv-i-handoff)}.vk-tab:nth-child(6){--dv-icon:var(--dv-i-transfer)}
 .vk-tab:nth-child(7){--dv-icon:var(--dv-i-settings)}
