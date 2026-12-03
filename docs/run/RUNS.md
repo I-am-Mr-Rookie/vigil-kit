@@ -1,6 +1,6 @@
-﻿# RUNS (dispatch ledger)
+# RUNS (dispatch ledger)
 
-Rebuilt 2026-12-03 07:10 (Asia/Dhaka) by CTRL-01 from reports, `git log` and `gh pr list`. "Issued" was not recorded for most rows; the PR column gives opened and merged times (Dhaka) instead. "n/r" = not recorded. Deadlines were set in each dispatch message, not logged here.
+Rebuilt 2026-12-03 07:10 (Asia/Dhaka) by CTRL-01; rows from WH-F on added 10:45 by SCRIBE-3 from reports, `git log` and `gh pr list`. "Issued" was not recorded for most rows; the PR column gives opened and merged times (Dhaka) instead. "n/r" = not recorded. Deadlines were set in each dispatch message, not logged here.
 
 | RID | lane | tasks | owned paths | issued | deadline | status | report | PR (opened to merged) |
 |---|---|---|---|---|---|---|---|---|
@@ -39,7 +39,19 @@ Rebuilt 2026-12-03 07:10 (Asia/Dhaka) by CTRL-01 from reports, `git log` and `gh
 | CL-03 | Clinical sources | verify Q-020..025, official Bangla Q-B01..07 | `docs/clinical/**` | 2026-12-03 ~06:45 | 08:00 | DONE | `docs/clinical/CL-03-report.md` | #34 06:51 to 06:56 |
 | SK-I | Core | QA F4, seen alerts, tabs, transfer spacing | `/skeleton/**` | n/r | n/r | DONE | `docs/run/runs/SK-I.md` | #35 06:54 to 07:00 |
 | RD-B | Release | RD-06 redeploy, RD-20 live smoke | `scripts/**`, `.github/workflows/live-smoke.yml`, `docs/demo/LIVE-URLS.md` | n/r | n/r | DONE | `docs/run/runs/RD-B.md` | #36 07:06 to 07:10 |
-| DV-E | Dengue Vigil | verified 999 and Bangla, target sizes, P0 e2e | `/apps/dengue-vigil/**` | n/r | n/r | IN FLIGHT (PR open) | none on main | #37 07:10 open |
-| WH-E | Witching Hour | bins, week view, age band, demo, bottle steps, e2e | `/apps/witching-hour/**` | n/r | n/r | IN FLIGHT (PR open) | none on main | #38 07:11 open |
-| CTRL-01 | Conductor scribe | control files refresh | `docs/run/**`, devlog | 2026-12-03 07:10 | 08:00 | IN FLIGHT | `docs/run/RUNS-CHECKPOINT-0710.md` | this PR |
-
+| DV-E | Dengue Vigil | verified 999 and Bangla, target sizes, P0 e2e | `/apps/dengue-vigil/**` | n/r | n/r | DONE | `docs/run/runs/DV-E.md` | #37 07:10 to 07:18 |
+| WH-E | Witching Hour | bins, week view, age band, demo, bottle steps, e2e | `/apps/witching-hour/**` | n/r | n/r | DONE | `docs/run/runs/WH-E.md` | #38 07:11 to 07:24 |
+| CTRL-01 | Conductor scribe | control files refresh 07:10 | `docs/run/**`, devlog | 2026-12-03 07:10 | 08:00 | DONE | `docs/run/RUNS-CHECKPOINT-0710.md` | #39 07:14 to 07:16 |
+| WH-F | Witching Hour | WH-12 grid in bottom 40%, WH-22 diaper tally, voided-events property | `/apps/witching-hour/**` | n/r | n/r | DONE | `docs/run/runs/WH-F.md` | #40 07:34 to 08:09 |
+| SK-J | Core | multi-subject switcher, alert roll-up (P-SK-16) | `/skeleton/**`, DV flag | n/r | n/r | DONE | `docs/run/runs/SK-J.md` | #41 07:36 to 08:11 |
+| QA-WH-G4 | Guardrails and QA | human-style QA of Witching Hour, copy fixes | `docs/run/reviews/**`, WH copy | n/r | n/r | DONE (2 P1 items left to DS-WH2) | `docs/run/reviews/QA-WH-G4.md` | #42 08:17 to 08:23 |
+| QA-DV-G5 | Guardrails and QA | human-style QA of Dengue Vigil, Bangla corruption, tap targets | `docs/run/reviews/**`, DV | n/r | n/r | DONE (P2 items open) | `docs/run/reviews/QA-DV-G5.md` | #43 08:25 to 08:41 |
+| CL-03b | Clinical sources | restore Bangla lost as ? in 9 quotes and 2 docs | `docs/clinical/**` | n/r | n/r | DONE | `docs/run/runs/CL-03.md` | #44 08:46 to 08:50 |
+| DS-WH | Witching Hour | design overhaul (candle palette, fonts, icons) | `/apps/witching-hour/**` | n/r | n/r | DONE | `docs/run/runs/DS-WH.md` | #45 08:55 to 08:58 |
+| DS-DV | Dengue Vigil | design overhaul (ink/indigo, Bangla fonts, hourglass) | `/apps/dengue-vigil/**` | n/r | n/r | DONE | `docs/run/runs/DS-DV.md` | #46 09:21 to 09:26 |
+| WH-BINS | Witching Hour | P-WH-5 shrunk counterexample, bins edge fix | `/apps/witching-hour/**` | n/r | n/r | DONE | `docs/run/runs/WH-BINS.md` | #47 09:29 to 09:32 |
+| DS-DV2 | Dengue Vigil | polish: slim bottom chrome, tab labels, hierarchy | `/apps/dengue-vigil/**` | n/r | n/r | DONE | `docs/run/runs/DS-DV2.md` | #48 09:51 to 10:05 |
+| DS-WH2 | Witching Hour | polish: home layout, Feed done, help source and coping quotes | `/apps/witching-hour/**` | n/r | n/r | DONE | `docs/run/runs/DS-WH2.md` | #49 09:59 to 10:12 |
+| RD-FG1 | Release | full gate on main, redeploy, SW update checks, live screenshots | `scripts/**`, `tools/e2e/**`, `docs/demo/**` | n/r | n/r | DONE (WebKit finding for Core) | `docs/run/runs/RD-FG1.md` | #50 10:35 to 10:38 |
+| SK-UPD | Core | WebKit false "Update ready" on first install (RD-FG1 finding, skeleton/ui/registerSw.ts) | `/skeleton/**` | n/r | n/r | IN FLIGHT (worktree sk-upd at e249076, no PR yet; no report file) | none on main | none |
+| SCRIBE-3 | Conductor scribe | control files refresh 10:45 | `docs/run/**`, devlog | 2026-12-03 10:40 | 11:20 | IN FLIGHT | `docs/run/runs/SCRIBE-3.md` | this PR |
