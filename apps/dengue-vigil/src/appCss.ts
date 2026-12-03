@@ -51,8 +51,13 @@ const todayCss = `
 .dv-ringwrap{position:relative;flex:none;width:184px;height:184px;margin-bottom:12px}
 .dv-ring{display:block;width:100%;height:100%}
 .dv-ring-bati{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%)}
+.dv-ring-bati,.dv-bati{overflow:visible}
 .dv-hero-1{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;line-height:1.35;color:var(--dv-text)}
 .dv-hero-2{margin:3px 0 0;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--dv-muted)}
+button.dv-hero-1,button.dv-hero-2{box-sizing:border-box;min-height:24px;padding:0;border:0;background:none;font-family:inherit;text-align:center;cursor:pointer;touch-action:manipulation}
+button.dv-hero-1{margin:-1px 0 0}
+button.dv-hero-2{margin:0 0 -2px}
+button.dv-hero-1:focus-visible,button.dv-hero-2:focus-visible{outline:2px solid var(--dv-text);outline-offset:3px;border-radius:6px}
 .dv-due-mark{flex:none}
 .dv-hero .dv-interval{width:100%;margin-top:12px}
 .dv-hero .vk-pill{min-height:48px;border-radius:24px;border-color:var(--dv-line);background:var(--dv-chip);color:var(--dv-text)}
@@ -66,10 +71,10 @@ const todayCss = `
  .dv-hero-2{font-size:12.5px}
  .dv-primary{font-size:15.5px}
 }
-.dv-draft-chip{align-self:center;box-sizing:border-box;display:flex;align-items:center;height:28px;margin:-8px 0 10px;padding:0 14px;border-radius:14px;background:var(--dv-chip);color:var(--dv-text);font-size:12px;font-weight:600;position:relative}
+.dv-draft-chip{align-self:center;box-sizing:border-box;display:flex;align-items:center;height:28px;margin:-8px 0 0;padding:0 14px;border-radius:14px;background:var(--dv-chip);color:var(--dv-text);font-size:12px;font-weight:600;position:relative}
 .dv-doubt{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 8px 22px;font-size:14.5px;font-weight:600;line-height:1.35;text-align:center;color:var(--dv-text)}
 .dv-hospital-mark{flex:none;width:22px;height:22px;border-radius:7px;background:var(--dv-urgent);color:var(--dv-on-urgent);display:grid;place-items:center}
-.dv .dv-sec{margin:0 0 10px;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--dv-text);text-wrap:balance}
+.dv .dv-sec{margin:0 0 10px;padding:0 4px;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--dv-text);text-wrap:balance}
 :lang(bn) .dv .dv-sec,.dv .dv-sec:lang(bn){letter-spacing:0}
 .dv-wcard{margin:0 0 22px}
 .dv-wbox{padding:18px 18px 16px;border-radius:28px;background:var(--dv-surface);box-shadow:var(--dv-shadow)}
@@ -88,7 +93,7 @@ const todayCss = `
 .dv-marker{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--dv-text)}
 .dv-diamond{flex:none;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--dv-text);border-radius:2px}
 .dv-lognow{margin:0}
-.dv-tiles{display:flex;gap:10px;overflow-x:auto;margin:0 calc(-1 * var(--vk-gutter));padding:0 var(--vk-gutter) 10px;scroll-snap-type:x proximity}
+.dv-tiles{display:flex;gap:10px;overflow-x:auto;margin:0 calc(-1 * var(--vk-gutter));padding:0 var(--vk-gutter) 10px;scroll-snap-type:x proximity;scroll-padding:0 var(--vk-gutter)}
 .dv-logtile{flex:none;box-sizing:border-box;width:122px;min-height:156px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 12px;border:0;border-radius:26px;background:var(--dv-surface);box-shadow:var(--dv-shadow);color:var(--dv-text);font:inherit;text-align:center;cursor:pointer;scroll-snap-align:start;touch-action:manipulation;transition:transform .12s}
 .dv-logtile:active{transform:scale(.97)}
 .dv-logtile-ico{width:54px;height:54px;margin-bottom:6px;border-radius:50%;background:var(--dv-btn);color:var(--dv-btn-ink);display:grid;place-items:center}
@@ -164,7 +169,7 @@ pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 /* Top row (DV-REVISION 4): the other language, the patient and illness day, the people button. */
 .vk-topbar{min-height:48px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .vk-topbar-left{flex:1 1 100%}
-.dv-toprow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;min-height:48px}
+.dv-toprow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;width:100%;min-height:48px}
 .dv-pill,.dv-circle{box-sizing:border-box;height:48px;border:0;background:var(--dv-surface);box-shadow:var(--dv-shadow);color:var(--dv-text);font:inherit;cursor:pointer;touch-action:manipulation;transition:transform .12s}
 .dv-pill{justify-self:start;padding:0 16px;border-radius:24px;font-size:14px;font-weight:600;white-space:nowrap}
 .dv-circle{justify-self:end;width:48px;border-radius:50%;display:grid;place-items:center}
@@ -183,15 +188,16 @@ html:root{--vk-pad-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
 .vk-lsheet{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
 .vk-dockbar-above .vk-dock-item{border-radius:27px}
 .vk-dockbar-above>.vk-urgent{box-shadow:0 8px 22px rgba(211,47,47,.32)}
-.vk-dockbar-above>.vk-urgent.is-current{box-shadow:0 0 0 3px var(--vk-bg),0 0 0 5px var(--vk-urgent)}
+.vk-dockbar-above>.vk-urgent.is-current{box-shadow:0 0 0 3px var(--vk-bg),0 0 0 5px var(--dv-urgent)}
 html[data-vk-theme="dengue-vigil"] .vk-dockbar-above>.vk-urgent{box-shadow:0 6px 18px rgba(0,0,0,.6)}
-html[data-vk-theme="dengue-vigil"] .vk-dockbar-above>.vk-urgent.is-current{box-shadow:0 0 0 3px var(--vk-bg),0 0 0 5px var(--vk-urgent)}
+html[data-vk-theme="dengue-vigil"] .vk-dockbar-above>.vk-urgent.is-current{box-shadow:0 0 0 3px var(--vk-bg),0 0 0 5px var(--dv-urgent)}
 .vk-frame>.vk-subjects,.vk-frame>.vk-stack{padding-inline:0}
 .vk-frame>.vk-stack{position:static;padding-block:0}
 .vk-frame>section[aria-label]{display:flex;flex-direction:column;gap:6px}
 .vk-frame>.vk-main{gap:16px;padding-top:4px}
 .vk-dock-item:hover{color:var(--vk-text)}
-.vk-urgent-filled:hover{background:color-mix(in oklab,var(--vk-urgent) 88%,var(--vk-text))}
+.vk-urgent-filled{background:var(--dv-urgent)}
+.vk-urgent-filled:hover{background:color-mix(in oklab,var(--dv-urgent) 88%,var(--vk-text))}
 /* Toast countdown arc: the button ink, light on the dark day toast and dark on the light night toast. */
 html{--vk-toast-arc:var(--dv-btn-ink)}
 @media (min-width:600px){
@@ -402,7 +408,7 @@ ${todayCss}
 .dv-blocked>p{display:flex;gap:10px;align-items:flex-start;font-weight:650}
 .dv-stop{flex:none;width:16px;height:16px;margin-top:4px;background:var(--vk-urgent);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
 .dv-form{gap:16px}
-.dv-form p[role="alert"]{color:var(--vk-urgent);font-weight:650}
+.dv-form p[role="alert"]{color:var(--vk-urgent-text);font-weight:650}
 
 /* Clinic card */
 .dv-card-cols{display:flex;flex-direction:column;gap:14px}

@@ -1,4 +1,4 @@
-﻿# Kiro hooks: what exists, how to demo, what is honest
+# Kiro hooks: what exists, how to demo, what is honest
 
 ## 2026-12-04: moved to the v1 hook format
 
