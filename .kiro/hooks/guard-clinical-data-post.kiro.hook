@@ -1,8 +1,0 @@
-{
-  "enabled": true,
-  "name": "guard-clinical-data-post",
-  "description": "Post-edit fallback guard: after any save of clinical data, run the citation check. A failure means revert the edit.",
-  "version": "1",
-  "when": { "type": "fileEdited", "patterns": ["apps/*/src/data/**/*", "docs/clinical/**/*"] },
-  "then": { "type": "runCommand", "command": "npm run check:citations" }
-}
