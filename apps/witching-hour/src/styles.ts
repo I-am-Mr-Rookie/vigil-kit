@@ -34,10 +34,16 @@ ${H} input.wh-input:focus{outline:3px solid var(--vk-focus);outline-offset:2px;b
 .wh-hero svg{flex:none;color:var(--vk-accent)}
 .wh-hero-text{min-width:0}
 .wh-hero-label{font-size:13px;color:var(--vk-textDim)}
-.wh-hero-time{font-family:var(--vk-font-numeric);font-size:40px;line-height:1.1;color:var(--vk-text)}
+.wh-hero-time{font-family:var(--vk-font-numeric);font-size:32px;line-height:1.1;color:var(--vk-text)}
+.wh-hero svg{width:72px;height:72px}
+.wh-hero{padding:0}
+.wh-morebtn{align-self:stretch}
 .wh-ghost{animation:wh-float calc(var(--vk-motion) * 4) ease-in-out infinite alternate}
 @keyframes wh-float{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.wh-ghost{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.wh-hero svg{width:72px;height:72px}
+.wh-hero{padding:0}
+.wh-morebtn{align-self:stretch}
+.wh-ghost{animation:none!important}}
 .wh-status{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--vk-textDim);margin:0}
 .wh-when{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:6px}
 .wh-when-label{font-size:13px;line-height:1.2;color:var(--vk-textDim);max-width:72px}

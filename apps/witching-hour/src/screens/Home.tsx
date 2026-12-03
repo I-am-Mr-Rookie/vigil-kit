@@ -154,22 +154,19 @@ export function Home(ctx: ScreenContext) {
         </p>
       ) : null}
       {demoHref !== null ? <a class="wh-demo-link" href={demoHref}>{t("wh.demo.link")}</a> : null}
-      <div class="wh-bottom">
       {when}
-      <div class="wh-grid">
-        <p class="wh-cap" style={{ gridColumn: "1 / -1" }}>{t("wh.grp.feed")}</p>
-        {btn("wh.feed_left")}
-        {btn("wh.feed_right")}
-        {btn("wh.feed_bottle")}
-        <p class="wh-cap" style={{ gridColumn: "1 / 3" }}>{t("wh.grp.diaper")}</p>
-        <p class="wh-cap">{t("wh.grp.sleep")}</p>
-        {btn("wh.diaper_wet")}
-        {btn("wh.diaper_dirty")}
-        {btn("wh.sleep_start")}
-        <button type="button" class="vk-btn" style={{ gridColumn: "1 / -1", marginTop: "6px" }} onClick={() => setView("more")}>
-          {t("wh.home.more")}
-        </button>
-      </div>
+      <button type="button" class="vk-btn wh-morebtn" onClick={() => setView("more")}>
+        {t("wh.home.more")}
+      </button>
+      <div class="wh-bottom">
+        <div class="wh-grid" role="group" aria-label={t("wh.home.since_feed")}>
+          {btn("wh.feed_left")}
+          {btn("wh.feed_right")}
+          {btn("wh.feed_bottle")}
+          {btn("wh.diaper_wet")}
+          {btn("wh.diaper_dirty")}
+          {btn("wh.sleep_start")}
+        </div>
       </div>
     </div>
   );
