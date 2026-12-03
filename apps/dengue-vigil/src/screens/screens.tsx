@@ -197,7 +197,6 @@ function DayTiles(props: { ctx: ScreenContext; day: number }) {
 }
 export function Home(ctx: ScreenContext) {
   const u = useUndo();
-  const [sheet, setSheet] = useState(false);
   const start = lastOf(ctx, "illness_start");
   const day = start ? illnessDay(start.occurredAt, ctx.snapshot.now) : null;
   const now = ctx.snapshot.now;
@@ -240,26 +239,60 @@ export function Home(ctx: ScreenContext) {
               <span>{ctx.t("dv.vomit.count6h", { n: ctx.fmt.number(inLast(6)) })}</span>
             </p>
           </section>
-          {temp && sheet ? (
-            <LogSheet
-              def={temp}
-              t={ctx.t}
-              onCancel={() => setSheet(false)}
-              onSubmit={(data) => void logNow(ctx, "temperature", data).then((e) => (u.set(e), setSheet(false)))}
-            />
-          ) : null}
-          <div class="dv-actions" role="group" aria-label={ctx.t("dv.home.actions")}>
-            <LogButton def={need("urine")} t={ctx.t} size="primary" onLog={() => void logNow(ctx, "urine").then(u.set)} />
-            <LogButton def={need("vomit")} t={ctx.t} size="primary" onLog={() => void logNow(ctx, "vomit", { blood: false }).then(u.set)} />
-            <button type="button" class="vk-btn dv-wide" onClick={() => void logNow(ctx, "vomit", { blood: true }).then(u.set)}>
-              {ctx.t("dv.vomit.withBlood")}
-            </button>
-            {temp ? (
-              <button type="button" class="vk-btn dv-wide" onClick={() => setSheet(true)}>
-                {ctx.t("dv.log.temperature")}
-              </button>
-            ) : null}
-          </div>
+          <QuickLogs ctx={ctx} onLogged={u.set} hasTemp={temp !== undefined} />
+        </>
+      )}
+    </Frame>
+  );
+}
+
+/** One-tap logs: urine, vomit, vomit with blood, and the temperature sheet. Shared by Today and the Log tab. */
+function QuickLogs(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => void; hasTemp: boolean }) {
+  const { ctx } = props;
+  const [sheet, setSheet] = useState(false);
+  const temp = def("temperature");
+  return (
+    <>
+      {temp && sheet ? (
+        <LogSheet
+          def={temp}
+          t={ctx.t}
+          onCancel={() => setSheet(false)}
+          onSubmit={(data) => void logNow(ctx, "temperature", data).then((e) => (props.onLogged(e), setSheet(false)))}
+        />
+      ) : null}
+      <div class="dv-actions" role="group" aria-label={ctx.t("dv.home.actions")}>
+        <LogButton def={need("urine")} t={ctx.t} size="primary" onLog={() => void logNow(ctx, "urine").then(props.onLogged)} />
+        <LogButton def={need("vomit")} t={ctx.t} size="primary" onLog={() => void logNow(ctx, "vomit", { blood: false }).then(props.onLogged)} />
+        <button type="button" class="vk-btn dv-wide" onClick={() => void logNow(ctx, "vomit", { blood: true }).then(props.onLogged)}>
+          {ctx.t("dv.vomit.withBlood")}
+        </button>
+        {props.hasTemp ? (
+          <button type="button" class="vk-btn dv-wide" onClick={() => setSheet(true)}>
+            {ctx.t("dv.log.temperature")}
+          </button>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
+/** Interim Log tab (UI v2 Run A, until DV-S8 lands): the existing quick logs, plus "The fever has come down" before the watch opens. */
+export function LogScreen(ctx: ScreenContext) {
+  const u = useUndo();
+  const start = lastOf(ctx, "illness_start");
+  const open = criticalWatchAt(ctx.snapshot.events, ctx.snapshot.now, null).status !== "none";
+  return (
+    <Frame ctx={ctx}>
+      <header class="dv-head">
+        <h1>{ctx.t("dv.log.title")}</h1>
+      </header>
+      {start === undefined ? (
+        <Setup ctx={ctx} onLogged={u.set} />
+      ) : (
+        <>
+          <QuickLogs ctx={ctx} onLogged={u.set} hasTemp={def("temperature") !== undefined} />
+          {open ? null : <FeverBreak ctx={ctx} onLogged={u.set} />}
         </>
       )}
     </Frame>

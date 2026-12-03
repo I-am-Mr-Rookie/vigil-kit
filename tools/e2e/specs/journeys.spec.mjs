@@ -31,13 +31,13 @@ test("language choice survives a reload", async ({ page }) => {
   await langButtons(page).nth(0).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.reload();
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await openSettings(page);
   await langButtons(page).nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
   await page.reload();
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
 });
 
@@ -53,6 +53,6 @@ test("delete all data asks twice, wipes, and returns to first run", async ({ pag
   await panel.locator(".vk-primary").click(); // confirm
   await expect(firstRunStart(page)).toBeVisible();
   await page.reload();
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await expect(firstRunStart(page)).toBeVisible();
 });

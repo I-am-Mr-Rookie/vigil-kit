@@ -3,7 +3,7 @@
 import { expect, test } from "@playwright/test";
 import { expectNoSeriousA11y, helpButton, openApp, openSettings, startApp } from "../../../tools/e2e/helpers.mjs";
 
-const mark = (page) => page.locator("header.dv-top .dv-draftmark");
+const mark = (page) => page.locator("header.vk-topbar .dv-draftmark");
 
 for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
   test.describe(`${lang} at 360x640`, () => {
@@ -26,38 +26,36 @@ for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
       await check(); // settings
     });
 
-    test("every tab is on screen with a full label, no sideways scroll", async ({ page }) => {
+    test("UI v2 dock at 360: 4 items of at least 48 x 52, full labels, no sideways scroll (P-U2-20)", async ({ page }) => {
       await openApp(page);
       await startApp(page);
       const m = await page.evaluate(() => {
-        const { document, getComputedStyle } = globalThis;
-        const nav = document.querySelector("nav.vk-nav");
+        const { document } = globalThis;
+        const nav = document.querySelector('nav[aria-label]');
         return {
-          nav: [nav.scrollWidth, nav.clientWidth],
           doc: document.documentElement.scrollWidth,
           tabs: [...nav.querySelectorAll("button")].map((b) => {
             const r = b.getBoundingClientRect();
             const s = b.querySelector("span");
-            return { label: s.textContent, left: r.left, right: r.right, w: r.width, h: r.height, clipped: s.scrollWidth > s.clientWidth + 1, px: parseFloat(getComputedStyle(s).fontSize) };
+            return { label: s.textContent, left: r.left, right: r.right, w: r.width, h: r.height, clipped: s.scrollWidth > s.clientWidth + 1 || r.width < s.scrollWidth };
           }),
         };
       });
-      expect(m.nav[0]).toBeLessThanOrEqual(m.nav[1]);
       expect(m.doc).toBeLessThanOrEqual(360);
-      expect(m.tabs.length).toBe(7);
+      expect(m.tabs.length).toBe(4);
       for (const t of m.tabs) {
         expect(t.left, t.label).toBeGreaterThanOrEqual(0);
         expect(t.right, t.label).toBeLessThanOrEqual(360);
         expect(t.clipped, t.label).toBe(false);
-        expect(t.px, t.label).toBeGreaterThanOrEqual(12);
-        expect(t.h, t.label).toBeGreaterThanOrEqual(48);
+        expect(t.h, t.label).toBeGreaterThanOrEqual(52);
         expect(t.w, t.label).toBeGreaterThanOrEqual(48);
       }
       await expect(helpButton(page)).toBeVisible();
+      await expect(helpButton(page).locator(".vk-urgent-icon")).toBeHidden(); // below 380 px the DV pill drops its icon
       await expectNoSeriousA11y(page, `home-360-${lang}`);
     });
 
-    test("with an urgent alert and Settings open, every tab stays above the hospital bar", async ({ page }) => {
+    test("with an urgent alert and Settings open, the dock and the pill stay clear of each other and on screen", async ({ page }) => {
       await openApp(page);
       await startApp(page);
       await page.locator(".dv-tile").first().click();
@@ -67,14 +65,15 @@ for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
       await page.locator(".dv-check .dv-cta").click();
       await expect(page.locator(".vk-alert-urgent").first()).toBeVisible();
       await openSettings(page);
-      const bar = await page.locator(".vk-bar").boundingBox();
+      const pill = await helpButton(page).boundingBox();
       for (const b of await page.locator("nav button").all()) {
         const r = await b.boundingBox();
-        expect(r.y + r.height).toBeLessThanOrEqual(bar.y + 1);
+        expect(r.x + r.width).toBeLessThanOrEqual(pill.x);
+        expect(r.y + r.height).toBeLessThanOrEqual(640);
       }
+      expect(pill.y + pill.height).toBeLessThanOrEqual(640);
     });
   });
-
   test.describe(`${lang} desktop`, () => {
     test.use({ locale, viewport: { width: 1280, height: 800 } });
 
@@ -87,7 +86,7 @@ for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
       await expect(side.locator('a[href="./?lang=en"]')).toBeVisible();
       await expect(side.locator('a[href="./?lang=bn"]')).toBeVisible();
       const box = await side.boundingBox();
-      const shell = await page.locator(".vk-shell").boundingBox();
+      const shell = await page.locator(".vk-frame").boundingBox();
       expect(box.x + box.width).toBeLessThanOrEqual(shell.x); // beside the app, never over it
       await expectNoSeriousA11y(page, `desktop-${lang}`);
       await side.locator(`a[href="./?lang=${lang === "bn" ? "en" : "bn"}"]`).click();

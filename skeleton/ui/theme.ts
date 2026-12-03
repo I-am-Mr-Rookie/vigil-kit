@@ -48,6 +48,8 @@ export function applyTheme(t: ThemeTokens, root: HTMLElement): void {
   s.setProperty("--vk-radius", `${t.radius}px`);
   s.setProperty("--vk-space", `${t.spacing}px`);
   s.setProperty("--vk-motion", t.motion.reduced ? "0ms" : `${t.motion.slow}ms`);
+  // Lets app CSS pick per-theme values that are not core tokens (for example the toast arc colour).
+  root.dataset["vkTheme"] = t.id;
 }
 
 /** Parses "#rgb" or "#rrggbb". Returns null for anything else. */

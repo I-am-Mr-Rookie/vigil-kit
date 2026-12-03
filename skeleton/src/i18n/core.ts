@@ -85,6 +85,10 @@ export const coreCatalogs: Catalogs = {
     "core.transfer.import": e("Load a copy from a file"),
     "core.transfer.done": e("Added {n} entries."),
     "core.transfer.fail": e("This file could not be read."),
+    "core.nav.main": e("Main"),
+    "core.nav.backTo": e("Back to {place}"),
+    "core.toast.logged": e("logged, {time}"),
+    "core.toast.entry": e("Entry"),
   },
   bn: {
     "core.ok": d("ঠিক আছে"),
@@ -166,6 +170,10 @@ export const coreCatalogs: Catalogs = {
     "core.transfer.import": d("\u09AB\u09BE\u0987\u09B2 \u09A5\u09C7\u0995\u09C7 \u0995\u09AA\u09BF \u09A8\u09BF\u09A8"),
     "core.transfer.done": d("{n}\u099F\u09BF \u098F\u09A8\u09CD\u099F\u09CD\u09B0\u09BF \u09AF\u09CB\u0997 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7"),
     "core.transfer.fail": d("\u09AB\u09BE\u0987\u09B2\u099F\u09BF \u09AA\u09A1\u09BC\u09BE \u09AF\u09BE\u09AF\u09BC\u09A8\u09BF"),
+    "core.nav.main": d("প্রধান"),
+    "core.nav.backTo": d("{place}-এ ফিরে যান"),
+    "core.toast.logged": d("লেখা হয়েছে, {time}"),
+    "core.toast.entry": d("এন্ট্রি"),
   },
 };
 

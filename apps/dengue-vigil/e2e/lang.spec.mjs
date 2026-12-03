@@ -3,9 +3,9 @@
 // half of the bilingual clinic card and the language option named in its own language).
 import { URL } from "node:url";
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousA11y, firstRunStart, helpButton, openApp, startApp } from "../../../tools/e2e/helpers.mjs";
+import { expectNoSeriousA11y, firstRunStart, helpButton, openApp, openMoreRow, startApp } from "../../../tools/e2e/helpers.mjs";
 
-const top = (page) => page.locator("header.dv-top");
+const top = (page) => page.locator("header.vk-topbar");
 const topBtn = (page, l) => top(page).locator(`button[lang=${l}]`);
 const tab = (page, name) => page.locator("nav").getByRole("button", { name, exact: true });
 
@@ -65,7 +65,7 @@ test.describe("English browser", () => {
     await startApp(page);
     await page.getByRole("button", { name: "A child", exact: true }).click();
     await noBangla(page, "setup day");
-    await page.getByRole("button", { name: "Today", exact: true }).click();
+    await page.locator("main").getByRole("button", { name: "Today", exact: true }).click();
     await page.locator(".dv-actions button").nth(0).click();
     await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeVisible();
     await noBangla(page, "home with undo");
@@ -73,7 +73,7 @@ test.describe("English browser", () => {
     await page.getByRole("button", { name: "Yes", exact: true }).click();
     await expect(page.getByText("Time since the fever came down")).toBeVisible();
     await noBangla(page, "critical watch");
-    await tab(page, "Check for warning signs").click();
+    await tab(page, "Check").click();
     await page.locator(".dv-signs li").first().locator("button").first().click();
     await noBangla(page, "sign check");
     await page.getByRole("button", { name: "Save check", exact: true }).click();
@@ -88,8 +88,8 @@ test.describe("English browser", () => {
     await panel.getByRole("button", { name: "Open clinic card" }).click();
     await expect(page.locator(".dv-card article").first()).toHaveAttribute("lang", "en");
     await noBangla(page, "clinic card");
-    for (const name of ["Medicines", "Handoff", "Transfer", "Settings"]) {
-      await tab(page, name).click();
+    for (const name of ["meds", "people", "handoff", "transfer", "settings"]) {
+      await openMoreRow(page, name);
       await expect(top(page)).toBeVisible();
       await noBangla(page, name);
     }
@@ -131,7 +131,8 @@ test.describe("Bangla browser", () => {
     await openApp(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "bn");
     await expect(topBtn(page, "bn")).toHaveAttribute("aria-pressed", "true");
-    await expect(topBtn(page, "en")).toHaveText("English");
+    await expect(topBtn(page, "en")).toHaveText("EN");
+    await expect(topBtn(page, "en")).toHaveAttribute("aria-label", "English");
     await expectNoSeriousA11y(page, "firstrun-bn");
     await startApp(page);
     await page.locator(".dv-tile").first().click();

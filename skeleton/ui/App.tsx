@@ -1,7 +1,8 @@
+import type { VNode } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
-import type { AppConfig, ScreenContext } from "../src/app/appConfig.js";
+import type { AppConfig, MoreRow, ScreenContext, TopBarContext, UiConfig, UiTarget } from "../src/app/appConfig.js";
 import type { SubjectAlerts, Vigil, WatchSnapshot } from "../src/app/createVigil.js";
-import { makeTranslator } from "../src/i18n/catalog.js";
+import { makeTranslator, type Translate } from "../src/i18n/catalog.js";
 import { withCore } from "../src/i18n/core.js";
 import { saveDigits, saveLang, type DigitStyle, type MetaStore } from "../src/i18n/prefs.js";
 import type { LogResult } from "../src/log/eventLog.js";
@@ -9,12 +10,16 @@ import type { VigilEvent, WatchId } from "../src/model/types.js";
 import type { Alert } from "../src/rules/types.js";
 import { makeFormatter, type Lang } from "../src/time/format.js";
 import { AlertStack, WhyView } from "./Alerts.js";
-import { AppShell } from "./AppShell.js";
+import { AppShell, HelpPanel } from "./AppShell.js";
 import { VigilContext, type VigilUi } from "./context.js";
+import { Dock, MORE_ID, UrgentPill } from "./Dock.js";
+import { BackChip, FALLBACK_GLYPHS, Frame, TopBar } from "./Frame.js";
 import { UndoBar } from "./Log.js";
 import { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle } from "./Settings.js";
+import { MoreSheet } from "./Sheet.js";
 import { hasThemeChoice, THEME_META_KEY, themeFor, ThemeToggle, type ThemeChoice } from "./ThemeSwitch.js";
 import { applyTheme } from "./theme.js";
+import { Notice, Toast } from "./Toast.js";
 import { HandoffView, TransferView } from "./Transfer.js";
 import { SubjectBar, SubjectManage } from "./Subjects.js";
 
@@ -23,6 +28,13 @@ export const SUBJECT_META_KEY = "core.subject.selected";
 const SETTINGS_TAB = "core.settings";
 const HANDOFF_TAB = "core.handoff";
 const TRANSFER_TAB = "core.transfer";
+const SUBJECTS_TAB = "core.subjects";
+const CORE_TAB: Readonly<Record<Exclude<Extract<UiTarget, { kind: "core" }>["id"], "about">, string>> = {
+  settings: SETTINGS_TAB,
+  handoff: HANDOFF_TAB,
+  transfer: TRANSFER_TAB,
+  subjects: SUBJECTS_TAB,
+};
 
 const ICONS: Readonly<Record<string, string>> = {
   home: "M3 11l9-8 9 8v10h-6v-6H9v6H3z",
@@ -41,7 +53,8 @@ function TabIcon(props: { id: string }) {
   );
 }
 
-type View = { k: "tab"; id: string } | { k: "why"; alert: Alert } | { k: "about" };
+/** `via: "more"` marks a screen opened from the More sheet: its top bar shows a Back chip to More. */
+type View = { k: "tab"; id: string; via?: "more" } | { k: "why"; alert: Alert } | { k: "about"; back: string };
 
 export interface AppProps {
   readonly config: AppConfig;
@@ -57,6 +70,10 @@ export interface AppProps {
   readonly onUpdate: (() => void) | null;
 }
 
+const scrollTop = (): void => {
+  if (typeof window !== "undefined") window.scrollTo?.(0, 0);
+};
+
 /** Everything `mountApp` renders. Exported for tests. */
 export function App(props: AppProps) {
   const { config, meta } = props;
@@ -69,6 +86,10 @@ export function App(props: AppProps) {
   const [undo, setUndo] = useState<VigilEvent | null>(null);
   const [noticeShown, setNoticeShown] = useState(true);
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>(props.themeChoice ?? "night");
+  // Frame state (config.ui): the More sheet, the help panel behind the urgent pill, and the last dock tab.
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [help, setHelp] = useState(false);
+  const [lastDock, setLastDock] = useState("home");
   const themed = hasThemeChoice(config);
   useEffect(() => {
     if (themed) applyTheme(themeFor(config, themeChoice), document.documentElement);
@@ -142,28 +163,40 @@ export function App(props: AppProps) {
     setWatchId(w.id);
     setFirstRun(true);
   };
+  const changeLang = (l: Lang): void => {
+    setLang(l);
+    void saveLang(meta, l);
+  };
+  const changeDigits = (d: DigitStyle): void => {
+    setDigits(d);
+    void saveDigits(meta, d);
+  };
+  const themeToggle = themed ? (
+    <ThemeToggle
+      choice={themeChoice}
+      t={t}
+      onChange={(c) => {
+        setThemeChoice(c);
+        void meta.setMeta(THEME_META_KEY, c);
+      }}
+    />
+  ) : null;
 
   let body;
   if (firstRun) {
     body = <FirstRun config={config.firstRun} t={t} onStart={() => void done()} />;
   } else if (view.k === "about") {
-    body = <About config={config.firstRun} t={t} onClose={() => setView({ k: "tab", id: SETTINGS_TAB })} />;
+    body = <About config={config.firstRun} t={t} onClose={() => setView({ k: "tab", id: view.back })} />;
   } else if (view.k === "why") {
     body = <WhyView alert={view.alert} t={t} onBack={() => setView({ k: "tab", id: "home" })} />;
   } else if (view.id === SETTINGS_TAB) {
-    const change = (l: Lang): void => {
-      setLang(l);
-      void saveLang(meta, l);
-    };
-    const changeDigits = (d: DigitStyle): void => {
-      setDigits(d);
-      void saveDigits(meta, d);
-    };
     body = (
       <>
-        <LanguageToggle lang={lang} t={t} onChange={change} />
+        {config.ui?.settings !== undefined && ctx !== null ? config.ui.settings(ctx) : null}
+        <LanguageToggle lang={lang} t={t} onChange={changeLang} />
         <DigitStyleToggle digits={digits} t={t} onChange={changeDigits} />
-        <button type="button" class="vk-btn" onClick={() => setView({ k: "about" })}>
+        {config.ui !== undefined ? themeToggle : null}
+        <button type="button" class="vk-btn" onClick={() => setView({ k: "about", back: SETTINGS_TAB })}>
           {t("core.settings.about")}
         </button>
         {subjects && current !== undefined ? (
@@ -179,6 +212,19 @@ export function App(props: AppProps) {
         ) : null}
         <DeleteAll t={t} onDelete={wipe} />
       </>
+    );
+  } else if (view.id === SUBJECTS_TAB && subjects && current !== undefined) {
+    // The people switcher is in the banner on every screen; this view adds rename and remove for the open person.
+    body = (
+      <SubjectManage
+        key={watchId}
+        vigil={vigil}
+        watchId={watchId}
+        label={current.watch.label}
+        canRemove={all.length > 1}
+        t={t}
+        onRemoved={() => void removed()}
+      />
     );
   } else if (view.id === HANDOFF_TAB && config.shell?.handoff === true) {
     body = <HandoffView vigil={vigil} watchId={watchId} t={t} fmt={fmt} />;
@@ -198,6 +244,102 @@ export function App(props: AppProps) {
     body = null;
   }
 
+  const banner = firstRun ? null : (
+    <>
+      {subjects ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
+      {snap === null ? null : <AlertStack alerts={snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />}
+      {/* Other people's alerts stay on screen, under their name, so none is hidden by the open person. */}
+      {subjects
+        ? all
+            .filter((s) => s.watch.id !== watchId && s.alerts.length > 0)
+            .map((s) => (
+              <section key={s.watch.id} aria-label={s.watch.label}>
+                <button type="button" class="vk-btn" style="min-height:56px" onClick={() => pick(s.watch.id)}>
+                  {s.watch.label}
+                </button>
+                <AlertStack alerts={s.alerts} t={t} onAck={(a) => void vigil.acknowledge(s.watch.id, a.id)} onWhy={(a) => setView({ k: "why", alert: a })} />
+              </section>
+            ))
+        : null}
+    </>
+  );
+  const onUndo = (e: VigilEvent): void => {
+    setUndo(null);
+    void vigil.undo(e.id);
+  };
+
+  if (config.ui !== undefined) {
+    const frame = (
+      <FramedApp
+        ui={config.ui}
+        config={config}
+        t={t}
+        lang={lang}
+        ctx={ctx}
+        firstRun={firstRun}
+        view={view}
+        moreOpen={moreOpen}
+        help={help}
+        alertOpen={
+          (snap?.eval.alerts ?? []).some((a) => a.severity === "urgent" && a.state !== "resolved") ||
+          all.some((s) => s.alerts.some((a) => a.severity === "urgent" && a.state !== "resolved"))
+        }
+        banner={banner}
+        body={body}
+        toast={
+          undo !== null ? (
+            <Toast key={undo.id} event={undo} label={eventLabel(config, snap, t, undo)} time={clockPart(fmt.absolute(undo.occurredAt, vigil.clock.tzOffsetMin()))} t={t} fmt={fmt} onUndo={onUndo} onExpire={() => setUndo(null)} />
+          ) : props.onUpdate ? (
+            <Notice button={t("core.update")} onPress={props.onUpdate} />
+          ) : props.offlineReady && noticeShown ? (
+            <Notice text={t("core.offline.ready")} button={t("core.ok")} onPress={() => setNoticeShown(false)} />
+          ) : null
+        }
+        setLang={changeLang}
+        onDock={(id) => {
+          setHelp(false);
+          if (id === MORE_ID) return setMoreOpen((o) => !o);
+          setMoreOpen(false);
+          setView({ k: "tab", id });
+          setLastDock(id);
+          scrollTop();
+        }}
+        onRow={(r) => {
+          if (r.target.kind === "href") {
+            // The page is replaced; the sheet's history entry stays behind it, which Back handles as a plain reload.
+            globalThis.location.assign(r.target.href);
+            return;
+          }
+          setMoreOpen(false);
+          setHelp(false);
+          const tg = r.target;
+          if (tg.kind === "core") {
+            if (tg.id === "about") setView({ k: "about", back: lastDock });
+            else setView({ k: "tab", id: CORE_TAB[tg.id], via: "more" });
+          } else setView({ k: "tab", id: tg.id, via: "more" });
+          scrollTop();
+        }}
+        onCloseMore={() => setMoreOpen(false)}
+        onBackToMore={() => {
+          setView({ k: "tab", id: lastDock });
+          setMoreOpen(true);
+        }}
+        onUrgent={() => {
+          setMoreOpen(false);
+          setHelp(true);
+          scrollTop();
+        }}
+        onHelpLink={(id) => {
+          setHelp(false);
+          setFirstRun(false);
+          setView({ k: "tab", id });
+        }}
+        onHelpClose={() => setHelp(false)}
+      />
+    );
+    return <VigilContext.Provider value={ui}>{frame}</VigilContext.Provider>;
+  }
+
   return (
     <VigilContext.Provider value={ui}>
       <AppShell
@@ -209,46 +351,8 @@ export function App(props: AppProps) {
           setFirstRun(false);
           setView({ k: "tab", id });
         }}
-        barExtra={
-          themed ? (
-            <ThemeToggle
-              choice={themeChoice}
-              t={t}
-              onChange={(c) => {
-                setThemeChoice(c);
-                void meta.setMeta(THEME_META_KEY, c);
-              }}
-            />
-          ) : null
-        }
-        banner={
-          firstRun ? null : (
-            <>
-              {subjects ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
-              {snap === null ? null : (
-                <AlertStack alerts={snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />
-              )}
-              {/* Other people's alerts stay on screen, under their name, so none is hidden by the open person. */}
-              {subjects
-                ? all
-                    .filter((s) => s.watch.id !== watchId && s.alerts.length > 0)
-                    .map((s) => (
-                      <section key={s.watch.id} aria-label={s.watch.label}>
-                        <button type="button" class="vk-btn" style="min-height:56px" onClick={() => pick(s.watch.id)}>
-                          {s.watch.label}
-                        </button>
-                        <AlertStack
-                          alerts={s.alerts}
-                          t={t}
-                          onAck={(a) => void vigil.acknowledge(s.watch.id, a.id)}
-                          onWhy={(a) => setView({ k: "why", alert: a })}
-                        />
-                      </section>
-                    ))
-                : null}
-            </>
-          )
-        }
+        barExtra={themeToggle}
+        banner={banner}
         notice={
           <>
             {props.offlineReady && noticeShown ? (
@@ -259,18 +363,7 @@ export function App(props: AppProps) {
                 </button>
               </div>
             ) : null}
-            {undo === null ? null : (
-              <UndoBar
-                event={undo}
-                t={t}
-                fmt={fmt}
-                onUndo={(e) => {
-                  setUndo(null);
-                  void vigil.undo(e.id);
-                }}
-                onExpire={() => setUndo(null)}
-              />
-            )}
+            {undo === null ? null : <UndoBar event={undo} t={t} fmt={fmt} onUndo={onUndo} onExpire={() => setUndo(null)} />}
           </>
         }
         nav={
@@ -295,5 +388,84 @@ export function App(props: AppProps) {
         {body}
       </AppShell>
     </VigilContext.Provider>
+  );
+}
+
+/** The time of day from `Formatter.absolute` ("date time"), for the toast line. */
+const clockPart = (s: string): string => s.slice(s.lastIndexOf(" ") + 1);
+
+/** Name for the toast: the event type's label, the medicine plan's name for a dose, else a neutral word. */
+function eventLabel(config: AppConfig, snap: WatchSnapshot | null, t: Translate, e: VigilEvent): string {
+  if (e.type === "core.dose") return snap?.plans.find((p) => p.planId === e.data["planId"])?.name ?? t("core.toast.entry");
+  const def = config.eventTypes.find((d) => d.type === e.type);
+  return def ? t(def.labelKey) : t("core.toast.entry");
+}
+
+/** Which dock item is lit: More while its sheet is open; a dock tab when it is the open screen; else none. */
+export function activeDockItem(ui: UiConfig, view: { k: string; id?: string; via?: string }, moreOpen: boolean, help: boolean): string | null {
+  if (moreOpen) return MORE_ID;
+  if (help || view.k !== "tab" || view.via === "more") return null;
+  return ui.dock.some((d) => d.id === view.id && d.id !== MORE_ID) ? (view.id ?? null) : null;
+}
+
+/** UI v2 frame: top bar, banner, content (or the help panel), More sheet, toast, and the fixed dock bar. */
+function FramedApp(p: {
+  ui: UiConfig;
+  config: AppConfig;
+  t: Translate;
+  lang: Lang;
+  ctx: ScreenContext | null;
+  firstRun: boolean;
+  view: View;
+  moreOpen: boolean;
+  help: boolean;
+  alertOpen: boolean;
+  banner: VNode | null;
+  body: VNode | null | undefined;
+  toast: VNode | null;
+  setLang: (l: Lang) => void;
+  onDock: (id: string) => void;
+  onRow: (r: MoreRow) => void;
+  onCloseMore: () => void;
+  onBackToMore: () => void;
+  onUrgent: () => void;
+  onHelpLink: (id: string) => void;
+  onHelpClose: () => void;
+}) {
+  const { ui, config, t, lang } = p;
+  const tbc: TopBarContext = { lang, t, setLang: p.setLang, ctx: p.ctx };
+  const moreItem = ui.dock[ui.dock.length - 1];
+  const moreLabel = moreItem ? t(moreItem.labelKey) : MORE_ID;
+  const fromMore = p.view.k === "tab" && p.view.via === "more" && !p.help && !p.firstRun;
+  const other: Lang = lang === "en" ? "bn" : "en";
+  const tOther = makeTranslator(other, withCore(config.catalogs), () => undefined);
+  return (
+    <Frame>
+      <TopBar
+        left={fromMore ? <BackChip label={moreLabel} name={t("core.nav.backTo", { place: moreLabel })} glyph={ui.glyphs["back"]} onBack={p.onBackToMore} /> : ui.wordmark(tbc)}
+        right={ui.topRight?.(tbc) ?? null}
+        below={ui.topBelow?.(tbc) ?? null}
+      />
+      {p.banner}
+      <main class="vk-main">
+        {p.help ? <HelpPanel config={config} t={t} ctx={p.ctx} onLink={p.onHelpLink} onClose={p.onHelpClose} /> : p.body}
+      </main>
+      {p.firstRun ? null : <MoreSheet open={p.moreOpen} title={moreLabel} rows={ui.more} t={t} glyphs={ui.glyphs} onPick={p.onRow} onClose={p.onCloseMore} />}
+      {p.toast}
+      <div class="vk-dockbar">
+        {p.firstRun ? null : (
+          <Dock items={ui.dock} active={activeDockItem(ui, p.view, p.moreOpen, p.help)} moreOpen={p.moreOpen} label={t("core.nav.main")} t={t} glyphs={ui.glyphs} onPick={p.onDock} />
+        )}
+        <UrgentPill
+          variant={ui.urgent.variant}
+          glyph={ui.glyphs[ui.urgent.glyph] ?? FALLBACK_GLYPHS[ui.urgent.glyph]}
+          line1={t(config.help.buttonLabelKey)}
+          line2={ui.urgent.bilingual === true ? { text: tOther(config.help.buttonLabelKey), lang: other } : null}
+          current={p.help}
+          alertOpen={p.alertOpen}
+          onPress={p.onUrgent}
+        />
+      </div>
+    </Frame>
   );
 }

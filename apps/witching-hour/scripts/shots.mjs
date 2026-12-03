@@ -22,7 +22,7 @@ for (const [label, viewport] of SIZES) {
     await page.screenshot({ path: out(`wh-${name}-${label}`) });
   };
   await page.goto(base);
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await shot("firstrun");
   await page.getByRole("button", { name: "Start" }).click();
   await tab(page, "Home").waitFor();

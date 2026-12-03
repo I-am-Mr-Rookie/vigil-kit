@@ -2,12 +2,12 @@
 // Witching Hour P0 journeys, part 2 (WH-E): bottle steps, age band, week view, coping quotes, demo, 360x640, axe.
 // Runs with the shared harness (`npm run e2e`). No new helper: same locators as journeys.spec.mjs.
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousA11y, navButtons, openApp, startApp, watchRequests } from "../../../tools/e2e/helpers.mjs";
+import { expectNoSeriousA11y, navButtons, openApp, openMoreRow, startApp, watchRequests } from "../../../tools/e2e/helpers.mjs";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
 const tab = (page, name) => page.getByRole("navigation").getByRole("button", { name, exact: true });
-const more = (page) => page.getByRole("button", { name: "More", exact: true });
+const more = (page) => page.getByRole("button", { name: "More logs", exact: true });
 
 test("reload right after Start keeps the app (F4)", async ({ page }) => {
   await openApp(page);
@@ -69,7 +69,7 @@ test("WH-22: diaper tally on Night; the NHS quote shows only with a birth date a
   await tab(page, "Night").click();
   await expect(page.getByText("1 wet, 1 dirty, from your own log.")).toBeVisible();
   await expect(page.getByText(/at least 6 heavy, wet nappies/)).toHaveCount(0);
-  await tab(page, "Home").click();
+  await tab(page, "Tonight").click();
   await more(page).click();
   // eslint-disable-next-line no-restricted-syntax -- a real date for a real browser clock
   const d = new Date();
@@ -95,7 +95,7 @@ test("demo night: seeded, blocks the early dose, offline, silent, leaves real da
   await expect(page.getByText(/Too soon/)).toBeVisible();
   await tab(page, "Night").click();
   await expect(page.getByText(/Last 24 hours: times crying logged/)).toBeVisible();
-  await tab(page, "Handoff").click();
+  await openMoreRow(page, "guard");
   await expect(page.getByText(/Last feed:/)).toBeVisible();
   await context.setOffline(true);
   await page.reload();
@@ -172,9 +172,13 @@ test("axe: no serious or critical violations on P0 screens in the dim theme", as
   await more(page).click();
   await expectNoSeriousA11y(page, "more");
   await page.getByRole("button", { name: "Back" }).click();
-  for (const name of ["Night", "Medicine", "Handoff", "Transfer"]) {
+  for (const name of ["Night", "Medicine"]) {
     await tab(page, name).click();
     await expectNoSeriousA11y(page, name);
+  }
+  for (const row of ["guard", "crying", "temp", "transfer", "settings", "about"]) {
+    await openMoreRow(page, row);
+    await expectNoSeriousA11y(page, row);
   }
   await page.getByRole("button", { name: /Get help now/ }).click();
   await expectNoSeriousA11y(page, "help");
