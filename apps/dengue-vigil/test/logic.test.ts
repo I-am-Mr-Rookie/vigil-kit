@@ -183,9 +183,11 @@ describe("P-DV-8 and P-DV-9 Go_Now and Clinic_Card", () => {
 });
 
 describe("P-DV-7 emergency numbers need verified quotes", () => {
-  it("shipped data shows none, and no unverified entry ever shows", () => {
-    expect(emergencyNumbers()).toHaveLength(0);
-    for (const e of EMERGENCY) expect(CITATIONS[e.quoteId]?.verified === true).toBe(false);
+  it("shipped data shows 999 and 16263, each from its verified record", () => {
+    expect(emergencyNumbers().map((n) => [n.number, n.citation.url.startsWith("https://")])).toEqual([["999", true], ["16263", true]]);
+  });
+  it("no unverified entry ever shows", () => {
+    for (const e of EMERGENCY) expect(CITATIONS[e.quoteId]?.verified === true && CITATIONS[e.quoteId]?.quote.length).toBeTruthy();
     const base = CITATIONS["Q-003"];
     if (!base) throw new Error("Q-003 missing");
     const fake = { ...base, verified: true };

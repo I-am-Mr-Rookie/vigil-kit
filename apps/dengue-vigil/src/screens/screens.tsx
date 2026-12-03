@@ -6,7 +6,8 @@ import { LogButton, LogSheet, Timer, withCore } from "@vigil/core/ui";
 import { CITATIONS } from "../data/citations.js";
 import { MS_PER_DAY, MS_PER_HOUR, SIGN_CHECK_PARAM, hours } from "../data/constants.js";
 import { emergencyNumbers } from "../data/emergency.js";
-import { ENABLED_SIGN_ITEM_IDS } from "../data/warningSigns.js";
+import { BN_OFFICIAL, ENABLED_SIGN_ITEM_IDS } from "../data/warningSigns.js";
+import { bn } from "../i18n/bn.js";
 import { criticalWatchAt } from "../events/criticalWatch.js";
 import { EVENT_TYPES } from "../events/eventTypes.js";
 import { illnessDay } from "../events/illnessDay.js";
@@ -54,6 +55,23 @@ function Quote(props: { ctx: ScreenContext; id: string; textKey: string }) {
   );
 }
 
+/** Bangla only: a link to the official source, or a DRAFT tag when the Bangla is our translation. */
+function SignSource(props: { ctx: ScreenContext; id: string }) {
+  const { ctx, id } = props;
+  if (ctx.lang !== "bn") return null;
+  const c = CITATIONS[BN_OFFICIAL[id] ?? ""];
+  if (c?.verified === true)
+    return (
+      <small class="dv-src">
+        {" "}
+        <a href={c.url} target="_blank" rel="noopener noreferrer">
+          {c.sourceName}
+        </a>
+      </small>
+    );
+  return bn[`sign.${id}`]?.status === "draft" ? <small class="dv-src"> [{ctx.t("dv.tag.draft")}]</small> : null;
+}
+
 /** Sign check: each listed item is Yes or Not sure. Anything flagged is recorded and opens an urgent Alert (R4.2). */
 function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => void }) {
   const { ctx } = props;
@@ -72,7 +90,10 @@ function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
       <ul class="dv-signs">
         {ENABLED_SIGN_ITEM_IDS.map((id) => (
           <li key={id}>
-            <span class="dv-sign-name">{ctx.t(`sign.${id}`)}</span>
+            <span class="dv-sign-name">
+              <span lang={ctx.lang}>{ctx.t(`sign.${id}`)}</span>
+              <SignSource ctx={ctx} id={id} />
+            </span>
             <button type="button" class="vk-btn" aria-pressed={flag[id] === "yes"} onClick={() => pick(id, "yes")}>
               {flag[id] === "yes" ? "\u25A0 " : "\u25A1 "}
               {ctx.t("sign.answerYes")}

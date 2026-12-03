@@ -1,8 +1,10 @@
 // Bangla catalog. EVERY entry is a DRAFT until Koushik reviews it (docs/clinical/BANGLA-DRAFT.md). Same keys as en.ts.
-// No official Bangla clinical text was reachable (Q-021). Warning-sign items are not source-verbatim in Bangla.
+// Four warning signs use the official IEDCR Bangla (source-verbatim); every other entry is a draft.
 import type { Catalog } from "@vigil/core";
 
 const d = (text: string) => ({ text, status: "draft" }) as const;
+// Official Bangla source text (IEDCR list, docs/clinical Q-B01..). Verbatim; the test compares it with quotes.json.
+const sv = (text: string) => ({ text, status: "source-verbatim", clinical: true }) as const;
 const dc = (text: string) => ({ text, status: "draft", clinical: true }) as const;
 
 export const bn: Catalog = {
@@ -14,15 +16,16 @@ export const bn: Catalog = {
   "help.button": dc("এখনই হাসপাতালে যান"),
   "help.title": dc("এখনই হাসপাতালে যান"),
   "help.fallback": dc("আপনার এলাকার জরুরি নম্বরে কল করুন।"),
+  "dv.tag.draft": d("?????"),
   "dv.go.bring": d("এই ফোন সাথে নিন। ক্লিনিক কার্ড দেখান।"),
   "dv.go.blood": dc("বমিতে রক্ত লেখা হয়েছে।"),
 
-  "sign.abdominal": dc("তীব্র পেট ব্যথা"),
-  "sign.vomiting": dc("বারবার বমি"),
+  "sign.abdominal": sv("????? ???? ?????"),
+  "sign.vomiting": sv("??????? ???, ???? ? ????? ????"),
   "sign.breathing": dc("দ্রুত শ্বাস"),
-  "sign.bleeding": dc("মাড়ি বা নাক দিয়ে রক্ত পড়া"),
+  "sign.bleeding": sv("???????? ???????"),
   "sign.fatigue": dc("ক্লান্তি"),
-  "sign.restless": dc("অস্থিরতা"),
+  "sign.restless": sv("?????, ????????"),
   "sign.blood": dc("বমি বা পায়খানায় রক্ত"),
   "sign.thirst": dc("খুব পিপাসা"),
   "sign.skin": dc("ফ্যাকাসে ও ঠান্ডা ত্বক"),
@@ -54,6 +57,7 @@ export const bn: Catalog = {
   "dv.avoid.none": d("কোনো পরামর্শ দেখানো হচ্ছে না।"),
   "dv.fluids.countOnly": d("শুধু গণনা।"),
 
+  "dv.go.numbers": d("ফোন নম্বর"),
   "dv.go.reasons": d("যে কারণগুলো লেখা হয়েছে"),
   "dv.quote.draft": d("খসড়া অনুবাদ:"),
   "dv.day.past": d("গেছে"),
@@ -85,8 +89,8 @@ export const bn: Catalog = {
   "ev.blood": d("রক্ত দেখা গেছে"),
 
   // DV-B screens (draft).
-  "dv.go.line999": d("জরুরি নম্বর"),
-  "dv.go.line16263": d("স্বাস্থ্য বাতায়ন"),
+  "dv.go.line999": d("????? ???? (???)"),
+  "dv.go.line16263": d("????????? ??????? (?????????), ???? ???????"),
   "dv.setup.prompt": d("কে অসুস্থ?"),
   "dv.setup.child": d("একটি শিশু"),
   "dv.setup.started": d("জ্বর কবে শুরু হয়েছে?"),

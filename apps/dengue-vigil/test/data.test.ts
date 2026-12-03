@@ -36,9 +36,8 @@ describe("Dengue Vigil data", () => {
     }
   });
 
-  it("catalogs have the same keys and every Bangla entry is a draft", () => {
+  it("catalogs have the same keys", () => {
     expect(missingKeys(config.catalogs)).toEqual([]);
-    for (const [k, e] of Object.entries(bn)) expect(e.status, k).toBe("draft");
   });
 
   it("urine rule is enabled only because Q-017 is verified, and no caregiver parameter has a default", () => {

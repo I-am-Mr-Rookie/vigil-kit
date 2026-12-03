@@ -22,8 +22,12 @@ export const appCss = `
 .dv-wide{min-height:48px}
 .dv-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--vk-space)}
 .dv-signs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--vk-space)}
-.dv-signs li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--vk-space);padding:var(--vk-space);border:1px solid var(--vk-border);border-radius:var(--vk-radius)}
-.dv-sign-name{flex:1 0 100%}
+/* Two equal columns: the buttons never overlap or shrink below 56px, whatever font the name falls back to. */
+.dv-signs li{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:var(--vk-space);padding:var(--vk-space);border:1px solid var(--vk-border);border-radius:var(--vk-radius)}
+.dv-sign-name{grid-column:1 / -1;overflow-wrap:anywhere}
+.dv-signs button{min-width:56px;min-height:56px}
+.dv-src{color:var(--vk-textDim)}
+.dv-src a{color:var(--vk-info)}
 .dv-quote{margin:0;padding:var(--vk-space) calc(var(--vk-space) * 2);border-left:4px solid var(--vk-info);background:var(--vk-surface)}
 .dv-quote cite{display:block;color:var(--vk-textDim);font-size:.85rem;margin-top:4px}
 .dv-quote a{color:var(--vk-info)}

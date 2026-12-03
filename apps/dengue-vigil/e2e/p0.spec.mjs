@@ -1,0 +1,161 @@
+// Dengue Vigil P0 journeys (DV-E), English UI. Time travel uses page.clock after a warm visit.
+import { expect, test } from "@playwright/test";
+import { expectNoSeriousA11y, langButtons, openApp, openSettings, startApp } from "../../../tools/e2e/helpers.mjs";
+
+const HOUR = 3_600_000;
+const tab = (page, name) => page.locator("nav").getByRole("button", { name, exact: true });
+
+/** Fresh visit, English, patient set up on illness day 1 (fever started today). */
+async function setup(page, { clock = false } = {}) {
+  await openApp(page);
+  if (clock) await page.clock.install();
+  await startApp(page);
+  await openSettings(page);
+  await langButtons(page).nth(0).click();
+  await tab(page, "Home").click();
+  await page.getByRole("button", { name: "A child", exact: true }).click();
+  await page.getByRole("button", { name: "Today", exact: true }).click();
+  await expect(page.getByText("Illness day 1")).toBeVisible();
+}
+
+test("setup, day timeline and the day strip", async ({ page }) => {
+  await setup(page);
+  await expect(page.getByRole("list", { name: "Days of illness" }).locator("li")).toHaveCount(7);
+  await expect(page.locator(".dv-today")).toContainText("today");
+});
+
+for (const lng of ["en", "bn"]) {
+test(`sign-check buttons meet target size and axe is clean (${lng})`, async ({ page }) => {
+  await setup(page);
+  if (lng === "bn") {
+    await openSettings(page);
+    await langButtons(page).nth(1).click();
+  }
+  await page.locator("nav button").nth(1).click();
+  await expectNoSeriousA11y(page, "signs-" + lng);
+  const boxes = await page.locator(".dv-signs button").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.width, r.height]));
+  expect(boxes.length).toBeGreaterThan(0);
+  for (const [w, h] of boxes) {
+    expect(w).toBeGreaterThanOrEqual(48);
+    expect(h).toBeGreaterThanOrEqual(48);
+  }
+});
+}
+
+const actions = (page) => page.locator(".dv-actions button");
+
+test("fever breaks: the 48-hour watch opens and asks for a first sign check", async ({ page }) => {
+  await setup(page);
+  await expect(page.getByText("The watch starts when you record that the fever has come down.")).toBeVisible();
+  await page.getByRole("button", { name: "The fever has come down", exact: true }).click();
+  await page.getByRole("button", { name: "Yes", exact: true }).click();
+  await expect(page.getByText("Time since the fever came down")).toBeVisible();
+  await expect(page.getByText("Do the first warning-sign check now.")).toBeVisible();
+  await expect(page.getByText("Keep watching until a clinician confirms recovery.")).toBeVisible();
+});
+
+test("warning sign: one urgent alert, with a Why view that quotes the source", async ({ page }) => {
+  await setup(page);
+  await tab(page, "Check for warning signs").click();
+  await page.locator(".dv-signs li").first().locator("button").first().click();
+  await page.getByRole("button", { name: "Save check", exact: true }).click();
+  const alert = page.getByRole("alert");
+  await expect(alert).toHaveCount(1);
+  await expect(alert).toContainText("A warning sign was reported. Go to hospital now.");
+  await alert.getByRole("button", { name: "Why am I seeing this?" }).click();
+  await expect(page.getByRole("heading", { name: "Why you see this" })).toBeVisible();
+  await expect(page.locator("blockquote").first()).not.toBeEmpty();
+  await expect(page.getByRole("link", { name: "Open source" })).toHaveAttribute("href", /^https:\/\//);
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByText("Illness day 1")).toBeVisible();
+});
+
+test("urine: counter, then the urgent alert after the cited gap, with a Why view", async ({ page }) => {
+  await openApp(page);
+  await page.clock.install();
+  await page.reload(); // the app must start under the fake clock
+  await startApp(page);
+  await openSettings(page);
+  await langButtons(page).nth(0).click();
+  await tab(page, "Home").click();
+  await page.getByRole("button", { name: "A child", exact: true }).click();
+  await page.getByRole("button", { name: "Today", exact: true }).click();
+  await expect(page.getByText("No urine recorded yet.")).toBeVisible();
+  await actions(page).nth(0).click();
+  await expect(page.getByText("No urine recorded yet.")).toHaveCount(0);
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await page.clock.fastForward(4 * HOUR + 60_000);
+  const alert = page.getByRole("alert");
+  await expect(alert).toContainText("Time since the last urine passes the cited limit. Go to hospital now.");
+  await alert.getByRole("button", { name: "Why am I seeing this?" }).click();
+  await expect(page.locator("blockquote").first()).toContainText(/urine/i);
+  await expect(page.getByRole("link", { name: "Open source" })).toBeVisible();
+});
+
+test("vomit: counters, and the urgent alert at 3 in 1 hour", async ({ page }) => {
+  await setup(page);
+  for (let i = 0; i < 3; i++) await actions(page).nth(1).click();
+  await expect(page.getByText("Last 1 hour: 3")).toBeVisible();
+  await expect(page.getByRole("alert")).toContainText("Vomiting 3 times in 1 hour was recorded. Go to hospital now.");
+  await page.getByRole("alert").getByRole("button", { name: "Why am I seeing this?" }).click();
+  await expect(page.locator("blockquote").first()).toContainText("episodes");
+});
+
+test("Go to hospital now: on every tab; 999 and 16263 come from verified records with source links; local-number text stays", async ({ page }) => {
+  await setup(page);
+  const n = await page.locator("nav button").count();
+  for (let i = 0; i < n; i++) {
+    await page.locator("nav button").nth(i).click();
+    await expect(page.locator(".vk-bar .vk-primary")).toBeVisible();
+  }
+  await page.locator(".vk-bar .vk-primary").click();
+  const panel = page.locator("section[aria-labelledby=vk-help-title]");
+  await expect(panel).toContainText("Emergency (999)");
+  await expect(panel.getByRole("link", { name: "999", exact: true })).toHaveAttribute("href", "tel:999");
+  await expect(panel).toContainText("Health helpline (DGHS), advice only");
+  await expect(panel.getByRole("link", { name: "16263", exact: true })).toHaveAttribute("href", "tel:16263");
+  await expect(panel.locator("small a")).toHaveCount(2);
+  await expect(panel).toContainText("Call your local emergency number.");
+  await panel.getByRole("button", { name: "Open clinic card" }).click();
+  await expect(page.getByRole("heading", { name: "Clinic card" })).toBeVisible();
+});
+
+test("clinic card shows Bangla and English side by side", async ({ page }) => {
+  await setup(page);
+  await tab(page, "Clinic card").click();
+  await expect(page.locator(".dv-card article[lang=bn]")).toBeVisible();
+  await expect(page.locator(".dv-card article[lang=en]")).toContainText("Illness day");
+});
+
+test("Bangla sign check shows official IEDCR text with its source link; other items are tagged DRAFT", async ({ page }) => {
+  await setup(page);
+  await openSettings(page);
+  await langButtons(page).nth(1).click();
+  await page.locator("nav button").nth(1).click();
+  await expect(page.locator(".dv-src a")).toHaveCount(4);
+  await expect(page.locator(".dv-src a").first()).toHaveAttribute("href", /iedcr\.portal\.gov\.bd/);
+  expect(await page.locator(".dv-src", { hasNotText: "IEDCR" }).count()).toBeGreaterThan(0);
+});
+
+test("handoff and transfer screens work", async ({ page }) => {
+  await setup(page);
+  await tab(page, "Handoff").click();
+  await page.getByRole("button", { name: "Confirm handoff" }).click();
+  await expect(page.getByText("Handoff saved.")).toBeVisible();
+  await tab(page, "Transfer").click();
+  await expect(page.getByRole("button", { name: "Save a copy to a file" })).toBeVisible();
+});
+
+test("offline reload keeps the patient, urine and vomit records", async ({ page, context }) => {
+  await setup(page);
+  await actions(page).nth(0).click();
+  await actions(page).nth(1).click();
+  await expect(page.getByText("Last 1 hour: 1")).toBeVisible();
+  await page.waitForTimeout(500);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator(".vk-shell").waitFor();
+  await expect(page.getByText("Illness day 1")).toBeVisible();
+  await expect(page.getByText("Last 1 hour: 1")).toBeVisible();
+  await expect(page.getByText("No urine recorded yet.")).toHaveCount(0);
+});
