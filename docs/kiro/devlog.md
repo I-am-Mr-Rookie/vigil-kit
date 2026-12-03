@@ -36,3 +36,4 @@ Kiro features: Crew dispatch WH-C, spec tasks WH-12..19, steering design-languag
 
 - 2026-12-03 06:40 (Asia/Dhaka) | DV-D | Spec, steering, Playwright MCP (localhost only: screenshots, DOM checks) | Home day strip, pinned Go to hospital now, neutral banner wording, draft-labelled Bangla quotes | The browser check showed a sticky action bar hiding the hospital button; fixed before commit | branch dv-d
 - 2026-12-03 06:25 | SK-G | Crew Core lane, spec task fix wave | Output: shell extras (help extras, theme toggle, handoff/transfer tabs, Bangla undo digits) with 5 happy-dom tests | Why: app lanes found these gaps in real-browser runs | Branch sk-g
+- 2026-12-03 06:45 | SK-H | Crew Core lane, systematic-debugging, ponytail | Output: reloadOnUpdate fixes reload on first SW install (clients.claim fired controllerchange); 2 tests | Why: QA F3 lost taps and input in first seconds | Branch sk-h

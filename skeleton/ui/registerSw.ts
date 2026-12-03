@@ -17,10 +17,18 @@ export function registerServiceWorker(onWaiting: (apply: () => void) => void, on
       });
     });
   });
-  let reloaded = false;
+  reloadOnUpdate(sw, () => location.reload());
+}
+
+/** Reloads once when a new worker takes over an already-controlled page (an update). The first install claims the page too; that must not reload. */
+export function reloadOnUpdate(sw: Pick<ServiceWorkerContainer, "controller" | "addEventListener">, reload: () => void): void {
+  let hadController = sw.controller !== null;
   sw.addEventListener("controllerchange", () => {
-    if (reloaded) return;
-    reloaded = true;
-    location.reload();
+    if (!hadController) {
+      hadController = true;
+      return;
+    }
+    hadController = false;
+    reload();
   });
 }
