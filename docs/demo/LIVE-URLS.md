@@ -1,6 +1,8 @@
-# Live URLs
+﻿# Live URLs
 
-Railway project `vigil-kit` (production). Walking-skeleton shells, deployed 2026-12-03 by RD-A. Smoke PASS on both.
+Railway project `vigil-kit` (production). Redeployed 2026-12-03 07:06 (Asia/Dhaka) by RD-B from main @ efeb31e. Smoke PASS on both; live e2e 32/32 pass.
+
+A scheduled workflow (.github/workflows/live-smoke.yml) re-checks both every 6 hours.
 
 | App | URL | Health |
 |---|---|---|
