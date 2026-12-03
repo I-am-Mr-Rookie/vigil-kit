@@ -13,6 +13,7 @@ export const en: Catalog = {
   "help.button": r("Go to hospital now"),
   "help.title": r("Go to hospital now"),
   "help.fallback": r("Call your local emergency number."),
+  "dv.tag.draft": r("DRAFT"),
   "dv.go.bring": r("Bring this phone. Show the clinic card."),
   "dv.go.blood": r("Blood in vomit was recorded."),
 
@@ -54,6 +55,7 @@ export const en: Catalog = {
   "dv.avoid.none": r("No advice shown."),
   "dv.fluids.countOnly": r("Count only."),
 
+  "dv.go.numbers": r("Phone numbers"),
   "dv.go.reasons": r("Reasons recorded"),
   "dv.quote.draft": r("DRAFT translation:"),
   "dv.day.past": r("done"),
@@ -85,8 +87,8 @@ export const en: Catalog = {
   "ev.blood": r("Blood seen"),
 
   // DV-B screens.
-  "dv.go.line999": r("Emergency number"),
-  "dv.go.line16263": r("Health line"),
+  "dv.go.line999": r("Emergency (999)"),
+  "dv.go.line16263": r("Health helpline (DGHS), advice only"),
   "dv.setup.prompt": r("Who is sick?"),
   "dv.setup.child": r("A child"),
   "dv.setup.adult": r("An adult"),

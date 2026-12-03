@@ -10,7 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
 const out = path.join(here, "../src/data/citations.ts");
 const USED = [
-  "Q-001", "Q-002", "Q-003", "Q-004", "Q-005", "Q-006", "Q-007", "Q-008", "Q-017",
+  "Q-001", "Q-002", "Q-003", "Q-004", "Q-005", "Q-006", "Q-007", "Q-008", "Q-017", "Q-022", "Q-023", "Q-B01", "Q-B02", "Q-B04", "Q-B05",
   "Q-026", "Q-027", "Q-028", "Q-029", "Q-030", "Q-031", "Q-032", "Q-033", "Q-034", "Q-035",
 ];
 
@@ -31,7 +31,7 @@ const rows = USED.map((id) => {
       sourceName: names.get(q.source_id) ?? q.source_id,
       locator: q.locator,
       quote: verified ? q.quote : "",
-      quoteLang: "en",
+      quoteLang: q.lang === "bn" ? "bn" : "en",
       // The copy lint scans this file and flags the banned phrase even when a note denies it, so name it without quoting it.
       derivation: q.derivation.replace(/"safe after"/g, "a reassurance"),
       accessed: q.accessed,
