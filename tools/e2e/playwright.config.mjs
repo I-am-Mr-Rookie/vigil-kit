@@ -27,7 +27,7 @@ export default defineConfig({
   workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
-  use: { browserName: "chromium", // Users are in Bangladesh. Override with E2E_TZ.
+  use: { browserName: process.env.E2E_BROWSER ?? "chromium", // E2E_BROWSER=webkit for the iOS Safari approximation. Users are in Bangladesh. Override with E2E_TZ.
     timezoneId: process.env.E2E_TZ ?? "Asia/Dhaka", serviceWorkers: "allow", viewport: { width: 390, height: 844 } },
   projects: apps.map((a) => ({
     name: a.id,
