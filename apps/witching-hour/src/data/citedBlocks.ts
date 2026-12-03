@@ -34,10 +34,11 @@ export const citedBlocks: readonly CitedBlock[] = [
   block("wh.cb.help_fever", "get_help", "Q-011", "wh.lead.nhs"),
   block("wh.cb.help_dehydration", "get_help", "Q-012", "wh.lead.nhs"),
   block("wh.cb.crying_peak", "crying_peak", "Q-014", "wh.lead.rch"),
-  block("wh.cb.coping_redflag", "coping", "Q-015", "wh.lead.rch"),
   block("wh.cb.diaper_context", "diaper_context", "Q-013", "wh.lead.nhs"),
+  // Coping order: what to do first (put the baby down, never shake), then the RCH red flag.
   block("wh.cb.coping_putdown", "coping", "Q-024", "wh.lead.nhs"),
   block("wh.cb.coping_shake", "coping", "Q-039", "wh.lead.nhs"),
+  block("wh.cb.coping_redflag", "coping", "Q-015", "wh.lead.rch"),
   off("wh.cb.emergency_number", "get_help", "Q-022 and Q-023 are not verified. The app shows the local-number line."),
 ];
 
