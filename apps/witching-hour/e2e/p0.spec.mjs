@@ -45,7 +45,7 @@ test("birth date fills the age question; crying section shows cited quotes with 
   const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   await page.getByLabel("Baby's birth date").fill(iso);
   await page.getByRole("button", { name: "Save birth date" }).click();
-  await expect(page.getByText(/Age from the birth date you entered: 1 weeks/)).toBeVisible();
+  await expect(page.getByText(/Age from the birth date you entered, in weeks: 1/)).toBeVisible();
   await page.getByRole("button", { name: "Temperature", exact: true }).click();
   await expect(page.getByRole("button", { name: "Yes, or not sure" })).toHaveAttribute("aria-pressed", "true");
 });
@@ -57,7 +57,7 @@ test("Night tab shows this baby's own 7-day counts, with no target", async ({ pa
   await page.getByRole("button", { name: "Crying", exact: true }).click();
   await tab(page, "Night").click();
   await expect(page.getByRole("heading", { name: "Your baby's last 7 days" })).toBeVisible();
-  await expect(page.getByText(/Last 24 hours: crying logged 1 times/)).toBeVisible();
+  await expect(page.getByText(/Last 24 hours: times crying logged: 1,/)).toBeVisible();
   await expect(page.getByText("Nothing here is a target or a norm.")).toBeVisible();
 });
 
@@ -94,7 +94,7 @@ test("demo night: seeded, blocks the early dose, offline, silent, leaves real da
   await page.getByRole("button", { name: "Log a dose now" }).click();
   await expect(page.getByText(/Too soon/)).toBeVisible();
   await tab(page, "Night").click();
-  await expect(page.getByText(/Last 24 hours: crying logged/)).toBeVisible();
+  await expect(page.getByText(/Last 24 hours: times crying logged/)).toBeVisible();
   await tab(page, "Handoff").click();
   await expect(page.getByText(/Last feed:/)).toBeVisible();
   await context.setOffline(true);
