@@ -112,6 +112,13 @@ describe("check:copy", () => {
       expect(run("copy", app(t)).code, t).toBe(1);
     }
   });
+  it("fails a run of question marks (lost Bangla characters) but not one", () => {
+    const bad = run("copy", app("?????? ???"), "--qmarks");
+    expect(bad.code).toBe(1);
+    expect(bad.out).toContain("encoding");
+    expect(run("copy", app("Is it urgent?"), "--qmarks").code).toBe(0);
+    expect(run("copy", app("?????? ???")).code).toBe(0); // opt-in only
+  });
   it("applies per-app unit scope", () => {
     expect(run("copy", app("Bottle 120 ml", { allowedUnits: ["ml"] })).code).toBe(0);
     expect(run("copy", app("Bottle 120 ml", {})).code).toBe(1);
