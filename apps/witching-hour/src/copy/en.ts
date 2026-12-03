@@ -163,6 +163,8 @@ export const en: Catalog = {
   "wh.week.today": r("Last 24 hours"),
   "wh.week.ago": r("{n} days before"),
   "wh.week.ago1": r("1 day before"),
+  "wh.diaper.title": r("Diapers, last 24 hours"),
+  "wh.diaper.count": r("{w} wet, {d} dirty, from your own log."),
   "wh.week.bars": r("Crying minutes per day"),
   "wh.birth.title": r("Baby's birth date"),
   "wh.birth.hint": r("Optional. Fills in the age question on the temperature screen. You can still change the answer there."),

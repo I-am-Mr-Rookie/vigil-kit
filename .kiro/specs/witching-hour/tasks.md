@@ -26,7 +26,7 @@ Starts at G2. Order: shell (A), data (B), domain (C), screens (D), dose and hand
 
 ## D. Screens
 
-- [ ] **WH-12 P0** Home screen: alert stack, ghost signature, three timers, running-feed timer, 2 by 3 quick-log grid in the bottom 40%, "More" sheet. Undo bar and vibration come from core. Dep: WH-06, WH-07, WH-08, WH-10, SK-61, SK-62. Req: R1.1, R1.2, R1.6, R2.1 to R2.6, R9.6. Prop: P-WH-11. Acceptance: Playwright logs each P0 type in at most 2 taps at 360 by 640; timers update within 1 s.
+- [x] **WH-12 P0** Home screen: alert stack, ghost signature, three timers, running-feed timer, 2 by 3 quick-log grid in the bottom 40%, "More" sheet. Undo bar and vibration come from core. Dep: WH-06, WH-07, WH-08, WH-10, SK-61, SK-62. Req: R1.1, R1.2, R1.6, R2.1 to R2.6, R9.6. Prop: P-WH-11. Acceptance: Playwright logs each P0 type in at most 2 taps at 360 by 640; timers update within 1 s.
 - [ ] **WH-13 P0** Log sheets: bottle (counter, unit), backdating (5, 15, 30 min, exact time), error display that keeps input. Dep: WH-12. Req: R1.3 to R1.5, R1.7. Prop: P-WH-13. Acceptance: Playwright backdates a feed; a 10-minute-future time is rejected with a message.
 - [ ] **WH-14 P0** Timer detail view (exact time, caregiver, side or type on tap) and the "Night" tab (today's timeline, undo). Dep: WH-12. Req: R2.4, R1.6. Acceptance: Playwright taps a timer and sees the detail.
 - [ ] **WH-15 P0** Get_Help_Now content: `help` config from enabled blocks, fixed line, the emergency fallback label "Call your local emergency number". Core `HelpButton` on every route. Dep: WH-06, WH-12, SK-61. SK-REQ-7 for the `HelpConfig` shape. Req: R5.1 to R5.5. Prop: P-WH-15. Acceptance: Playwright opens help from home, a sheet, About, first run, and the demo; offline; no "111" in the page text.
@@ -42,7 +42,7 @@ Starts at G2. Order: shell (A), data (B), domain (C), screens (D), dose and hand
 ## F. P1 and P2
 
 - [x] **WH-21 P1** Crying tab: 7-day bars, text table, age in weeks, `wh.cb.crying_peak` block with the peak marker from 6 weeks, "Need a break?" card (Q-015 only), links to Get_Help_Now. Dep: WH-09, WH-15, SK-61. Req: R6.1 to R6.4. Acceptance: Playwright; no target line; disabled coping blocks are not rendered.
-- [ ] **WH-22 P1** Wet-diaper tally on the Night tab: 24 h counts for wet and dirty; the Q-013 block beside the count only when the Birth_Date is set and age is at least day 5. No verdict word. Dep: WH-11, WH-14. Req: R8.1, R8.2. Prop: P-WH-12. Acceptance: Playwright with and without a Birth_Date.
+- [x] **WH-22 P1** Wet-diaper tally on the Night tab: 24 h counts for wet and dirty; the Q-013 block beside the count only when the Birth_Date is set and age is at least day 5. No verdict word. Dep: WH-11, WH-14. Req: R8.1, R8.2. Prop: P-WH-12. Acceptance: Playwright with and without a Birth_Date.
 - [ ] **WH-23 P1** Handoff share and send: copy as text, share sheet, send night log through core transfer (file first, QR if SK QR task is done). Dep: WH-19, SK-64 (file), SK-72 (QR, optional). Req: R4.3. Acceptance: Playwright exports a bundle on one context and imports it on another.
 - [ ] **WH-24 P2** Wet-diaper due alert (`wh.wet_diaper_min`) behind SK-REQ-4 and a clinical review of Q-013. Dep: WH-22, SK-REQ-4, clinical lane review. Req: R8.3. Acceptance: rule stays disabled unless the review record exists.
 - [ ] **WH-25 P2** Notes: optional free-text note on a log and in the handoff. Needs SK-REQ-2. Dep: WH-19. Req: R1.5. Acceptance: note appears in the handoff and is cut first.
