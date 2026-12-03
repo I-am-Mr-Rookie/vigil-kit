@@ -1,48 +1,59 @@
-﻿# RUN-STATE
+# RUN-STATE
 
-Updated: 2026-12-03 07:10 (Asia/Dhaka) by CTRL-01
+Updated: 2026-12-03 10:45 (Asia/Dhaka) by SCRIBE-3
 
 ## Current gate
-G1 DONE: five specs refined, critic review `docs/run/reviews/G1-critic.md` (scores 4/4/3/4/3), fixes applied in G1-FIX (PR #9).
-G2 Walking skeleton (due 10:00): criteria met on evidence. Interface frozen (`skeleton/CONTRACT.md`, api snapshot test). CI on main green (`gh run list`: 8185eb3 success, efeb31e success). Both shells live: /healthz 200 on both URLs at 07:10 (`docs/demo/LIVE-URLS.md`); RD-B live e2e 32/32 at 07:06. Conductor to accept.
-Next: G3 Core proven (due 16:00): full property gate at 1,000 cases (`npm run test:full`); G4 Witching Hour live (22:00); G5 Dengue Vigil live (12-04 08:00).
+Met (from evidence):
+- G1 DONE: critic review `docs/run/reviews/G1-critic.md`, fixes in G1-FIX (PR #9).
+- G2 DONE: interface frozen, both shells live, CI green (RD-B live e2e 32/32 at 07:06).
+
+Evidence in, conductor to accept (nothing here is a verdict):
+- G3 Core proven (due 16:00): RD-FG1 ran `npm run test:full` at 1,000 cases on 3fae357: 186/186 pass. Skeleton `tasks.md` ticks are not reconciled (SK-01..08 and SK-61..65 still show open although built). A conductor check is needed before calling skeleton P0 done.
+- G4 Witching Hour live (due 22:00): human-style QA done (`docs/run/reviews/QA-WH-G4.md`, PR #42). Its P1 items 3 and 4 were fixed in DS-WH2 (PR #49). Live e2e 55/55 (RD-FG1).
+- G5 Dengue Vigil live (due 12-04 08:00): human-style QA done (`docs/run/reviews/QA-DV-G5.md`, PR #43). P0 Bangla corruption fixed (PRs #43, #44). 49/49 quotes verified. Live e2e 55/55. Open P2: default person name (core), offline-notice Bangla word, S-017 missing from the SOURCES.md table (the app now shows the official host).
+
+Pending: G6 category decision (12-04 12:00), G7 freeze (12-04 18:00), G8 release (12-04 20:00). Critic reviews for G4 and G5 not yet run.
 
 ## Top alerts
-- Kiro credits: unknown (no tool shows it).
-- Machine memory is low (about 1.8 GB free) and `.worktrees/` holds 36 worktrees. Heavy builds or full suites may fail. Disk use not measured.
+- RD-FG1 WebKit finding: a fresh install shows a false "Update ready" and closes an open sheet (`skeleton/ui/registerSw.ts`). SK-UPD is in flight (worktree `.worktrees/SK-UPD`, no PR yet).
+- CI on main (`gh run list`): 3fae357 failure, e249076 success, ef4ca38 success. The 3fae357 failure was not diagnosed here. RD-FG1 ran the full gate locally on that commit and it passed.
+- Kiro credits: unknown (no tool shows it). Machine memory is low and many worktrees exist.
+- `check:citations` does not scan for runs of `?` (CL-03 report suggests `?{3,}`; Guardrails lane).
 
 ## Lanes
 | Lane | State |
 |---|---|
 | Conductor | active |
-| Spec steward | idle; G1 and G1-FIX merged |
-| Core | idle; SK-A..SK-I merged (P0 engine, UI shell, handoff, transfer file, mountApp) |
-| Witching Hour | WH-E in flight (PR #38); WH-A..D merged |
-| Dengue Vigil | DV-E in flight (PR #37); DV-A..D merged |
-| Clinical sources | idle; CL-01..03 merged, 49/49 quotes verified |
-| Guardrails and QA | idle; GQ-01, GQ-02 merged (e2e 32 pass) |
-| Release | idle; RD-A, RD-B merged (deploy, live smoke every 6 h) |
-| Critic | G1 done; next at G4 |
-| Scribe | CTRL-01 (this) |
+| Spec steward | idle |
+| Core | SK-UPD in flight; SK-A..SK-J merged |
+| Witching Hour | idle; WH-A..F, WH-BINS, DS-WH, DS-WH2 merged |
+| Dengue Vigil | idle; DV-A..E, DS-DV, DS-DV2 merged |
+| Clinical sources | idle; CL-01..03b merged, 49/49 verified |
+| Guardrails and QA | idle; GQ-01, GQ-02, QA-WH-G4, QA-DV-G5 merged |
+| Release | idle; RD-A, RD-B, RD-FG1 merged |
+| Critic | G1 done; next at G4 and G5 |
+| Scribe | SCRIBE-3 (this) |
 
 ## In-flight dispatches
-DV-E (PR #37, open), WH-E (PR #38, open), CTRL-01. Both PRs show verify and e2e passing at last read. See `RUNS.md`.
+SK-UPD (Core), SCRIBE-3. See `RUNS.md`. Merged since 07:10: #37 DV-E, #38 WH-E, #39 CTRL-01, #40 WH-F, #41 SK-J, #42 QA-WH-G4, #43 QA-DV-G5, #44 CL-03b, #45 DS-WH, #46 DS-DV, #47 WH-BINS, #48 DS-DV2, #49 DS-WH2, #50 RD-FG1.
 
 ## Last green commit
-`8185eb3` (merge of PR #36), main CI success. Repo: https://github.com/I-am-Mr-Rookie/vigil-kit
+`e249076` (merge of PR #50, main CI success). Repo: https://github.com/I-am-Mr-Rookie/vigil-kit
 
 ## Blockers
 None on the critical path.
 
 ## Next actions
-1. Conductor: accept DV-E and WH-E, then merge serially.
-2. Core: SK P0 gaps (tasks.md shows 27 ticked, 22 open); run `npm run test:full` for G3.
-3. Reconcile task ticks (see `RUNS-CHECKPOINT-0710.md`).
-4. Release: apply the 'Difference vs steering' table in `docs/run/OFFICIAL-SOURCES.md` (YouTube, under 3 min, demo shots).
-5. QA: human-style pass for G4 (WebKit, offline, rotate, Bangla).
+1. Conductor: accept SK-UPD when it lands; reconcile skeleton task ticks; run the G4 and G5 critic reviews.
+2. Guardrails: add a `?{3,}` scan to the citations check.
+3. Core: default person name, offline-notice wording, tel and source link target size (QA-DV-G5 #3, #5, #6).
+4. Release: demo kit and Devpost per `docs/run/OFFICIAL-SOURCES.md`.
+
+## Model note
+Design lanes (DS-WH, DS-DV, DS-WH2, DS-DV2) ran on Claude Opus 5.5 at high effort, at Koushik's request.
 
 ## Clinical status
-49 of 49 quotes verified (`node docs/clinical/check-quotes.mjs`, CL-03). 999 is shown only through verified Q-023 (national portal page; 999.gov.bd fails TLS and is not used). 16263 (Q-022) is a health advice line, not an emergency line. Bangla warning signs come from the official IEDCR list (Q-B01..B07), kept apart from the WHO English items and paired by meaning. All Bangla strings remain DRAFT.
+49 of 49 quotes verified (`node docs/clinical/check-quotes.mjs`). 999 is shown only through verified Q-023. 16263 (Q-022) is a health advice line. Bangla warning signs come from the official IEDCR list (Q-B01..B07). All Bangla strings remain DRAFT.
 
 ## Reviews for Koushik
 1. Bangla drafts need your review: app strings, and the IEDCR-to-WHO pairing in `docs/clinical/BANGLA-DRAFT.md`.
@@ -53,6 +64,7 @@ None on the critical path.
 6. Bonus categories are left blank (autonomy rule). Decide in the form.
 7. Check Kiro credits balance; this run cannot see it.
 8. Keep the laptop awake and on until 2026-12-05 04:00. Memory and disk pressure risk on this machine.
+9. Design direction chosen: widest-appeal (warm, calm, clean) per app, see DECISIONS 10:45.
 
 ## Tools
-Tools: exa about 13/~150 (OR-01 2, CL-03 11; CL-01 and CL-02 counts not in their reports), Mobbin 0/~30 (workers cannot see @mobbin; not used), context7 0 (no report mentions it), playwright MCP used by WH-B, WH-C, WH-D, DV-C, DV-D (localhost only). Skills: search-first (CL-03), systematic-debugging and ponytail (SK-H).
+Tools: exa about 16/~150 (OR-01 2, CL-03 11, CL-03b 3; CL-01 and CL-02 counts not in their reports). Mobbin: DS-WH 5 searches, DS-DV 3 of 15 per their reports, about 8/~30; other lanes not counted. context7: no report mentions it, not counted. playwright MCP used by WH-B, WH-C, WH-D, DV-C, DV-D, DS-DV2 (localhost and live URLs only). Skills read: search-first, systematic-debugging, ponytail, design-taste-frontend, frontend-design, accessibility, bengali-nlp.
