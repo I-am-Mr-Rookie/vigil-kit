@@ -394,7 +394,8 @@ export function ClinicCard(ctx: ScreenContext) {
     const fmt = makeFormatter(lang, lang === "bn" ? "native" : "western", t);
     return { lang, t, text: renderClinicText(card, t, fmt, tz) };
   };
-  const sides = [side("bn"), side("en")];
+  // The reader's language first; the other side stays for clinic staff.
+  const sides = ctx.lang === "en" ? [side("en"), side("bn")] : [side("bn"), side("en")];
   const numbers = emergencyNumbers();
   const [copied, setCopied] = useState(false);
   return (

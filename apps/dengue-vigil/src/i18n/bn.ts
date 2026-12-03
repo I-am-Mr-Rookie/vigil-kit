@@ -142,4 +142,8 @@ export const bn: Catalog = {
   "dv.med.lastBy": d("শেষ ডোজ লিখেছেন"),
   "dv.med.reason": d("তবুও কেন লিখছেন?"),
   "dv.med.override": d("তবুও লিখুন"),
+
+  // Language switch: each option is named in its own language (DV-LANG).
+  "core.lang.en": d("English"),
+  "core.lang.bn": d("বাংলা"),
 };

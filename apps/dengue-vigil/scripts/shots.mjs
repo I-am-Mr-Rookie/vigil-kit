@@ -36,21 +36,12 @@ for (const [label, lang, theme, viewport] of COMBOS) {
     await page.waitForTimeout(150);
     await page.screenshot({ path: out(`dv-${name}-${label}`) });
   };
-  await page.goto(base);
+  // ?lang= picks the language before first run (DV-LANG), so both languages get a first-run shot.
+  await page.goto(`${base}?lang=${lang}`);
   await page.locator(".vk-shell").waitFor();
   await page.evaluate(() => globalThis.document.fonts.ready);
-  if (lang === "en") {
-    // First run opens in Bangla. Switch language in Settings, then show About (the same text as first run).
-    await page.getByRole("button", { name: L.bn.start }).click();
-    await nav(page).last().click();
-    await page.getByRole("button", { name: "English" }).click();
-    await page.getByRole("button", { name: "About this app" }).click();
-    await shot("about");
-    await nav(page).first().click();
-  } else {
-    await shot("firstrun");
-    await page.getByRole("button", { name: L.bn.start }).click();
-  }
+  await shot("firstrun");
+  await page.locator("main section.vk-panel > .vk-primary").click();
   const offline = page.locator(".vk-undo[role=status] .vk-btn");
   if (await offline.count()) await offline.first().click();
   await shot("setup");
@@ -94,6 +85,8 @@ for (const [label, lang, theme, viewport] of COMBOS) {
   await shot("transfer");
   await nav(page).nth(6).click();
   await shot("settings");
+  await page.locator(".vk-main > .vk-btn").first().click();
+  await shot("about");
   await ctx.close();
 }
 await browser.close();
