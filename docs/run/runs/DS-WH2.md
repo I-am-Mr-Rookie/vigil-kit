@@ -10,5 +10,5 @@
 - Screens: shots.mjs retakes all wh-* sets, adds wh-home-running, and the 7 old-design shots under their old names (bottle-steps, demo-dose-blocked, demo-home-1280 desktop with context panel, more-coping, night-week, temp-alert, why).
 - Checks: typecheck ok; lint ok; `npm test` 30 files / 185 pass; `npm run build` ok; `npm run check` ok (WH 43.6 KB gz); `E2E_APP=witching-hour npm run e2e` 26/26 pass incl. 2 new DS-WH2 tests, axe 0 serious/critical, offline, network silence, perf.
 - Not done: hiding core Language and Digits in WH (English only) broke 2 shared harness tests, so reverted; it is a skeleton or harness change. WebKit and live URL not run. Feed done sits just above the bottom 40% line.
-- Property-test catch: CI on PR #49 failed P-WH-5 (`bins.test.ts`), shrunk counterexample `[{t:"wh.cry_start",at:0}]`: a crying start exactly 7 days back fell in no bin (count used (lo, hi], minutes use [lo, hi)). Fixed in `src/domain/bins.ts` (same half-open bins, newest bin also holds now) plus a regression test; old code fails it, new passes at FC_RUNS=1000.
+- Property-test hit: CI on PR #49 failed P-WH-5 with shrunk counterexample `[{t:"wh.cry_start",at:0}]`. I fixed it here, then WH-BINS (3a32033) landed the same fix on main; the merge takes main's bins.ts and its archived regression, and drops my duplicate test.
 - Devlog: entry 2026-12-03 10:05 DS-WH2.
