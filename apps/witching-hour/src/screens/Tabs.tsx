@@ -1,4 +1,4 @@
-import { asInstant, encodeBundle, type DoseCheck, type MedicinePlan, type ScreenContext, type VigilEvent } from "@vigil/core";
+import { asInstant, type DoseCheck, type MedicinePlan, type ScreenContext, type VigilEvent } from "@vigil/core";
 import { SEVERITY_SHAPE } from "@vigil/core/ui";
 import { useState } from "preact/hooks";
 import { handoffLines } from "../domain/handoffLines.js";
@@ -39,43 +39,6 @@ export function Night(ctx: ScreenContext) {
   );
 }
 
-function Transfer(props: { ctx: ScreenContext }) {
-  const { vigil, snapshot, t, fmt } = props.ctx;
-  const [msg, setMsg] = useState<string | null>(null);
-  const [bad, setBad] = useState(false);
-  const save = async (): Promise<void> => {
-    const b = await vigil.exportBundle([snapshot.watch.id]);
-    const url = URL.createObjectURL(new Blob([encodeBundle(b)], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `witching-hour-${b.exportedAt}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-  const load = async (f: File | undefined): Promise<void> => {
-    if (f === undefined) return;
-    const r = await vigil.importBundle(await f.text());
-    setBad(!r.ok);
-    setMsg(r.ok ? t("wh.transfer.done", { n: fmt.number(r.added) }) : r.error?.code === "wrong_app" ? t("wh.transfer.wrong") : t("wh.transfer.bad"));
-  };
-  return (
-    <section class="vk-panel">
-      <h2>{t("wh.transfer.title")}</h2>
-      <p class="wh-note">{t("wh.transfer.hint")}</p>
-      <div class="wh-row">
-        <button type="button" class="vk-btn" onClick={() => void save()}>
-          {t("wh.transfer.export")}
-        </button>
-        <label class="vk-btn" style={{ display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
-          {t("wh.transfer.import")}
-          <input type="file" accept="application/json,.json" style={{ position: "absolute", opacity: 0, width: "1px", height: "1px" }} onChange={(e) => void load(e.currentTarget.files?.[0])} />
-        </label>
-      </div>
-      {msg !== null ? <p class={bad ? "wh-err" : "wh-note"} role={bad ? "alert" : "status"} style={{ marginTop: "10px" }}>{msg}</p> : null}
-    </section>
-  );
-}
-
 export function Handoff(ctx: ScreenContext) {
   const { vigil, snapshot, t, fmt } = ctx;
   const [copied, setCopied] = useState(false);
@@ -95,7 +58,6 @@ export function Handoff(ctx: ScreenContext) {
         </button>
         {copied ? <p role="status" style={{ marginTop: "10px" }}>{t("wh.handoff.copied")}</p> : null}
       </section>
-      <Transfer ctx={ctx} />
     </div>
   );
 }

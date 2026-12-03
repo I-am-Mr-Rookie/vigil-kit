@@ -23,7 +23,7 @@ ${H} .vk-sheet{position:static}
 ${H} .vk-bar{position:sticky;bottom:0;z-index:3;min-height:72px;align-items:center}
 ${H} .vk-bar .vk-btn.vk-primary{border-color:var(--vk-urgent);color:var(--vk-urgent)}
 ${H} .vk-undo{position:sticky;bottom:128px;z-index:3;min-height:56px}
-${H} .vk-shell>nav{position:sticky;bottom:72px;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0;background:var(--vk-surface);border-top:1px solid var(--vk-border)}
+${H} .vk-shell>nav{position:sticky;bottom:72px;z-index:3;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding:0;background:var(--vk-surface);border-top:1px solid var(--vk-border)}
 ${H} .vk-shell>nav .vk-btn{min-height:56px;min-width:0;padding:0 2px;border:0;border-radius:0;background:transparent;font-size:13px;color:var(--vk-textDim);border-top:4px solid transparent}
 ${H} .vk-shell>nav .vk-btn[aria-current="page"]{color:var(--vk-text);font-weight:700;border-top-color:var(--vk-accent);background:var(--vk-bg)}
 ${H} .vk-shell>nav .vk-btn:focus-visible{outline-offset:-3px}
