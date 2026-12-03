@@ -148,13 +148,6 @@ export const en: Catalog = {
   "wh.temp.tenth": r("Tenths"),
   "wh.temp.hint": r("Enter what the thermometer shows."),
   "wh.temp.value": r("Temperature: {v} C"),
-  "wh.transfer.title": r("Move to another phone"),
-  "wh.transfer.hint": r("Save a file here, then load it on the other phone. Nothing goes over the internet."),
-  "wh.transfer.export": r("Save a file"),
-  "wh.transfer.import": r("Load a file"),
-  "wh.transfer.done": r("Added {n} entries."),
-  "wh.transfer.bad": r("That file could not be used."),
-  "wh.transfer.wrong": r("That file is from a different app."),
   "wh.ctx.does": r("What it does"),
   "wh.ctx.doesNot": r("What it does not do"),
   // Demo

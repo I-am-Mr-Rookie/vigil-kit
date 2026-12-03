@@ -3,7 +3,7 @@ import { Ghost } from "./Ghost.js";
 import { Home } from "./Home.js";
 import { Handoff, Medicine, Night } from "./Tabs.js";
 
-// Tabs are the core shell's own bottom tab bar: Home, Night, Medicine, Handoff, Settings.
+// Tabs are the core shell's own bottom tab bar: Home, Night, Medicine, Handoff, Transfer (core), Settings.
 export const screens: ScreenRegistry = {
   home: (ctx) => <Home {...ctx} />,
   signature: (ctx) => <Ghost ctx={ctx} />,

@@ -63,7 +63,7 @@ test("handoff lists the plan and the last feed", async ({ page }) => {
 
 test("Get help now is on every screen and shows cited text only", async ({ page }) => {
   await start(page);
-  for (const name of ["Home", "Night", "Medicine", "Handoff", "Settings"]) {
+  for (const name of ["Home", "Night", "Medicine", "Handoff", "Transfer", "Settings"]) {
     await page.getByRole("navigation").getByRole("button", { name, exact: true }).click();
     await expect(page.getByRole("button", { name: /Get help now/ })).toBeInViewport();
   }
