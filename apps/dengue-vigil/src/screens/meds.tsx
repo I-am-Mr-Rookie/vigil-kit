@@ -24,9 +24,9 @@ function PlanForm(props: { ctx: ScreenContext }) {
     }
   };
   return (
-    <form onSubmit={(e) => (e.preventDefault(), void save())}>
+    <form class="vk-panel dv-form" onSubmit={(e) => (e.preventDefault(), void save())}>
       <h2>{ctx.t("dv.med.add")}</h2>
-      <p>{ctx.t("dv.med.fromLabel")}</p>
+      <p class="vk-dim">{ctx.t("dv.med.fromLabel")}</p>
       <label>
         {ctx.t("dv.med.name")} <input value={name} onInput={(e) => setName(e.currentTarget.value)} />
       </label>
@@ -37,7 +37,7 @@ function PlanForm(props: { ctx: ScreenContext }) {
         {ctx.t("dv.med.max")} <input inputMode="numeric" value={max} onInput={(e) => setMax(e.currentTarget.value)} />
       </label>
       {bad ? <p role="alert">{ctx.t("dv.med.invalid")}</p> : null}
-      <button type="submit" class="vk-btn">
+      <button type="submit" class="vk-btn vk-primary dv-cta">
         {ctx.t("core.log.save")}
       </button>
     </form>
@@ -55,7 +55,7 @@ function PlanRow(props: { ctx: ScreenContext; plan: MedicinePlan }) {
     if (r.error.code === "dose_blocked") setBlocked({ next: r.error.check.nextAllowedAt, by: r.error.check.lastDose?.caregiver ?? null });
   };
   return (
-    <li>
+    <li class="vk-panel dv-plan">
       <strong>{plan.name}</strong> · {ctx.fmt.number(plan.minGap / MS_PER_MINUTE)} {ctx.t("dv.unit.minutes")} · {ctx.t("dv.med.maxShort", { n: ctx.fmt.number(plan.maxPer24h) })}
       <div>
         <button type="button" class="vk-btn vk-primary" onClick={() => void dose()}>
@@ -63,9 +63,9 @@ function PlanRow(props: { ctx: ScreenContext; plan: MedicinePlan }) {
         </button>
       </div>
       {blocked ? (
-        <div role="alert">
+        <div class="dv-blocked" role="alert">
           <p>
-            {"\u25A0 "}
+            <span class="dv-stop" aria-hidden="true" />
             {ctx.t("dv.med.blocked")}
             {blocked.next !== null ? ` ${ctx.t("dv.med.nextAllowed")}: ${ctx.fmt.absolute(blocked.next, tz)}.` : ""}
             {blocked.by ? ` ${ctx.t("dv.med.lastBy")}: ${blocked.by}.` : ""}
@@ -86,7 +86,7 @@ export function MedsScreen(ctx: ScreenContext) {
   return (
     <Frame ctx={ctx}>
       <h1>{ctx.t("dv.med.title")}</h1>
-      <ul>
+      <ul class="dv-plans">
         {ctx.snapshot.plans
           .filter((p) => !p.archived)
           .map((p) => (
