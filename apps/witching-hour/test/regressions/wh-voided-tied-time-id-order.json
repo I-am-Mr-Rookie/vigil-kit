@@ -1,0 +1,6 @@
+{
+  "name": "wh-voided-tied-time-id-order",
+  "seed": 1509973262,
+  "path": "1:4:3:6:6:10:10:14:14:17:17:20:27:20:23",
+  "counterexample": [["wh.feed_left",1,false],["wh.feed_left",1,true],["wh.feed_left",1,true],["wh.feed_left",1,false],["wh.feed_left",1,true],["wh.feed_left",1,false],["wh.cry_end",1,false]]
+}

@@ -1,4 +1,5 @@
-import { asInstant, createVigil, FakeClock, memoryStore, MS_PER_MINUTE, seededIdSource, type WatchSnapshot } from "@vigil/core";
+import { readFileSync } from "node:fs";
+import { asEventId, asInstant, asWatchId, createVigil, FakeClock, memoryStore, MS_PER_MINUTE, type IdSource, type WatchSnapshot } from "@vigil/core";
 import { fcRuns } from "@vigil/core/testing";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
@@ -13,10 +14,21 @@ const TYPES = ["wh.feed_left", "wh.feed_right", "wh.diaper_wet", "wh.diaper_dirt
 const NOW = Date.UTC(2026, 11, 3, 0, 0, 0);
 const op = fc.tuple(fc.constantFrom(...TYPES), fc.integer({ min: 1, max: 7 * 24 * 60 }), fc.boolean());
 
+/**
+ * Ids that sort the same way they are issued. The core breaks ties (same occurredAt and recordedAt) by string
+ * compare of the id, so unpadded counters ("e10" < "e9") reorder tied events once a run has 10 or more ids.
+ * Runs with undos spend extra ids, so they reach that point earlier than the model run (seed 1509973262).
+ */
+function orderedIds(): IdSource {
+  let n = 0;
+  const make = (k: string): string => `v-${k}${String(n++).padStart(6, "0")}`;
+  return { nextEventId: () => asEventId(make("e")), nextWatchId: () => asWatchId(make("w")) };
+}
+
 /** Logs every op, undoes the flagged ones, and returns the snapshot plus the kept ops. */
 async function run(ops: ReadonlyArray<readonly [string, number, boolean]>): Promise<{ s: WatchSnapshot; vigil: Awaited<ReturnType<typeof createVigil>>; kept: Array<readonly [string, number]> }> {
   const clock = new FakeClock(asInstant(NOW), 0);
-  const vigil = await createVigil({ config, store: memoryStore(), clock, ids: seededIdSource("v") });
+  const vigil = await createVigil({ config, store: memoryStore(), clock, ids: orderedIds() });
   const w = await vigil.createWatch("w");
   const kept: Array<readonly [string, number]> = [];
   for (const [type, ago, undo] of ops) {
@@ -52,5 +64,16 @@ describe("voided events never count (P-SK-10 at the app level)", () => {
       }),
       { numRuns: fcRuns() },
     );
+  });
+});
+
+describe("P-SK-10 archived counterexample (seed 1509973262)", () => {
+  it("feeds and a cry end at the same minute, three undone, match the model", async () => {
+    const file = new URL("./regressions/wh-voided-tied-time-id-order.json", import.meta.url);
+    const { counterexample } = JSON.parse(readFileSync(file, "utf8")) as { counterexample: Array<[string, number, boolean]> };
+    const a = await run(counterexample);
+    const b = await run(counterexample.filter((o) => !o[2]).map(([t, m]) => [t, m, false] as const));
+    expect(a.s.events.map((e) => [e.type, e.occurredAt])).toEqual(b.s.events.map((e) => [e.type, e.occurredAt]));
+    expect(a.s.events.map((e) => e.type)).toEqual(["wh.feed_left", "wh.feed_left", "wh.feed_left", "wh.cry_end"]);
   });
 });
