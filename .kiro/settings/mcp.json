@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@3.2.2"]
+    },
+    "exa": {
+      "command": "npx",
+      "args": ["-y", "exa-mcp-server@3.5.1"],
+      "env": { "EXA_API_KEY": "${EXA_API_KEY}" }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.76", "--headless", "--isolated", "--browser", "chrome"]
+    },
+    "playwright-test": {
+      "command": "npx",
+      "args": ["playwright", "run-test-mcp-server", "--headless", "-c", "tools/e2e/playwright.config.mjs"]
+    }
+  }
+}

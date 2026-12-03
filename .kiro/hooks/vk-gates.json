@@ -1,0 +1,21 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "builder-typecheck-gate",
+      "description": "When vk-builder finishes, run typecheck. A failure (exit 1) sends the output back to vk-builder for one more turn instead of returning red work to the orchestrator.",
+      "trigger": "SubagentStop",
+      "matcher": "^vk-builder$",
+      "action": { "type": "command", "command": "npm run --silent typecheck" },
+      "timeout": 240
+    },
+    {
+      "name": "builder-copy-gate",
+      "description": "When vk-builder finishes, run the copy lint (em dashes, reassurance, dose amounts). A failure sends vk-builder back to fix it.",
+      "trigger": "SubagentStop",
+      "matcher": "^vk-builder$",
+      "action": { "type": "command", "command": "npm run --silent check:copy" },
+      "timeout": 60
+    }
+  ]
+}

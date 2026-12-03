@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "branch-and-changes-at-start",
+      "description": "At session start, put the branch and the uncommitted files into the agent's context, so a run never builds on the wrong branch or sweeps up someone else's changes.",
+      "trigger": "SessionStart",
+      "action": { "type": "command", "command": "git status --short --branch" },
+      "timeout": 20
+    }
+  ]
+}

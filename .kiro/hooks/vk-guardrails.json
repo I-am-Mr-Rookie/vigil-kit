@@ -1,0 +1,38 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "skeleton-vocab-on-save",
+      "description": "When the agent saves a file in skeleton/, fail on app vocabulary, a clinical number, or an apps import. Replaces the IDE 0.x vocab-on-save.kiro.hook.",
+      "trigger": "PostFileSave",
+      "matcher": "skeleton[\\\\/]",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent check:skeleton"
+      },
+      "timeout": 60
+    },
+    {
+      "name": "copy-lint-on-save",
+      "description": "When the agent saves app strings, README or Devpost/demo text, flag em dashes, reassurance, dose amounts and broken characters. Replaces copy-lint-on-save.kiro.hook.",
+      "trigger": "PostFileSave",
+      "matcher": "(apps[\\\\/][^\\\\/]+[\\\\/]src[\\\\/].*\\.(ts|tsx|json)$)|README\\.md$|docs[\\\\/](devpost|demo)[\\\\/]",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent check:copy"
+      },
+      "timeout": 60
+    },
+    {
+      "name": "clinical-citations-on-save",
+      "description": "When the agent saves clinical data, run the citation check. A failure means revert the edit. Replaces guard-clinical-data-post.kiro.hook.",
+      "trigger": "PostFileSave",
+      "matcher": "apps[\\\\/][^\\\\/]+[\\\\/]src[\\\\/]data[\\\\/]|docs[\\\\/]clinical[\\\\/]",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent check:citations"
+      },
+      "timeout": 60
+    }
+  ]
+}
