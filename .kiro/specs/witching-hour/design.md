@@ -140,7 +140,7 @@ Id `candle`. Palette (contrast on `bg` / `surface`, computed 2026-12-03 with the
 | focus | `#F2C879` | 12.6 / 11.7 |
 | border | `#7A6454` | 3.6 / 3.3 (UI component bound 3.0) |
 
-Fonts: system serif stack for display and numerals, system sans for body, tabular digits. No remote fonts. Radius is large, spacing generous. Motion `slow` is 1200 ms; reduced motion sets it to 0.
+Fonts: Fredoka (variable, `wght` 300 to 700, OFL-1.1, bundled from `@fontsource-variable/fredoka`, verified on npm before adding) for display, numerals and body: display weight 600, body 400 to 500, tabular digits (UI v2, DESIGN-SPEC section 3.5). It replaces Fraunces and Plus Jakarta Sans, which were bundled by DS-WH although this line still named a system stack; the two old font packages are removed from Witching Hour and from `docs/THIRD-PARTY.md` (ui-v2 task U2-H02). No remote fonts. Radius is large, spacing generous. Motion `slow` is 1200 ms; reduced motion sets it to 0.
 
 Glyphs: ghost (rounded sheet shape with two eyes), candle, bottle, drop, moon, thermometer. Shapes accompany every state, so color is never the only cue. Urgent alerts use the core octagon marker plus text.
 
