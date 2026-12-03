@@ -2,7 +2,7 @@
 // sentence is a catalog key, every threshold is a rule in data/rules.ts. Go to hospital now is the shell's help button.
 import { useState } from "preact/hooks";
 import { asDuration, asInstant, effectiveEvents, makeFormatter, makeTranslator, type Lang, type ScreenContext, type VigilEvent } from "@vigil/core";
-import { LogButton, LogSheet, Timer, withCore } from "@vigil/core/ui";
+import { Digits, LogButton, LogSheet, Timer, withCore } from "@vigil/core/ui";
 import { CITATIONS } from "../data/citations.js";
 import { MS_PER_DAY, MS_PER_HOUR, SIGN_CHECK_PARAM, hours } from "../data/constants.js";
 import { emergencyNumbers } from "../data/emergency.js";
@@ -381,7 +381,7 @@ export function Watch(ctx: ScreenContext) {
           <div class="dv-watch-text">
             <h2 id="dv-watch-title">{ctx.t("dv.watch.title")}</h2>
             <p class="dv-elapsed" aria-live="off">
-              {ctx.t("dv.watch.elapsed")}: <strong>{ctx.fmt.duration(w.sinceMs)}</strong>
+              {ctx.t("dv.watch.elapsed")}: <strong><Digits text={ctx.fmt.duration(w.sinceMs)} /></strong>
             </p>
           </div>
         </div>
