@@ -29,10 +29,14 @@
     "check:citations": "node tools/checks/citations.mjs",
     "check:repo": "node tools/checks/repo.mjs",
     "check:secrets": "node tools/checks/secrets.mjs",
-    "check": "npm run lint && npm run check:skeleton && npm run check:copy && npm run check:citations && npm run check:repo && npm run check:secrets && npm run check:size"
+    "check": "npm run lint && npm run check:skeleton && npm run check:copy && npm run check:citations && npm run check:repo && npm run check:secrets && npm run check:size",
+    "e2e": "playwright test -c tools/e2e/playwright.config.mjs",
+    "e2e:live": "node tools/e2e/live.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.0.0",
     "eslint": "^9.17.0",
     "fake-indexeddb": "^6.2.8",
