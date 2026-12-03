@@ -17,7 +17,7 @@ for (const [label, viewport] of SIZES) {
   const page = await ctx.newPage();
   const shot = async (name) => page.screenshot({ path: out(`wh-${name}-${label}`) });
   await page.goto(base);
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await shot("firstrun");
   await page.locator("main section.vk-panel > .vk-primary").click();
   await tab(page, "Home").waitFor();

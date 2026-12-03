@@ -12,7 +12,7 @@ export function HelpButton(props: { label: string; onPress: () => void }) {
   );
 }
 
-function HelpPanel(props: {
+export function HelpPanel(props: {
   config: AppConfig;
   t: Translate;
   ctx: ScreenContext | null;

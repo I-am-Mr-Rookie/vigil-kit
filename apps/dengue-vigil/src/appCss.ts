@@ -69,34 +69,35 @@ li+li{margin-top:6px}
 strong{font-weight:700}
 pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 
-/* Layout. The page scrolls only inside main; banner (people, alerts), notices, tabs and the hospital bar never cover a control. */
-/* Top bar (DV-LANG): app name and the EN | Bangla switch, above the shell on every screen. Fixed height, so the shell subtracts it. */
-:root{--dv-top-h:64px}
-.dv-top{box-sizing:border-box;height:var(--dv-top-h);max-width:480px;margin:0 auto;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 12px 8px 16px;background:var(--vk-surface);border-bottom:1px solid var(--dv-line)}
-/* DV-POL3: in Bangla the top bar grows by one slim row for the draft mark, so the mark is on every Bangla screen. */
-html[lang="bn"]{--dv-top-h:102px}
-.dv-draftmark{flex:1 0 100%;order:3;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:30px;margin:0;padding:2px 12px;border:1.5px dashed var(--dv-line-2);border-radius:999px;color:var(--vk-text);font-size:.8rem;font-weight:600;line-height:1.3}
+/* Layout (UI v2 Run A): the core frame is the one scroll region (the page). The top bar is the core SK-8 bar; the dock,
+   urgent pill, sheets and toast are core layers. Geometry is in the core CSS; only colours and type are set here. */
+:root{--vk-frame-max:480px;--vk-line:var(--dv-line);--vk-line-strong:var(--dv-line-2);--vk-s2:var(--dv-line);--vk-muted:var(--vk-textDim);
+--vk-dock:var(--vk-surface);--vk-dock-on:var(--dv-tint-2);--vk-dock-shadow:0 10px 28px rgb(12 14 32 / .22);--vk-scrim:rgb(12 14 32 / .5);
+--vk-toast:var(--vk-text);--vk-on-toast:var(--vk-bg);--vk-on-urgent:var(--vk-bg)}
+.dv-wordmark{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--vk-accent)}
+.dv-wordmark svg{flex:none}
+/* DV-POL3: in Bangla the top bar has a second row for the draft mark, so the mark is on every Bangla screen. */
+.dv-draftmark{box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:30px;margin:0;padding:2px 12px;border:1.5px dashed var(--dv-line-2);border-radius:999px;color:var(--vk-text);font-size:.8rem;font-weight:600;line-height:1.3}
 .dv-draftmark::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--dv-i-pencil) center/contain no-repeat;mask:var(--dv-i-pencil) center/contain no-repeat}
-.dv-top-name{font-weight:700;font-size:1.02rem;color:var(--vk-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-top-name{font-family:var(--vk-font-display);font-weight:800;font-size:19px;color:var(--vk-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Pill track with a raised thumb on the chosen side, and a check mark in the thumb, so the state is a shape, not only a color (refs: docs/design/references.md). */
 .dv-lang{display:flex;flex:none;gap:2px;padding:3px;border-radius:999px;background:var(--dv-line);box-shadow:inset 0 0 0 1px var(--vk-border)}
 .dv-lang>.vk-btn{min-height:48px;min-width:56px;padding:0 14px;gap:6px;border:0;border-radius:999px;background:transparent;color:var(--vk-textDim);font-weight:600;transition:background-color .16s,color .16s}
 .dv-lang>.vk-btn:hover{color:var(--vk-text);background:transparent}
 .dv-lang>.vk-btn[aria-pressed="true"]{background:var(--vk-surface);color:var(--vk-text);font-weight:700;box-shadow:var(--dv-shadow),inset 0 0 0 1.5px var(--vk-accent)}
 .dv-lang-check{flex:none;color:var(--vk-accent)}
-.vk-shell.vk-shell{height:calc(100dvh - var(--vk-bar-h,0px) - var(--dv-top-h));min-height:0;overflow:hidden;display:flex;flex-direction:column;background:var(--vk-bg)}
-.vk-shell>.vk-subjects,.vk-shell>.vk-stack,.vk-shell>section{flex:none}
-.vk-shell>.vk-stack{position:static;max-height:38dvh;overflow-y:auto;padding:10px 16px 18px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent)}
-/* DV-POL3: on a short screen (360x640) the alert list gives way first (it scrolls inside), so main keeps room and the
-   two-row tab bar is never pushed under the hospital bar. */
-.vk-shell>.vk-stack{flex:0 1 auto;min-height:min(88px,38dvh)}
-.vk-shell .vk-main.vk-main{min-height:64px}
-.vk-shell .vk-main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 16px 28px;display:flex;flex-direction:column;gap:16px}
-.vk-shell .vk-main>*{flex:none;margin:0}
-.vk-shell>section[aria-label]{padding:4px 16px;display:flex;flex-direction:column;gap:6px}
+.vk-frame>.vk-subjects,.vk-frame>.vk-stack{padding-inline:0}
+.vk-frame>.vk-stack{position:static;padding-block:0}
+.vk-frame>section[aria-label]{display:flex;flex-direction:column;gap:6px}
+.vk-frame>.vk-main{gap:16px;padding-top:4px}
+.vk-dock-item:hover{color:var(--vk-text)}
+.vk-urgent-filled:hover{background:color-mix(in oklab,var(--vk-urgent) 88%,var(--vk-text))}
+.vk-urgent-filled .vk-urgent-l1:lang(bn),.vk-urgent-filled .vk-urgent-l1:lang(en){font-family:var(--vk-font-display)}
+/* Toast countdown arc: mint on the dark day toast, deep green on the light night toast (non-text contrast at least 3:1). */
+html{--vk-toast-arc:#2B7350}
+html[data-vk-theme="dengue-vigil-day"]{--vk-toast-arc:#7CCB9F}
 @media (min-width:600px){
  html,body{background:color-mix(in oklab,var(--vk-bg) 93%,var(--vk-text))}
- .vk-shell.vk-shell,.dv-top{border-inline:1px solid var(--dv-line)}
 }
 /* Desktop context panel (DV-POL3), left of the phone-width app: a bone or ink paper card with the hourglass mark. */
 .dv-ctx{display:none}
@@ -163,42 +164,7 @@ input:not([type="file"]):focus-visible{outline:none;border-color:var(--vk-accent
 .vk-file:focus-within{outline:3px solid var(--vk-focus);outline-offset:3px}
 .vk-main>.vk-btn+.vk-field,.vk-main>.vk-field+.vk-btn{margin-top:0}
 
-/* Tabs (DV-POL3): every tab shows its full one-line label (12px or more). The row wraps onto a second line instead
-   of scrolling sideways, so no tab is hidden off-screen at 360 or 390 px. A soft pill marks the open tab (shape and
-   weight, not color alone).
-   shortcut: a "4 tabs + More" menu would save one row, but it needs a core nav option (shared e2e opens Settings as the
-   last visible tab); upgrade when core adds one. */
-.vk-nav.vk-nav{flex:none;display:flex;flex-wrap:wrap;gap:2px;padding:4px 6px;overflow:visible;background:var(--vk-surface);border-top:1px solid var(--dv-line)}
-.vk-tab.vk-tab{flex:1 0 auto;min-width:64px;min-height:48px;border:0;border-radius:var(--dv-r);background:transparent;color:var(--vk-textDim);font-size:.76rem;line-height:1.2;font-weight:600;gap:2px;padding:3px 10px;box-shadow:none;white-space:nowrap}
-.vk-tab.vk-tab:lang(bn){line-height:1.25}
-.vk-tab svg{display:none}
-.vk-tab::before{width:20px;height:20px}
-.vk-tab:nth-child(1){--dv-icon:var(--dv-i-home)}.vk-tab:nth-child(2){--dv-icon:var(--dv-i-shield)}.vk-tab:nth-child(3){--dv-icon:var(--dv-i-pill)}
-.vk-tab:nth-child(4){--dv-icon:var(--dv-i-card)}.vk-tab:nth-child(5){--dv-icon:var(--dv-i-handoff)}.vk-tab:nth-child(6){--dv-icon:var(--dv-i-transfer)}
-.vk-tab:nth-child(7){--dv-icon:var(--dv-i-settings)}
-.vk-tab:hover{background:var(--dv-tint);color:var(--vk-text)}
-.vk-tab[aria-current="page"]{background:var(--dv-tint-2);color:var(--vk-text);font-weight:750}
-
-/* Bottom bar: Go to hospital now, red, full width, on every screen. The day/night switch shows only on the Settings
-   tab (the last tab), so the hospital action has the whole row everywhere else (DS-DV2). */
-.vk-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:5;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--vk-surface)}
-.vk-bar>span[aria-hidden],.vk-bar .vk-primary>span[aria-hidden]{display:none}
-.vk-bar .vk-btn.vk-primary{flex:1;min-height:56px;background:var(--vk-urgent);border-color:var(--vk-urgent);color:var(--vk-bg);font-size:1.08rem;font-weight:750;border-radius:calc(var(--vk-radius) + 4px);--dv-icon:var(--dv-i-hospital)}
-.vk-bar .vk-btn.vk-primary:hover{background:color-mix(in oklab,var(--vk-urgent) 88%,var(--vk-text))}
-.vk-bar .vk-btn:not(.vk-primary){flex:0 1 auto;max-width:42%;min-height:56px;padding:6px 12px;font-size:.8rem;font-weight:600;flex-direction:column;gap:2px;--dv-icon:var(--dv-i-moon)}
-.vk-bar .vk-btn:not(.vk-primary)::before{width:20px;height:20px}
-.vk-bar>.vk-btn:not(.vk-primary):nth-last-child(2){display:none}
-.vk-shell:has(.vk-tab:last-child[aria-current="page"]) .vk-bar>.vk-btn:not(.vk-primary):nth-last-child(2){display:inline-flex}
-
-/* Undo and offline notices: one slim row just above the tabs, gone after a few seconds (core timer). */
-.vk-undo{flex:none;margin:0 10px 6px;padding:4px 4px 4px 14px;border:1px solid var(--dv-line-2);border-radius:calc(var(--vk-radius) + 2px);background:var(--dv-raise);box-shadow:var(--dv-shadow);font-weight:600;font-size:.92rem}
-.vk-undo{display:flex;flex-wrap:nowrap;align-items:center;gap:10px}
-.vk-undo>span{line-height:1.25;white-space:nowrap}
-.vk-undo>span:first-child{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
-.vk-undo>span.vk-dim{flex:1 1 auto;font-size:.82rem;font-weight:500}
-.vk-undo>.vk-btn{flex:none;min-height:48px;padding:6px 14px;margin-inline-start:auto}
-.vk-undo .vk-primary{min-height:48px;--dv-icon:var(--dv-i-undo)}
-.vk-undo .vk-primary::before{width:20px;height:20px}
+/* Tabs, bottom bar and undo row: replaced by the core dock, urgent pill and toast (UI v2 Run A). */
 
 /* People switcher: pills. */
 .vk-subjects{flex:none;padding:12px 16px 2px;gap:8px!important;flex-wrap:nowrap!important;overflow-x:auto}

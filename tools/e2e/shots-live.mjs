@@ -19,7 +19,7 @@ for (const [label, viewport] of SIZES) {
   let ctx = await browser.newContext({ viewport, reducedMotion: "reduce" });
   let page = await ctx.newPage();
   await page.goto(WH);
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await page.screenshot({ path: out(`wh-firstrun-${label}`) });
   await page.goto(`${WH}?demo=1`);
   await page.getByText(/Demo night\./).waitFor();
@@ -36,12 +36,12 @@ for (const [label, viewport] of SIZES) {
     ctx = await browser.newContext({ viewport, reducedMotion: "reduce" });
     page = await ctx.newPage();
     await page.goto(DV);
-    await page.locator(".vk-shell").waitFor();
+    await page.locator(".vk-frame").waitFor();
     await start(page);
     await openSettings(page);
     await langButtons(page).nth(idx).click();
     await page.reload();
-    await page.locator(".vk-shell").waitFor();
+    await page.locator(".vk-frame").waitFor();
     await navButtons(page).first().click();
     await page.locator(".dv-actions button, main button").first().waitFor();
     await page.screenshot({ path: out(`dv-${lng}-setup-${label}`) });

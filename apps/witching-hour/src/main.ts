@@ -39,8 +39,5 @@ if (root) {
     doesNot: [1, 2, 3].map((n) => tx(`firstrun.doesNot.${n}`)),
     care: tx("app.seekCare"),
   });
-  const mounted = new URLSearchParams(location.search).has("demo") ? mountDemo(root, tx) : mountApp(config, root);
-  // The content area is the one scroll region (styles.ts), so keyboard users must be able to focus it to scroll.
-  // shortcut: set from the app because the core <main> takes no attributes; move to core if it adds one.
-  void mounted.then(() => root.querySelector(".vk-main")?.setAttribute("tabindex", "0"));
+  void (new URLSearchParams(location.search).has("demo") ? mountDemo(root, tx) : mountApp(config, root));
 }

@@ -9,7 +9,7 @@ import { makeTranslator } from "../src/i18n/catalog.js";
 import { withCore } from "../src/i18n/core.js";
 import { App, FIRST_RUN_META_KEY, SUBJECT_META_KEY } from "./App.js";
 import { registerServiceWorker, whenIdle } from "./registerSw.js";
-import { shellCss } from "./styles.js";
+import { frameCss, shellCss } from "./styles.js";
 import { applyTheme } from "./theme.js";
 import { hasThemeChoice, loadThemeChoice, themeFor } from "./ThemeSwitch.js";
 
@@ -39,7 +39,7 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
   const doc = root.ownerDocument;
   applyTheme(config.theme, doc.documentElement);
   const style = doc.createElement("style");
-  style.textContent = shellCss;
+  style.textContent = shellCss + (config.ui ? frameCss : "");
   doc.head.appendChild(style);
   doc.documentElement.lang = config.defaultLang;
 

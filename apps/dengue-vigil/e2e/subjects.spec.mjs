@@ -10,13 +10,13 @@ test("alert for person 2 stays visible while person 1 is open", async ({ page })
   await startApp(page);
   await openSettings(page);
   await langButtons(page).nth(0).click();
-  await tab(page, "Home").click();
+  await tab(page, "Today").click();
   await expect(people(page).getByRole("button")).toHaveCount(2); // Watch, Add person
   await people(page).getByRole("button", { name: /Add person/ }).click();
   await expect(people(page).getByRole("button")).toHaveCount(3);
 
   // Person 2 is open: report a warning sign.
-  await tab(page, "Check for warning signs").click();
+  await tab(page, "Check").click();
   await page.locator(".dv-signs li").first().locator("button").first().click();
   await page.getByRole("button", { name: "Save check", exact: true }).click();
   await expect(page.getByRole("alert")).toContainText("A warning sign was reported. Go to hospital now.");

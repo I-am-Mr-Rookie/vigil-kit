@@ -4,7 +4,6 @@ import { config } from "./config.js";
 import { injectAppCss } from "./appCss.js";
 import { pickLang } from "./lang.js";
 import { mountContext } from "./screens/context.js";
-import { mountLangBar } from "./screens/langBar.js";
 
 // Same fallback as the core boot: no IndexedDB (private mode, old browser) means a memory store.
 async function openStore(): Promise<EventStore> {
@@ -16,7 +15,7 @@ async function openStore(): Promise<EventStore> {
   }
 }
 
-async function boot(root: HTMLElement, top: HTMLElement | null): Promise<void> {
+async function boot(root: HTMLElement): Promise<void> {
   const store = await openStore();
   const url = new URL(location.href);
   const langs = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
@@ -31,11 +30,10 @@ async function boot(root: HTMLElement, top: HTMLElement | null): Promise<void> {
   // mountApp adds the shell CSS before its first await, so the app CSS added next comes later and wins at equal specificity.
   const ready = mountApp({ ...config, defaultLang: lang }, root, { store });
   injectAppCss();
-  if (top) mountLangBar(top, store, withCore(config.catalogs));
   const side = document.getElementById("dv-ctx");
   if (side) mountContext(side, withCore(config.catalogs));
   await ready;
 }
 
 const root = document.getElementById("app");
-if (root) void boot(root, document.getElementById("dv-top"));
+if (root) void boot(root);

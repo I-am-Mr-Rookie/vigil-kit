@@ -150,4 +150,24 @@ export const bn: Catalog = {
   // Language switch: each option is named in its own language (DV-LANG).
   "core.lang.en": d("English"),
   "core.lang.bn": d("বাংলা"),
+
+  // UI v2 Run A (U2-A07): dock, More sheet, top bar. Dock words from DESIGN-SPEC section 10; all DRAFT.
+  "dv.nav.today": d("আজ"),
+  "dv.nav.check": d("লক্ষণ"),
+  "dv.nav.log": d("লিখুন"),
+  "dv.nav.more": d("আরও"),
+  "dv.lang.short.en": d("EN"),
+  "dv.log.title": d("লিখুন"),
+  "dv.more.meds.sub": d("আপনার লেবেল থেকে পরিকল্পনা"),
+  "dv.more.card.sub": d("ইংরেজি ও বাংলায়, চিকিৎসকের জন্য"),
+  "dv.more.people": d("রোগী ও পরিবার"),
+  "dv.more.people.sub": d("যাকে দেখছেন তার নাম বদলান বা সরান"),
+  "dv.more.handoff": d("হস্তান্তরের সারাংশ"),
+  "dv.more.handoff.sub": d("পরের জন যিনি দেখবেন, তার জন্য"),
+  "dv.more.transfer": d("অন্য ফোনে নিন"),
+  "dv.more.transfer.sub": d("এই রেকর্ড অন্য ফোনে পাঠান"),
+  "dv.more.settings": d("সেটিংস"),
+  "dv.more.settings.sub": d("ভাষা, অঙ্ক, দিন বা রাতের রং"),
+  "dv.more.about": d("পরিচিতি ও সূত্র"),
+  "dv.more.about.sub": d("এই অ্যাপ কী করে আর কী করে না"),
 };

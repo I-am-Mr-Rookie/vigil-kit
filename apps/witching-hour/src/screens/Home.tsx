@@ -14,13 +14,16 @@ const CRY = "wh.cry_start";
 
 type View = "home" | "more" | { sheet: string };
 
-export function Home(ctx: ScreenContext) {
+/** `start` opens the "More logs" view or a sheet first; used by the More sheet rows (UI v2 Run A). */
+export function Home(props: ScreenContext & { start?: View }) {
+  const { start, ...ctx } = props;
   const { vigil, snapshot, t, fmt } = ctx;
-  const [view, setView] = useState<View>("home");
+  const [view, setView] = useState<View>(start ?? "home");
   const [ago, setAgo] = useState<number>(0);
   const [err, setErr] = useState<string | null>(null);
 
   const log = async (type: string, data: EventData = {}): Promise<void> => {
+    const from = view;
     setErr(null);
     const r = await vigil.log({
       watchId: snapshot.watch.id,
@@ -31,7 +34,9 @@ export function Home(ctx: ScreenContext) {
     if (!r.ok) return setErr(errText(t, r.error));
     if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(40);
     setAgo(0);
-    setView("home");
+    // A slow save (WebKit IndexedDB) must not close a sheet the caregiver opened after this tap: only leave the view
+    // the log came from.
+    setView((v) => (v === from ? "home" : v));
   };
   const tap = (type: string): void => {
     const def = defOf(ctx, type);
@@ -121,7 +126,7 @@ export function Home(ctx: ScreenContext) {
         {/* QA-WH-G4 #4: while a breast feed runs, ending it is one tap on Home, not hidden under More. */}
         {running !== null ? btn("wh.feed_end") : null}
         <button type="button" class="vk-btn wh-morebtn" onClick={() => setView("more")}>
-          {t("wh.home.more")}
+          {t("wh.home.moreLogs")}
         </button>
       </div>
       <div class="wh-bottom">

@@ -1,7 +1,7 @@
 ## src/index.ts
 Alert: export interface Alert { /** `${ruleId}|${watchId}|${episodeKey}`, deterministic. */ readonly id: string; readonly ruleId: string; readonly watchId: WatchId; readonly severity: Severity; readonly messageKey: string; readonly citation: Citation; readonly state: AlertState; readonly firedAt: Instant; readonly resolvedAt: Instant | null; readonly acknowledgedBy: string | null; readonly acknowledgedAt: Instant | null; readonly cause: readonly EventId[]; }
 AlertState: export type AlertState = "open" | "acknowledged" | "resolved";
-AppConfig: export interface AppConfig { /** Used by Bundle and storage names. */ readonly appId: string; readonly schemaVersion: number; readonly migrations: readonly Migration[]; readonly eventTypes: readonly EventTypeDef[]; readonly rules: readonly RuleSpec[]; readonly caregiverParams: readonly CaregiverParamDef[]; readonly catalogs: Catalogs; readonly defaultLang: Lang; readonly theme: ThemeTokens; readonly themes?: Readonly<Record<string, ThemeTokens>>; readonly screens: ScreenRegistry; readonly help: HelpConfig; readonly firstRun: FirstRunConfig; readonly scenarios: readonly Scenario[]; readonly handoffLabels?: readonly string[]; readonly handoffExtras?: HandoffExtras; /** Core views the shell mounts as tabs. Off unless set. */ readonly shell?: { readonly handoff?: boolean; readonly transfer?: boolean; /** Several people watched at once: a switcher in the shell, every person's alerts always shown. Off by default. */ readonly subjects?: boolean; }; }
+AppConfig: export interface AppConfig { /** Used by Bundle and storage names. */ readonly appId: string; readonly schemaVersion: number; readonly migrations: readonly Migration[]; readonly eventTypes: readonly EventTypeDef[]; readonly rules: readonly RuleSpec[]; readonly caregiverParams: readonly CaregiverParamDef[]; readonly catalogs: Catalogs; readonly defaultLang: Lang; readonly theme: ThemeTokens; readonly themes?: Readonly<Record<string, ThemeTokens>>; readonly screens: ScreenRegistry; readonly help: HelpConfig; readonly firstRun: FirstRunConfig; readonly scenarios: readonly Scenario[]; readonly handoffLabels?: readonly string[]; readonly handoffExtras?: HandoffExtras; /** Core views the shell mounts as tabs. Off unless set. */ readonly shell?: { readonly handoff?: boolean; readonly transfer?: boolean; /** Several people watched at once: a switcher in the shell, every person's alerts always shown. Off by default. */ readonly subjects?: boolean; }; /** * UI v2 frame (DESIGN-SPEC SK-1 to SK-5, SK-8): top bar, dock with 4 items plus a More sheet, urgent pill, sheets, toast. * Optional: without it the older tab bar renders (skeleton tests only). */ readonly ui?: UiConfig; }
 BUNDLE_SCHEMA_VERSION: const BUNDLE_SCHEMA_VERSION: 1
 Bundle: export interface Bundle { readonly schema: number; readonly app: string; readonly exportedAt: Instant; readonly exporter: string; readonly watches: ReadonlyArray<{ watch: Watch; events: readonly VigilEvent[] }>; /** Hex SHA-256 of the canonical JSON of everything above. */ readonly sha256: string; }
 BundleError: export type BundleError = "malformed" | "integrity" | "schema_unsupported" | "wrong_app";
@@ -16,8 +16,10 @@ Citation: export interface Citation { readonly sourceId: string; readonly source
 Clock: export interface Clock { now(): Instant; /** Offset for `now()` on this device, minutes. */ tzOffsetMin(): number; }
 CoreEventType: export type CoreEventType = "core.void" | "core.ack" | "core.handoff" | "core.plan" | "core.dose";
 CounterStore: export interface CounterStore { next(): number; }
+DOCK_ITEM_COUNT: const DOCK_ITEM_COUNT: 4
 DOSE_WINDOW_MS: const DOSE_WINDOW_MS: number
 DemoSession: export interface DemoSession { readonly watch: Watch; readonly clock: FakeClock; advance(by: Duration): void; jumpTo(momentId: string): void; reset(): void; close(): void; }
+DockItem: export interface DockItem { readonly id: string; readonly labelKey: string; /** Key in `UiConfig.glyphs` (or a skeleton fallback glyph). */ readonly glyph: string; }
 DoseCheck: export interface DoseCheck { readonly allowed: boolean; readonly reasons: ReadonlyArray<"too_soon" | "max_in_24h">; readonly lastDose: VigilEvent | null; readonly nextAllowedAt: Instant | null; readonly conflictingDoses: readonly VigilEvent[]; }
 DoseViolation: export interface DoseViolation { readonly dose: VigilEvent; readonly kind: "too_soon" | "max_in_24h"; readonly against: readonly EventId[]; }
 Duration: export type Duration = number & { readonly __brand: "Duration" };
@@ -27,6 +29,9 @@ EventId: export type EventId = string & { readonly __brand: "EventId" };
 EventSelector: export interface EventSelector { readonly type: string; readonly where?: ReadonlyArray<{ field: string; equals: JsonValue }>; }
 EventStore: export interface EventStore { watches(): Promise<readonly Watch[]>; putWatch(w: Watch): Promise<void>; /** Removes one watch, its events and its per-watch meta (keys that end with the watch id). */ deleteWatch(w: WatchId): Promise<void>; eventsOf(w: WatchId): Promise<readonly VigilEvent[]>; /** Atomic. Resolves after durable commit. Ignores ids that already exist with identical content. */ append(events: readonly VigilEvent[]): Promise<void>; deleteAll(): Promise<void>; getMeta<T extends JsonValue>(key: string): Promise<T | null>; setMeta(key: string, v: JsonValue): Promise<void>; subscribe(fn: () => void): () => void; readonly schemaVersion: number; }
 EventTypeDef: export interface EventTypeDef { readonly type: string; readonly labelKey: string; readonly iconId: string; readonly fields: readonly FieldDef[]; /** true: one tap logs it with no sheet. */ readonly quickLog: boolean; readonly singleton?: boolean; }
+FRAME_NARROW: const FRAME_NARROW: { readonly gutter: 12; readonly gap: 12; readonly padBottom: 120; readonly topBar: 52; readonly dockSide: 10; readonly dockBottom: 10; readonly dockHeight: 60; readonly dockRadius: 30; readonly dockGap: 6; readonly dockPad: 4; readonly itemMinWidth: 48; readonly itemMinHeight: 52; readonly pillMinWidthFilled: 124; readonly pillMinWidthRing: 112; }
+FRAME_NARROW_BELOW_PX: const FRAME_NARROW_BELOW_PX: 380
+FRAME_WIDE: const FRAME_WIDE: { readonly gutter: 16; readonly gap: 12; readonly padBottom: 120; readonly topBar: 60; readonly dockSide: 12; readonly dockBottom: 14; readonly dockHeight: 68; readonly dockRadius: 34; readonly dockGap: 8; readonly dockPad: 6; readonly itemMinWidth: 48; readonly itemMinHeight: 56; readonly pillMinWidthFilled: 150; readonly pillMinWidthRing: 118; }
 FUTURE_SKEW_MS: const FUTURE_SKEW_MS: number
 FakeClock: class FakeClock { private t: Instant;; private tz: number;; constructor(start: Instant, tzOffsetMin = 0); advance(by: Duration): void; set(to: Instant): void; setTzOffsetMin(m: number): void; now(): Instant; tzOffsetMin(): number }
 FieldDef: export type FieldDef = | { name: string; kind: "choice"; options: readonly string[]; labelKey: string; required: boolean } | { name: string; kind: "count"; min: number; max: number; labelKey: string; required: boolean } | { name: string; kind: "value"; min: number; max: number; unitKey: string; labelKey: string; required: boolean } | { name: string; kind: "flag"; labelKey: string } | { name: string; kind: "checklist"; itemIds: readonly string[]; labelKey: string };
@@ -56,6 +61,7 @@ MedicinePlanData: export interface MedicinePlanData { readonly planId: string; r
 MergeResult: export interface MergeResult { readonly events: readonly VigilEvent[]; readonly added: number; readonly conflicts: readonly EventId[]; }
 Migration: export interface Migration { readonly to: number; run(tx: MigrationTx): void; }
 MigrationTx: export interface MigrationTx { readonly fromVersion: number; }
+MoreRow: export interface MoreRow { readonly id: string; readonly labelKey: string; readonly subtitleKey?: string; readonly glyph: string; /** App-defined tint name for the icon tile, set as `data-tone`. */ readonly tone?: string; readonly target: UiTarget; }
 NewEvent: export interface NewEvent { readonly watchId: WatchId; readonly type: string; readonly occurredAt?: Instant; readonly data: EventData; }
 PAD_WIDTH: const PAD_WIDTH: 2
 Param: export type Param<T> = | { readonly kind: "fixed"; readonly value: T } | { readonly kind: "caregiver"; readonly key: string };
@@ -65,6 +71,9 @@ REFRESH_TICK_MS: const REFRESH_TICK_MS: number
 ReviewStatus: export type ReviewStatus = "source-verbatim" | "reviewed" | "draft";
 RuleLoadError: export type RuleLoadError = | { code: "missing_citation_field"; ruleId: string; field: keyof Citation } | { code: "unverified_citation"; ruleId: string } | { code: "duplicate_id"; ruleId: string } | { code: "unknown_kind"; ruleId: string } | { code: "unknown_message_key"; ruleId: string; key: string };
 RuleSpec: export type RuleSpec = RuleBase & ( | { kind: "elapsed"; event: EventSelector | readonly EventSelector[]; after: Param<Duration> } | { kind: "interval"; event: EventSelector; minGap: Param<Duration> } | { kind: "count"; event: EventSelector; window: Duration; op: "gte" | "lte"; n: number } | { kind: "threshold"; event: EventSelector; field: string; op: "gte" | "lte" | "eq"; value: number } | { kind: "checklist"; event: EventSelector; itemIds: readonly string[]; op: "any" | "all"; /** Event data field holding the answers. Default "answers". */ field?: string; /** "bool": the field lists checked item ids. "tri": it maps item id to "yes" | "no" | "unsure". Default "bool". */ answers?: "bool" | "tri"; /** Tri answers that count as a hit. Default ["yes"]. */ match?: readonly ("yes" | "unsure")[]; } | { kind: "phase"; anchor: EventSelector; phases: ReadonlyArray<{ id: string; from: Duration; to: Duration | null; alertSeverity?: Severity }>; } );
+SHEET_CLOSE_MS: const SHEET_CLOSE_MS: 250
+SHEET_OPEN_MS: const SHEET_OPEN_MS: 350
+SHEET_SWIPE_CLOSE_PX: const SHEET_SWIPE_CLOSE_PX: 64
 Scenario: export interface Scenario { readonly id: string; readonly titleKey: string; /** ISO instant in UTC; the demo clock starts here. */ readonly startAt: string; readonly events: ReadonlyArray<Omit<VigilEvent, "watchId" | "recordedAt" | "tzOffsetMin"> & { atOffsetMin: number }>; readonly caregiverParams: CaregiverParams; readonly moments: ReadonlyArray<{ id: string; labelKey: string; atOffsetMin: number }>; readonly steps: readonly Duration[]; }
 ScreenContext: export interface ScreenContext { readonly vigil: Vigil; readonly snapshot: WatchSnapshot; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; }
 ScreenRegistry: export interface ScreenRegistry { readonly home: (ctx: ScreenContext) => VNode; readonly extraTabs?: ReadonlyArray<{ id: string; labelKey: string; render: (ctx: ScreenContext) => VNode }>; readonly signature: (ctx: ScreenContext) => VNode; }
@@ -72,11 +81,16 @@ Severity: export type Severity = "info" | "due" | "urgent";
 SubjectAlerts: export interface SubjectAlerts { readonly watch: Watch; readonly alerts: readonly Alert[]; }
 SystemClock: const SystemClock: Clock
 TIMER_RING_FULL_MS: const TIMER_RING_FULL_MS: 3600000
+TOAST_RING_R: const TOAST_RING_R: 12.5
 TOUCH_PRIMARY_PX: const TOUCH_PRIMARY_PX: 56
 TOUCH_SECONDARY_PX: const TOUCH_SECONDARY_PX: 48
 ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
+TopBarContext: export interface TopBarContext { readonly lang: Lang; readonly t: Translate; readonly setLang: (l: Lang) => void; /** Null during first run or while the snapshot loads. */ readonly ctx: ScreenContext | null; }
 Translate: export type Translate = (key: string, params?: Readonly<Record<string, string | number>>) => string;
 UNDO_WINDOW_MS: const UNDO_WINDOW_MS: number
+UiConfig: export interface UiConfig { /** Exactly 4 items; the last has id "more". */ readonly dock: readonly [DockItem, DockItem, DockItem, DockItem]; readonly more: readonly MoreRow[]; readonly urgent: UrgentPillConfig; /** Stroke path data, 24 x 24 grid, drawn with a 1.8 stroke and round caps. */ readonly glyphs: Readonly<Record<string, string>>; readonly wordmark: (c: TopBarContext) => VNode; readonly topRight?: (c: TopBarContext) => VNode | null; /** A second top-bar row, for example a draft-language mark. */ readonly topBelow?: (c: TopBarContext) => VNode | null; /** App controls drawn at the top of core Settings. */ readonly settings?: (ctx: ScreenContext) => VNode; }
+UiTarget: export type UiTarget = | { readonly kind: "tab"; readonly id: string } | { readonly kind: "core"; readonly id: "settings" | "handoff" | "transfer" | "about" | "subjects" } | { readonly kind: "href"; readonly href: string };
+UrgentPillConfig: export interface UrgentPillConfig { /** filled: solid urgent colour. ring: surface with an urgent ring, tinted while an urgent alert is open. */ readonly variant: "filled" | "ring"; readonly glyph: string; /** Adds a second, smaller line with the label in the other language. */ readonly bilingual?: boolean; }
 Vigil: export interface Vigil { readonly config: AppConfig; readonly clock: Clock; watches(): Promise<readonly Watch[]>; createWatch(label: string): Promise<Watch>; /** Changes the label of a watch. Resolves to false when the watch is unknown or the label is empty. */ renameWatch(watchId: WatchId, label: string): Promise<boolean>; /** Removes a watch with its events and settings. Cannot be undone. */ deleteWatch(watchId: WatchId): Promise<void>; /** Open and acknowledged alerts of every watch, in creation order. */ alertsAll(): Promise<readonly SubjectAlerts[]>; alertsAll$(fn: (s: readonly SubjectAlerts[]) => void): () => void; log(e: NewEvent): Promise<LogResult<VigilEvent>>; logDose(e: { watchId: WatchId; planId: string; occurredAt?: Instant; override?: { reason: string }; }): Promise<LogResult<VigilEvent>>; undo(id: EventId): Promise<LogResult<VigilEvent>>; acknowledge(watchId: WatchId, alertId: string): Promise<LogResult<VigilEvent>>; savePlan( watchId: WatchId, p: Omit<MedicinePlanData, "planId"> & { planId?: string }, ): Promise<LogResult<VigilEvent>>; setCaregiverParam(watchId: WatchId, key: string, value: number): Promise<void>; snapshot(watchId: WatchId): Promise<WatchSnapshot>; watch$(watchId: WatchId, fn: (s: WatchSnapshot) => void): () => void; handoff(watchId: WatchId, periodStart?: Instant): Promise<HandoffSummary>; confirmHandoff(h: HandoffSummary): Promise<LogResult<VigilEvent>>; exportBundle(watchIds: readonly WatchId[]): Promise<Bundle>; importBundle(text: string): Promise<ImportReport>; lastReceivedFrom(watchId: WatchId): Promise<ReadonlyArray<{ caregiver: string; at: Instant }>>; deleteAllData(): Promise<void>; startDemo(scenarioId: string, at?: string): Promise<DemoSession>; }
 VigilEvent: export interface VigilEvent { readonly id: EventId; readonly watchId: WatchId; /** App types, or a reserved "core." type. */ readonly type: string; readonly occurredAt: Instant; readonly recordedAt: Instant; /** Recording device offset from UTC, minutes. */ readonly tzOffsetMin: number; readonly caregiver: string; readonly data: EventData; }
 WCAG_AA_TEXT: const WCAG_AA_TEXT: 4.5
@@ -122,11 +136,17 @@ About: export function About(props: { config: FirstRunConfig; t: Translate; onCl
 AlertBanner: export function AlertBanner(props: { alert: Alert; t: Translate; onAck: (a: Alert) => void; onWhy: (a: Alert) => void })
 AlertStack: export function AlertStack(props: { alerts: readonly Alert[]; t: Translate; onAck: (a: Alert) => void; onWhy: (a: Alert) => void })
 AppShell: export function AppShell(props: { config: AppConfig; t: Translate; children?: ComponentChildren; /** Set when a new service worker is waiting. Call to apply it. */ onUpdate?: (() => void) | null; /** Pinned above the content on every screen, for example an `AlertStack`. */ banner?: ComponentChildren; /** Above the bottom bar: undo bar, offline notice. */ notice?: ComponentChildren; /** Tab row above the bottom bar. */ nav?: ComponentChildren; /** Screen context for components the app draws inside the help panel. */ helpCtx?: ScreenContext | null; /** Called when a help entry links to an app tab. The panel closes first. */ onHelpLink?: (tabId: string) => void; /** Extra controls in the bottom bar, before the help button (theme switch). */ barExtra?: ComponentChildren; })
+BackChip: export function BackChip(props: { label: string; name: string; glyph?: string | undefined; onBack: () => void })
 DIGITS_META_KEY: const DIGITS_META_KEY: "core.digits"
 DeleteAll: export function DeleteAll(props: { t: Translate; onDelete: () => Promise<void> })
 DigitStyle: export type DigitStyle = "native" | "western";
 DigitStyleToggle: export function DigitStyleToggle(props: { digits: DigitStyle; t: Translate; onChange: (d: DigitStyle) => void })
+Dock: export function Dock(props: { items: readonly DockItem[]; active: string | null; moreOpen: boolean; label: string; t: Translate; glyphs: Readonly<Record<string, string>>; onPick: (id: string) => void; })
+FALLBACK_GLYPHS: const FALLBACK_GLYPHS: Readonly<Record<string, string>>
 FirstRun: export function FirstRun(props: { config: FirstRunConfig; t: Translate; onStart: () => void })
+Frame: export function Frame(props: { children?: ComponentChildren })
+FrameMetrics: export type FrameMetrics = typeof FRAME_WIDE | typeof FRAME_NARROW;
+Glyph: export function Glyph(props: { d: string | undefined; size?: number; class?: string })
 HandoffView: export function HandoffView(props: { vigil: Vigil; watchId: WatchId; t: Translate; fmt: Formatter })
 HelpButton: export function HelpButton(props: { label: string; onPress: () => void })
 LANG_META_KEY: const LANG_META_KEY: "core.lang"
@@ -134,17 +154,24 @@ LangPrefs: export interface LangPrefs { readonly lang: Lang; readonly digits: Di
 LanguageToggle: export function LanguageToggle(props: { lang: Lang; t: Translate; onChange: (l: Lang) => void })
 LogButton: export function LogButton(props: { def: EventTypeDef; t: Translate; onLog: () => void; size?: "primary" | "secondary" })
 LogSheet: export function LogSheet(props: { def: EventTypeDef; t: Translate; onSubmit: (data: EventData) => void; onCancel: () => void })
+MORE_ID: const MORE_ID: "more"
 MetaStore: export interface MetaStore { getMeta<T extends JsonValue>(key: string): Promise<T | null>; setMeta(key: string, v: JsonValue): Promise<void>; }
+MoreSheet: export function MoreSheet(props: { open: boolean; title: string; rows: readonly MoreRow[]; t: Translate; glyphs: Readonly<Record<string, string>>; onPick: (row: MoreRow) => void; onClose: () => void; })
 MountDeps: export interface MountDeps { readonly store?: EventStore; readonly clock?: Clock; }
+Notice: export function Notice(props: { text?: string; button: string; onPress: () => void })
 SEVERITY_SHAPE: const SEVERITY_SHAPE: Readonly<Record<Severity, { glyph: string; path: string; }>>
 SeverityMark: export function SeverityMark(props: { severity: Severity; t: Translate })
+Sheet: export function Sheet(props: { id: string; title: string; open?: boolean; onClose: () => void; /** Where focus goes back to. Default: the focused element when the sheet opened (Safari does not focus a tapped button). */ returnFocusTo?: () => Element | null; children?: ComponentChildren; })
 THEME_META_KEY: const THEME_META_KEY: "core.theme"
 ThemeChoice: export type ThemeChoice = "day" | "night";
 ThemeToggle: export function ThemeToggle(props: { choice: ThemeChoice; t: Translate; onChange: (c: ThemeChoice) => void })
 ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
 Timer: export function Timer(props: { since: Instant; now: Instant; label: string; fmt: Formatter; shape?: "ring" | "bar"; tone: "calm" | "due" | "urgent"; })
+Toast: export function Toast(props: { event: VigilEvent; label: string; time: string; t: Translate; fmt?: Formatter; onUndo: (e: VigilEvent) => void; onExpire?: () => void; /** Test hook; defaults to performance.now. */ now?: () => number; })
+TopBar: export function TopBar(props: { left: ComponentChildren; right?: ComponentChildren; below?: ComponentChildren })
 TransferView: export function TransferView(props: { vigil: Vigil; watchId: WatchId; t: Translate; fmt: Formatter })
 UndoBar: export function UndoBar(props: { event: VigilEvent; t: Translate; fmt?: Formatter; onUndo: (e: VigilEvent) => void; onExpire?: () => void })
+UrgentPill: export function UrgentPill(props: { variant: "filled" | "ring"; glyph: string | undefined; line1: string; line2?: { text: string; lang: string } | null; current: boolean; alertOpen: boolean; onPress: () => void; })
 VigilContext: const VigilContext: Context<VigilUi | null>
 VigilUi: export interface VigilUi { readonly vigil: Vigil; readonly watchId: WatchId; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; readonly digits: DigitStyle; }
 WhyView: export function WhyView(props: { alert: Alert; t: Translate; onBack: () => void })
@@ -152,9 +179,13 @@ applyTheme: export function applyTheme(t: ThemeTokens, root: HTMLElement): void
 contrastRatio: export function contrastRatio(a: string, b: string): number
 contrastReport: export function contrastReport(t: ThemeTokens): ReadonlyArray<{ pair: string; ratio: number; pass: boolean }>
 coreCatalogs: const coreCatalogs: Readonly<Record<import("<skeleton>/src/index").Lang, Readonly<Record<string, import("<skeleton>/src/index").CatalogEntry>>>>
+dockProblems: export function dockProblems(items: readonly DockItem[], tabIds: readonly string[], more: readonly MoreRow[] = []): string[]
+frameMetrics: export function frameMetrics(viewportWidth: number): FrameMetrics
 loadLangPrefs: export async function loadLangPrefs(store: MetaStore, defaultLang: Lang): Promise<LangPrefs>
 mountApp: export async function mountApp(config: AppConfig, root: HTMLElement, deps: MountDeps = {}): Promise<void>
 neutralTheme: const neutralTheme: ThemeTokens
+prefersReducedMotion: export function prefersReducedMotion(win: { matchMedia?: Window["matchMedia"] } | undefined = typeof window === "undefined" ? undefined : window): boolean
+ringRemaining: export function ringRemaining(t0: number, now: number, windowMs: number): number
 saveDigits: export function saveDigits(store: MetaStore, digits: DigitStyle): Promise<void>
 saveLang: export function saveLang(store: MetaStore, lang: Lang): Promise<void>
 useVigil: export function useVigil(): VigilUi

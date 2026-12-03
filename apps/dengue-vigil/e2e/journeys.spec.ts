@@ -13,7 +13,8 @@ const start = async (page: Page, daysAgoLabel = "আজ") => {
   await page.goto(BASE);
   await page.getByRole("button", { name: "শুরু করুন" }).click();
   await page.getByRole("button", { name: "একটি শিশু" }).click();
-  await page.getByRole("button", { name: daysAgoLabel, exact: true }).click();
+  // Scoped to main: the dock item "আজ" (Today) has the same name as the setup button.
+  await page.locator("main").getByRole("button", { name: daysAgoLabel, exact: true }).click();
   await expect(page.getByText(/অসুস্থতার .* নম্বর দিন/)).toBeVisible();
 };
 
@@ -48,8 +49,8 @@ test("critical watch shows the 24 hour marker after 24 hours", async ({ page }) 
 
 test("go to hospital now is on every tab and shows the fallback, never an unverified number", async ({ page }) => {
   await start(page);
-  for (const tab of ["হোম", "বিপদ-লক্ষণ দেখুন", "ওষুধ", "ক্লিনিক কার্ড", "সেটিংস"]) {
-    await page.getByRole("button", { name: tab, exact: true }).click();
+  for (const tab of ["আজ", "লক্ষণ", "লিখুন", "আরও"]) {
+    await page.getByRole("navigation").getByRole("button", { name: tab, exact: true }).click();
     await expect(page.getByRole("button", { name: /এখনই হাসপাতালে যান/ })).toBeVisible();
   }
   await page.getByRole("button", { name: /এখনই হাসপাতালে যান/ }).click();
@@ -64,9 +65,10 @@ test("urine and vomit logs update the counters", async ({ page }) => {
 
 test("language toggle switches to English", async ({ page }) => {
   await start(page);
-  await page.getByRole("button", { name: "সেটিংস" }).click();
+  await page.getByRole("navigation").getByRole("button", { name: "আরও", exact: true }).click();
+  await page.locator('[data-row="settings"]').click();
   await page.locator("fieldset").getByRole("button", { name: "English" }).click();
-  await expect(page.getByRole("button", { name: "Settings" })).toBeVisible();
+  await expect(page.getByRole("navigation").getByRole("button", { name: "More", exact: true })).toBeVisible();
 });
 
 test("network silence: only same-origin requests", async ({ page, baseURL }) => {
