@@ -206,6 +206,8 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 2. THE primitives SHALL keep primary actions in the bottom 40% of the screen. Primary touch targets SHALL be at least 56×56 CSS px, and all others at least 48×48.
 3. THE primitives SHALL meet WCAG 2.2 AA contrast in every theme, and SHALL work with screen readers and reduced-motion settings.
 4. THE primitives SHALL be themeable enough that the two Apps look clearly different.
+5. (Reserved. Skeleton design 3.11 `WakeLockToggle` and task SK-66 cite R11.5, but no criterion was ever written here. Kept empty so that R11.6 keeps its id.)
+6. THE Vigil_Core SHALL provide a dock primitive: at most 4 destinations plus a More sheet, and a separate urgent pill beside it (DESIGN-SPEC SK-2 and SK-3). The shared e2e SHALL reach Settings, Handoff and Transfer through More.
 5. WHERE the platform supports it, THE App SHALL keep the screen awake on request during a watch.
 
 ### Requirement 12: Localization
@@ -283,7 +285,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 3. THE `FieldDef` kinds SHALL include `date` (stored as an Instant at local-day midnight).
 4. THE `elapsed` rule `event` SHALL accept a list of selectors (the latest qualifying event of any of them anchors the episode).
 5. THE `checklist` rule SHALL support answers `yes`, `no`, and `unsure`, and an `any` test over a chosen subset of answers. THE Alert `cause` SHALL list the ids of the items that triggered it.
-6. THE `AppShell` SHALL render the help slot above any bottom navigation, at least 56 by 56 CSS px, with a `tone` token. THE shell SHALL offer a theme variant toggle when `AppConfig.themes` has more than one entry.
+6. The help slot is the urgent pill, beside the dock pill, at least 56 x 56. It keeps a `tone` token. THE shell SHALL offer a theme variant toggle when `AppConfig.themes` has more than one entry.
 7. THE contract SHALL define `HelpConfig` and `FirstRunConfig` field lists (design 3.14).
 8. Requests that have an app-side workaround with no safety cost SHALL be declined and logged in the Kiro review log.
 ## Kiro review log
@@ -305,3 +307,6 @@ Kiro appends one row per meaningful refinement: `date time (Asia/Dhaka) | requir
 2026-12-03 04:10 (Asia/Dhaka) | Clinical safety | No requirement weakened. Free text limited to caregiver label, plan name, override reason, void reason. No caregiver parameter has a default. | Keep steering intact. | none.
 
 2026-12-03 04:15 (Asia/Dhaka) | R16 (new) | Added App extension hooks: handoffExtras, langs, date field, elapsed selector list, three-state checklist with cause ids, help slot placement and tone, theme toggle, HelpConfig and FirstRunConfig definitions. | Accepted from witching-hour design 10 (SK-REQ-1, 3, 5, 6, 7, 8) and dengue-vigil design 8 (SR-1, 3, 4, 8, 10) before the SK-08 freeze. Declined: SK-REQ-2 (core note type; notes are P2, free text stays limited to R-listed places), SK-REQ-4 (activeAfter; rule stays disabled), SR-2 (banner from PhaseState), SR-5 (clinical-guardrails owns the citation check for both apps), SR-6 (app-owned timer), SR-7 (workaround: startAt on day 1), SR-9 (parallel map). | design 3.14, 3.10; tasks SK-02, SK-22, SK-42, SK-50, SK-61.
+
+2026-12-03 16:07 (Asia/Dhaka) | R11.6 (new), R11.5 (reserved) | Added R11.6: the dock primitive (at most 4 destinations plus a More sheet) and a separate urgent pill beside it (DESIGN-SPEC SK-2, SK-3); the shared e2e reaches Settings, Handoff and Transfer through More. R11.5 was cited by design 3.11 (WakeLockToggle) and task SK-66 but never written, so it is kept as a reserved, empty item so that Markdown numbering keeps R11.6 at 6. | UI v2, Koushik's decision 2026-12-03. | ui-v2 U2-R9, U2-R10, U2-R1; tasks U2-A02, U2-A03, U2-A08.
+2026-12-03 16:07 (Asia/Dhaka) | R16.6 | "THE AppShell SHALL render the help slot above any bottom navigation, at least 56 by 56 CSS px" replaced by "The help slot is the urgent pill, beside the dock pill, at least 56 x 56." The tone token and the theme toggle sentence are kept. | UI v2, Koushik's decision 2026-12-03. | ui-v2 U2-R10; task U2-A03; skeleton task SK-61's acceptance text is superseded by U2-A03.
