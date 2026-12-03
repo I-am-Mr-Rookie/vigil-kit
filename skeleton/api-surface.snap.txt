@@ -161,7 +161,7 @@ useVigil: export function useVigil(): VigilUi
 withCore: export function withCore(app: Catalogs): Catalogs
 ## pwa/index.ts
 PwaIcon: export interface PwaIcon { /** Path relative to the app's public folder, for example "icon.svg". */ readonly src: string; readonly sizes: string; readonly type: string; readonly purpose?: string; }
-PwaOptions: export interface PwaOptions { readonly appId: string; readonly name: string; readonly shortName: string; readonly themeColor: string; readonly backgroundColor: string; readonly icons: readonly PwaIcon[]; }
+PwaOptions: export interface PwaOptions { readonly appId: string; readonly name: string; readonly shortName: string; readonly themeColor: string; readonly backgroundColor: string; readonly icons: readonly PwaIcon[]; /** Manifest language tag, for example "en". Optional. */ readonly lang?: string; /** Short store-style description. Optional. */ readonly description?: string; }
 vigilPwa: export function vigilPwa(o: PwaOptions): Plugin
 ## testing/index.ts
 FakeClock: class FakeClock { private t: Instant;; private tz: number;; constructor(start: Instant, tzOffsetMin = 0); advance(by: Duration): void; set(to: Instant): void; setTzOffsetMin(m: number): void; now(): Instant; tzOffsetMin(): number }
