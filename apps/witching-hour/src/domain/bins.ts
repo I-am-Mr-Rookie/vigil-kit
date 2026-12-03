@@ -47,7 +47,8 @@ export function dayBins(events: readonly VigilEvent[], now: number): readonly Da
       Math.round(s.reduce((n, [a, b]) => n + overlap(a, b, now, i), 0) / MS_PER_MINUTE);
     return {
       daysAgo: i,
-      cryCount: starts.filter((e) => e.occurredAt > hi - BIN_MS && e.occurredAt <= hi).length,
+      // Bins are [lo, hi) like the minute overlap; bin 0 also takes an event logged at exactly now.
+      cryCount: starts.filter((e) => e.occurredAt >= hi - BIN_MS && (e.occurredAt < hi || (i === 0 && e.occurredAt === hi))).length,
       cryMin: sum(cry),
       sleepMin: sum(sleep),
     };
