@@ -94,7 +94,7 @@ test("demo night: seeded, blocks the early dose, offline, silent, leaves real da
   await page.getByRole("button", { name: "Log a dose now" }).click();
   await expect(page.getByText(/Too soon/)).toBeVisible();
   await tab(page, "Night").click();
-  await expect(page.getByText(/Last 24 hours: crying logged/)).toBeVisible();
+  await expect(page.getByText(/Last 24 hours: times crying logged/)).toBeVisible();
   await tab(page, "Handoff").click();
   await expect(page.getByText(/Last feed:/)).toBeVisible();
   await context.setOffline(true);
