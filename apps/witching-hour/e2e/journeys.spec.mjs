@@ -1,24 +1,29 @@
-/* global process, URL */
+/* global URL */
 // Witching Hour P0 journeys (WH-29). Playwright test API.
 // shortcut: not run by `npm test`; the GQ-02 harness in tools/e2e will run it against a local build or a live URL (BASE_URL).
 // Written and checked by hand in a real browser on 2026-12-03 (see docs/run/runs/WH-C.md).
 import { expect, test } from "@playwright/test";
 
-const BASE = process.env["BASE_URL"] ?? "http://localhost:8080/";
+// The harness (tools/e2e/playwright.config.mjs) sets baseURL per app, local or live.
+const BASE = "./";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
 async function start(page) {
   await page.goto(BASE);
-  await page.getByRole("button", { name: "Start" }).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
 }
 
 test("first run shows the framing text once", async ({ page }) => {
   await page.goto(BASE);
-  await expect(page.getByText("If in doubt, seek care now.")).toBeVisible();
-  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toBeVisible();
+  await expect(page.getByText("If in doubt, seek care now.").first()).toBeVisible();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  // The first-run flag is saved without await (GQ-02 finding F4); wait like a person would.
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toHaveCount(0);
+  await page.waitForTimeout(500);
   await page.reload();
-  await expect(page.getByRole("button", { name: "Start" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toHaveCount(0);
 });
 
 test("log a feed in one tap, see the timer, undo", async ({ page }) => {
@@ -72,10 +77,10 @@ test("Get help now is on every screen and shows cited text only", async ({ page 
   await expect(page.locator("body")).not.toContainText("111");
 });
 
-test("works offline after first load and makes no third-party requests", async ({ page, context }) => {
+test("works offline after first load and makes no third-party requests", async ({ page, context, baseURL }) => {
   const external = [];
   page.on("request", (r) => {
-    if (!r.url().startsWith(new URL(BASE).origin) && !r.url().startsWith("data:") && !r.url().startsWith("blob:")) external.push(r.url());
+    if (!r.url().startsWith(new URL(baseURL).origin) && !r.url().startsWith("data:") && !r.url().startsWith("blob:")) external.push(r.url());
   });
   await start(page);
   await page.waitForTimeout(1500);
@@ -83,4 +88,10 @@ test("works offline after first load and makes no third-party requests", async (
   await page.reload();
   await expect(page.getByRole("button", { name: "Feed left" })).toBeVisible();
   expect(external).toEqual([]);
+});
+
+test("one undo bar after a log (GQ-02 F1)", async ({ page }) => {
+  await start(page);
+  await page.getByRole("button", { name: "Feed left" }).click();
+  await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(1);
 });

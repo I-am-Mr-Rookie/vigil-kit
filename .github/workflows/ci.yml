@@ -23,3 +23,34 @@ jobs:
       # Size needs the build output, so the checks run after it.
       - run: npm run check
       - run: node tools/checks/secrets.mjs --history
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Cache Playwright Chromium
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+        if: steps.pw.outputs.cache-hit != 'true'
+      - run: npx playwright install-deps chromium
+        if: steps.pw.outputs.cache-hit == 'true'
+      # Android phones ship a Bangla font; without one, Dengue Vigil layout differs from real devices.
+      - run: sudo apt-get install -y --no-install-recommends fonts-lohit-beng-bengali
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-results
+          path: tools/test-results
+          retention-days: 7
+
