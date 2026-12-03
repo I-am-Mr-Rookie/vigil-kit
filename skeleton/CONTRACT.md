@@ -62,3 +62,7 @@ mergeLogs, canonicalJson, exportBundle, encodeBundle, decodeBundle, planImport, 
 ## Contract note 2026-12-03 (SK-G, shell extras)
 
 Additive, all optional. HelpConfig.extras: help entries that link to an app tab (tabId) or draw an app component (render(ctx)). AppConfig.shell { handoff, transfer }: mounts core HandoffView and TransferView as tabs. AppConfig.themes with keys day and night: the shell adds a Screen toggle in the bottom bar, saves the choice (meta core.theme), and defaults to the device light/dark preference. UndoBar takes optional fmt, so the countdown uses Bangla digits. AppShell props helpCtx, onHelpLink, barExtra. New exports: HandoffView, TransferView, ThemeToggle, THEME_META_KEY, type ThemeChoice. New catalog keys core.theme.*, core.nav.handoff, core.nav.transfer, core.handoff.confirm(ed), core.transfer.* (Bangla draft). The shell renders AlertStack and UndoBar once; apps must not render their own. PlanForm and DoseSheet are not core components; apps keep their own.
+
+## Contract note 2026-12-03 (SK-I, shell fixes)
+
+No signature changes; API snapshot unchanged. AlertBanner shows a seen non-urgent alert as one expandable line (urgent never collapses; a change of severity or state shows it in full again). Tab row is a `nav.vk-nav` grid of `vk-tab` buttons with a hand-made icon above the label. AppShell publishes `--vk-nav-h`, `--vk-bar-h`, `--vk-notice-h` and `.vk-main` pads by them. TransferView uses `vk-col` spacing. First run writes `core.firstrun.done` before it closes (F4).

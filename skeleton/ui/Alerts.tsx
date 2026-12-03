@@ -1,3 +1,4 @@
+import { useState } from "preact/hooks";
 import type { Alert, Severity } from "../src/rules/types.js";
 import type { Translate } from "../src/i18n/catalog.js";
 import { SEVERITY_SHAPE } from "./theme.js";
@@ -18,6 +19,19 @@ export function SeverityMark(props: { severity: Severity; t: Translate }) {
 
 export function AlertBanner(props: { alert: Alert; t: Translate; onAck: (a: Alert) => void; onWhy: (a: Alert) => void }) {
   const { alert, t } = props;
+  const [open, setOpen] = useState(false);
+  // Seen non-urgent alerts shrink to one line. Urgent alerts never collapse.
+  if (alert.state !== "open" && alert.severity !== "urgent" && !open) {
+    return (
+      <section class={`vk-alert vk-alert-${alert.severity} vk-alert-seen`} role="status">
+        <button type="button" class="vk-btn vk-seen" aria-expanded="false" onClick={() => setOpen(true)}>
+          <SeverityMark severity={alert.severity} t={t} />
+          <span class="vk-alert-msg">{t(alert.messageKey)}</span>
+          <span class="vk-dim">{t("core.alert.acked")}</span>
+        </button>
+      </section>
+    );
+  }
   return (
     <section class={`vk-alert vk-alert-${alert.severity}`} role={alert.severity === "urgent" ? "alert" : "status"}>
       <SeverityMark severity={alert.severity} t={t} />
@@ -48,7 +62,7 @@ export function AlertStack(props: { alerts: readonly Alert[]; t: Translate; onAc
   return (
     <div class="vk-stack">
       {shown.map((a) => (
-        <AlertBanner key={a.id} alert={a} t={props.t} onAck={props.onAck} onWhy={props.onWhy} />
+        <AlertBanner key={`${a.id}:${a.severity}:${a.state}`} alert={a} t={props.t} onAck={props.onAck} onWhy={props.onWhy} />
       ))}
     </div>
   );

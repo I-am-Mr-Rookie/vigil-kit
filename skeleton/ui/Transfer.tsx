@@ -60,14 +60,14 @@ export function TransferView(props: { vigil: Vigil; watchId: WatchId; t: Transla
     setMsg(r.ok ? t("core.transfer.done", { n: fmt.number(r.added) }) : t("core.transfer.fail"));
   };
   return (
-    <section class="vk-panel">
+    <section class="vk-panel vk-col">
       <h2>{t("core.nav.transfer")}</h2>
       <button type="button" class="vk-btn vk-primary-big" onClick={() => void save()}>
         {t("core.transfer.export")}
       </button>
-      <label class="vk-btn vk-primary-big" style="display:flex;align-items:center;justify-content:center">
+      <label class="vk-btn vk-primary-big vk-file">
         {t("core.transfer.import")}
-        <input type="file" accept="application/json,.json" style="position:absolute;opacity:0;width:1px;height:1px" onChange={(e) => void load(e)} />
+        <input type="file" accept="application/json,.json" onChange={(e) => void load(e)} />
       </label>
       {msg === null ? null : <p role="status">{msg}</p>}
     </section>

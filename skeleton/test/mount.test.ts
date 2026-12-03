@@ -6,7 +6,7 @@ import type { AppConfig } from "../src/app/appConfig.js";
 import { withCore } from "../src/i18n/core.js";
 import { memoryStore } from "../src/storage/store.js";
 import { FakeClock } from "../src/time/clock.js";
-import { asInstant } from "../src/model/types.js";
+import { asInstant, type JsonValue } from "../src/model/types.js";
 import { mountApp, neutralTheme, useVigil } from "../ui/index.js";
 
 const e = (text: string): { text: string; status: "reviewed" } => ({ text, status: "reviewed" });
@@ -100,5 +100,36 @@ describe("mountApp", () => {
     await flush();
     expect(root.textContent).toContain("Does a thing");
     expect((await store.watches()).length).toBe(1);
+  });
+});
+
+describe("first run saves before it closes (F4)", () => {
+  it("keeps first run on screen until the flag is written", async () => {
+    const base = memoryStore();
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const store = { ...base, setMeta: async (k: string, v: JsonValue) => { if (k === "core.firstrun.done") await gate; return base.setMeta(k, v); } };
+    const root = await boot(store);
+    act(() => btn(root, "Start").click());
+    await flush();
+    expect(root.textContent).toContain("Does a thing");
+    await act(async () => { release(); await new Promise((r) => setTimeout(r, 20)); });
+    expect(root.textContent).not.toContain("Does a thing");
+    expect(await base.getMeta("core.firstrun.done")).toBe(true);
+  });
+
+  it("tabs show icon and label, mark the current tab, and pad the main area for the bars", async () => {
+    const root = await boot();
+    act(() => btn(root, "Start").click());
+    await flush();
+    const tabs = [...root.querySelectorAll("nav.vk-nav button.vk-tab")];
+    expect(tabs.length).toBe(3);
+    for (const x of tabs) {
+      expect(x.querySelector("svg[aria-hidden='true']")).not.toBeNull();
+      expect(x.querySelector("span")?.textContent?.length).toBeGreaterThan(0);
+    }
+    expect(tabs.filter((x) => x.getAttribute("aria-current") === "page").length).toBe(1);
+    const shell = root.querySelector(".vk-shell") as HTMLElement;
+    expect(shell.style.getPropertyValue("--vk-bar-h")).toMatch(/px$/);
   });
 });
