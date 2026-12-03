@@ -13,7 +13,6 @@ import { EVENT_TYPES } from "../events/eventTypes.js";
 import { illnessDay } from "../events/illnessDay.js";
 import { buildClinicCard, renderClinicText } from "../logic/clinicCard.js";
 import { goNowReasons } from "../logic/goNow.js";
-import { GLYPHS } from "../theme.js";
 import { Frame, logNow } from "./common.js";
 
 const def = (type: string) => EVENT_TYPES.find((d) => d.type === type);
@@ -84,7 +83,7 @@ function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
     setFlag({});
   };
   return (
-    <section aria-labelledby="dv-sign-title">
+    <section class="dv-check" aria-labelledby="dv-sign-title">
       <h2 id="dv-sign-title">{ctx.t("sign.checkTitle")}</h2>
       <Quote ctx={ctx} id="Q-004" textKey="sign.watch" />
       <ul class="dv-signs">
@@ -94,18 +93,18 @@ function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
               <span lang={ctx.lang}>{ctx.t(`sign.${id}`)}</span>
               <SignSource ctx={ctx} id={id} />
             </span>
-            <button type="button" class="vk-btn" aria-pressed={flag[id] === "yes"} onClick={() => pick(id, "yes")}>
-              {flag[id] === "yes" ? "\u25A0 " : "\u25A1 "}
+            <button type="button" class="vk-btn dv-opt dv-opt-yes" aria-pressed={flag[id] === "yes"} onClick={() => pick(id, "yes")}>
+              <span class="dv-box" aria-hidden="true" />
               {ctx.t("sign.answerYes")}
             </button>{" "}
-            <button type="button" class="vk-btn" aria-pressed={flag[id] === "unsure"} onClick={() => pick(id, "unsure")}>
-              {flag[id] === "unsure" ? "\u25A0 " : "\u25A1 "}
+            <button type="button" class="vk-btn dv-opt" aria-pressed={flag[id] === "unsure"} onClick={() => pick(id, "unsure")}>
+              <span class="dv-box" aria-hidden="true" />
               {ctx.t("sign.answerUnsure")}
             </button>
           </li>
         ))}
       </ul>
-      <button type="button" class="vk-btn vk-primary" onClick={() => void save()}>
+      <button type="button" class="vk-btn vk-primary dv-cta" onClick={() => void save()}>
         {ctx.t("dv.sign.save")}
       </button>
     </section>
@@ -126,12 +125,12 @@ function FeverBreak(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null
   const [ask, setAsk] = useState(false);
   if (!ask)
     return (
-      <button type="button" class="vk-btn vk-primary" onClick={() => setAsk(true)}>
+      <button type="button" class="vk-btn vk-primary dv-cta" onClick={() => setAsk(true)}>
         {ctx.t("dv.break.manual")}
       </button>
     );
   return (
-    <div role="group" aria-label={ctx.t("dv.break.confirm")}>
+    <div class="dv-confirm" role="group" aria-label={ctx.t("dv.break.confirm")}>
       <p>{ctx.t("dv.break.confirm")}</p>
       <button type="button" class="vk-btn vk-primary" onClick={() => void logNow(ctx, "fever_break").then((e) => (props.onLogged(e), setAsk(false)))}>
         {ctx.t("sign.answerYes")}
@@ -150,11 +149,11 @@ function Setup(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => 
     void logNow(ctx, "illness_start", { ageGroup: age ?? "adult" }, asInstant(ctx.snapshot.now - daysAgo * MS_PER_DAY)).then(props.onLogged);
   if (age !== null)
     return (
-      <section>
-        <p>{ctx.t("dv.setup.started")}</p>
+      <section class="vk-panel dv-setup">
+        <p class="dv-q">{ctx.t("dv.setup.started")}</p>
         <div class="dv-grid">
           {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-            <button key={n} type="button" class="vk-btn vk-primary" onClick={() => start(n)}>
+            <button key={n} type="button" class="vk-btn vk-primary dv-tile" onClick={() => start(n)}>
               {n === 0 ? ctx.t("dv.setup.today") : ctx.t("dv.setup.daysAgo", { n: ctx.fmt.number(n) })}
             </button>
           ))}
@@ -162,13 +161,13 @@ function Setup(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => 
       </section>
     );
   return (
-    <section>
-      <p>{ctx.t("dv.home.never")}</p>
-      <p>{ctx.t("dv.setup.prompt")}</p>
-      <button type="button" class="vk-btn vk-primary" onClick={() => setAge("child")}>
+    <section class="vk-panel dv-setup">
+      <p class="vk-dim">{ctx.t("dv.home.never")}</p>
+      <p class="dv-q">{ctx.t("dv.setup.prompt")}</p>
+      <button type="button" class="vk-btn vk-primary dv-tile dv-i-child" onClick={() => setAge("child")}>
         {ctx.t("dv.setup.child")}
       </button>{" "}
-      <button type="button" class="vk-btn vk-primary" onClick={() => setAge("adult")}>
+      <button type="button" class="vk-btn vk-primary dv-tile dv-i-adult" onClick={() => setAge("adult")}>
         {ctx.t("dv.setup.adult")}
       </button>
     </section>
@@ -223,7 +222,7 @@ export function Home(ctx: ScreenContext) {
               {ctx.t("dv.home.lastCheck")}: {lastOf(ctx, "sign_check") ? ctx.fmt.relative(lastOf(ctx, "sign_check")?.occurredAt ?? now, now) : ctx.t("dv.home.never")}
             </p>
           </section>
-          <section class="vk-panel" aria-label={ctx.t("ev.urine")}>
+          <section class="vk-panel dv-stat dv-i-urine" aria-label={ctx.t("ev.urine")}>
             <h2>{ctx.t("ev.urine")}</h2>
             {urine ? (
               <Timer since={urine.occurredAt} now={now} label={ctx.t("dv.urine.since")} fmt={ctx.fmt} tone={urineAlert ? "urgent" : "calm"} />
@@ -232,7 +231,7 @@ export function Home(ctx: ScreenContext) {
             )}
             {urineAlert || CITATIONS["Q-017"]?.verified ? null : <p class="vk-dim">{ctx.t("dv.urine.recordOnly")}</p>}
           </section>
-          <section class="vk-panel" aria-label={ctx.t("ev.vomit")}>
+          <section class="vk-panel dv-stat dv-i-vomit" aria-label={ctx.t("ev.vomit")}>
             <h2>{ctx.t("ev.vomit")}</h2>
             <p class="dv-count">
               <span>{ctx.t("dv.vomit.count1h", { n: ctx.fmt.number(inLast(1)) })}</span>
@@ -286,6 +285,33 @@ function storeEvery(id: string, ms: number): void {
 
 const INTERVAL_CHOICES_MIN = [30, 60, 120, 180, 240] as const;
 
+// Hourglass geometry (viewBox 64x96). The glass is one closed path; the sand is clipped to it.
+const GLASS = "M16 10C16 33 29 40 29 48C29 56 16 63 16 86H48C48 63 35 56 35 48C35 40 48 33 48 10Z";
+const BULB = 36; // height of one bulb, from the cap to the neck
+
+/** The signature: sand runs from the top bulb to the bottom as the 48-hour watch passes. `fill` is 0..1. */
+function Hourglass(props: { label: string; fill: number; running: boolean }) {
+  const top = BULB * (1 - props.fill);
+  const bottom = BULB * props.fill;
+  return (
+    <svg class="dv-glass" role="img" aria-label={props.label} viewBox="0 0 64 96" width="72" height="108">
+      <defs>
+        <clipPath id="dv-glass-clip">
+          <path d={GLASS} />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#dv-glass-clip)">
+        <rect class="dv-sand" x="0" y={String(46 - top)} width="64" height={String(top)} />
+        <rect class="dv-sand" x="0" y={String(86 - bottom)} width="64" height={String(bottom)} />
+        {props.running ? <rect class="dv-stream" x="31" y="46" width="2" height={String(40 - bottom)} /> : null}
+      </g>
+      <path class="dv-glass-line" d={GLASS} />
+      <rect class="dv-cap" x="10" y="4" width="44" height="6" rx="3" />
+      <rect class="dv-cap" x="10" y="86" width="44" height="6" rx="3" />
+    </svg>
+  );
+}
+
 /** The watch: an hourglass drawn by hand. The sand level follows elapsed time; reduced motion shows the same static drawing. */
 export function Watch(ctx: ScreenContext) {
   const u = useUndo();
@@ -299,49 +325,58 @@ export function Watch(ctx: ScreenContext) {
   if (w.status === "none")
     return (
       <Frame ctx={ctx}>
-        <h2>{ctx.t("dv.watch.title")}</h2>
-        <p>{ctx.t("dv.watch.notStarted")}</p>
-        {lastOf(ctx, "illness_start") ? <FeverBreak ctx={ctx} onLogged={u.set} /> : null}
+        <section class="vk-panel dv-watch dv-watch-idle" aria-labelledby="dv-watch-title">
+          <div class="dv-watch-head">
+            <Hourglass label={ctx.t("dv.watch.title")} fill={0} running={false} />
+            <div class="dv-watch-text">
+              <h2 id="dv-watch-title">{ctx.t("dv.watch.title")}</h2>
+              <p>{ctx.t("dv.watch.notStarted")}</p>
+            </div>
+          </div>
+          {lastOf(ctx, "illness_start") ? <FeverBreak ctx={ctx} onLogged={u.set} /> : null}
+        </section>
       </Frame>
     );
   const fill = Math.min(1, w.sinceMs / (48 * MS_PER_HOUR));
   return (
     <Frame ctx={ctx}>
-      <h2>{ctx.t("dv.watch.title")}</h2>
-      <svg role="img" aria-label={ctx.t("dv.watch.title")} viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d={GLYPHS["hourglass"] ?? ""} />
-        <rect x="9" y={String(21 - 4 * fill)} width="6" height={String(4 * fill)} fill="currentColor" stroke="none" />
-        <path d={GLYPHS["lantern"] ?? ""} transform="translate(18 0) scale(0.25)" />
-      </svg>
-      <p aria-live="off">
-        {ctx.t("dv.watch.elapsed")}: <strong>{ctx.fmt.duration(w.sinceMs)}</strong>
-      </p>
-      {w.markers.h24 ? <p>{"\u25C7 "}{ctx.t("dv.watch.marker24")}</p> : null}
-      {w.markers.h48 ? <p>{"\u25C7 "}{ctx.t("dv.watch.marker48")}</p> : null}
-      <Quote ctx={ctx} id="Q-005" textKey="dv.fever.dropQuote" />
-      <p>{ctx.t("dv.watch.keep")}</p>
+      <section class="vk-panel dv-watch" aria-labelledby="dv-watch-title">
+        <div class="dv-watch-head">
+          <Hourglass label={ctx.t("dv.watch.title")} fill={fill} running={fill < 1} />
+          <div class="dv-watch-text">
+            <h2 id="dv-watch-title">{ctx.t("dv.watch.title")}</h2>
+            <p class="dv-elapsed" aria-live="off">
+              {ctx.t("dv.watch.elapsed")}: <strong>{ctx.fmt.duration(w.sinceMs)}</strong>
+            </p>
+          </div>
+        </div>
+        {w.markers.h24 ? <p class="dv-marker"><span class="dv-diamond" aria-hidden="true" />{ctx.t("dv.watch.marker24")}</p> : null}
+        {w.markers.h48 ? <p class="dv-marker"><span class="dv-diamond" aria-hidden="true" />{ctx.t("dv.watch.marker48")}</p> : null}
+        <Quote ctx={ctx} id="Q-005" textKey="dv.fever.dropQuote" />
+        <p class="dv-keep">{ctx.t("dv.watch.keep")}</p>
+      </section>
       {w.lastCheckAt === null ? (
-        <section>
-          <p>{ctx.t("dv.watch.firstCheck")}</p>
+        <section class="vk-panel dv-first">
+          <p class="dv-q">{ctx.t("dv.watch.firstCheck")}</p>
           <SignCheck ctx={ctx} onLogged={u.set} />
         </section>
       ) : (
-        <p>
+        <p class="dv-meta">
           {ctx.t("dv.home.lastCheck")}: {ctx.fmt.relative(w.lastCheckAt, ctx.snapshot.now)}
         </p>
       )}
-      <fieldset>
+      <fieldset class="dv-interval">
         <legend>
           {ctx.t("dv.check.interval")} ({ctx.t("dv.check.fromLabel")})
         </legend>
         {INTERVAL_CHOICES_MIN.map((m) => (
-          <button key={m} type="button" class="vk-btn" aria-pressed={every === m * MS_PER_MINUTE} onClick={() => choose(m)}>
-            {every === m * MS_PER_MINUTE ? "\u25A0 " : "\u25A1 "}
+          <button key={m} type="button" class="vk-btn dv-chip" aria-pressed={every === m * MS_PER_MINUTE} onClick={() => choose(m)}>
+            <span class="dv-box" aria-hidden="true" />
             {ctx.fmt.number(m)} {ctx.t("dv.unit.minutes")}
           </button>
         ))}
       </fieldset>
-      {w.nextCheckDueAt !== null ? <p>{ctx.t("dv.check.next")}: {ctx.fmt.absolute(w.nextCheckDueAt, ctx.vigil.clock.tzOffsetMin())}</p> : null}
+      {w.nextCheckDueAt !== null ? <p class="dv-meta">{ctx.t("dv.check.next")}: {ctx.fmt.absolute(w.nextCheckDueAt, ctx.vigil.clock.tzOffsetMin())}</p> : null}
     </Frame>
   );
 }
@@ -361,13 +396,13 @@ export function ClinicCard(ctx: ScreenContext) {
   const numbers = emergencyNumbers();
   const [copied, setCopied] = useState(false);
   return (
-    <section class="dv-card">
+    <section class="dv dv-card">
       <h1>{ctx.t("dv.card.title")}</h1>
-      <p>{ctx.t("dv.lang.draftNotice")}</p>
-      <p>{reasons.length === 0 ? ctx.t("dv.card.noReasons") : ctx.t("dv.card.reasons", { n: ctx.fmt.number(reasons.length) })}</p>
+      <p class="dv-note">{ctx.t("dv.lang.draftNotice")}</p>
+      <p class="dv-q">{reasons.length === 0 ? ctx.t("dv.card.noReasons") : ctx.t("dv.card.reasons", { n: ctx.fmt.number(reasons.length) })}</p>
       <div class="dv-card-cols">
         {sides.map((s) => (
-          <article key={s.lang} lang={s.lang}>
+          <article key={s.lang} lang={s.lang} class="dv-paper">
             <pre style="white-space:pre-wrap">{s.text}</pre>
           </article>
         ))}
