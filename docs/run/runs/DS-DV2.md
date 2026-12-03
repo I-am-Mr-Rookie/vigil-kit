@@ -1,4 +1,4 @@
-﻿# DS-DV2: Dengue Vigil polish. Status: DONE, PR #48 (branch ds-dv2)
+# DS-DV2: Dengue Vigil polish. Status: DONE, PR #48 (branch ds-dv2)
 
 - Changed (app only): `apps/dengue-vigil/src/appCss.ts`, `apps/dengue-vigil/src/screens/screens.tsx`; 90 `docs/demo/screens/dv-*` refreshed (390x844 bn/en x night/day, 1280x800 bn night and en day).
 - 1 Bottom chrome: tabs are one slim row (54 to 56 px, was 72), about 4.5 tabs show at 360 to 390 px, the row scrolls sideways with an edge fade; undo is one row (56 px, was 75); hospital bar 72 px (was 80) and full width; the day/night switch shows only on the Settings tab. Tabs + hospital bar: 136 px (16% of 844, 21% of 640). Nothing scrolls under a bar.
