@@ -11,7 +11,7 @@ Vigil Kit was built with Kiro for Kiroween 2026. This file lists everything prep
 | Draft steering, eight files | `.kiro/steering/*.md`, first commit | The same assistant | 2026-12-03 | Kiro follows and maintains them, and records its stack decisions in `tech.md` |
 | Run kickstart prompt | Kept outside this repo | The same assistant | 2026-12-03 | Pasted into Kiro Crew to start the run |
 
-No code, tests, or assets were prepared outside Kiro.
+No code, tests, or assets were prepared outside Kiro. The UI v2 mockup images under `docs/design/ui-v2/` are design references, not app assets. Nothing from them ships in a build.
 
 ## Built in Kiro
 
@@ -30,6 +30,8 @@ Append any further outside input here, with its date and scope. Koushik's voiceo
 |---|---|---|---|---|
 | Tools steering, added mid-run at Koushik's request | `.kiro/steering/tools.md`, plus one exception line in `.kiro/steering/autonomy.md` | The omp agent (Anthropic Claude Opus 5.5), under Koushik's direction | 2026-12-03, about 05:00 | Follows it as steering when choosing MCP servers and skills |
 | Tool setup on the build laptop, outside this repo | MCP servers `context7`, `exa`, `playwright` in Kiro Crew's registry; `mobbin` in Kiro's user MCP settings, signed in by Koushik | Koushik, with the same assistant | 2026-12-03 | Uses them as data and reference tools. None of them writes code |
+| UI v2 design mockups, motion filmstrips and spec | `docs/design/ui-v2/` (29 screen PNGs, 8 motion filmstrips, `DESIGN-SPEC.md`, `MOTION-RESEARCH.md`) | Direction chosen by Koushik from his own Mobbin research. Mockups, filmstrips and spec drafted by Claude (Anthropic, Claude Opus 5.5 in Claude Code) at his request | 2026-12-03 | Uses them as the visual and written target for UI v2. Kiro writes all code, icons, characters and motion itself. No mockup file ships in a build |
+| UI v2 task prompts | Not in this repo. Each Kiro CLI run's task text is summarized in `docs/kiro/devlog.md` | Claude (Anthropic, Claude Opus 5.5 in Claude Code), as orchestrator at Koushik's request. It writes one task per Kiro CLI run and reviews the result against the design | 2026-12-03 onward | Follows each task as instructions. Kiro does all the work: code, tests, docs, commits, PRs and deploys |
 
 ### Third-party skills available to Kiro
 
