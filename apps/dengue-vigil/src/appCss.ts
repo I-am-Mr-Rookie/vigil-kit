@@ -126,33 +126,41 @@ input:not([type="file"]):focus-visible{outline:none;border-color:var(--vk-accent
 .vk-file:focus-within{outline:3px solid var(--vk-focus);outline-offset:3px}
 .vk-main>.vk-btn+.vk-field,.vk-main>.vk-field+.vk-btn{margin-top:0}
 
-/* Tabs: own icons, a soft pill marks the open tab (shape and weight, not color alone). */
-.vk-nav{flex:none;padding:6px 4px;gap:1px;background:var(--vk-surface);border-top:1px solid var(--dv-line)}
-.vk-tab.vk-tab{min-height:58px;border:0;border-radius:var(--dv-r);background:transparent;color:var(--vk-textDim);font-size:.62rem;line-height:1.15;font-weight:600;gap:3px;padding:6px 0;box-shadow:none;overflow-wrap:break-word;hyphens:manual}
+/* Tabs (DS-DV2): one slim row. About four and a half tabs show at phone width; the row scrolls sideways and fades at
+   the edge so the rest read as "more". Labels stay on one line at 12px or more. A soft pill marks the open tab
+   (shape and weight, not color alone).
+   shortcut: a real "4 tabs + More" menu needs a core nav option; upgrade when core adds one. */
+.vk-nav.vk-nav{flex:none;display:flex;gap:2px;padding:4px 24px 4px 6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;background:var(--vk-surface);border-top:1px solid var(--dv-line);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+.vk-nav::-webkit-scrollbar{display:none}
+.vk-tab.vk-tab{flex:0 0 auto;min-width:64px;min-height:54px;scroll-snap-align:start;border:0;border-radius:var(--dv-r);background:transparent;color:var(--vk-textDim);font-size:.76rem;line-height:1.2;font-weight:600;gap:3px;padding:5px 8px;box-shadow:none;white-space:nowrap}
 .vk-tab svg{display:none}
-.vk-tab::before{width:24px;height:24px}
+.vk-tab::before{width:22px;height:22px}
 .vk-tab:nth-child(1){--dv-icon:var(--dv-i-home)}.vk-tab:nth-child(2){--dv-icon:var(--dv-i-shield)}.vk-tab:nth-child(3){--dv-icon:var(--dv-i-pill)}
 .vk-tab:nth-child(4){--dv-icon:var(--dv-i-card)}.vk-tab:nth-child(5){--dv-icon:var(--dv-i-handoff)}.vk-tab:nth-child(6){--dv-icon:var(--dv-i-transfer)}
 .vk-tab:nth-child(7){--dv-icon:var(--dv-i-settings)}
 .vk-tab:hover{background:var(--dv-tint);color:var(--vk-text)}
 .vk-tab[aria-current="page"]{background:var(--dv-tint-2);color:var(--vk-text);font-weight:750}
 
-/* Bottom bar: Go to hospital now, red, on every screen. */
-.vk-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:5;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--vk-surface);border-top:1px solid var(--dv-line)}
+/* Bottom bar: Go to hospital now, red, full width, on every screen. The day/night switch shows only on the Settings
+   tab (the last tab), so the hospital action has the whole row everywhere else (DS-DV2). */
+.vk-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:5;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--vk-surface)}
 .vk-bar>span[aria-hidden],.vk-bar .vk-primary>span[aria-hidden]{display:none}
-.vk-bar .vk-btn.vk-primary{flex:1;min-height:60px;background:var(--vk-urgent);border-color:var(--vk-urgent);color:var(--vk-bg);font-size:1.08rem;font-weight:750;border-radius:calc(var(--vk-radius) + 4px);--dv-icon:var(--dv-i-hospital)}
+.vk-bar .vk-btn.vk-primary{flex:1;min-height:56px;background:var(--vk-urgent);border-color:var(--vk-urgent);color:var(--vk-bg);font-size:1.08rem;font-weight:750;border-radius:calc(var(--vk-radius) + 4px);--dv-icon:var(--dv-i-hospital)}
 .vk-bar .vk-btn.vk-primary:hover{background:color-mix(in oklab,var(--vk-urgent) 88%,var(--vk-text))}
-.vk-bar .vk-btn:not(.vk-primary){flex:0 1 auto;max-width:42%;min-height:60px;padding:6px 12px;font-size:.78rem;font-weight:600;flex-direction:column;gap:2px;--dv-icon:var(--dv-i-moon)}
+.vk-bar .vk-btn:not(.vk-primary){flex:0 1 auto;max-width:42%;min-height:56px;padding:6px 12px;font-size:.8rem;font-weight:600;flex-direction:column;gap:2px;--dv-icon:var(--dv-i-moon)}
 .vk-bar .vk-btn:not(.vk-primary)::before{width:20px;height:20px}
+.vk-bar>.vk-btn:not(.vk-primary):nth-last-child(2){display:none}
+.vk-shell:has(.vk-tab:last-child[aria-current="page"]) .vk-bar>.vk-btn:not(.vk-primary):nth-last-child(2){display:inline-flex}
 
-/* Undo and offline notices: a calm toast above the tabs. */
-.vk-undo{flex:none;margin:0 12px 8px;padding:8px 8px 8px 16px;gap:12px;border:1px solid var(--dv-line-2);border-radius:calc(var(--vk-radius) + 4px);background:var(--dv-raise);box-shadow:var(--dv-shadow);font-weight:600}
-.vk-undo{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:0}
-.vk-undo>span{grid-column:1;line-height:1.3}
-.vk-undo>span.vk-dim{font-size:.85rem;font-weight:500}
-.vk-undo>.vk-btn{grid-column:2;grid-row:1 / span 2}
-.vk-undo .vk-btn{min-height:48px}
-.vk-undo .vk-primary{flex:none;min-height:48px;--dv-icon:var(--dv-i-undo)}
+/* Undo and offline notices: one slim row just above the tabs, gone after a few seconds (core timer). */
+.vk-undo{flex:none;margin:0 10px 6px;padding:4px 4px 4px 14px;border:1px solid var(--dv-line-2);border-radius:calc(var(--vk-radius) + 2px);background:var(--dv-raise);box-shadow:var(--dv-shadow);font-weight:600;font-size:.92rem}
+.vk-undo{display:flex;flex-wrap:nowrap;align-items:center;gap:10px}
+.vk-undo>span{line-height:1.25;white-space:nowrap}
+.vk-undo>span:first-child{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.vk-undo>span.vk-dim{flex:1 1 auto;font-size:.82rem;font-weight:500}
+.vk-undo>.vk-btn{flex:none;min-height:48px;padding:6px 14px;margin-inline-start:auto}
+.vk-undo .vk-primary{min-height:48px;--dv-icon:var(--dv-i-undo)}
+.vk-undo .vk-primary::before{width:20px;height:20px}
 
 /* People switcher: pills. */
 .vk-subjects{flex:none;padding:12px 16px 2px;gap:8px!important;flex-wrap:nowrap!important;overflow-x:auto}
@@ -163,7 +171,7 @@ input:not([type="file"]):focus-visible{outline:none;border-color:var(--vk-accent
 
 /* Alerts: severity shape and word (from core), a matching side rule, a soft tint for urgent. */
 .vk-stack{gap:10px}
-.vk-alert{position:relative;padding:12px 14px 12px 18px;border:1px solid var(--dv-line);border-radius:var(--dv-r-lg);background:var(--vk-surface);box-shadow:var(--dv-shadow);display:flex;flex-direction:column;gap:8px;overflow:hidden;flex:none}
+.vk-alert{position:relative;padding:10px 12px 10px 18px;border:1px solid var(--dv-line);border-radius:var(--dv-r-lg);background:var(--vk-surface);box-shadow:var(--dv-shadow);display:flex;flex-direction:column;gap:6px;overflow:hidden;flex:none}
 .vk-alert::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--vk-info)}
 .vk-alert-due::before{background:var(--vk-due)}
 .vk-alert-urgent{background:var(--dv-red-tint);border-color:color-mix(in oklab,var(--vk-urgent) 45%,var(--vk-surface))}
@@ -171,6 +179,12 @@ input:not([type="file"]):focus-visible{outline:none;border-color:var(--vk-accent
 .vk-alert-msg{margin:0;font-weight:600}
 .vk-alert-urgent .vk-alert-msg{font-size:1.05rem}
 .vk-alert .vk-row .vk-btn{min-height:48px;flex:1 1 auto}
+/* Notes (info) are quiet: no shadow, the buttons are low text buttons, so the watch below stays the one focus (DS-DV2). */
+.vk-alert-info{box-shadow:none;background:color-mix(in oklab,var(--vk-info) 7%,var(--vk-surface))}
+.vk-alert-info .vk-alert-msg{font-weight:550}
+.vk-alert-info .vk-row{gap:6px}
+.vk-alert-info .vk-row .vk-btn{flex:0 1 auto;min-height:48px;padding:6px 14px;background:transparent;border-color:transparent;color:var(--vk-accent);font-size:.92rem}
+.vk-alert-info .vk-row .vk-btn:hover{background:var(--dv-tint)}
 .vk-sev{gap:8px;font-size:.85rem}
 .vk-sev svg{width:20px;height:20px}
 .vk-alert-seen{padding:0 0 0 5px}
@@ -221,7 +235,7 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv-day{margin:0!important;min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--dv-r);color:var(--vk-textDim);padding:8px 2px;background:var(--dv-line)}
 .dv-day .dv-shape{font-size:.7rem;line-height:1;opacity:.85}
 .dv-day .dv-num{font-family:var(--vk-font-numeric);font-size:1.3rem;font-weight:700;line-height:1.1;color:var(--vk-text);font-variant-numeric:tabular-nums}
-.dv-day .dv-cap{font-size:.66rem;white-space:nowrap;font-weight:600}
+.dv-day .dv-cap{font-size:.72rem;white-space:nowrap;font-weight:600}
 .dv-today.dv-today{background:var(--vk-accent);color:var(--vk-bg);box-shadow:0 6px 18px -8px color-mix(in oklab,var(--vk-accent) 70%,transparent)}
 .dv-today .dv-num{color:var(--vk-bg);font-size:1.5rem}
 .dv-day:not(.dv-today):has(~ .dv-today){background:var(--dv-tint)}
@@ -269,6 +283,13 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv-glass .dv-stream{fill:var(--vk-accent);animation:dv-run var(--vk-motion,4s) ease-in-out infinite}
 @keyframes dv-run{0%,100%{opacity:.35}50%{opacity:1}}
 .dv-watch-idle .dv-glass{opacity:.75}
+/* Inside the watch the quote is a quiet aside: a thin rule, no fill, so the time stays the focus. Text stays verbatim. */
+.dv-watch .dv-quote{background:transparent;padding:2px 0 2px 14px;border-inline-start:3px solid var(--dv-line-2);border-radius:0;font-size:.95rem}
+.dv-watch .dv-quote cite{font-size:.82rem}
+/* Home: the watch card leads; the Home heading is a quiet section label below it, with air above. */
+.vk-main>.dv+.dv{margin-top:8px}
+.dv-head h1{font-size:1.05rem;font-weight:650;color:var(--vk-textDim)}
+:lang(en) .dv-head h1{text-transform:uppercase;letter-spacing:.08em;font-size:.85rem}
 .dv-elapsed{color:var(--vk-textDim);font-weight:600}
 .dv-elapsed strong{display:block;margin-top:2px;font-size:2rem;line-height:1.15;font-weight:750;color:var(--vk-text);font-variant-numeric:tabular-nums}
 :lang(en) .dv-elapsed strong{letter-spacing:-.02em}
