@@ -1,10 +1,10 @@
 // Dengue Vigil screens. They read the snapshot and log through the Vigil facade. No clinical text lives here: every
 // sentence is a catalog key, every threshold is a rule in data/rules.ts. Go to hospital now is the shell's help button.
 import { useState } from "preact/hooks";
-import { asDuration, effectiveEvents, makeFormatter, makeTranslator, type Alert, type Lang, type ScreenContext, type VigilEvent } from "@vigil/core";
+import { asDuration, asInstant, effectiveEvents, makeFormatter, makeTranslator, type Alert, type Lang, type ScreenContext, type VigilEvent } from "@vigil/core";
 import { LogButton, LogSheet, Timer, withCore } from "@vigil/core/ui";
 import { CITATIONS } from "../data/citations.js";
-import { MS_PER_HOUR, SIGN_CHECK_PARAM, hours } from "../data/constants.js";
+import { MS_PER_DAY, MS_PER_HOUR, SIGN_CHECK_PARAM, hours } from "../data/constants.js";
 import { emergencyNumbers } from "../data/emergency.js";
 import { ENABLED_SIGN_ITEM_IDS } from "../data/warningSigns.js";
 import { criticalWatchAt } from "../events/criticalWatch.js";
@@ -115,15 +115,30 @@ function FeverBreak(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null
 
 function Setup(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => void }) {
   const { ctx } = props;
-  const start = (ageGroup: string) => void logNow(ctx, "illness_start", { ageGroup }).then(props.onLogged);
+  const [age, setAge] = useState<string | null>(null);
+  const start = (daysAgo: number) =>
+    void logNow(ctx, "illness_start", { ageGroup: age ?? "adult" }, asInstant(ctx.snapshot.now - daysAgo * MS_PER_DAY)).then(props.onLogged);
+  if (age !== null)
+    return (
+      <section>
+        <p>{ctx.t("dv.setup.started")}</p>
+        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+          <p key={n}>
+            <button type="button" class="vk-btn vk-primary" onClick={() => start(n)}>
+              {n === 0 ? ctx.t("dv.setup.today") : ctx.t("dv.setup.daysAgo", { n: ctx.fmt.number(n) })}
+            </button>
+          </p>
+        ))}
+      </section>
+    );
   return (
     <section>
       <p>{ctx.t("dv.home.never")}</p>
       <p>{ctx.t("dv.setup.prompt")}</p>
-      <button type="button" class="vk-btn vk-primary" onClick={() => start("child")}>
+      <button type="button" class="vk-btn vk-primary" onClick={() => setAge("child")}>
         {ctx.t("dv.setup.child")}
       </button>{" "}
-      <button type="button" class="vk-btn vk-primary" onClick={() => start("adult")}>
+      <button type="button" class="vk-btn vk-primary" onClick={() => setAge("adult")}>
         {ctx.t("dv.setup.adult")}
       </button>
     </section>
