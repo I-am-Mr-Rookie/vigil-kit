@@ -8,7 +8,7 @@ import { SystemClock, type Clock } from "../src/time/clock.js";
 import { makeTranslator } from "../src/i18n/catalog.js";
 import { withCore } from "../src/i18n/core.js";
 import { App, FIRST_RUN_META_KEY, SUBJECT_META_KEY } from "./App.js";
-import { registerServiceWorker } from "./registerSw.js";
+import { registerServiceWorker, whenIdle } from "./registerSw.js";
 import { shellCss } from "./styles.js";
 import { applyTheme } from "./theme.js";
 import { hasThemeChoice, loadThemeChoice, themeFor } from "./ThemeSwitch.js";
@@ -86,13 +86,15 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
   };
   draw();
   registerServiceWorker(
-    (a) => {
-      apply = a;
-      draw();
-    },
-    () => {
-      offlineReady = true;
-      draw();
-    },
+    (a) =>
+      whenIdle(root, () => {
+        apply = a;
+        draw();
+      }),
+    () =>
+      whenIdle(root, () => {
+        offlineReady = true;
+        draw();
+      }),
   );
 }
