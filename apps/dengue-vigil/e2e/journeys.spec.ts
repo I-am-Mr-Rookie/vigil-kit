@@ -7,9 +7,8 @@ import { expect, test, type Page } from "@playwright/test";
 const BASE = "./";
 const HOUR = 3_600_000;
 
-const start = async (page: Page, daysAgoLabel = "আজ", waitForSw = true) => {
+const start = async (page: Page, daysAgoLabel = "আজ") => {
   await page.goto(BASE);
-  if (waitForSw) await page.waitForFunction(() => navigator.serviceWorker.controller !== null); // the first visit reloads once (GQ-02 F3)
   await page.getByRole("button", { name: "শুরু করুন" }).click();
   await page.getByRole("button", { name: "একটি শিশু" }).click();
   await page.getByRole("button", { name: daysAgoLabel, exact: true }).click();
@@ -36,7 +35,7 @@ test("critical watch shows the 24 hour marker after 24 hours", async ({ page }) 
   await page.goto(BASE);
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await page.clock.install();
-  await start(page, undefined, false);
+  await start(page);
   await page.getByRole("button", { name: "জ্বর কমেছে", exact: true }).click();
   await page.getByRole("button", { name: "হ্যাঁ", exact: true }).click();
   // Wait until the fever-break log is saved, or the jump lands before it.

@@ -1,4 +1,4 @@
-/* global URL, navigator */
+/* global URL */
 // Witching Hour P0 journeys (WH-29). Playwright test API.
 // shortcut: not run by `npm test`; the GQ-02 harness in tools/e2e will run it against a local build or a live URL (BASE_URL).
 // Written and checked by hand in a real browser on 2026-12-03 (see docs/run/runs/WH-C.md).
@@ -11,17 +11,16 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 async function start(page) {
   await page.goto(BASE);
-  await page.waitForFunction(() => navigator.serviceWorker.controller !== null); // the first visit reloads once (GQ-02 F3)
   await page.getByRole("button", { name: "Start", exact: true }).click();
 }
 
 test("first run shows the framing text once", async ({ page }) => {
   await page.goto(BASE);
-  await page.waitForFunction(() => navigator.serviceWorker.controller !== null); // the first visit reloads once (GQ-02 F3)
-  await expect(page.getByText("If in doubt, seek care now.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toBeVisible();
+  await expect(page.getByText("If in doubt, seek care now.").first()).toBeVisible();
   await page.getByRole("button", { name: "Start", exact: true }).click();
   // The first-run flag is saved without await (GQ-02 finding F4); wait like a person would.
-  await page.getByRole("button", { name: "Feed left" }).waitFor();
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toHaveCount(0);
   await page.waitForTimeout(500);
   await page.reload();
   await expect(page.getByRole("button", { name: "Start", exact: true })).toHaveCount(0);
@@ -31,8 +30,8 @@ test("log a feed in one tap, see the timer, undo", async ({ page }) => {
   await start(page);
   await page.getByRole("button", { name: "Feed left" }).click();
   await expect(page.getByRole("timer")).toContainText("Since the last feed");
-  await page.getByRole("button", { name: "Undo" }).first().click();
-  await expect(page.getByText("Since the last feed: Nothing yet")).toBeVisible();
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByRole("timer")).toContainText("Nothing yet");
 });
 
 test("backdated feed is accepted", async ({ page }) => {
@@ -67,11 +66,10 @@ test("handoff lists the plan and the last feed", async ({ page }) => {
   await expect(page.getByText(/Last feed:/)).toBeVisible();
 });
 
-// GQ-02 finding F2: on About the help button is below the fold (y=892 of 844). Expected to fail until fixed; remove test.fail then.
-test.fail("Get help now is on every screen and shows cited text only", async ({ page }) => {
+test("Get help now is on every screen and shows cited text only", async ({ page }) => {
   await start(page);
-  for (const name of ["Home", "Night", "Medicine", "Handoff", "About"]) {
-    await page.getByRole("button", { name, exact: true }).first().click();
+  for (const name of ["Home", "Night", "Medicine", "Handoff", "Transfer", "Settings"]) {
+    await page.getByRole("navigation").getByRole("button", { name, exact: true }).click();
     await expect(page.getByRole("button", { name: /Get help now/ })).toBeInViewport();
   }
   await page.getByRole("button", { name: /Get help now/ }).click();
@@ -92,8 +90,7 @@ test("works offline after first load and makes no third-party requests", async (
   expect(external).toEqual([]);
 });
 
-// GQ-02 finding F1: core App and the Witching Hour screens both draw an undo bar (and a second nav). Expected to fail until fixed.
-test.fail("one undo bar after a log", async ({ page }) => {
+test("one undo bar after a log (GQ-02 F1)", async ({ page }) => {
   await start(page);
   await page.getByRole("button", { name: "Feed left" }).click();
   await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(1);

@@ -34,13 +34,14 @@ test("my journey", async ({ page, baseURL }) => {
 
 | Export | Does |
 |---|---|
-| `openApp(page)` | Goes to the app, waits for the service worker to control the page (first visit reloads once), shell, idle |
+| `openApp(page)` | Goes to the app, waits for the service worker to control the page, shell, idle |
 | `startApp(page)` | Taps Start on first run, waits for the tab row |
 | `openSettings(page)` | Opens the last tab (Settings) |
 | `firstRunStart`, `helpButton`, `navButtons`, `langButtons` | Locators. They do not depend on language |
 | `watchRequests(page, baseURL)` | `{all, markLoaded(), thirdParty(), afterLoad(), afterLoadViolations()}` |
 | `expectNoSeriousA11y(page, label)` | axe (WCAG 2.2 AA tags); fails on serious or critical |
 
-Always call `openApp` instead of `page.goto`: without it a test can race the one-time reload.
+Prefer `openApp` over `page.goto`: offline checks need the worker in control.
 
 Known limit: the apps show one theme, so axe scans only that theme.
+
