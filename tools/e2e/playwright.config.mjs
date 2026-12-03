@@ -22,7 +22,7 @@ const local = !live && !APPS.some((a) => process.env[a.env]);
 
 export default defineConfig({
   testDir: "../..",
-  testMatch: ["tools/e2e/specs/**/*.spec.mjs", "apps/*/e2e/**/*.spec.mjs"],
+  testMatch: ["tools/e2e/specs/**/*.spec.mjs", "apps/*/e2e/**/*.spec.{mjs,ts}"],
   timeout: 60_000,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
@@ -45,4 +45,5 @@ export default defineConfig({
       }))
     : undefined,
 });
+
 

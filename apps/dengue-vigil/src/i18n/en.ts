@@ -84,6 +84,9 @@ export const en: Catalog = {
   "dv.setup.prompt": r("Who is sick?"),
   "dv.setup.child": r("A child"),
   "dv.setup.adult": r("An adult"),
+  "dv.setup.started": r("When did the fever start?"),
+  "dv.setup.today": r("Today"),
+  "dv.setup.daysAgo": r("{n} days ago"),
   "dv.home.timeline": r("Days of illness"),
   "dv.urine.since": r("Since last urine"),
   "dv.urine.none": r("No urine recorded yet."),
@@ -111,6 +114,8 @@ export const en: Catalog = {
   "dv.card.reasons": r("Reasons recorded: {n}"),
   "dv.card.copy": r("Copy card text"),
   "dv.card.copied": r("Copied"),
+  "dv.theme.day": r("Day colors"),
+  "dv.theme.night": r("Night colors"),
 
   // Medicines: the caregiver's own plan. No default, no preset.
   "dv.med.title": r("Medicines"),
