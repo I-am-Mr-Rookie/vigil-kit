@@ -26,5 +26,7 @@ export const DV_GLYPHS: Readonly<Record<string, string>> = {
   help: "M12 3.5L21.5 20h-19zM12 10v4.5M12 17.2v.1",
   list: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
   install: "M12 4v11M8 11l4 4 4-4M5 18v1.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V18",
+  warn: "M12 4.5l8.5 15h-17zM12 10.5v4M12 17.3v.2",
+  copy: "M11 8h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2",
   offline: "M3.5 9.5a13 13 0 0 1 17 0M6.5 13a8.5 8.5 0 0 1 11 0M9.5 16.5a4 4 0 0 1 5 0M12 20h.01M4 4l16 16",
 };

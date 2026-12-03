@@ -3,6 +3,7 @@
 import { asInstant, effectiveEvents, type Duration, type Instant, type VigilEvent } from "@vigil/core";
 import { CITATIONS } from "../data/citations.js";
 import { hours } from "../data/constants.js";
+import { lastCompleteCheck } from "../logic/checks.js";
 
 export type CriticalWatch =
   | { status: "none" }
@@ -22,8 +23,8 @@ export function criticalWatchAt(events: readonly VigilEvent[], now: Instant, sig
   const since = Math.max(0, now - first.occurredAt) as Duration;
   // Markers show only while Q-001 ("24-48 hours") is verified. They are text labels, never a color change (R14.3).
   const quoted = CITATIONS["Q-001"]?.verified === true;
-  const checks = eff.filter((e) => e.type === "sign_check");
-  const last = checks.length > 0 ? (checks[checks.length - 1] as VigilEvent).occurredAt : null;
+  // "Last check" is the latest Complete_Check (UI v2 U2-R31.6): an interrupted check never resets the clock.
+  const last = lastCompleteCheck(eff, now)?.occurredAt ?? null;
   return {
     status: "open",
     openedAt: first.occurredAt,

@@ -11,18 +11,19 @@ const btn = (page, name) => main(page).getByRole("button", { name, exact: true }
 /** item, taps from Today, what must be on screen after them. */
 const ITEMS = [
   ["temperature", [], (p) => btn(p, "Temperature")],
-  ["urine", [], (p) => p.locator(".dv-actions button").nth(0)],
-  ["vomit", [], (p) => p.locator(".dv-actions button").nth(1)],
-  ["vomit with blood", [], (p) => btn(p, "Vomited, blood seen")],
+  // DV revision R2: the log buttons are on the Log tab, one tap from Today.
+  ["urine", ["dock:log"], (p) => p.locator(".dv-actions button").nth(0)],
+  ["vomit", ["dock:log"], (p) => p.locator(".dv-actions button").nth(1)],
+  ["vomit with blood", ["dock:log"], (p) => btn(p, "Vomited, blood seen")],
   ["fever break", [], (p) => btn(p, "The fever has come down")],
   ["warning-sign check", ["dock:signs"], (p) => p.locator(".dv-signs li").first()],
   ["medicine dose and override (plan form, dose button once a plan exists)", ["dock:more", "more:meds"], (p) => main(p).getByText("Add a medicine plan")],
   ["clinic card", ["dock:more", "more:card"], (p) => p.locator(".dv-card")],
-  ["patient picker", [], (p) => p.getByRole("group", { name: "People being watched" })],
+  ["patient picker", ["top:people"], (p) => p.getByRole("group", { name: "People being watched" })],
   ["patient rename and remove", ["dock:more", "more:people"], (p) => main(p).getByLabel("Name")],
   ["handoff summary", ["dock:more", "more:handoff"], (p) => btn(p, "Confirm handoff")],
   ["transfer", ["dock:more", "more:transfer"], (p) => btn(p, "Save a copy to a file")],
-  ["settings: language (top bar)", [], (p) => p.locator("header .dv-lang")],
+  ["settings: language (top bar)", [], (p) => p.locator("header .dv-pill")],
   ["settings: language, digits (Settings)", ["dock:more", "more:settings"], (p) => main(p).locator("fieldset").nth(1)],
   ["settings: theme", ["dock:more", "more:settings"], (p) => main(p).getByRole("button", { name: /Auto/ })],
   ["about and sources", ["dock:more", "more:about"], (p) => main(p).getByRole("heading", { name: "About" })],
@@ -33,7 +34,7 @@ async function walk(page, path) {
   let taps = 0;
   for (const step of path) {
     const [k, id] = step.split(":");
-    await page.locator(k === "dock" ? `[data-dock="${id}"]` : `[data-row="${id}"]`).click();
+    await page.locator(k === "dock" ? `[data-dock="${id}"]` : k === "top" ? "button.dv-circle" : `[data-row="${id}"]`).click();
     taps++;
   }
   return taps;
@@ -46,7 +47,8 @@ const toToday = async (page) => {
 test("P-U2-12: every DV item in the section 1 list opens in at most 2 taps from Today", async ({ page }) => {
   test.setTimeout(120_000);
   await openApp(page);
-  await page.locator('header .dv-lang button[lang="en"]').click();
+  // The top row shows the other language only; switch to English when the page opened in Bangla.
+  if (await page.locator('header .dv-pill[lang="en"]').count()) await page.locator('header .dv-pill[lang="en"]').click();
   await startApp(page);
   const results = [];
   // Patient setup is the first thing on Today: 0 taps.
@@ -82,7 +84,8 @@ test.describe("desktop", () => {
 
 test("toast: one at a time, role status, event name and time, Undo removes the log", async ({ page }) => {
   await openApp(page);
-  await page.locator('header .dv-lang button[lang="en"]').click();
+  // The top row shows the other language only; switch to English when the page opened in Bangla.
+  if (await page.locator('header .dv-pill[lang="en"]').count()) await page.locator('header .dv-pill[lang="en"]').click();
   await startApp(page);
   await btn(page, "A child").click();
   await btn(page, "Today").click();
@@ -97,7 +100,6 @@ test("toast: one at a time, role status, event name and time, Undo removes the l
   await expect(toast).toContainText(/Vomit/);
   await toast.getByRole("button", { name: "Undo" }).click();
   await expect(page.locator(".vk-toast", { hasText: "logged" })).toHaveCount(0);
-  await page.locator('[data-dock="home"]').click();
   await expect(page.getByText("Last 1 hour: 0")).toBeVisible();
 });
 

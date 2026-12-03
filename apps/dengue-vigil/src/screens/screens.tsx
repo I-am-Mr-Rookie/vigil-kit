@@ -1,10 +1,10 @@
 // Dengue Vigil screens. They read the snapshot and log through the Vigil facade. No clinical text lives here: every
 // sentence is a catalog key, every threshold is a rule in data/rules.ts. Go to hospital now is the shell's help button.
 import { useState } from "preact/hooks";
-import { asDuration, asInstant, effectiveEvents, makeFormatter, makeTranslator, type Lang, type ScreenContext, type VigilEvent } from "@vigil/core";
-import { Digits, LogButton, LogSheet, Timer, withCore } from "@vigil/core/ui";
+import { asInstant, effectiveEvents, makeFormatter, makeTranslator, type Lang, type ScreenContext, type VigilEvent } from "@vigil/core";
+import { LogButton, LogSheet, Timer, withCore } from "@vigil/core/ui";
 import { CITATIONS } from "../data/citations.js";
-import { MS_PER_DAY, MS_PER_HOUR, SIGN_CHECK_PARAM, hours } from "../data/constants.js";
+import { MS_PER_DAY, SIGN_CHECK_PARAM, hours } from "../data/constants.js";
 import { emergencyNumbers } from "../data/emergency.js";
 import { BN_OFFICIAL, ENABLED_SIGN_ITEM_IDS } from "../data/warningSigns.js";
 import { bn } from "../i18n/bn.js";
@@ -12,8 +12,11 @@ import { criticalWatchAt } from "../events/criticalWatch.js";
 import { EVENT_TYPES } from "../events/eventTypes.js";
 import { illnessDay } from "../events/illnessDay.js";
 import { buildClinicCard, renderClinicText } from "../logic/clinicCard.js";
+import { signCheckData, type SignAnswer } from "../logic/checks.js";
 import { goNowReasons } from "../logic/goNow.js";
+import { todayView } from "../logic/today.js";
 import { Frame, logNow } from "./common.js";
+import { DayStrip, G, LogNowTiles, TodayHero, WatchCard, useThemeMode } from "./today.js";
 
 const def = (type: string) => EVENT_TYPES.find((d) => d.type === type);
 const need = (type: string) => {
@@ -79,9 +82,11 @@ function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
   const [flag, setFlag] = useState<Record<string, "yes" | "unsure">>({});
   const pick = (id: string, v: "yes" | "unsure") => setFlag((f) => (f[id] === v ? Object.fromEntries(Object.entries(f).filter(([k]) => k !== id)) : { ...f, [id]: v }));
   const save = async () => {
-    const answers = Object.keys(flag);
-    const unsure = answers.filter((k) => flag[k] === "unsure");
-    props.onLogged(await logNow(ctx, "sign_check", { answers, unsure }));
+    // Interim Save (UI v2 design 3, until DV-S7 lands): every item not flagged is the screen's implicit No, so a
+    // saved check has every item answered and is complete.
+    const given: Record<string, SignAnswer> = {};
+    for (const id of ENABLED_SIGN_ITEM_IDS) given[id] = flag[id] ?? "no";
+    props.onLogged(await logNow(ctx, "sign_check", { ...signCheckData(given, ENABLED_SIGN_ITEM_IDS, "save") }));
     setFlag({});
   };
   return (
@@ -122,12 +127,12 @@ export function SignsScreen(ctx: ScreenContext) {
   );
 }
 
-function FeverBreak(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => void }) {
+function FeverBreak(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => void; cls?: string }) {
   const { ctx } = props;
   const [ask, setAsk] = useState(false);
   if (!ask)
     return (
-      <button type="button" class="vk-btn vk-primary dv-cta" onClick={() => setAsk(true)}>
+      <button type="button" class={props.cls ?? "vk-btn vk-primary dv-cta"} onClick={() => setAsk(true)}>
         {ctx.t("dv.break.manual")}
       </button>
     );
@@ -176,73 +181,64 @@ function Setup(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => 
   );
 }
 
-/** Day strip. Shape + number + word, never color alone: filled circle = past day, diamond = today, hollow circle = later. */
-function DayTiles(props: { ctx: ScreenContext; day: number }) {
-  const { ctx, day } = props;
-  const shown = Math.max(7, day);
-  const tiles = Array.from({ length: shown }, (_, i) => i + 1);
-  return (
-    <ol class="dv-days" aria-label={ctx.t("dv.home.timeline")}>
-      {tiles.map((n) => (
-        <li key={n} class={n === day ? "dv-day dv-today" : "dv-day"} aria-current={n === day ? "step" : undefined}>
-          <span class="dv-shape" aria-hidden="true">
-            {n < day ? "\u25CF" : n === day ? "\u25C6" : "\u25CB"}
-          </span>
-          <span class="dv-num">{ctx.fmt.number(n)}</span>
-          <span class="dv-cap">{n < day ? ctx.t("dv.day.past") : n === day ? ctx.t("dv.day.today") : ctx.t("dv.day.later")}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
+/**
+ * Today (DV-REVISION 4): top row (in the frame), seven-day strip, hero, "If in doubt" line, the watch, Log now.
+ * Alerts are drawn by the frame above this screen. Without an illness start the setup questions show instead.
+ */
 export function Home(ctx: ScreenContext) {
-  const u = useUndo();
   const start = lastOf(ctx, "illness_start");
   const day = start ? illnessDay(start.occurredAt, ctx.snapshot.now) : null;
-  const now = ctx.snapshot.now;
-  const urine = lastOf(ctx, "urine");
-  const vomits = eff(ctx).filter((e) => e.type === "vomit");
-  const inLast = (h: number) => vomits.filter((e) => now - e.occurredAt <= hours(h) && e.occurredAt <= now).length;
-  const temp = def("temperature");
-  const urineAlert = ctx.snapshot.eval.alerts.some((a) => a.ruleId === "dv.urine.gap" && a.state !== "resolved");
   return (
     <Frame ctx={ctx}>
-      <header class="dv-head">
-        <h1>{ctx.t("dv.home.title")}</h1>
-      </header>
-      {start === undefined || day === null ? (
-        <Setup ctx={ctx} onLogged={u.set} />
-      ) : (
-        <>
-          <section class="vk-panel dv-hero" aria-label={ctx.t("dv.home.timeline")}>
-            <p class="dv-big" aria-live="polite">
-              {ctx.t("dv.home.day", { n: ctx.fmt.number(day) })}
-            </p>
-            <DayTiles ctx={ctx} day={day} />
-            <p class="vk-dim">
-              {ctx.t("dv.home.lastCheck")}: {lastOf(ctx, "sign_check") ? ctx.fmt.relative(lastOf(ctx, "sign_check")?.occurredAt ?? now, now) : ctx.t("dv.home.never")}
-            </p>
-          </section>
-          <section class="vk-panel dv-stat dv-i-urine" aria-label={ctx.t("ev.urine")}>
-            <h2>{ctx.t("ev.urine")}</h2>
-            {urine ? (
-              <Timer since={urine.occurredAt} now={now} label={ctx.t("dv.urine.since")} fmt={ctx.fmt} tone={urineAlert ? "urgent" : "calm"} />
-            ) : (
-              <p class="vk-dim">{ctx.t("dv.urine.none")}</p>
-            )}
-            {urineAlert || CITATIONS["Q-017"]?.verified ? null : <p class="vk-dim">{ctx.t("dv.urine.recordOnly")}</p>}
-          </section>
-          <section class="vk-panel dv-stat dv-i-vomit" aria-label={ctx.t("ev.vomit")}>
-            <h2>{ctx.t("ev.vomit")}</h2>
-            <p class="dv-count">
-              <span>{ctx.t("dv.vomit.count1h", { n: ctx.fmt.number(inLast(1)) })}</span>
-              <span>{ctx.t("dv.vomit.count6h", { n: ctx.fmt.number(inLast(6)) })}</span>
-            </p>
-          </section>
-          <QuickLogs ctx={ctx} onLogged={u.set} hasTemp={temp !== undefined} />
-        </>
-      )}
+      {start === undefined || day === null ? <Setup ctx={ctx} onLogged={() => undefined} /> : <TodayBody ctx={ctx} day={day} startAt={start.occurredAt} />}
     </Frame>
+  );
+}
+
+function TodayBody(props: { ctx: ScreenContext; day: number; startAt: number }) {
+  const { ctx, day } = props;
+  const [every, setEvery] = useState<number | null>(() => storedEvery(ctx.snapshot.watch.id));
+  const mode = useThemeMode();
+  const tz = ctx.vigil.clock.tzOffsetMin();
+  const view = todayView({ events: ctx.snapshot.events, now: ctx.snapshot.now, intervalMin: every === null ? null : every / MS_PER_MINUTE, mode });
+  const choose = (min: number) => {
+    setEvery(INTERVAL_MS(min));
+    storeEvery(ctx.snapshot.watch.id, INTERVAL_MS(min));
+    void ctx.vigil.setCaregiverParam(ctx.snapshot.watch.id, SIGN_CHECK_PARAM, INTERVAL_MS(min));
+  };
+  const watching = view.phase !== "before";
+  const past48 = view.elapsedMs !== null && view.elapsedMs >= hours(48);
+  return (
+    <div class="dv-today">
+      <DayStrip day={day} startAt={props.startAt} tzOffsetMin={tz} lang={ctx.lang} t={ctx.t} fmt={ctx.fmt} />
+      <TodayHero
+        view={view}
+        t={ctx.t}
+        fmt={ctx.fmt}
+        lang={ctx.lang}
+        tzOffsetMin={tz}
+        onChoose={choose}
+        onCheck={() => ctx.go?.("signs")}
+        before={<FeverBreak ctx={ctx} onLogged={() => undefined} cls="dv-primary" />}
+      />
+      {ctx.lang === "bn" ? (
+        <p class="dv-draft-chip" lang="bn">
+          {ctx.t("dv.today.draft")}
+        </p>
+      ) : null}
+      {past48 ? (
+        <p class="dv-doubt">{ctx.t("dv.watch.keep")}</p>
+      ) : (
+        <p class="dv-doubt">
+          <span class="dv-hospital-mark" aria-hidden="true">
+            <G id="hospital" size={14} />
+          </span>
+          {ctx.t("app.seekCare")}
+        </p>
+      )}
+      <WatchCard view={view} t={ctx.t} fmt={ctx.fmt} lang={ctx.lang} tzOffsetMin={tz} />
+      <LogNowTiles ctx={ctx} watching={watching} tzOffsetMin={tz} />
+    </div>
   );
 }
 
@@ -277,6 +273,36 @@ function QuickLogs(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
   );
 }
 
+/** Since last urine and the vomit counts. They lived on Home before DV revision R2 and now sit on the Log tab, with the log buttons. */
+function Stats(props: { ctx: ScreenContext }) {
+  const { ctx } = props;
+  const now = ctx.snapshot.now;
+  const urine = lastOf(ctx, "urine");
+  const vomits = eff(ctx).filter((e) => e.type === "vomit");
+  const inLast = (h: number) => vomits.filter((e) => now - e.occurredAt <= hours(h) && e.occurredAt <= now).length;
+  const urineAlert = ctx.snapshot.eval.alerts.some((a) => a.ruleId === "dv.urine.gap" && a.state !== "resolved");
+  return (
+    <>
+      <section class="vk-panel dv-stat dv-i-urine" aria-label={ctx.t("ev.urine")}>
+        <h2>{ctx.t("ev.urine")}</h2>
+        {urine ? (
+          <Timer since={urine.occurredAt} now={now} label={ctx.t("dv.urine.since")} fmt={ctx.fmt} tone={urineAlert ? "urgent" : "calm"} />
+        ) : (
+          <p class="vk-dim">{ctx.t("dv.urine.none")}</p>
+        )}
+        {urineAlert || CITATIONS["Q-017"]?.verified ? null : <p class="vk-dim">{ctx.t("dv.urine.recordOnly")}</p>}
+      </section>
+      <section class="vk-panel dv-stat dv-i-vomit" aria-label={ctx.t("ev.vomit")}>
+        <h2>{ctx.t("ev.vomit")}</h2>
+        <p class="dv-count">
+          <span>{ctx.t("dv.vomit.count1h", { n: ctx.fmt.number(inLast(1)) })}</span>
+          <span>{ctx.t("dv.vomit.count6h", { n: ctx.fmt.number(inLast(6)) })}</span>
+        </p>
+      </section>
+    </>
+  );
+}
+
 /** Interim Log tab (UI v2 Run A, until DV-S8 lands): the existing quick logs, plus "The fever has come down" before the watch opens. */
 export function LogScreen(ctx: ScreenContext) {
   const u = useUndo();
@@ -291,6 +317,7 @@ export function LogScreen(ctx: ScreenContext) {
         <Setup ctx={ctx} onLogged={u.set} />
       ) : (
         <>
+          <Stats ctx={ctx} />
           <QuickLogs ctx={ctx} onLogged={u.set} hasTemp={def("temperature") !== undefined} />
           {open ? null : <FeverBreak ctx={ctx} onLogged={u.set} />}
         </>
@@ -318,102 +345,11 @@ function storeEvery(id: string, ms: number): void {
   }
 }
 
-const INTERVAL_CHOICES_MIN = [30, 60, 120, 180, 240] as const;
+const INTERVAL_MS = (min: number): number => min * MS_PER_MINUTE;
 
-// Hourglass geometry (viewBox 64x96). The glass is one closed path; the sand is clipped to it.
-const GLASS = "M16 10C16 33 29 40 29 48C29 56 16 63 16 86H48C48 63 35 56 35 48C35 40 48 33 48 10Z";
-const BULB = 36; // height of one bulb, from the cap to the neck
-
-/** The signature: sand runs from the top bulb to the bottom as the 48-hour watch passes. `fill` is 0..1. */
-function Hourglass(props: { label: string; fill: number; running: boolean }) {
-  const top = BULB * (1 - props.fill);
-  const bottom = BULB * props.fill;
-  return (
-    <svg class="dv-glass" role="img" aria-label={props.label} viewBox="0 0 64 96" width="72" height="108">
-      <defs>
-        <clipPath id="dv-glass-clip">
-          <path d={GLASS} />
-        </clipPath>
-      </defs>
-      <g clip-path="url(#dv-glass-clip)">
-        <rect class="dv-sand" x="0" y={String(46 - top)} width="64" height={String(top)} />
-        <rect class="dv-sand" x="0" y={String(86 - bottom)} width="64" height={String(bottom)} />
-        {props.running ? <rect class="dv-stream" x="31" y="46" width="2" height={String(40 - bottom)} /> : null}
-      </g>
-      <path class="dv-glass-line" d={GLASS} />
-      <rect class="dv-cap" x="10" y="4" width="44" height="6" rx="3" />
-      <rect class="dv-cap" x="10" y="86" width="44" height="6" rx="3" />
-    </svg>
-  );
-}
-
-/** The watch: an hourglass drawn by hand. The sand level follows elapsed time; reduced motion shows the same static drawing. */
-export function Watch(ctx: ScreenContext) {
-  const u = useUndo();
-  const [every, setEvery] = useState<number | null>(() => storedEvery(ctx.snapshot.watch.id));
-  const w = criticalWatchAt(ctx.snapshot.events, ctx.snapshot.now, every === null ? null : asDuration(every));
-  const choose = (min: number) => {
-    setEvery(min * MS_PER_MINUTE);
-    storeEvery(ctx.snapshot.watch.id, min * MS_PER_MINUTE);
-    void ctx.vigil.setCaregiverParam(ctx.snapshot.watch.id, SIGN_CHECK_PARAM, min * MS_PER_MINUTE);
-  };
-  if (w.status === "none")
-    return (
-      <Frame ctx={ctx}>
-        <section class="vk-panel dv-watch dv-watch-idle" aria-labelledby="dv-watch-title">
-          <div class="dv-watch-head">
-            <Hourglass label={ctx.t("dv.watch.title")} fill={0} running={false} />
-            <div class="dv-watch-text">
-              <h2 id="dv-watch-title">{ctx.t("dv.watch.title")}</h2>
-              <p>{ctx.t("dv.watch.notStarted")}</p>
-            </div>
-          </div>
-          {lastOf(ctx, "illness_start") ? <FeverBreak ctx={ctx} onLogged={u.set} /> : null}
-        </section>
-      </Frame>
-    );
-  const fill = Math.min(1, w.sinceMs / (48 * MS_PER_HOUR));
-  return (
-    <Frame ctx={ctx}>
-      <section class="vk-panel dv-watch" aria-labelledby="dv-watch-title">
-        <div class="dv-watch-head">
-          <Hourglass label={ctx.t("dv.watch.title")} fill={fill} running={fill < 1} />
-          <div class="dv-watch-text">
-            <h2 id="dv-watch-title">{ctx.t("dv.watch.title")}</h2>
-            <p class="dv-elapsed" aria-live="off">
-              {ctx.t("dv.watch.elapsed")}: <strong><Digits text={ctx.fmt.duration(w.sinceMs)} /></strong>
-            </p>
-          </div>
-        </div>
-        {w.markers.h24 ? <p class="dv-marker"><span class="dv-diamond" aria-hidden="true" />{ctx.t("dv.watch.marker24")}</p> : null}
-        {w.markers.h48 ? <p class="dv-marker"><span class="dv-diamond" aria-hidden="true" />{ctx.t("dv.watch.marker48")}</p> : null}
-        <Quote ctx={ctx} id="Q-005" textKey="dv.fever.dropQuote" />
-        <p class="dv-keep">{ctx.t("dv.watch.keep")}</p>
-      </section>
-      {w.lastCheckAt === null ? (
-        <section class="vk-panel dv-first">
-          <p class="dv-q">{ctx.t("dv.watch.firstCheck")}</p>
-          <SignCheck ctx={ctx} onLogged={u.set} />
-        </section>
-      ) : (
-        <p class="dv-meta">
-          {ctx.t("dv.home.lastCheck")}: {ctx.fmt.relative(w.lastCheckAt, ctx.snapshot.now)}
-        </p>
-      )}
-      <fieldset class="dv-interval">
-        <legend>
-          {ctx.t("dv.check.interval")} ({ctx.t("dv.check.fromLabel")})
-        </legend>
-        {INTERVAL_CHOICES_MIN.map((m) => (
-          <button key={m} type="button" class="vk-btn dv-chip" aria-pressed={every === m * MS_PER_MINUTE} onClick={() => choose(m)}>
-            <span class="dv-box" aria-hidden="true" />
-            {ctx.fmt.number(m)} {ctx.t("dv.unit.minutes")}
-          </button>
-        ))}
-      </fieldset>
-      {w.nextCheckDueAt !== null ? <p class="dv-meta">{ctx.t("dv.check.next")}: {ctx.fmt.absolute(w.nextCheckDueAt, ctx.vigil.clock.tzOffsetMin())}</p> : null}
-    </Frame>
-  );
+/** The signature slot above Home. Today is one screen drawn by Home (DV revision R2), so this draws nothing. */
+export function Watch(_ctx: ScreenContext) {
+  return <></>;
 }
 
 /** Both languages side by side (stacked on a phone). Recorded facts only. The Bangla side is a draft. */

@@ -1,9 +1,50 @@
 import { useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
 import type { Alert, Severity } from "../src/rules/types.js";
 import type { Translate } from "../src/i18n/catalog.js";
 import { SEVERITY_SHAPE } from "./theme.js";
 
 const ORDER: Readonly<Record<Severity, number>> = { urgent: 0, due: 1, info: 2 };
+
+/** UI v2 marks (DESIGN-SPEC SK-7): urgent a filled 10 px square, due a 12 x 10 triangle, note a filled 10 px circle. */
+const CARD_MARK: Readonly<Record<Severity, { w: number; h: number; d: string }>> = {
+  urgent: { w: 10, h: 10, d: "M0 0h10v10H0z" },
+  due: { w: 12, h: 10, d: "M6 0L12 10H0z" },
+  info: { w: 10, h: 10, d: "M5 0a5 5 0 1 0 0 10A5 5 0 0 0 5 0z" },
+};
+
+/** Shape plus word (SK-7). The word is the core severity word in the language in use; never colour alone. */
+export function AlertMark(props: { severity: Severity; t: Translate }) {
+  const m = CARD_MARK[props.severity];
+  return (
+    <span class={`vk-amark vk-amark-${props.severity}`}>
+      <svg viewBox={`0 0 ${m.w} ${m.h}`} width={m.w} height={m.h} aria-hidden="true" focusable="false">
+        <path d={m.d} fill="currentColor" />
+      </svg>
+      <strong class="vk-amark-word">{props.t(`core.sev.${props.severity}`)}</strong>
+    </span>
+  );
+}
+
+/**
+ * Alert card (SK-7): radius 20, the mark and word on top, then the app's content. Urgent sits on the urgent tint, due
+ * on the due tint, a note on the surface with a line border. `tone="page"` is the urgent card on a page that is
+ * already red (a 2 px urgent border on the surface); `tone="prompt"` is a note on the app's prompt tint.
+ */
+export function AlertCard(props: { severity: Severity; t: Translate; tone?: "page" | "prompt"; children?: ComponentChildren }) {
+  const tone = props.tone === undefined ? "" : ` is-${props.tone}`;
+  return (
+    <section class={`vk-acard vk-acard-${props.severity}${tone}`}>
+      <AlertMark severity={props.severity} t={props.t} />
+      <div class="vk-acard-body">{props.children}</div>
+    </section>
+  );
+}
+
+/** Orders alerts for display: urgent, then due, then notes; newest first within a severity. */
+export function alertOrder(a: Pick<Alert, "severity" | "firedAt" | "id">, b: Pick<Alert, "severity" | "firedAt" | "id">): number {
+  return ORDER[a.severity] - ORDER[b.severity] || b.firedAt - a.firedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
 
 /** Shape marker plus text label. Severity is never colour alone. */
 export function SeverityMark(props: { severity: Severity; t: Translate }) {
@@ -57,7 +98,7 @@ export function AlertStack(props: { alerts: readonly Alert[]; t: Translate; onAc
   const shown = props.alerts
     .filter((a) => a.state !== "resolved")
     .slice()
-    .sort((a, b) => ORDER[a.severity] - ORDER[b.severity] || b.firedAt - a.firedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    .sort(alertOrder);
   if (shown.length === 0) return null;
   return (
     <div class="vk-stack">

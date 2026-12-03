@@ -18,6 +18,6 @@ Added by UI2-04 (2026-12-03), shipped fonts for Dengue Vigil only (`@vigil/dengu
 
 | Package | Version range | License | Used by | Why |
 |---|---|---|---|---|
-| @fontsource-variable/baloo-2 | ^5.3.0 | OFL-1.1 | `@vigil/dengue-vigil` | Latin face, file `baloo-2-latin-wght-normal.woff2`, 33,188 B (32.4 KB) |
-| @fontsource-variable/baloo-da-2 | ^5.3.0 | OFL-1.1 | `@vigil/dengue-vigil` | Bangla display face, file `baloo-da-2-bengali-wght-normal.woff2`, 90,064 B (88.0 KB) |
+| @fontsource-variable/figtree | ^5.3.0 | OFL-1.1 | `@vigil/dengue-vigil` | Latin face (dev dependency, bundled by Vite), file `figtree-latin-wght-normal.woff2`, 20,156 B |
+| @fontsource-variable/newsreader | ^5.3.0 | OFL-1.1 | `@vigil/dengue-vigil` | Quote face, italic, file `newsreader-latin-wght-italic.woff2`, 64,520 B |
 | @fontsource-variable/noto-sans-bengali | ^5.3.0 | OFL-1.1 | `@vigil/dengue-vigil` | Bangla body face, file `noto-sans-bengali-bengali-wght-normal.woff2`, 107,720 B (105.2 KB) |

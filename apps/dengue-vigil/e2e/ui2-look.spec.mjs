@@ -10,7 +10,7 @@ const themeOf = (page) => page.evaluate(() => globalThis.document.documentElemen
 const NOON = new Date("2026-12-03T12:00:00+06:00");
 
 test.describe("Bangla type", () => {
-  test("Baloo Da 2 and Noto Sans Bengali render offline; ১১:১১ and ৮৮:৮৮ have equal width", async ({ page, context }) => {
+  test("Figtree and Noto Sans Bengali render offline; ১১:১১ and ৮৮:৮৮ have equal width", async ({ page, context }) => {
     await page.clock.install({ time: NOON }); // Auto is day at noon, so the close-up is a day screenshot
     await openApp(page, "./?lang=bn");
     await startApp(page);
@@ -20,20 +20,20 @@ test.describe("Bangla type", () => {
 
     // The three faces load from the precache, and each script has a face.
     const loaded = await page.evaluate(async () => {
-      const faces = ['800 28px "DV Baloo Da 2"', '500 16px "DV Noto Sans Bengali"', '800 30px "DV Baloo 2"'];
+      const faces = ['700 28px "DV Noto Sans Bengali"', '500 16px "DV Noto Sans Bengali"', '700 30px "DV Figtree"'];
       const samples = ["\u0995\u09CD\u09B7\u09C1\u09A6\u09CD\u09B0", "\u09B9\u09BE\u09B8\u09AA\u09BE\u09A4\u09BE\u09B2\u09C7", "Dengue"];
       await Promise.all(faces.map((f, i) => globalThis.document.fonts.load(f, samples[i])));
       return faces.map((f, i) => globalThis.document.fonts.check(f, samples[i]));
     });
     expect(loaded).toEqual([true, true, true]);
     const families = await page.evaluate(() => [...globalThis.document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/"/g, "")).sort());
-    expect(families).toEqual(expect.arrayContaining(["DV Baloo 2", "DV Baloo Da 2", "DV Noto Sans Bengali"]));
+    expect(families).toEqual(expect.arrayContaining(["DV Figtree", "DV Noto Sans Bengali"]));
     // None of the old faces is left.
-    expect(await page.evaluate(() => [...globalThis.document.fonts].map((f) => f.family).join(" "))).not.toMatch(/Anek|Hanken/);
+    expect(await page.evaluate(() => [...globalThis.document.fonts].map((f) => f.family).join(" "))).not.toMatch(/Anek|Hanken|Baloo/);
 
     // Close-up: conjuncts (ক্ষুদ্র, হাসপাতালে, বিপদ-লক্ষণ, প্রস্রাব) and the two digit strings, same box, same font.
     const widths = await page.evaluate(async () => {
-      await globalThis.document.fonts.load('800 46px "DV Baloo Da 2"', "\u09E7\u09EE");
+      await globalThis.document.fonts.load('800 46px "DV Noto Sans Bengali"', "\u09E7\u09EE");
       const bn = (s) => [...s].map((c) => (c >= "\u09E6" && c <= "\u09EF" ? `<span class="vk-digit">${c}</span>` : c)).join("");
       const box = globalThis.document.createElement("div");
       box.id = "e2e-closeup";
@@ -50,8 +50,9 @@ test.describe("Bangla type", () => {
       return { boxed: [w("a"), w("b")], plain: [w("c"), w("d")] };
     });
     expect(Math.abs(widths.boxed[0] - widths.boxed[1]), `boxed ${widths.boxed}`).toBeLessThanOrEqual(0.01);
-    // Control: without boxes the two strings differ, which is the jitter the boxes remove.
-    expect(Math.abs(widths.plain[0] - widths.plain[1]), `plain ${widths.plain}`).toBeGreaterThan(0.5);
+    // DV revision R2 dropped Baloo Da 2. Noto Sans Bengali draws its digits at one width, so the unboxed control strings
+    // no longer differ; the boxes still hold the width fixed for any face.
+    expect(Math.abs(widths.plain[0] - widths.plain[1]), `plain ${widths.plain}`).toBeLessThanOrEqual(0.5);
     mkdirSync(OUT, { recursive: true });
     await page.locator("#e2e-closeup").screenshot({ path: `${OUT}dv-digits-closeup-390x844-bn-day.png` });
   });
