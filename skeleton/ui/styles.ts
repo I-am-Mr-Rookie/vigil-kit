@@ -5,7 +5,19 @@ export const shellCss = `
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--vk-bg);color:var(--vk-text);font-family:var(--vk-font-body);font-size:calc(16px * var(--vk-font-scale))}
 .vk-shell{max-width:480px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--vk-bg)}
-.vk-main{flex:1;padding:calc(var(--vk-space) * 2)}
+.vk-main{flex:1;padding:calc(var(--vk-space) * 2);padding-bottom:calc(var(--vk-space) * 2 + var(--vk-nav-h,0px) + var(--vk-bar-h,0px) + var(--vk-notice-h,0px))}
+.vk-col{display:flex;flex-direction:column;gap:calc(var(--vk-space) * 2)}
+.vk-col>*{margin:0}
+.vk-file{position:relative;display:flex;align-items:center;justify-content:center}
+.vk-file input{position:absolute;opacity:0;width:1px;height:1px}
+.vk-file:focus-within{outline:3px solid var(--vk-focus);outline-offset:2px}
+.vk-nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0}
+.vk-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:${TOUCH_PRIMARY_PX}px;padding:2px;font-size:12px;line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.vk-tab svg{flex:none}
+.vk-tab[aria-current="page"]{font-weight:700;border-color:var(--vk-accent)}
+.vk-seen{display:flex;width:100%;gap:var(--vk-space);align-items:center;min-height:${TOUCH_SECONDARY_PX}px;text-align:start}
+.vk-seen .vk-alert-msg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.vk-alert-seen{padding:0}
 .vk-bar{display:flex;gap:var(--vk-space);padding:var(--vk-space) calc(var(--vk-space) * 2);border-top:1px solid var(--vk-border);background:var(--vk-surface)}
 .vk-btn{min-height:${TOUCH_SECONDARY_PX}px;min-width:${TOUCH_SECONDARY_PX}px;padding:0 calc(var(--vk-space) * 2);border-radius:var(--vk-radius);border:2px solid var(--vk-border);background:var(--vk-surface);color:var(--vk-text);font:inherit}
 .vk-btn.vk-primary{min-height:${TOUCH_PRIMARY_PX}px;min-width:${TOUCH_PRIMARY_PX}px;border-color:var(--vk-urgent);flex:1}
