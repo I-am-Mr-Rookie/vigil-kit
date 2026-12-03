@@ -13,6 +13,7 @@ import { illnessDay } from "../events/illnessDay.js";
 import { buildClinicCard, renderClinicText } from "../logic/clinicCard.js";
 import { goNowReasons } from "../logic/goNow.js";
 import { GLYPHS } from "../theme.js";
+import { savedThemeId, setThemeId } from "../themeSwitch.js";
 import { Frame, logNow } from "./common.js";
 
 const def = (type: string) => EVENT_TYPES.find((d) => d.type === type);
@@ -84,7 +85,7 @@ function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
 export function SignsScreen(ctx: ScreenContext) {
   const u = useUndo();
   return (
-    <Frame ctx={ctx} undo={u.undo} onUndone={u.clear}>
+    <Frame ctx={ctx}>
       <SignCheck ctx={ctx} onLogged={u.set} />
     </Frame>
   );
@@ -144,6 +145,25 @@ function DayTiles(props: { ctx: ScreenContext; day: number }) {
   );
 }
 
+function ThemeButton(props: { ctx: ScreenContext }) {
+  const [id, setId] = useState(savedThemeId());
+  const next = id === "night" ? "day" : "night";
+  return (
+    <p>
+      <button
+        type="button"
+        class="vk-btn"
+        onClick={() => {
+          setThemeId(next);
+          setId(next);
+        }}
+      >
+        {props.ctx.t(next === "day" ? "dv.theme.day" : "dv.theme.night")}
+      </button>
+    </p>
+  );
+}
+
 export function Home(ctx: ScreenContext) {
   const u = useUndo();
   const [sheet, setSheet] = useState(false);
@@ -157,7 +177,7 @@ export function Home(ctx: ScreenContext) {
   const temp = def("temperature");
   const urineAlert = ctx.snapshot.eval.alerts.some((a) => a.ruleId === "dv.urine.gap" && a.state !== "resolved");
   return (
-    <Frame ctx={ctx} undo={u.undo} onUndone={u.clear}>
+    <Frame ctx={ctx}>
       <h1>{ctx.t("dv.home.title")}</h1>
       {start === undefined || day === null ? (
         <Setup ctx={ctx} onLogged={u.set} />
@@ -210,9 +230,9 @@ export function Home(ctx: ScreenContext) {
               )
             ) : null}
           </section>
-          <FeverBreak ctx={ctx} onLogged={u.set} />
         </section>
       )}
+      <ThemeButton ctx={ctx} />
     </Frame>
   );
 }
@@ -230,16 +250,16 @@ export function Watch(ctx: ScreenContext) {
   };
   if (w.status === "none")
     return (
-      <Frame ctx={ctx} undo={u.undo} onUndone={u.clear}>
-        <h1>{ctx.t("dv.watch.title")}</h1>
+      <Frame ctx={ctx}>
+        <h2>{ctx.t("dv.watch.title")}</h2>
         <p>{ctx.t("dv.watch.notStarted")}</p>
-        <FeverBreak ctx={ctx} onLogged={u.set} />
+        {lastOf(ctx, "illness_start") ? <FeverBreak ctx={ctx} onLogged={u.set} /> : null}
       </Frame>
     );
   const fill = Math.min(1, w.sinceMs / (48 * MS_PER_HOUR));
   return (
-    <Frame ctx={ctx} undo={u.undo} onUndone={u.clear}>
-      <h1>{ctx.t("dv.watch.title")}</h1>
+    <Frame ctx={ctx}>
+      <h2>{ctx.t("dv.watch.title")}</h2>
       <svg role="img" aria-label={ctx.t("dv.watch.title")} viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5">
         <path d={GLYPHS["hourglass"] ?? ""} />
         <rect x="9" y={String(21 - 4 * fill)} width="6" height={String(4 * fill)} fill="currentColor" stroke="none" />

@@ -111,6 +111,8 @@ export const en: Catalog = {
   "dv.card.reasons": r("Reasons recorded: {n}"),
   "dv.card.copy": r("Copy card text"),
   "dv.card.copied": r("Copied"),
+  "dv.theme.day": r("Day colors"),
+  "dv.theme.night": r("Night colors"),
 
   // Medicines: the caregiver's own plan. No default, no preset.
   "dv.med.title": r("Medicines"),

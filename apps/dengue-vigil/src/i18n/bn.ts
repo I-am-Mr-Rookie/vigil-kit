@@ -111,6 +111,8 @@ export const bn: Catalog = {
   "dv.card.reasons": d("লেখা কারণ: {n}"),
   "dv.card.copy": d("কার্ডের লেখা কপি করুন"),
   "dv.card.copied": d("কপি হয়েছে"),
+  "dv.theme.day": d("দিনের রং"),
+  "dv.theme.night": d("রাতের রং"),
 
   // Medicines (draft).
   "dv.med.title": d("ওষুধ"),
