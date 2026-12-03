@@ -33,3 +33,5 @@ Kiro features: spec tasks WH-02..19, property tests (fast-check, reference model
 2026-12-03 06:20 | DV-C | Crew worker dispatch (Dengue Vigil lane); dengue-vigil specs as plan; Playwright MCP on localhost:8161 at 390x844 (Bangla, night and day) to run the real app end to end; skills not opened. Output: found and fixed duplicate alert stacks and undo bars, duplicate fever-break button, missing start-day choice, no day/night switch, favicon 404; e2e journeys drafted. | PR dv-c
 ## 2026-12-03 WH-C (Witching Hour browser run)
 Kiro features: Crew dispatch WH-C, spec tasks WH-12..19, steering design-language and clinical-safety. Playwright MCP on localhost at 390x844 found 5 usability bugs (duplicate ghost, help below fold, white inputs, help list without lead-in, unclear labels), all fixed. 7 e2e journeys written for the GQ-02 harness (not yet run). No skills, Mobbin, exa or context7 used.
+
+- 2026-12-03 06:25 | SK-G | Crew Core lane, spec task fix wave | Output: shell extras (help extras, theme toggle, handoff/transfer tabs, Bangla undo digits) with 5 happy-dom tests | Why: app lanes found these gaps in real-browser runs | Branch sk-g
