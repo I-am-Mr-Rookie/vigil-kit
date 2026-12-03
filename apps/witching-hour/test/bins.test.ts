@@ -1,6 +1,7 @@
 import { asEventId, asInstant, asWatchId, MS_PER_HOUR, MS_PER_MINUTE, type VigilEvent } from "@vigil/core";
 import { fcRuns } from "@vigil/core/testing";
 import fc from "fast-check";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ageBand, ageDays, birthDateOf } from "../src/domain/ageBand.js";
 import { dayBins } from "../src/domain/bins.js";
@@ -66,6 +67,16 @@ describe("P-WH-5 day bins", () => {
       }),
       { numRuns: fcRuns() },
     );
+  });
+});
+
+describe("P-WH-5 archived counterexample (seed -1302283137)", () => {
+  it("a crying start exactly 7 days before now is counted in the oldest bin", () => {
+    const file = new URL("./regressions/wh-bins-cry-start-at-window-edge.json", import.meta.url);
+    const { counterexample } = JSON.parse(readFileSync(file, "utf8")) as { counterexample: Array<{ t: string; at: number }> };
+    const events = counterexample.map((r, i) => ev(i, r.t, r.at));
+    expect(dayBins(events, NOW).map((b) => b.cryCount)).toEqual([0, 0, 0, 0, 0, 0, 1]);
+    expect(dayBins([ev(1, "wh.cry_start", NOW_MIN)], NOW)[0]?.cryCount).toBe(1);
   });
 });
 

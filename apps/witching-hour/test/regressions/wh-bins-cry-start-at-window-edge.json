@@ -1,0 +1,6 @@
+{
+  "name": "wh-bins-cry-start-at-window-edge",
+  "seed": -1302283137,
+  "path": "18:1:3",
+  "counterexample": [{ "t": "wh.cry_start", "at": 0 }]
+}
