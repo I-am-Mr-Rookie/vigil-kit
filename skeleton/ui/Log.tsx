@@ -1,4 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
+import { Digits } from "./Digits.js";
 import { MS_PER_SECOND, TIMER_RING_FULL_MS, UNDO_WINDOW_MS } from "../src/constants.js";
 import type { Translate } from "../src/i18n/catalog.js";
 import type { EventTypeDef, FieldDef } from "../src/log/eventLog.js";
@@ -44,7 +45,7 @@ export function Timer(props: {
       )}
       <div>
         <div class="vk-dim">{props.label}</div>
-        <div class="vk-timer-num">{text}</div>
+        <div class="vk-timer-num"><Digits text={text} /></div>
       </div>
     </div>
   );

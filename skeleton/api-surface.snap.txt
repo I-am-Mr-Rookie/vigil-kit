@@ -138,9 +138,12 @@ AlertStack: export function AlertStack(props: { alerts: readonly Alert[]; t: Tra
 AppShell: export function AppShell(props: { config: AppConfig; t: Translate; children?: ComponentChildren; /** Set when a new service worker is waiting. Call to apply it. */ onUpdate?: (() => void) | null; /** Pinned above the content on every screen, for example an `AlertStack`. */ banner?: ComponentChildren; /** Above the bottom bar: undo bar, offline notice. */ notice?: ComponentChildren; /** Tab row above the bottom bar. */ nav?: ComponentChildren; /** Screen context for components the app draws inside the help panel. */ helpCtx?: ScreenContext | null; /** Called when a help entry links to an app tab. The panel closes first. */ onHelpLink?: (tabId: string) => void; /** Extra controls in the bottom bar, before the help button (theme switch). */ barExtra?: ComponentChildren; })
 BackChip: export function BackChip(props: { label: string; name: string; glyph?: string | undefined; onBack: () => void })
 DIGITS_META_KEY: const DIGITS_META_KEY: "core.digits"
+DIGIT_BOX_EM: const DIGIT_BOX_EM: 0.62
 DeleteAll: export function DeleteAll(props: { t: Translate; onDelete: () => Promise<void> })
+DigitCell: export interface DigitCell { readonly text: string; /** True when the cell is a digit and gets a fixed box. */ readonly digit: boolean; }
 DigitStyle: export type DigitStyle = "native" | "western";
 DigitStyleToggle: export function DigitStyleToggle(props: { digits: DigitStyle; t: Translate; onChange: (d: DigitStyle) => void })
+Digits: export function Digits(props: { text: string; class?: string })
 Dock: export function Dock(props: { items: readonly DockItem[]; active: string | null; moreOpen: boolean; label: string; t: Translate; glyphs: Readonly<Record<string, string>>; onPick: (id: string) => void; })
 FALLBACK_GLYPHS: const FALLBACK_GLYPHS: Readonly<Record<string, string>>
 FirstRun: export function FirstRun(props: { config: FirstRunConfig; t: Translate; onStart: () => void })
@@ -162,8 +165,11 @@ Notice: export function Notice(props: { text?: string; button: string; onPress: 
 SEVERITY_SHAPE: const SEVERITY_SHAPE: Readonly<Record<Severity, { glyph: string; path: string; }>>
 SeverityMark: export function SeverityMark(props: { severity: Severity; t: Translate })
 Sheet: export function Sheet(props: { id: string; title: string; open?: boolean; onClose: () => void; /** Where focus goes back to. Default: the focused element when the sheet opened (Safari does not focus a tapped button). */ returnFocusTo?: () => Element | null; children?: ComponentChildren; })
+THEME_FADE_MS: const THEME_FADE_MS: 400
 THEME_META_KEY: const THEME_META_KEY: "core.theme"
-ThemeChoice: export type ThemeChoice = "day" | "night";
+ThemeChoice: export type ThemeChoice = ThemeMode | "auto";
+ThemeChoiceField: export function ThemeChoiceField(props: { choice: ThemeChoice; t: Translate; onChange: (c: ThemeChoice) => void })
+ThemeMode: export type ThemeMode = "day" | "night";
 ThemeToggle: export function ThemeToggle(props: { choice: ThemeChoice; t: Translate; onChange: (c: ThemeChoice) => void })
 ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color: { readonly bg: string; readonly surface: string; readonly text: string; readonly textDim: string; readonly accent: string; readonly urgent: string; readonly due: string; readonly info: string; readonly focus: string; readonly border: string; }; /** System or bundled fonts only. No remote fonts. */ readonly font: { readonly body: string; readonly display: string; readonly numeric: string; readonly scale: number }; readonly radius: number; readonly spacing: number; /** `reduced` overrides motion to 0. */ readonly motion: { readonly slow: number; readonly reduced: boolean }; /** Icon id to inline SVG path; app-owned. */ readonly glyphs: Readonly<Record<string, string>>; }
 Timer: export function Timer(props: { since: Instant; now: Instant; label: string; fmt: Formatter; shape?: "ring" | "bar"; tone: "calm" | "due" | "urgent"; })
@@ -176,18 +182,26 @@ VigilContext: const VigilContext: Context<VigilUi | null>
 VigilUi: export interface VigilUi { readonly vigil: Vigil; readonly watchId: WatchId; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; readonly digits: DigitStyle; }
 WhyView: export function WhyView(props: { alert: Alert; t: Translate; onBack: () => void })
 applyTheme: export function applyTheme(t: ThemeTokens, root: HTMLElement): void
+applyThemeFaded: export function applyThemeFaded(t: ThemeTokens, root: HTMLElement, reduced: boolean): void
+autoTheme: export function autoTheme(prefersDark: boolean, minutes: number): ThemeMode
 contrastRatio: export function contrastRatio(a: string, b: string): number
 contrastReport: export function contrastReport(t: ThemeTokens): ReadonlyArray<{ pair: string; ratio: number; pass: boolean }>
 coreCatalogs: const coreCatalogs: Readonly<Record<import("<skeleton>/src/index").Lang, Readonly<Record<string, import("<skeleton>/src/index").CatalogEntry>>>>
+devicePrefersDark: const devicePrefersDark: (win: { matchMedia?: Window["matchMedia"]; }) => boolean
+digitCells: export function digitCells(text: string): readonly DigitCell[]
 dockProblems: export function dockProblems(items: readonly DockItem[], tabIds: readonly string[], more: readonly MoreRow[] = []): string[]
 frameMetrics: export function frameMetrics(viewportWidth: number): FrameMetrics
+graphemes: export function graphemes(text: string): readonly string[]
 loadLangPrefs: export async function loadLangPrefs(store: MetaStore, defaultLang: Lang): Promise<LangPrefs>
+localMinutes: export function localMinutes(nowMs: number, tzOffsetMin: number): number
 mountApp: export async function mountApp(config: AppConfig, root: HTMLElement, deps: MountDeps = {}): Promise<void>
 neutralTheme: const neutralTheme: ThemeTokens
 prefersReducedMotion: export function prefersReducedMotion(win: { matchMedia?: Window["matchMedia"] } | undefined = typeof window === "undefined" ? undefined : window): boolean
+resolveTheme: export function resolveTheme(choice: ThemeChoice, prefersDark: boolean, minutes: number): ThemeMode
 ringRemaining: export function ringRemaining(t0: number, now: number, windowMs: number): number
 saveDigits: export function saveDigits(store: MetaStore, digits: DigitStyle): Promise<void>
 saveLang: export function saveLang(store: MetaStore, lang: Lang): Promise<void>
+truncateGraphemes: export function truncateGraphemes(text: string, max: number): string
 useVigil: export function useVigil(): VigilUi
 withCore: export function withCore(app: Catalogs): Catalogs
 ## pwa/index.ts

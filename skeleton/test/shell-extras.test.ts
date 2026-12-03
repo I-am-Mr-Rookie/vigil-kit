@@ -50,11 +50,12 @@ const flush = async (): Promise<void> => {
 const btn = (root: HTMLElement, s: string): HTMLButtonElement =>
   [...root.querySelectorAll("button, label")].find((b) => b.textContent?.includes(s)) as HTMLButtonElement;
 
-async function boot(cfg = config, store = memoryStore()): Promise<HTMLElement> {
+const NOON = asInstant(12 * 3_600_000);
+async function boot(cfg = config, store = memoryStore(), at = asInstant(1_000_000)): Promise<HTMLElement> {
   const root = document.createElement("div");
   document.body.appendChild(root);
   await act(async () => {
-    await mountApp(cfg, root, { store, clock: new FakeClock(asInstant(1_000_000)) });
+    await mountApp(cfg, root, { store, clock: new FakeClock(at) });
   });
   await flush();
   act(() => btn(root, "Start").click());
@@ -94,10 +95,11 @@ describe("shell extras", () => {
     await flush();
     expect(document.documentElement.style.getPropertyValue("--vk-bg")).toBe(day.color.bg);
     expect(await store.getMeta("core.theme")).toBe("day");
+    // Auto is the default (U2-R6): at noon with no dark scheme it is day; the button names the choice it switches to.
     lightPref(true);
-    const dayFirst = await boot();
+    const dayFirst = await boot(config, memoryStore(), NOON);
     expect(document.documentElement.style.getPropertyValue("--vk-bg")).toBe(day.color.bg);
-    expect(btn(dayFirst, "Screen: Night")).toBeDefined();
+    expect(btn(dayFirst, "Screen: Day")).toBeDefined();
     const plain = await boot(plainConfig);
     expect(btn(plain, "Screen:")).toBeUndefined();
   });

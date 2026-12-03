@@ -10,8 +10,8 @@ import { withCore } from "../src/i18n/core.js";
 import { App, FIRST_RUN_META_KEY, SUBJECT_META_KEY } from "./App.js";
 import { registerServiceWorker, whenIdle } from "./registerSw.js";
 import { frameCss, shellCss } from "./styles.js";
-import { applyTheme } from "./theme.js";
-import { hasThemeChoice, loadThemeChoice, themeFor } from "./ThemeSwitch.js";
+import { applyTheme, localMinutes } from "./theme.js";
+import { devicePrefersDark, hasThemeChoice, loadThemeChoice, resolveTheme, themeFor } from "./ThemeSwitch.js";
 
 const DEVICE_META_KEY = "core.device";
 
@@ -61,8 +61,11 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
     known.find((w) => w.id === saved) ??
     known[0] ??
     (await vigil.createWatch(makeTranslator(prefs.lang, withCore(config.catalogs), () => undefined)("core.watch.default")));
-  const themeChoice = await loadThemeChoice(store, doc.defaultView ?? {});
-  if (hasThemeChoice(config)) applyTheme(themeFor(config, themeChoice), doc.documentElement);
+  const themeChoice = await loadThemeChoice(store);
+  if (hasThemeChoice(config)) {
+    const mode = resolveTheme(themeChoice, devicePrefersDark(doc.defaultView ?? {}), localMinutes(clock.now(), clock.tzOffsetMin()));
+    applyTheme(themeFor(config, mode), doc.documentElement);
+  }
   const firstRun = (await store.getMeta<boolean>(FIRST_RUN_META_KEY)) !== true;
 
   let offlineReady = false;
