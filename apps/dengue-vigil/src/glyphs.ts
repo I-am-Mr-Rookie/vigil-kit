@@ -1,11 +1,11 @@
 // Dengue Vigil glyph set (DESIGN-SPEC 3.3): 24 grid, 1.8 stroke, round caps and joins. Drawn from scratch as path data;
 // no traced or copied artwork. Ids that carry app words (hospital, capsule, thermometer, droplet, bowl) live here, not in /skeleton.
 export const DV_GLYPHS: Readonly<Record<string, string>> = {
-  today: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 3a9 9 0 0 1 9 9M12 11.2v1.6",
+  today: "M7 3.5v3M17 3.5v3M6.5 5.5h11A2.5 2.5 0 0 1 20 8v9.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5V8a2.5 2.5 0 0 1 2.5-2.5zM4 10h16",
   check: "M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6zM9 12l2.2 2.2L15.5 10",
-  log: "M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 8.5v7M8.5 12h7",
+  log: "M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17zM14 8l3 3M12 20h8",
   more: "M5 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0",
-  hospital: "M4 10.5L12 4l8 6.5V20H4zM12 9.5v5M9.5 12h5M10 20v-3h4v3",
+  hospital: "M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4zM12 8v8M8 12h8",
   phone: "M6 4h2.5l1.8 4.5-2 1.4a10 10 0 0 0 5.8 5.8l1.4-2L20 15.5V18a2 2 0 0 1-2 2C10.3 20 4 13.7 4 6a2 2 0 0 1 2-2z",
   card: "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM7 10h6M7 14h9",
   capsule: "M10.6 19.4a4.6 4.6 0 0 1-6.5-6.5l6.3-6.3a4.6 4.6 0 0 1 6.5 6.5zM7.3 9.7l7 7",
