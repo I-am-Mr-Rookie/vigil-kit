@@ -18,7 +18,7 @@ Each server below was started and called successfully on 2026-12-03 before this 
 
 Mobbin:
 
-- `mobbin` is set up and signed in by Koushik in Kiro's user MCP settings (`~/.kiro/settings/mcp.json`). Crew workers do not load that file (`includeMcpJson: false`), so a worker may or may not see `@mobbin` tools. If you have them, use them in the design lane only, for references, at most about 30 searches for the whole run. If you don't, continue without Mobbin and say so once in RUN-STATE "Tools". Never change MCP configuration to get it.
+- `mobbin` is set up and signed in by Koushik in Kiro's user MCP settings (`~/.kiro/settings/mcp.json`). Crew workers do not load that file (`includeMcpJson: false`), so a worker may or may not see `@mobbin` tools. Mobbin is required in the design lane for every design work item. Pick reference apps from Mobbin's Health & Fitness Top rated and Most popular lists first. Log each reference as a link plus what was taken. Never commit Mobbin images. If a design work item has no `@mobbin` tools, continue without Mobbin and say so once in RUN-STATE "Tools". Never change MCP configuration to get it.
 
 Not available:
 
