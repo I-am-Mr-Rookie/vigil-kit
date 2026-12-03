@@ -21,7 +21,7 @@ export function registerServiceWorker(onWaiting: (apply: () => void) => void, on
 }
 
 /** Reloads once when a new worker takes over an already-controlled page (an update). The first install claims the page too; that must not reload. */
-export function reloadOnUpdate(sw: Pick<ServiceWorkerContainer, "controller" | "addEventListener">, reload: () => void): void {
+export function reloadOnUpdate(sw: { controller: unknown; addEventListener: (type: "controllerchange", f: () => void) => void }, reload: () => void): void {
   let hadController = sw.controller !== null;
   sw.addEventListener("controllerchange", () => {
     if (!hadController) {

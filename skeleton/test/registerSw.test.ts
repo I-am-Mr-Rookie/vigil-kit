@@ -4,7 +4,7 @@ import { reloadOnUpdate } from "../ui/registerSw.js";
 const fake = (controller: object | null) => {
   let fire = (): void => {};
   return {
-    sw: { controller: controller as ServiceWorker | null, addEventListener: (_: string, f: () => void) => { fire = f; } } as unknown as ServiceWorkerContainer,
+    sw: { controller, addEventListener: (_: "controllerchange", f: () => void): void => { fire = f; } },
     fire: () => fire(),
   };
 };
