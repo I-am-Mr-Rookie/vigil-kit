@@ -4,7 +4,7 @@ import type { EventData, Instant, ScreenContext, VigilEvent } from "@vigil/core"
 
 /** Wraps a screen's content. */
 export function Frame(props: { ctx: ScreenContext; children: ComponentChildren }) {
-  return <div>{props.children}</div>;
+  return <div class="dv">{props.children}</div>;
 }
 
 /** Logs one event (now, unless `occurredAt` is given). Returns the stored event, or null when the log refused it. */

@@ -25,8 +25,8 @@ export function watchRequests(page, baseURL) {
 }
 
 /**
- * Opens the app and waits until the shell has rendered and the service worker controls the page.
- * The first visit reloads once when the worker takes control, so tests must wait for that.
+ * Opens the app and waits until the shell has rendered and the service worker controls the page
+ * (so offline checks work). The first install claims the page without a reload (SK-H).
  */
 export async function openApp(page, path = "./") {
   await page.goto(path);
@@ -61,4 +61,5 @@ export async function expectNoSeriousA11y(page, label) {
   expect(bad.map((v) => `${label}: ${v.id} (${v.impact}) ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   return violations;
 }
+
 
