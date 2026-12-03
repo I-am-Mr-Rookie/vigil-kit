@@ -147,12 +147,12 @@ export function Home(ctx: ScreenContext) {
       <p class="wh-status">
         <span>{since(DIAPER, "wh.status.diaper")}</span>
         <span>{since(SLEEP, "wh.status.sleep")}</span>
+        {running !== null ? (
+          <span class="wh-running">
+            {t("wh.feed.running")} {fmt.absolute(running.occurredAt, vigil.clock.tzOffsetMin())}
+          </span>
+        ) : null}
       </p>
-      {running !== null ? (
-        <p class="wh-status">
-          {t("wh.feed.running")} {fmt.absolute(running.occurredAt, vigil.clock.tzOffsetMin())}
-        </p>
-      ) : null}
       {demoHref !== null ? <a class="wh-demo-link" href={demoHref}>{t("wh.demo.link")}</a> : null}
       {when}
       <button type="button" class="vk-btn wh-morebtn" onClick={() => setView("more")}>

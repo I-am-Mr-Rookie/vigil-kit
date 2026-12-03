@@ -1,29 +1,30 @@
 import type { ThemeTokens } from "@vigil/core";
 import { glyphs } from "../glyphs/index.js";
 
-// Warm, dim palette. The only claim is less glare for the caregiver.
+// Warm, dim palette: candle amber on warm near-black, bone text. The only claim is less glare for the caregiver.
+// Fonts are self-hosted (see styles.ts @font-face); the fallbacks only cover the first paint.
 export const candleTheme: ThemeTokens = {
   id: "candle",
   color: {
-    bg: "#0C0807",
-    surface: "#1A1210",
-    text: "#EBD9C3",
-    textDim: "#B8A08A",
-    accent: "#E8913A",
-    urgent: "#FF8A78",
-    due: "#E6B450",
-    info: "#9FB8C8",
-    focus: "#F2C879",
-    border: "#7A6454",
+    bg: "#14100D",
+    surface: "#1F1915",
+    text: "#F3E7D9",
+    textDim: "#C2AE9A",
+    accent: "#F2A65A",
+    urgent: "#FF9580",
+    due: "#EEC46A",
+    info: "#A9C3D3",
+    focus: "#FFD59A",
+    border: "#6F5D50",
   },
   font: {
-    body: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-    display: 'Georgia, "Iowan Old Style", "Times New Roman", serif',
-    numeric: 'Georgia, "Iowan Old Style", "Times New Roman", serif',
+    body: '"WH Text", "Segoe UI", sans-serif',
+    display: '"WH Display", Georgia, serif',
+    numeric: '"WH Display", Georgia, serif',
     scale: 1,
   },
-  radius: 16,
-  spacing: 10,
+  radius: 18,
+  spacing: 8,
   motion: { slow: 1200, reduced: false },
   glyphs,
 };
