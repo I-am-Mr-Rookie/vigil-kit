@@ -1,3 +1,4 @@
+/* global document, window */
 // Witching Hour P0 journeys, part 2 (WH-E): bottle steps, age band, week view, coping quotes, demo, 360x640, axe.
 // Runs with the shared harness (`npm run e2e`). No new helper: same locators as journeys.spec.mjs.
 import { expect, test } from "@playwright/test";
@@ -38,7 +39,8 @@ test("birth date fills the age question; crying section shows cited quotes with 
   await more(page).click();
   await expect(page.getByText("never shake your baby")).toBeVisible();
   await expect(page.getByRole("link", { name: /NHS/ }).first()).toHaveAttribute("href", /nhs\.uk/);
-  const d = new Date(Date.now() - 10 * 86_400_000);
+  const d = new Date();
+  d.setDate(d.getDate() - 10);
   const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   await page.getByLabel("Baby's birth date").fill(iso);
   await page.getByRole("button", { name: "Save birth date" }).click();
