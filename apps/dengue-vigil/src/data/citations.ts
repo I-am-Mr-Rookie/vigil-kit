@@ -104,10 +104,10 @@ export const CITATIONS: Readonly<Record<string, Citation>> = {
   "Q-022": {
     "sourceId": "S-014",
     "sourceName": "DGHS Shasthya Batayan (health helpline 16263)",
-    "locator": "????????? ??????? ???????? (About), first paragraph",
-    "quote": "?? ????????? ????????? ????????? ????? 16263(?? ??????? ???????)-?? ?? ??? ???? ????????? ????????? ????? ?????? ?????? ????????? ??????? ???? ??????",
-    "quoteLang": "en",
-    "derivation": "Official DGHS health helpline number 16263, 24 hours (same page: \"?? ????????? ?????? ?? ????? ????? ?????? ?????????\"). Bangla source text; show the number with the label \"Health helpline (DGHS)\". It is advice, not an emergency number.",
+    "locator": "স্বাস্থ্য বাতায়ন সম্পর্কে (About), first paragraph",
+    "quote": "এই স্বাস্থ্য বাতায়নের হেল্পলাইন নম্বর 16263(এক বাষট্টি তেষট্টি)-তে কল করে আপনি স্বাস্থ্য সংক্রান্ত যেকোন বিষয়ে সরাসরি ডাক্তারের পরামর্শ নিতে পারেন।",
+    "quoteLang": "bn",
+    "derivation": "Official DGHS health helpline number 16263, 24 hours (same page: \"এই হেল্পলাইন দিনরাত ২৪ ঘন্টা আপনার সেবায় নিয়োজিত\"). Bangla source text; show the number with the label \"Health helpline (DGHS)\". It is advice, not an emergency number.",
     "accessed": "2026-12-03",
     "url": "https://16263.dghs.gov.bd/",
     "verified": true
@@ -115,9 +115,9 @@ export const CITATIONS: Readonly<Record<string, Citation>> = {
   "Q-023": {
     "sourceId": "S-015",
     "sourceName": "National portal, emergency hotlines (999)",
-    "locator": "????? ?????? table, row ??? (page updated 7 Dec 2025)",
-    "quote": "?????? ??????????? ??? ??????? ????? ????? ??? ???? ??? ????? ?????? ????? ???? ??????",
-    "quoteLang": "en",
+    "locator": "জরুরি হটলাইন table, row ৯৯৯ (page updated 7 Dec 2025)",
+    "quote": "যেকোনো পরিস্থিতিতে এখন সবচেয়ে জরুরি নম্বর হলো ৯৯৯। এটি দেশের জাতীয় জরুরি সেবা নম্বর।",
+    "quoteLang": "bn",
     "derivation": "National emergency number 999 on the official national portal. The row also says police, fire service and ambulance are reachable and the line runs 24 hours. Not the 999.gov.bd site, whose TLS certificate fails.",
     "accessed": "2026-12-03",
     "url": "https://www.bangladesh.gov.bd/site/page/aaebba14-f52a-4a3d-98fd-a3f8b911d3d9/%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B0%E0%A6%BF-%E0%A6%B9%E0%A6%9F%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%A8",
@@ -126,10 +126,10 @@ export const CITATIONS: Readonly<Record<string, Citation>> = {
   "Q-B01": {
     "sourceId": "S-017",
     "sourceName": "S-017",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ১",
     "quote": "তীব্র পেটে ব্যথা",
     "quoteLang": "bn",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". Related English item: Q-026 (\"severe abdominal pain\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". Related English item: Q-026 (\"severe abdominal pain\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
     "accessed": "2026-12-03",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
     "verified": true
@@ -137,10 +137,10 @@ export const CITATIONS: Readonly<Record<string, Citation>> = {
   "Q-B02": {
     "sourceId": "S-017",
     "sourceName": "S-017",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ২",
     "quote": "ক্রমাগত বমি, দিনে ৩ বারের বেশী",
     "quoteLang": "bn",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". Related English item: Q-018 (\"Persistent vomiting (more than three times per day)\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". Related English item: Q-018 (\"Persistent vomiting (more than three times per day)\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
     "accessed": "2026-12-03",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
     "verified": true
@@ -148,10 +148,10 @@ export const CITATIONS: Readonly<Record<string, Citation>> = {
   "Q-B04": {
     "sourceId": "S-017",
     "sourceName": "S-017",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ৪",
     "quote": "মিউকোসাল রক্তপাত",
     "quoteLang": "bn",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". Related English item: Q-029 (\"bleeding gums or nose\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". Related English item: Q-029 (\"bleeding gums or nose\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
     "accessed": "2026-12-03",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
     "verified": true
@@ -159,10 +159,10 @@ export const CITATIONS: Readonly<Record<string, Citation>> = {
   "Q-B05": {
     "sourceId": "S-017",
     "sourceName": "S-017",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ৫",
     "quote": "অলসতা, অস্থিরতা",
     "quoteLang": "bn",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". Related English item: Q-031 (\"restlessness\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". Related English item: Q-031 (\"restlessness\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
     "accessed": "2026-12-03",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
     "verified": true

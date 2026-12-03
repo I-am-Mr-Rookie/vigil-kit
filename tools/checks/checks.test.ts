@@ -172,3 +172,26 @@ describe("kiro hooks (tests of the hook files, not catches)", () => {
     expect(run("skeleton", root).code).toBe(1);
   });
 });
+
+describe("CL-04 citations.ts", () => {
+  const ts = fs.readFileSync(path.join(repoRoot, "apps/dengue-vigil/src/data/citations.ts"), "utf8");
+  const quotes = JSON.parse(fs.readFileSync(path.join(repoRoot, "docs/clinical/quotes.json"), "utf8")) as { id: string; quote: string; locator: string }[];
+  it("has no run of ? and no U+FFFD", () => {
+    expect(ts).not.toMatch(/\?{3,}|\uFFFD/);
+  });
+  it("holds every used quote and locator verbatim from quotes.json", () => {
+    const body = ts.slice(ts.indexOf("= {") + 2, ts.lastIndexOf("}") + 1);
+    const cit = JSON.parse(body.replace(/,(\s*)\}$/, "$1}")) as Record<string, { quote: string; locator: string }>;
+    expect(Object.keys(cit).length).toBeGreaterThan(20);
+    for (const [id, c] of Object.entries(cit)) {
+      const q = quotes.find((x) => x.id === id);
+      expect(q, id).toBeTruthy();
+      expect(c.quote, id).toBe(q?.quote);
+      expect(c.locator, id).toBe(q?.locator);
+    }
+  });
+  it("is current with the generator", () => {
+    const r = spawnSync("node", ["scripts/gen-citations.mjs", "--check"], { cwd: repoRoot, encoding: "utf8" });
+    expect(r.status).toBe(0);
+  });
+});
