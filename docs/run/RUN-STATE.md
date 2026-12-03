@@ -1,5 +1,7 @@
 # RUN-STATE
 
+2026-12-03 16:00: Crew run ended. Work continues as one-task Kiro CLI runs (UI v2). Last green live deploy: main db5b057 at about 13:10, e2e:live 76 passed (RD-DEP4 report on branch rd-dep4).
+
 Updated: 2026-12-03 10:45 (Asia/Dhaka) by SCRIBE-3
 
 ## Current gate
