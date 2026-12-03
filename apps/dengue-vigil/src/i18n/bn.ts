@@ -83,6 +83,9 @@ export const bn: Catalog = {
   "dv.go.line16263": d("স্বাস্থ্য বাতায়ন"),
   "dv.setup.prompt": d("কে অসুস্থ?"),
   "dv.setup.child": d("একটি শিশু"),
+  "dv.setup.started": d("জ্বর কবে শুরু হয়েছে?"),
+  "dv.setup.today": d("আজ"),
+  "dv.setup.daysAgo": d("{n} দিন আগে"),
   "dv.setup.adult": d("একজন প্রাপ্তবয়স্ক"),
   "dv.home.timeline": d("অসুস্থতার দিনগুলো"),
   "dv.urine.since": d("শেষ প্রস্রাবের পর"),
@@ -111,6 +114,8 @@ export const bn: Catalog = {
   "dv.card.reasons": d("লেখা কারণ: {n}"),
   "dv.card.copy": d("কার্ডের লেখা কপি করুন"),
   "dv.card.copied": d("কপি হয়েছে"),
+  "dv.theme.day": d("দিনের রং"),
+  "dv.theme.night": d("রাতের রং"),
 
   // Medicines (draft).
   "dv.med.title": d("ওষুধ"),
