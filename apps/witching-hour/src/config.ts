@@ -40,4 +40,6 @@ export const config: AppConfig = {
     seekCareKey: "app.seekCare",
   },
   scenarios: [],
+  // Core TransferView (file export/import). Handoff stays the app's own tab (handoffLines).
+  shell: { transfer: true },
 };
