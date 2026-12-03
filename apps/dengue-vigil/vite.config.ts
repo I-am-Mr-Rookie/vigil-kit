@@ -14,11 +14,19 @@ export default defineConfig({
   plugins: [
     vigilPwa({
       appId: "dengue-vigil",
-      name: "Dengue Vigil",
+      name: "Dengue Vigil | ডেঙ্গু ভিজিল",
       shortName: "Dengue Vigil",
       themeColor: "#11142B",
       backgroundColor: "#11142B",
-      icons: [{ src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
+      lang: "bn",
+      description: "Dengue home watch, in Bangla and English. Works offline. A record, not a diagnosis.",
+      icons: [
+        { src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+        { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+        { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        { src: "apple-touch-icon.png", sizes: "180x180", type: "image/png", purpose: "any" },
+      ],
     }),
   ],
 });
