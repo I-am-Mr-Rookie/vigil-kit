@@ -1,5 +1,6 @@
 import type { EventData, ScreenContext } from "@vigil/core";
 import { useState } from "preact/hooks";
+import { ageBand, birthDateOf } from "../domain/ageBand.js";
 
 // Form limits only, taken from the event type's own min and max. Not clinical numbers.
 const START_DEG = 37;
@@ -37,7 +38,8 @@ export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) 
   const [deg, setDeg] = useState<number | null>(null);
   const [tenth, setTenth] = useState<number | null>(null);
   const [method, setMethod] = useState<string | null>(null);
-  const [band, setBand] = useState<string | null>(null);
+  // Filled in from the caregiver-entered birth date when there is one. Still changeable.
+  const [band, setBand] = useState<string | null>(() => ageBand(birthDateOf(ctx.snapshot.events), ctx.snapshot.now, ctx.vigil.clock.tzOffsetMin()));
   const total = deg === null ? null : deg * TENTHS_PER_DEG + (tenth ?? 0);
   const ok = total !== null && total >= lo && total <= hi && method !== null && band !== null;
   const options = (name: string): readonly string[] => {

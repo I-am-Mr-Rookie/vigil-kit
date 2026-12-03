@@ -4,7 +4,7 @@
 import fs from "node:fs";
 
 const root = new URL("../../../", import.meta.url);
-const IDS = ["Q-010", "Q-011", "Q-012", "Q-013", "Q-014", "Q-015"];
+const IDS = ["Q-010", "Q-011", "Q-012", "Q-013", "Q-014", "Q-015", "Q-024", "Q-039"];
 // Test hooks: --quotes=<file> and --out=<file> let a fixture prove the build fails on an unverified quote.
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const quotes = JSON.parse(fs.readFileSync(arg("quotes") ?? new URL("docs/clinical/quotes.json", root), "utf8"));
