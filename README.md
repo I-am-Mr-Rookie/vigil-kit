@@ -1,0 +1,124 @@
+# Vigil Kit
+
+[![CI](https://github.com/I-am-Mr-Rookie/vigil-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/I-am-Mr-Rookie/vigil-kit/actions/workflows/ci.yml)
+
+**An open-source, offline foundation for night-watch caregiving apps, shown by two apps built on it.** At 3 a.m. a tired caregiver runs on memory. Vigil Kit keeps a record, shows what is due, and blocks a second dose given too soon. It is a record, not a diagnosis.
+
+| App | Who it is for | Live (no login, works offline after the first visit) |
+|---|---|---|
+| **Witching Hour** | Parents of a baby aged 0 to 3 months, often two adults on night shifts | https://witching-hour-production-abcea114.up.railway.app |
+| **Dengue Vigil** | Families in Bangladesh watching a dengue patient at home. Bangla first, English too | https://dengue-vigil-production.up.railway.app |
+
+| Witching Hour | Dengue Vigil |
+|---|---|
+| ![Witching Hour home: ghost timer showing time since the last feed, one-tap log buttons, Get help now](docs/demo/screens/live-wh-tab1-390x844.png) | ![Dengue Vigil home: the watch card, illness day strip, Go to hospital now](docs/demo/screens/live-dv-en-tab1-390x844.png) |
+
+Both screenshots come from the live apps (`docs/demo/screens/live-*`, taken by `tools/e2e/shots-live.mjs`). Witching Hour is in its demo night.
+
+## Why this matters
+
+- Among 696,937 children under 6 with out-of-hospital medication errors (2002 to 2012), double doses were the most common error, at 27% of episodes. [Pediatrics 2014](https://pubmed.ncbi.nlm.nih.gov/25332497/), quote Q-042 in [`docs/clinical/quotes.json`](docs/clinical/quotes.json)
+- In Bangladesh in 2025, 81% of dengue patients who died were admitted only after 3 or more days of fever, and about 74% died within 48 hours of admission. [DGHS via The Daily Star, 22 September 2025](https://www.thedailystar.net/health/disease/news/late-admission-leading-cause-dengue-deaths-3992161)
+- The critical phase of dengue begins when the fever drops and typically lasts 24 to 48 hours. [CDC clinical signs](https://www.cdc.gov/dengue/hcp/clinical-signs/), quote Q-001
+
+These figures are context only. They are not shown as advice inside the apps.
+
+## What it does
+
+- Logs events in one or two taps, with no typing: feeds, diapers, sleep, crying, temperature, medicine doses, urine, vomiting, warning signs.
+- Shows what is due and what is overdue, and why. Every alert opens a "Why am I seeing this?" view with the verbatim source quote and a link.
+- Blocks a second dose that would come too soon (the Dose_Guard). The interval and daily maximum are typed in by the caregiver from the prescription or label. There are no defaults.
+- Hands a night over to another caregiver as text or a file, and keeps every open alert in it.
+- Moves a log between phones as a checksummed file. No server is involved.
+- Witching Hour adds a ghost timer that grows more present as time since the last feed grows, a 7-day view of its own log, and "Get help now".
+- Dengue Vigil adds an illness-day strip, a 48-hour watch that opens when the caregiver records that the fever has come down, a warning-sign check, and "Go to hospital now" with a bilingual clinic card.
+
+## What it does not do
+
+- It does not diagnose, triage, score risk, or predict.
+- It does not suggest doses, intervals, or medicines. It has no drug list.
+- It has no accounts, no server-side data, no analytics, no ads, and no AI at runtime.
+- It is not a medical device and does not replace a clinician. If in doubt, seek care now.
+
+## How it works
+
+```
+/skeleton                 @vigil/core: event log, cited rule engine, Dose_Guard, handoff,
+                          merge and checksummed bundles, offline storage, PWA shell, night UI primitives
+/apps/witching-hour       event types, cited rules, copy, theme, screens
+/apps/dengue-vigil        event types, cited rules, copy (en, bn), theme, screens
+```
+
+- Each app supplies only event types, cited rules, copy, and a theme. Apps use the skeleton through its public interface only ([`skeleton/CONTRACT.md`](skeleton/CONTRACT.md)). The skeleton never imports an app, and the apps never import each other.
+- The log is event-sourced. Times are UTC epoch milliseconds. The core reads time only from an injectable clock, so the same inputs give the same outputs.
+- A check fails the build if app words (feed, dengue, urine and so on) or clinical numbers appear in `/skeleton`: `npm run check:skeleton`.
+- Storage is IndexedDB through a small hand-written wrapper. The service worker is hand-written with a build-time precache list.
+- The only runtime dependency of the core is Preact. Fonts are self-hosted. See [`docs/THIRD-PARTY.md`](docs/THIRD-PARTY.md).
+
+## Safety model
+
+1. **A record, not a diagnosis.** The rules in [`.kiro/steering/clinical-safety.md`](.kiro/steering/clinical-safety.md) forbid diagnosis, reassurance, dose amounts, and unsourced numbers. `npm run check:copy` enforces the wording rules on the README, the Devpost text, the demo text, and app copy.
+2. **Cited rules.** Every clinical number lives in data with a source id, locator, verbatim quote, derivation note, and access date ([`docs/clinical/quotes.json`](docs/clinical/quotes.json), audit in [`docs/clinical/QUOTE-AUDIT.md`](docs/clinical/QUOTE-AUDIT.md)). When a source gives a range, the rule fires at the bound that comes first. `npm run check:citations` fails if a rule cites a missing or unverified quote.
+3. **Unverified means disabled.** A rule whose quote could not be checked against the live official page does not ship. `node docs/clinical/check-quotes.mjs` reports the registry state (49 of 49 quotes verified on 2026-12-03, per [`docs/run/RUN-STATE.md`](docs/run/RUN-STATE.md)).
+4. **Dose_Guard.** The next dose time is never earlier than the caregiver's interval allows, for any order of logged, merged, or backdated doses. This is a property test over generated histories (`skeleton/test`), compared with a brute-force model.
+5. **Property tests.** Each correctness property in the specs has a fast-check test. Fast mode runs 50 cases and full mode runs 1,000 (`npm run test:full`). Properties include: the rule engine matches a simple reference model, a handoff never drops an open alert, a tampered bundle changes nothing, and undone events never count.
+6. **Escalation is always visible.** "Get help now" (Witching Hour) and "Go to hospital now" (Dengue Vigil) are on every screen. The emergency number 999 is shown only through a verified official source (Q-023). 16263 is shown as a health advice line.
+
+## Sources
+
+Official sources only: WHO, DGHS and IEDCR (Bangladesh), NHS, CDC. The registry with URLs, locators, and access dates is in [`docs/clinical/SOURCES.md`](docs/clinical/SOURCES.md). The quote audit is [`docs/clinical/QUOTE-AUDIT.md`](docs/clinical/QUOTE-AUDIT.md). Bangla strings that are not an official quote are labelled DRAFT in the app and listed in [`docs/clinical/BANGLA-DRAFT.md`](docs/clinical/BANGLA-DRAFT.md).
+
+## How Kiro was used
+
+The full map, with a link for every claim, is [`docs/kiro/evidence-map.md`](docs/kiro/evidence-map.md). Summary:
+
+- **Specs.** Five specs in [`.kiro/specs/`](.kiro/specs/): vigil-skeleton, witching-hour, dengue-vigil, clinical-guardrails, release-and-demo. Each has a Kiro review log, correctness properties mapped to requirement ids, and tasks tagged P0, P1, P2. The critic review of the specs is [`docs/run/reviews/G1-critic.md`](docs/run/reviews/G1-critic.md).
+- **Steering.** Nine files in [`.kiro/steering/`](.kiro/steering/), always included. Clinical safety, design language, and the build system steered every lane.
+- **Hooks.** Three hooks in [`.kiro/hooks/`](.kiro/hooks/) run the skeleton vocabulary check, the copy lint, and the citation check on save. No hook has fired on a real problem so far. The checks they run are covered by tests ([`docs/run/runs/GQ-01.md`](docs/run/runs/GQ-01.md)).
+- **Property tests with real catches.**
+  - Witching Hour 7-day bins: fast-check found and shrank a counterexample (seed -1302283137). A crying start exactly at the window edge fell in no bin. The bug was real and was fixed in the app code ([`docs/run/runs/WH-BINS.md`](docs/run/runs/WH-BINS.md)).
+  - A second failure (seed 1509973262) in the voided-events property was a bad test oracle, not an app bug. Ids were not order-preserving, and the core breaks time ties by id. The test was fixed and the property was not loosened ([`docs/run/runs/WH-VOID.md`](docs/run/runs/WH-VOID.md)). This is a test fix, not a product catch.
+- **Human-style QA.** Scripted tests were green while a caregiver would have seen "?????" where four official Bangla warning signs belonged. QA found it, and the root cause was a non-UTF-8 save path ([`docs/run/reviews/QA-DV-G5.md`](docs/run/reviews/QA-DV-G5.md), [`docs/run/runs/CL-03.md`](docs/run/runs/CL-03.md)).
+- **Crew.** The run was orchestrated in Kiro Crew with lanes (Core, Witching Hour, Dengue Vigil, Clinical sources, Guardrails and QA, Release, Spec steward, Critic). [`docs/run/RUNS.md`](docs/run/RUNS.md) lists 51 dispatches as of 2026-12-03 10:45, each with its report. Lanes ran in parallel in separate worktrees and merged one at a time.
+
+What was prepared outside Kiro before the first commit (idea, draft requirements, draft steering) is listed in [`docs/PROVENANCE.md`](docs/PROVENANCE.md). No code was.
+
+## Install, test, build
+
+Needs Node 24.18.0 (`.nvmrc`) and npm 11. Run from the repo root.
+
+```
+npm ci                    # install (lockfile)
+npm run typecheck         # tsc strict, whole repo
+npm run lint              # eslint ban list
+npm test                  # unit and property tests, fast mode (50 cases per property)
+npm run test:full         # same, full mode (1,000 cases per property)
+npm run build             # builds both apps to apps/*/dist
+npm run check             # lint, skeleton, copy, citations, repo, secrets, size (build first)
+npm run preview:wh        # serve Witching Hour on PORT (default 8080)
+npm run preview:dv        # serve Dengue Vigil
+```
+
+End-to-end tests (Playwright, with axe-core) run with `npm run e2e` against a local build and `npm run e2e:live` against the live URLs. Deploy and live smoke: `node scripts/deploy.mjs` (smoke only: `node scripts/deploy.mjs --smoke-only`). These were run by the Release lane ([`docs/run/runs/RD-FG1.md`](docs/run/runs/RD-FG1.md)).
+
+Latest full-gate numbers on commit 3fae357: 186 of 186 unit and property tests at 1,000 cases, 55 of 55 e2e tests locally and on the live URLs, first-load JavaScript 43.6 KB gzip (Witching Hour) and 46.0 KB gzip (Dengue Vigil), 5,000-event rule evaluation 7.2 ms median. Source: [`docs/run/runs/RD-FG1.md`](docs/run/runs/RD-FG1.md).
+
+## Limitations
+
+- All Bangla text that is not an official quote is a DRAFT translation. It has not had a human review yet.
+- A rule stays disabled until its quote is verified. The registry and each app's rule data show which rules are on; this README does not list them.
+- WebKit (iOS Safari) was checked with Playwright only, not on a real iPhone. A first-install "Update ready" bug found there was fixed in SK-UPD ([`docs/run/runs/SK-UPD.md`](docs/run/runs/SK-UPD.md)).
+- Phone-to-phone transfer is by file. QR transfer is not built.
+- The apps are tested on Chromium and WebKit in an automated browser, not on a range of real phones.
+
+## Build your own vigil app
+
+An app is a folder under `/apps` with event types, cited rules (each pointing at a verified quote), copy, a theme, and screens. Start from [`skeleton/CONTRACT.md`](skeleton/CONTRACT.md) and one of the two existing apps. Add each quote to `docs/clinical/quotes.json` first. The checks will refuse a rule without one.
+
+## Built with
+
+Kiro (Crew, specs, steering, hooks), TypeScript 5, Vite 6, Preact 10, Vitest, fast-check, Playwright, axe-core, Railway. MCP servers used in the run, per [`docs/kiro/devlog.md`](docs/kiro/devlog.md): exa (official source pages), Playwright (local and live browser checks), Mobbin (design references, logged in [`docs/design/references.md`](docs/design/references.md)). Skills read as guidance, with no code copied: search-first, systematic-debugging, test-driven-development, ponytail, design-taste-frontend, frontend-design, accessibility, bengali-nlp. Design lanes ran on Claude Opus 5.5 at high effort, through Kiro Crew ([`docs/run/RUN-STATE.md`](docs/run/RUN-STATE.md)). The models used by the other lanes are not recorded in the repo.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
