@@ -39,6 +39,8 @@ test("critical watch shows the 24 hour marker after 24 hours", async ({ page }) 
   await start(page, undefined, false);
   await page.getByRole("button", { name: "জ্বর কমেছে", exact: true }).click();
   await page.getByRole("button", { name: "হ্যাঁ", exact: true }).click();
+  // Wait until the fever-break log is saved, or the jump lands before it.
+  await expect(page.getByText(/জ্বর কমার পর কত সময় গেছে/)).toBeVisible();
   await page.clock.fastForward(25 * HOUR);
   await expect(page.getByText(/২৪ ঘণ্টা হয়েছে/)).toBeVisible();
 });

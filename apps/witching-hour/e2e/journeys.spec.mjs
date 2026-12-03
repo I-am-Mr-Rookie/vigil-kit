@@ -20,6 +20,9 @@ test("first run shows the framing text once", async ({ page }) => {
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null); // the first visit reloads once (GQ-02 F3)
   await expect(page.getByText("If in doubt, seek care now.")).toBeVisible();
   await page.getByRole("button", { name: "Start", exact: true }).click();
+  // The first-run flag is saved without await (GQ-02 finding F4); wait like a person would.
+  await page.getByRole("button", { name: "Feed left" }).waitFor();
+  await page.waitForTimeout(500);
   await page.reload();
   await expect(page.getByRole("button", { name: "Start", exact: true })).toHaveCount(0);
 });
