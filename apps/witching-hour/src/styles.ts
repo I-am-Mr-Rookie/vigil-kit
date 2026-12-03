@@ -53,6 +53,14 @@ ${H} input.wh-input:focus{outline:3px solid var(--vk-focus);outline-offset:2px;b
 .wh-err{color:var(--vk-urgent);border:2px solid var(--vk-urgent);border-radius:var(--vk-radius);padding:10px 12px;font-size:15px}
 .wh-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .wh-ctx{display:none}
+.wh-steps{display:grid;gap:10px;margin:10px 0}
+.wh-steps .vk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wh-steps .vk-btn{width:100%;min-height:56px}
+.wh-week{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.wh-bar{display:block;height:8px;margin-top:4px;background:var(--vk-border);border-radius:4px}
+.wh-bar>span{display:block;height:8px;background:var(--vk-accent);border-radius:4px}
+.wh-demo-link{align-self:flex-start;font-size:15px;color:var(--vk-textDim);min-height:48px;display:inline-flex;align-items:center}
+.wh-demo-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;padding:8px 12px;border:2px dashed var(--vk-accent);border-radius:var(--vk-radius);margin:8px 12px 0}
 @media (min-width:900px){
   ${H}{background:#070504}
   .wh-ctx{display:block;position:fixed;top:48px;left:calc(50% + 260px);width:280px;font-size:15px;line-height:1.5;color:var(--vk-textDim)}
