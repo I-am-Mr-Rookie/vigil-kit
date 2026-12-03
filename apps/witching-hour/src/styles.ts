@@ -10,6 +10,10 @@ ${H} .vk-main h3{font-size:17px;margin:0 0 6px}
 ${H} .vk-main p{font-size:15px;line-height:1.5;margin:0 0 10px}
 ${H} .vk-main ul{padding-left:20px;margin:0 0 10px;font-size:15px;line-height:1.5}
 ${H} .vk-main li{margin-bottom:6px}
+${H} .vk-main dl{margin:0 0 10px}
+${H} .vk-main dt{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--vk-textDim);margin-top:10px}
+${H} .vk-main dd{margin:2px 0 0;font-size:15px;line-height:1.5}
+${H} .vk-main blockquote{margin:6px 0;padding-left:12px;border-left:3px solid var(--vk-accent);font-size:15px;line-height:1.5}
 ${H} .vk-btn{font-size:15px;min-height:56px;min-width:56px}
 ${H} .vk-btn[aria-pressed="true"]::before{content:"\\2713\\00a0"}
 ${H} .vk-btn:disabled{opacity:1;color:var(--vk-textDim);border-style:dashed}
@@ -35,11 +39,12 @@ ${H} input.wh-input:focus{outline:3px solid var(--vk-focus);outline-offset:2px;b
 @keyframes wh-float{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.wh-ghost{animation:none!important}}
 .wh-status{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--vk-textDim);margin:0}
-.wh-when{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.wh-when-label{font-size:13px;color:var(--vk-textDim);margin-right:2px}
-.wh-when .vk-btn{min-height:48px;min-width:48px;padding:0 10px}
+.wh-when{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:6px}
+.wh-when-label{font-size:13px;line-height:1.2;color:var(--vk-textDim);max-width:72px}
+.wh-when .vk-btn{min-height:48px;min-width:0;padding:0 4px;font-size:13px}
 .wh-home{flex:1;display:flex;flex-direction:column;gap:10px}
-.wh-grid{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px}
+.wh-bottom{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.wh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px}
 .wh-cap{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--vk-textDim);margin:6px 0 0}
 .wh-grid .vk-btn,.wh-more .vk-btn{width:100%;min-height:56px;padding:0 4px;line-height:1.2}
 .wh-more{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}

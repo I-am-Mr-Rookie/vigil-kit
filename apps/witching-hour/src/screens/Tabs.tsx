@@ -1,4 +1,5 @@
 import { asInstant, encodeBundle, type DoseCheck, type MedicinePlan, type ScreenContext, type VigilEvent } from "@vigil/core";
+import { SEVERITY_SHAPE } from "@vigil/core/ui";
 import { useState } from "preact/hooks";
 import { handoffLines } from "../domain/handoffLines.js";
 import { defOf, errText } from "./util.js";
@@ -180,7 +181,9 @@ export function Medicine(ctx: ScreenContext) {
         <section class="vk-panel" role="alert" style={{ borderColor: "var(--vk-urgent)", borderWidth: "2px" }}>
           {blocked.check.reasons.includes("too_soon") && blocked.check.lastDose !== null && blocked.check.nextAllowedAt !== null ? (
             <p>
-              <span aria-hidden="true">{"\u2BC3 "}</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style={{ verticalAlign: "-4px", marginRight: "6px", color: "var(--vk-urgent)" }}>
+                <path d={SEVERITY_SHAPE.urgent.path} fill="currentColor" />
+              </svg>
               {t("wh.dose.blocked", {
                 who: blocked.check.lastDose.caregiver || t("wh.dose.someone"),
                 when: at(blocked.check.lastDose.occurredAt),
