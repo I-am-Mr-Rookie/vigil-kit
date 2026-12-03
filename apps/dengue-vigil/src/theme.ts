@@ -1,6 +1,9 @@
-// Dengue Vigil identity: ink and indigo, bone text, square corners, serif numerals. Red is for urgent alerts only (design-language).
-// Hex values are proposals; test/theme.test.ts is the authority on contrast.
+// Dengue Vigil identity: ink and indigo with bone, soft rounded cards, one indigo accent. Red is for warning signs and
+// the hospital action only (design-language). Brief: docs/design/dengue-vigil.md. test/data.test.ts checks AA contrast.
 import type { ThemeTokens } from "@vigil/core";
+
+/** Self-hosted faces from src/fonts.ts. The last two names are fallbacks while the files load. */
+const FONT_STACK = '"DV Hanken", "DV Anek Bangla", ui-sans-serif, sans-serif';
 
 /** Hand-made 24x24 line glyphs. Path data only. */
 export const GLYPHS: Readonly<Record<string, string>> = {
@@ -9,47 +12,47 @@ export const GLYPHS: Readonly<Record<string, string>> = {
   drop: "M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z",
 };
 
-const serif = 'Georgia, "Times New Roman", serif';
-// Local Bangla fonts only (no remote font, nothing shipped): each platform has one of these.
-const sans = 'system-ui, "Noto Sans Bengali", "Nirmala UI", "Kohinoor Bangla", "Bangla Sangam MN", "Shonar Bangla", "Segoe UI", sans-serif';
+const font = { body: FONT_STACK, display: FONT_STACK, numeric: FONT_STACK, scale: 1.0625 };
 
+/** Night: deep ink ground, bone text, soft periwinkle indigo accent. */
 export const nightTheme: ThemeTokens = {
   id: "dengue-vigil",
   color: {
-    bg: "#0E1424",
-    surface: "#1B2447",
-    text: "#E6E0D2",
-    textDim: "#AAB4D0",
-    accent: "#D8C99B",
-    urgent: "#FF6B70",
-    due: "#E3B866",
-    info: "#9FB0E0",
-    focus: "#F1ECE0",
-    border: "#7C8AB0",
+    bg: "#11142B",
+    surface: "#1A1F40",
+    text: "#EFE9DC",
+    textDim: "#B6BAD3",
+    accent: "#A9B4F6",
+    urgent: "#FF8F88",
+    due: "#E9C374",
+    info: "#93C8D9",
+    focus: "#F4E3B0",
+    border: "#3E4677",
   },
-  font: { body: sans, display: serif, numeric: serif, scale: 1.1 },
-  radius: 2,
+  font,
+  radius: 14,
   spacing: 8,
   motion: { slow: 4000, reduced: false },
   glyphs: GLYPHS,
 };
 
+/** Day: bone paper ground, ink text, deep indigo accent. */
 export const dayTheme: ThemeTokens = {
   id: "dengue-vigil-day",
   color: {
-    bg: "#F1ECE0",
-    surface: "#E4DDCB",
-    text: "#1A2038",
-    textDim: "#4A5272",
-    accent: "#2A3A7A",
-    urgent: "#B3262B",
-    due: "#7A4F00",
-    info: "#2A3A7A",
-    focus: "#1A2038",
-    border: "#5C6688",
+    bg: "#F2EDE2",
+    surface: "#FBF8F2",
+    text: "#181B35",
+    textDim: "#4B5070",
+    accent: "#3A45A6",
+    urgent: "#AE2A2F",
+    due: "#7A5200",
+    info: "#1E5C75",
+    focus: "#181B35",
+    border: "#D3CCBC",
   },
-  font: nightTheme.font,
-  radius: 2,
+  font,
+  radius: 14,
   spacing: 8,
   motion: { slow: 4000, reduced: false },
   glyphs: GLYPHS,
