@@ -44,6 +44,8 @@ jobs:
         if: steps.pw.outputs.cache-hit != 'true'
       - run: npx playwright install-deps chromium
         if: steps.pw.outputs.cache-hit == 'true'
+      # Android phones ship a Bangla font; without one, Dengue Vigil layout differs from real devices.
+      - run: sudo apt-get install -y --no-install-recommends fonts-lohit-beng-bengali
       - run: npm run e2e
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -51,3 +53,4 @@ jobs:
           name: e2e-results
           path: tools/test-results
           retention-days: 7
+
