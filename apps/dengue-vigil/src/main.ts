@@ -4,6 +4,7 @@ import { injectAppCss } from "./appCss.js";
 
 const root = document.getElementById("app");
 if (root) {
-  injectAppCss();
+  // mountApp adds the shell CSS before its first await, so the app CSS added next comes later and wins at equal specificity.
   void mountApp(config, root);
+  injectAppCss();
 }
