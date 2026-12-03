@@ -140,4 +140,8 @@ export const en: Catalog = {
   "dv.med.lastBy": r("Last dose logged by"),
   "dv.med.reason": r("Why log it anyway?"),
   "dv.med.override": r("Log it anyway"),
+
+  // Language switch: each option is named in its own language (DV-LANG).
+  "core.lang.en": r("English"),
+  "core.lang.bn": r("বাংলা"),
 };

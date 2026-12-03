@@ -21,3 +21,11 @@ DS-WH, 2026-12-03, Mobbin MCP (iOS screens, 5 searches). Ideas only: no screen, 
 | medication reminder dose log | Flo pills card, Atoms sheet, Slack reminder sheet | Each medicine as its own rounded card; bottom sheet with a grabber, full-width pill confirm and a quieter cancel |
 | sleep app onboarding welcome, dark | Headspace, How We Feel, Open | One mark above a serif title, short lists, a single pill primary at the bottom |
 | activity history list with undo | Insight Timer session log, Brainly history, Atoms undo sheet | History rows with a small marker, title plus time, hairline dividers, undo as a quiet row button |
+
+## Dengue Vigil language switch (DV-LANG)
+
+DV-LANG, 2026-12-03, at Koushik's request. Mobbin MCP (`search_screens`, iOS, deep mode), 1 search. Ideas only; no screen, icon, asset or brand mark was copied.
+
+| Query | Screens seen | Idea taken |
+|---|---|---|
+| language switcher segmented control in app header | [X](https://mobbin.com/screens/4471a632-3279-4d1b-beec-6426ee70eb62), [Peacock](https://mobbin.com/screens/930419d5-e6dd-46b6-9250-8903bc21f9c9) | X: two options in one pill track, the chosen one a raised thumb, the other muted. Peacock: a check mark inside the chosen pill, so the state is a shape and not only a color |
