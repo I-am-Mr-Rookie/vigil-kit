@@ -11,6 +11,7 @@ import { App, FIRST_RUN_META_KEY } from "./App.js";
 import { registerServiceWorker } from "./registerSw.js";
 import { shellCss } from "./styles.js";
 import { applyTheme } from "./theme.js";
+import { hasThemeChoice, loadThemeChoice, themeFor } from "./ThemeSwitch.js";
 
 const DEVICE_META_KEY = "core.device";
 
@@ -58,6 +59,8 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
   const watch =
     known[0] ??
     (await vigil.createWatch(makeTranslator(prefs.lang, withCore(config.catalogs), () => undefined)("core.watch.default")));
+  const themeChoice = await loadThemeChoice(store, doc.defaultView ?? {});
+  if (hasThemeChoice(config)) applyTheme(themeFor(config, themeChoice), doc.documentElement);
   const firstRun = (await store.getMeta<boolean>(FIRST_RUN_META_KEY)) !== true;
 
   let offlineReady = false;
@@ -71,6 +74,7 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
         watchId={watch.id}
         lang={prefs.lang}
         digits={prefs.digits}
+        themeChoice={themeChoice}
         firstRun={firstRun}
         offlineReady={offlineReady}
         onUpdate={apply}
