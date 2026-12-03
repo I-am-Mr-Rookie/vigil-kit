@@ -6,6 +6,7 @@ import { rules } from "./data/rules.js";
 import { candleTheme } from "./data/theme.js";
 import { screens } from "./screens/index.js";
 import { helpExtras } from "./screens/Cited.js";
+import { ui } from "./nav.js";
 
 // Get help items come from enabled cited blocks only. Disabled blocks never render.
 const helpBlocks = enabledBlocks("get_help");
@@ -48,4 +49,5 @@ export const config: AppConfig = {
   scenarios: [],
   // Core TransferView (file export/import). Handoff stays the app's own tab (handoffLines).
   shell: { transfer: true },
+  ui,
 };

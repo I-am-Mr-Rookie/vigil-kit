@@ -31,13 +31,28 @@ export function watchRequests(page, baseURL) {
 export async function openApp(page, path = "./") {
   await page.goto(path);
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, { timeout: 20_000 });
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await page.waitForLoadState("networkidle");
 }
 
 export const firstRunStart = (page) => page.locator("main section.vk-panel > .vk-primary");
-export const helpButton = (page) => page.locator(".vk-bar .vk-primary");
-export const navButtons = (page) => page.locator("nav button");
+/** The urgent pill (UI v2 SK-3): Go to hospital now (DV) or Get help now (WH). */
+export const helpButton = (page) => page.locator(".vk-urgent");
+/** The four dock items (UI v2 SK-2). The last one opens the More sheet. */
+export const navButtons = (page) => page.locator("nav[aria-label] button");
+/** Opens the More sheet from the dock (skeleton R11.6). */
+export async function openMore(page) {
+  await page.locator('[data-dock="more"]').click();
+  await page.locator("#vk-more").waitFor();
+  // Let the sheet rise (T5) finish, so checks see where things end up.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)));
+}
+/** Opens a More sheet row by its id (for example "settings", "handoff", "transfer"). */
+export async function openMoreRow(page, id) {
+  await openMore(page);
+  await page.locator(`[data-row="${id}"]`).click();
+  await page.locator("#vk-more").waitFor({ state: "detached" });
+}
 
 /** Leaves the first-run screen. */
 export async function startApp(page) {
@@ -45,9 +60,9 @@ export async function startApp(page) {
   await navButtons(page).first().waitFor();
 }
 
-/** Opens the Settings tab (always the last tab). */
+/** Opens Settings through More (skeleton R11.6). */
 export async function openSettings(page) {
-  await navButtons(page).last().click();
+  await openMoreRow(page, "settings");
   await page.locator("fieldset").first().waitFor();
 }
 
@@ -56,6 +71,8 @@ export const langButtons = (page) => page.locator("fieldset").first().locator("b
 
 /** Fails on serious or critical axe violations. Returns all violations for logging. */
 export async function expectNoSeriousA11y(page, label) {
+  // Scan the settled screen, not a frame of a sheet rising (T5).
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)));
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(bad.map((v) => `${label}: ${v.id} (${v.impact}) ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

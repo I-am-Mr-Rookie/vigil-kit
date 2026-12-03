@@ -62,13 +62,14 @@ test("second dose too soon is blocked, override needs a reason", async ({ page }
 test("handoff lists the plan and the last feed", async ({ page }) => {
   await start(page);
   await page.getByRole("button", { name: "Feed left" }).click();
-  await page.getByRole("button", { name: "Handoff" }).click();
+  await page.locator('[data-dock="more"]').click();
+  await page.locator('[data-row="guard"]').click();
   await expect(page.getByText(/Last feed:/)).toBeVisible();
 });
 
 test("Get help now is on every screen and shows cited text only", async ({ page }) => {
   await start(page);
-  for (const name of ["Home", "Night", "Medicine", "Handoff", "Transfer", "Settings"]) {
+  for (const name of ["Tonight", "Night", "Medicine", "More"]) {
     await page.getByRole("navigation").getByRole("button", { name, exact: true }).click();
     await expect(page.getByRole("button", { name: /Get help now/ })).toBeInViewport();
   }

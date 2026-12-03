@@ -180,4 +180,20 @@ export const en: Catalog = {
   "wh.cb.coping_title": r("Need a break?"),
   // Demo
   "wh.demo.title": r("Week six, 3 a.m."),
+
+  // UI v2 Run A (U2-A08): dock, More sheet, top bar. DESIGN-SPEC section 10 and wh-more.png.
+  "wh.nav.tonight": r("Tonight"),
+  "wh.nav.night": r("Night"),
+  "wh.nav.more": r("More"),
+  "wh.home.moreLogs": r("More logs"),
+  "wh.more.guard.sub": r("Hand over to the next person"),
+  "wh.more.crying.sub": r("Crying, calm again, woke, and ways to cope"),
+  "wh.more.temp.sub": r("Enter what the thermometer shows"),
+  "wh.more.transfer": r("Send to the other phone"),
+  "wh.more.transfer.sub": r("Transfer tonight's log"),
+  "wh.more.settings": r("Settings"),
+  "wh.more.settings.sub": r("Baby's birth date, language"),
+  "wh.more.about.sub": r("What it does, and what it does not do"),
+  "wh.top.baby": r("Baby · {w} weeks"),
+  "wh.top.baby1": r("Baby · 1 week"),
 };

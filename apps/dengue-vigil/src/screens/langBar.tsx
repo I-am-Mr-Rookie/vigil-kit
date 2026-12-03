@@ -1,12 +1,9 @@
-// Top bar on every screen, first run included: app name and the EN | Bangla switch. Each option is named in its own
-// language. It lives outside the core shell (the shell has no top slot), so it follows <html lang>, which the core
-// keeps in step with Settings. Picking here saves the core language pref and reloads, so the core boots in that language.
-// In Bangla it also carries the "Bangla draft, under review" mark (DV-POL3, clinical-safety: unreviewed Bangla is
-// flagged draft), so the mark is on every Bangla screen. Shape (pencil, dashed outline) plus words, not color.
-import { render } from "preact";
+// Top-bar parts drawn in the core top bar (UI v2 SK-8): the wordmark, the বাংলা | EN switch and, in Bangla, the
+// "Bangla draft, under review" mark (DV-POL3, clinical-safety: unreviewed Bangla is flagged draft), so the mark is on
+// every Bangla screen. Picking a language uses the core setter, which saves the pref (DV-LANG).
+// `useHtmlLang` keeps the desktop context panel, which lives outside the app root, in step with <html lang>.
 import { useEffect, useState } from "preact/hooks";
-import { makeTranslator, type Catalogs, type Lang, type Translate } from "@vigil/core";
-import { saveLang, type MetaStore } from "@vigil/core/ui";
+import { makeTranslator, type Catalogs, type Lang, type TopBarContext, type Translate } from "@vigil/core";
 
 const htmlLang = (): Lang => (document.documentElement.lang === "bn" ? "bn" : "en");
 
@@ -28,38 +25,53 @@ export function useHtmlLang(catalogs: Catalogs): { lang: Lang; tr: (l: Lang) => 
   return { lang, tr };
 }
 
-function LangBar(props: { meta: MetaStore; catalogs: Catalogs }) {
-  const { lang, tr } = useHtmlLang(props.catalogs);
-  const t = tr(lang);
-  const pick = async (l: Lang): Promise<void> => {
-    if (l === lang) return;
-    await saveLang(props.meta, l);
-    location.reload();
-  };
+/** 24 px ring mark (two arcs) and the app name in the language in use. */
+export function Wordmark(c: TopBarContext) {
   return (
-    <>
-      <span class="dv-top-name">{t("app.title")}</span>
-      <div class="dv-lang" role="group" aria-label={t("core.lang.label")}>
-        {(["en", "bn"] as const).map((l) => (
-          <button key={l} type="button" class="vk-btn" lang={l} aria-pressed={l === lang} onClick={() => void pick(l)}>
-            {l === lang ? (
+    <span class="dv-wordmark">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" opacity="0.2" />
+        <path d="M12 3a9 9 0 0 1 8.2 12.7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      <span class="dv-top-name">{c.t("app.title")}</span>
+    </span>
+  );
+}
+
+/** বাংলা | EN, each option in its own language. The chosen side is a raised thumb with a check mark (shape, not colour). */
+export function makeLangSwitch(catalogs: Catalogs) {
+  const tr = (l: Lang) => makeTranslator(l, catalogs, () => undefined);
+  return function LangSwitch(c: TopBarContext) {
+    return (
+      <div class="dv-lang" role="group" aria-label={c.t("core.lang.label")}>
+        {(["bn", "en"] as const).map((l) => (
+          <button
+            key={l}
+            type="button"
+            class="vk-btn"
+            lang={l}
+            aria-label={l === "en" ? tr("en")("core.lang.en") : undefined}
+            aria-pressed={l === c.lang}
+            onClick={() => l !== c.lang && c.setLang(l)}
+          >
+            {l === c.lang ? (
               <svg class="dv-lang-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                 <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             ) : null}
-            {tr(l)(`core.lang.${l}`)}
+            {l === "en" ? tr("en")("dv.lang.short.en") : tr("bn")("core.lang.bn")}
           </button>
         ))}
       </div>
-      {lang === "bn" ? (
-        <p class="dv-draftmark" lang="bn">
-          {t("dv.lang.draftMark")}
-        </p>
-      ) : null}
-    </>
-  );
+    );
+  };
 }
 
-export function mountLangBar(el: HTMLElement, meta: MetaStore, catalogs: Catalogs): void {
-  render(<LangBar meta={meta} catalogs={catalogs} />, el);
+/** Bangla only: the draft mark, as a second top-bar row. */
+export function DraftMark(c: TopBarContext) {
+  return c.lang === "bn" ? (
+    <p class="dv-draftmark" lang="bn">
+      {c.t("dv.lang.draftMark")}
+    </p>
+  ) : null;
 }

@@ -10,15 +10,8 @@ const LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U
 const mask = (name: string): string => `-webkit-mask:${iconUrl(name)} center/contain no-repeat;mask:${iconUrl(name)} center/contain no-repeat`;
 const icon = (size: number): string => `content:"";display:block;flex:none;width:${size}px;height:${size}px;background:currentColor`;
 
-// Core tab order for this config: Home, Night, Medicine, Handoff, Transfer, Settings (screens/index.tsx + shell.transfer).
-// shortcut: icons are matched by position because core tabs carry no id class; move to a class if core adds one.
-const TAB_ICONS = ["home", "night", "medicine", "handoff", "transfer", "settings"];
 // Quick log grid order in Home.tsx: feed left, feed right, bottle, wet, dirty, sleep.
 const GRID_ICONS = ["sideLeft", "sideRight", "bottle", "drop", "diaper", "sleep"];
-
-const BAR = 74; // bottom bar: help button 56 + padding
-const NAV = 68; // tab dock: tab 56 + padding
-const SAFE = "env(safe-area-inset-bottom, 0px)";
 
 export const appCss = `
 @font-face{font-family:"WH Display";font-weight:300 700;font-display:swap;src:url(${displayFont}) format("woff2-variations"),url(${displayFont}) format("woff2");unicode-range:${LATIN}}
@@ -33,14 +26,22 @@ ${H}::-webkit-scrollbar-thumb,${H} *::-webkit-scrollbar-thumb{background:var(--v
 ${H}::-webkit-scrollbar-track,${H} *::-webkit-scrollbar-track{background:transparent}
 
 /* Shell */
-/* App frame: one screen tall. Only the content scrolls; alerts sit above it and the toast, tab dock and help bar
-   sit below it, so no control ever lies under a pinned bar (axe target-size, and a tired thumb). */
-${H} .vk-shell{max-width:440px;height:100dvh;min-height:0;padding-bottom:0;overflow:hidden;background:var(--vk-bg)}
-${H} .vk-main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;padding:16px 16px 20px}
+${H}{--vk-frame-max:440px;--vk-line:var(--wh-line);--vk-line-strong:#6F5D50;--vk-s2:#2A221C;--vk-muted:var(--vk-textDim);--vk-dock:var(--vk-surface);--vk-dock-on:#3A2A1B;--vk-dock-shadow:0 10px 28px rgba(0,0,0,.55);--vk-scrim:rgba(5,3,2,.62);--vk-toast:#F3E7D9;--vk-on-toast:#14100D;--vk-toast-btn:#E3D3C1;--vk-toast-arc:#B5651D;--vk-urgent-tint:#3A1D17}
+${H} .wh-wordmark{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--vk-text)}
+${H} .wh-wordmark svg{flex:none}
+${H} .wh-wordmark-name{font-family:var(--vk-font-display);font-size:20px;font-weight:600;white-space:nowrap}
+${H} .wh-babychip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--wh-line-strong);background:var(--vk-surface);font-size:15px;font-weight:650;white-space:nowrap}
+${H} .vk-lsheet-title{font-family:var(--vk-font-display);font-weight:600}
+${H} .vk-dock-item{font-family:var(--vk-font-body)}
+${H} .vk-dock-item:hover{color:var(--vk-text)}
+${H} .vk-mrow-tile[data-tone="feed"]{background:#3B2A1B;color:#F8C48C}
+${H} .vk-mrow-tile[data-tone="sleep"]{background:#29233F;color:#C6B6F2}
+${H} .vk-mrow-tile[data-tone="temp"]{background:#3A2616;color:#F5B27A}
+${H} .vk-toast-btn{color:#14100D}
+${H} .vk-frame>.vk-main{display:flex;flex-direction:column;gap:16px;padding-top:4px}
 ${H} .vk-main>*{flex:none}
 ${H} .vk-main:focus{outline:none}
 ${H} .vk-main:focus-visible{outline:3px solid var(--vk-focus);outline-offset:-3px;border-radius:12px}
-${H} .vk-main>.wh-hero{flex:1 0 auto}
 ${H} .vk-main h1,${H} .vk-main h2{font-family:var(--vk-font-display);font-variation-settings:"SOFT" 100;font-weight:560;letter-spacing:-.01em;line-height:1.2;color:var(--vk-text)}
 ${H} .vk-main h1{font-size:26px;margin:0 0 12px}
 ${H} .vk-main h2{font-size:22px;margin:0 0 12px}
@@ -131,29 +132,6 @@ ${H} .vk-timer-num{font-family:var(--vk-font-numeric);font-variation-settings:"S
 ${H} .vk-sheet .vk-row>output.vk-timer-num{flex:1;text-align:center;min-width:64px}
 ${H} .vk-sheet .vk-row>button[aria-label]{flex:0 0 56px;min-height:56px;border-radius:50%;padding:0;font-size:22px}
 
-/* Undo bar and offline notice: a toast pill just above the tab dock. In flow, so it never covers content. */
-${H} .vk-undo{position:relative;flex:none;z-index:4;display:flex;align-items:center;gap:12px;margin:0 12px 10px;min-height:56px;padding:6px 6px 6px 18px;border-radius:999px;border:1px solid var(--wh-line-strong);background:var(--wh-raised);box-shadow:0 14px 30px -12px rgba(0,0,0,.85);font-size:15px;font-weight:600;animation:wh-rise 240ms var(--wh-ease) both}
-${H} .vk-undo>span:first-child{flex:1}
-${H} .vk-undo .vk-dim{font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
-${H} .vk-undo .vk-btn{min-height:48px;border-radius:999px}
-${H} .vk-undo .vk-btn.vk-primary{flex:none;min-height:48px;padding:0 20px;font-size:15px}
-
-/* Tab dock */
-${H} .vk-shell>nav{position:relative;flex:none;z-index:3;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;height:${NAV}px;padding:6px 8px;background:var(--vk-surface);border:1px solid var(--wh-line);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px -20px rgba(0,0,0,.9)}
-${H} .vk-shell>nav .vk-tab{min-height:56px;min-width:0;padding:4px 2px;border:0;border-radius:16px;background:transparent;color:var(--vk-textDim);font-size:12px;font-weight:600;gap:4px;letter-spacing:0;white-space:nowrap;overflow:hidden;transition:color 160ms var(--wh-ease),background-color 160ms var(--wh-ease)}
-${H} .vk-shell>nav .vk-tab svg{display:none}
-${H} .vk-shell>nav .vk-tab::before{${icon(22)};border-radius:0}
-${TAB_ICONS.map((n, i) => `${H} .vk-shell>nav .vk-tab:nth-child(${i + 1})::before{${mask(n)}}`).join("\n")}
-${H} .vk-shell>nav .vk-tab:hover{color:var(--vk-text);background:color-mix(in srgb,var(--vk-text) 5%,transparent)}
-${H} .vk-shell>nav .vk-tab[aria-current="page"]{color:var(--vk-text);font-weight:750;background:color-mix(in srgb,var(--vk-accent) 14%,transparent)}
-${H} .vk-shell>nav .vk-tab[aria-current="page"]::before{color:var(--vk-accent)}
-${H} .vk-shell>nav .vk-tab:focus-visible{outline-offset:-3px}
-
-/* Bottom bar: Get help now, always in reach. Urgent tint, octagon-free label from core. */
-${H} .vk-bar{position:relative;flex:none;z-index:3;display:flex;align-items:center;gap:10px;min-height:calc(${BAR}px + ${SAFE});padding:9px 16px calc(9px + ${SAFE});background:var(--vk-surface);border:1px solid var(--wh-line);border-top:1px solid var(--wh-line);border-bottom:0}
-${H} .vk-bar .vk-btn.vk-primary{flex:1;background:color-mix(in srgb,var(--vk-urgent) 13%,var(--vk-surface));color:var(--vk-urgent);border:1px solid color-mix(in srgb,var(--vk-urgent) 55%,transparent);box-shadow:none;font-weight:750}
-${H} .vk-bar .vk-btn.vk-primary:hover{background:color-mix(in srgb,var(--vk-urgent) 19%,var(--vk-surface))}
-${H} .vk-bar .vk-btn.vk-primary>span[aria-hidden]{font-size:12px}
 
 /* Inputs */
 ${H} input.wh-input{display:block;width:100%;min-height:56px;padding:0 16px;margin-top:8px;font-family:var(--vk-font-body);font-size:17px;font-weight:550;color:var(--vk-text);background:var(--wh-sunk);border:1.5px solid var(--vk-border);border-radius:16px;caret-color:var(--vk-accent);-webkit-appearance:none;appearance:none;transition:border-color 160ms var(--wh-ease),box-shadow 160ms var(--wh-ease)}
@@ -187,7 +165,6 @@ ${H} .wh-status>span{padding:4px 12px;border-radius:999px;background:var(--vk-su
 ${H} .wh-status>.wh-running{color:var(--vk-text);border-color:color-mix(in srgb,var(--vk-accent) 55%,transparent)}
 ${H} .wh-status>.wh-running::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--vk-accent);vertical-align:1px}
 /* One toast at a time: while an undo is offered, the offline notice (always first) waits. */
-${H} .vk-undo:has(+.vk-undo){display:none}
 ${H} .wh-when{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:20px;background:var(--vk-surface);border:1px solid var(--wh-line)}
 ${H} .wh-when-label{font-size:13px;font-weight:650;line-height:1.2;color:var(--vk-textDim);max-width:76px;margin-right:6px}
 ${H} .wh-when .vk-btn{min-height:48px;min-width:0;padding:0 4px;font-size:14px;white-space:nowrap;border-radius:16px;border-color:transparent;background:transparent;color:var(--vk-textDim)}
@@ -253,8 +230,6 @@ ${H} .wh-demo-link{align-self:center;font-size:14px;font-weight:600;color:var(--
 ${H} .wh-demo-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;line-height:1.3;max-width:416px;padding:2px 6px 2px 14px;margin:10px auto 0;border-radius:999px;background:color-mix(in srgb,var(--vk-accent) 10%,var(--vk-surface));border:1px solid color-mix(in srgb,var(--vk-accent) 40%,transparent);color:var(--vk-text)}
 ${H} .wh-demo-banner a{color:var(--vk-accent);font-weight:750;white-space:nowrap;padding:0 12px;border-radius:999px;text-decoration:none}
 ${H} .wh-demo-banner a:hover{background:color-mix(in srgb,var(--vk-accent) 12%,transparent)}
-${H} .wh-demo-banner ~ * .vk-shell,${H} .wh-demo-banner ~ .vk-shell{height:calc(100dvh - 62px)}
-${H}:has(.wh-demo-banner){overflow:hidden}
 ${H} .wh-ctx{display:none}
 
 /* Tall phones: the ghost card takes the spare room. */
@@ -267,15 +242,13 @@ ${H} .wh-ctx{display:none}
 }
 /* Narrow phones (360 px): labels stay on one line. */
 @media (max-width:380px){
-  ${H} .vk-shell>nav{padding:6px 4px}
-  ${H} .vk-shell>nav .vk-tab{font-size:11px}
   ${H} .wh-when-label{font-size:12px;max-width:64px;margin-right:2px}
   ${H} .wh-when .vk-btn{font-size:13px}
 }
 /* Short phones (360x640): the whole log grid must stay on screen, even with the undo toast showing.
    The ghost card turns into one row: ghost, then the time. */
 @media (max-height:700px){
-  ${H} .vk-main{padding:10px 16px;gap:6px}
+  ${H} .vk-frame>.vk-main{gap:6px}
   ${H} .wh-status>span{padding:2px 10px;font-size:12px}
   ${H} .wh-hero{gap:6px;padding:10px 14px 2px;border-radius:22px;background:radial-gradient(90px 80px at 50% 40%,var(--wh-glow),transparent 70%),var(--vk-surface)}
   ${H} .wh-hero-main{gap:12px}
@@ -288,15 +261,12 @@ ${H} .wh-ctx{display:none}
   ${H} .wh-morebtn{min-height:48px}
   ${H} .wh-grid .vk-btn{min-height:56px;gap:2px;padding:4px;font-size:13px;border-radius:18px}
   ${H} .wh-grid .vk-btn::before{width:20px;height:20px}
-  ${H} .vk-shell>nav{height:64px;padding:4px 8px}
-  ${H} .vk-bar{min-height:calc(68px + ${SAFE});padding:6px 16px calc(6px + ${SAFE})}
-  ${H} .vk-undo{min-height:48px;margin-bottom:6px;padding:0 0 0 16px}
 }
 
 /* Desktop for judges: the phone-width app framed in the middle, context beside it. */
 @media (min-width:900px){
   ${H}{background:radial-gradient(900px 600px at 50% -10%,color-mix(in srgb,var(--vk-accent) 7%,transparent),transparent 70%),#0D0A08;background-attachment:fixed}
-  ${H} .vk-shell{border-left:1px solid var(--wh-line);border-right:1px solid var(--wh-line);box-shadow:0 0 80px -30px rgba(0,0,0,.9)}
+  ${H} .vk-frame{border-left:1px solid var(--wh-line);border-right:1px solid var(--wh-line);box-shadow:0 0 80px -30px rgba(0,0,0,.9)}
   ${H} .wh-ctx{display:block;position:fixed;top:56px;left:calc(50% + 252px);width:300px;padding:24px;border-radius:24px;background:var(--vk-surface);border:1px solid var(--wh-line);font-size:15px;line-height:1.55;color:var(--vk-textDim)}
   ${H} .wh-ctx::before{${icon(40)};${mask("ghost")};color:var(--vk-text);margin-bottom:12px;filter:drop-shadow(0 0 10px var(--wh-glow))}
   ${H} .wh-ctx h1{font-family:var(--vk-font-display);font-variation-settings:"SOFT" 100;font-size:26px;font-weight:560;color:var(--vk-text);margin:0 0 12px}
