@@ -246,23 +246,23 @@
     "id": "Q-022",
     "source_id": "S-014",
     "url": "https://16263.dghs.gov.bd/",
-    "locator": "????????? ??????? ???????? (About), first paragraph",
-    "quote": "?? ????????? ????????? ????????? ????? 16263(?? ??????? ???????)-?? ?? ??? ???? ????????? ????????? ????? ?????? ?????? ????????? ??????? ???? ??????",
-    "derivation": "Official DGHS health helpline number 16263, 24 hours (same page: \"?? ????????? ?????? ?? ????? ????? ?????? ?????????\"). Bangla source text; show the number with the label \"Health helpline (DGHS)\". It is advice, not an emergency number.",
+    "locator": "স্বাস্থ্য বাতায়ন সম্পর্কে (About), first paragraph",
+    "quote": "এই স্বাস্থ্য বাতায়নের হেল্পলাইন নম্বর 16263(এক বাষট্টি তেষট্টি)-তে কল করে আপনি স্বাস্থ্য সংক্রান্ত যেকোন বিষয়ে সরাসরি ডাক্তারের পরামর্শ নিতে পারেন।",
+    "derivation": "Official DGHS health helpline number 16263, 24 hours (same page: \"এই হেল্পলাইন দিনরাত ২৪ ঘন্টা আপনার সেবায় নিয়োজিত\"). Bangla source text; show the number with the label \"Health helpline (DGHS)\". It is advice, not an emergency number.",
     "accessed": "2026-12-03",
     "verified": true,
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03 (subdomain of dghs.gov.bd); exact string present in the returned page text."
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03 (subdomain of dghs.gov.bd); exact string present in the returned page text. Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   },
   {
     "id": "Q-023",
     "source_id": "S-015",
     "url": "https://www.bangladesh.gov.bd/site/page/aaebba14-f52a-4a3d-98fd-a3f8b911d3d9/%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B0%E0%A6%BF-%E0%A6%B9%E0%A6%9F%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%A8",
-    "locator": "????? ?????? table, row ??? (page updated 7 Dec 2025)",
-    "quote": "?????? ??????????? ??? ??????? ????? ????? ??? ???? ??? ????? ?????? ????? ???? ??????",
+    "locator": "জরুরি হটলাইন table, row ৯৯৯ (page updated 7 Dec 2025)",
+    "quote": "যেকোনো পরিস্থিতিতে এখন সবচেয়ে জরুরি নম্বর হলো ৯৯৯। এটি দেশের জাতীয় জরুরি সেবা নম্বর।",
     "derivation": "National emergency number 999 on the official national portal. The row also says police, fire service and ambulance are reachable and the line runs 24 hours. Not the 999.gov.bd site, whose TLS certificate fails.",
     "accessed": "2026-12-03",
     "verified": true,
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03 from bangladesh.gov.bd (official national portal); exact string present. www.999.gov.bd was not used and TLS was not bypassed."
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03 from bangladesh.gov.bd (official national portal); exact string present. www.999.gov.bd was not used and TLS was not bypassed. Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   },
   {
     "id": "Q-024",
@@ -490,11 +490,11 @@
     "source_id": "S-017",
     "lang": "bn",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
-    "quote": "????? ???? ?????",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". Related English item: Q-026 (\"severe abdominal pain\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ১",
+    "quote": "তীব্র পেটে ব্যথা",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". Related English item: Q-026 (\"severe abdominal pain\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
     "en_related": "Q-026",
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024)."
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024). Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   },
   {
     "accessed": "2026-12-03",
@@ -503,11 +503,11 @@
     "source_id": "S-017",
     "lang": "bn",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
-    "quote": "??????? ???, ???? ? ????? ????",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". Related English item: Q-018 (\"Persistent vomiting (more than three times per day)\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ২",
+    "quote": "ক্রমাগত বমি, দিনে ৩ বারের বেশী",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". Related English item: Q-018 (\"Persistent vomiting (more than three times per day)\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
     "en_related": "Q-018",
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024)."
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024). Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   },
   {
     "accessed": "2026-12-03",
@@ -516,10 +516,10 @@
     "source_id": "S-017",
     "lang": "bn",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
-    "quote": "????? ???? ???",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". No English record in the WHO list matches exactly. Not paired.",
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024)."
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ৩",
+    "quote": "শরীরে পানি জমা",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". No English record in the WHO list matches exactly. Not paired.",
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024). Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   },
   {
     "accessed": "2026-12-03",
@@ -528,11 +528,11 @@
     "source_id": "S-017",
     "lang": "bn",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
-    "quote": "???????? ???????",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". Related English item: Q-029 (\"bleeding gums or nose\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ৪",
+    "quote": "মিউকোসাল রক্তপাত",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". Related English item: Q-029 (\"bleeding gums or nose\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
     "en_related": "Q-029",
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024)."
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024). Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   },
   {
     "accessed": "2026-12-03",
@@ -541,11 +541,11 @@
     "source_id": "S-017",
     "lang": "bn",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
-    "quote": "?????, ????????",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". Related English item: Q-031 (\"restlessness\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ৫",
+    "quote": "অলসতা, অস্থিরতা",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". Related English item: Q-031 (\"restlessness\"). IEDCR lists its own seven signs; the match to the WHO item is by meaning and is not an exact translation. Koushik or a clinician should confirm the pairing before the app shows it as the same sign.",
     "en_related": "Q-031",
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024)."
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024). Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   },
   {
     "accessed": "2026-12-03",
@@ -554,10 +554,10 @@
     "source_id": "S-017",
     "lang": "bn",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
-    "quote": "??????? ? ??.??. ?? ???? ??????",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". No English record in the WHO list matches exactly. Not paired.",
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024)."
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ৬",
+    "quote": "লিভারের ২ সে.মি. এর বেশী বৃদ্ধি",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". No English record in the WHO list matches exactly. Not paired.",
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024). Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   },
   {
     "accessed": "2026-12-03",
@@ -566,9 +566,9 @@
     "source_id": "S-017",
     "lang": "bn",
     "url": "https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba",
-    "locator": "??????? ??? ???? ?????, ????? ?????, item ?",
-    "quote": "?????????? ?????? ????? ??????? ???? ??????????? ??????",
-    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"???? ???????? ?????? ?????????? ??? ???????? ??????????? ????????\". No English record in the WHO list matches exactly. Not paired.",
-    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024)."
+    "locator": "সতর্ক সংকেত list (IEDCR \"ডেঙ্গুর উপর একটি আপডেট\"), item ৭",
+    "quote": "প্লেটলেটের সংখ্যা দ্রুত হ্রাসের সাথে হেমাটোক্রিট বৃদ্ধি",
+    "derivation": "Official Bangla wording of IEDCR (Govt. of Bangladesh) warning-sign list, header \"সতর্ক সংকেত\". No English record in the WHO list matches exactly. Not paired.",
+    "verifier_note": "Fetched with exa web_fetch_exa on 2026-12-03; exact string present in the returned page text. Official government text (IEDCR page last updated 1 July 2024). Re-saved as UTF-8 and re-verified against the live page on 2026-12-03 (CL-03 encoding fix)."
   }
 ]

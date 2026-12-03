@@ -25,14 +25,14 @@ export function Night(ctx: ScreenContext) {
     return def ? t(def.labelKey) : e.type;
   };
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div class="wh-stack">
     <section class="vk-panel">
       <h2>{t("wh.night.title")}</h2>
       {err !== null ? <p class="wh-err" role="alert">{err}</p> : null}
-      {rows.length === 0 ? <p>{t("wh.night.empty")}</p> : null}
-      <ul style={{ listStyle: "none", padding: 0 }}>
+      {rows.length === 0 ? <p class="wh-empty">{t("wh.night.empty")}</p> : null}
+      <ul class="wh-log">
         {rows.map((e) => (
-          <li key={e.id} class="vk-row" style={{ justifyContent: "space-between" }}>
+          <li key={e.id}>
             <span>{t("wh.night.at", { what: name(e), when: fmt.absolute(e.occurredAt, tz) })}</span>
             <button type="button" class="vk-btn" onClick={() => void vigil.undo(e.id).then((r) => !r.ok && setErr(errText(t, r.error)))}>
               {t("core.undo.undo")}
@@ -99,19 +99,19 @@ export function Handoff(ctx: ScreenContext) {
   const [copied, setCopied] = useState(false);
   const lines = handoffLines(snapshot, fmt, t, vigil.clock.tzOffsetMin());
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div class="wh-stack">
       <section class="vk-panel">
         <h2>{t("wh.handoff.title")}</h2>
-        {lines.length === 0 ? <p>{t("wh.handoff.empty")}</p> : null}
-        <ul>
+        {lines.length === 0 ? <p class="wh-empty">{t("wh.handoff.empty")}</p> : null}
+        <ul class="wh-handoff">
           {lines.map((l, i) => (
             <li key={i}>{l}</li>
           ))}
         </ul>
-        <button type="button" class="vk-btn" onClick={() => void navigator.clipboard.writeText(lines.join("\n")).then(() => setCopied(true))}>
+        <button type="button" class="vk-btn vk-primary wh-wide" onClick={() => void navigator.clipboard.writeText(lines.join("\n")).then(() => setCopied(true))}>
           {t("wh.handoff.copy")}
         </button>
-        {copied ? <p role="status" style={{ marginTop: "10px" }}>{t("wh.handoff.copied")}</p> : null}
+        {copied ? <p role="status" class="wh-note" style={{ marginTop: "12px" }}>{t("wh.handoff.copied")}</p> : null}
       </section>
     </div>
   );
@@ -150,7 +150,7 @@ function PlanForm(props: { ctx: ScreenContext }) {
       {box(t("wh.plan.gap"), gap, setGap, true)}
       {box(t("wh.plan.max"), max, setMax, true)}
       {msg !== null ? <p class="wh-err" role="alert">{msg}</p> : null}
-      <button type="button" class="vk-btn vk-primary" style={{ width: "100%" }} onClick={() => void save()}>
+      <button type="button" class="vk-btn vk-primary wh-wide" onClick={() => void save()}>
         {t("wh.plan.save")}
       </button>
     </section>
@@ -177,7 +177,7 @@ export function Medicine(ctx: ScreenContext) {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div class="wh-stack">
       {snapshot.plans
         .filter((p) => !p.archived)
         .map((p) => {
@@ -186,19 +186,19 @@ export function Medicine(ctx: ScreenContext) {
           return (
             <section class="vk-panel" key={p.planId}>
               <h3>{p.name}</h3>
-              <p class="wh-note">{lastAt === null ? t("wh.dose.none") : t("wh.dose.last", { when: at(lastAt), next: at(lastAt + p.minGap) })}</p>
-              <button type="button" class="vk-btn vk-primary" style={{ width: "100%" }} onClick={() => void dose(p)}>
+              <p class="wh-plan-meta">{lastAt === null ? t("wh.dose.none") : t("wh.dose.last", { when: at(lastAt), next: at(lastAt + p.minGap) })}</p>
+              <button type="button" class="vk-btn vk-primary wh-wide" onClick={() => void dose(p)}>
                 {t("wh.dose.log")}
               </button>
             </section>
           );
         })}
-      {snapshot.plans.every((p) => p.archived) ? <p>{t("wh.plan.empty")}</p> : null}
+      {snapshot.plans.every((p) => p.archived) ? <p class="vk-panel wh-empty">{t("wh.plan.empty")}</p> : null}
       {blocked !== null ? (
-        <section class="vk-panel" role="alert" style={{ borderColor: "var(--vk-urgent)", borderWidth: "2px" }}>
+        <section class="vk-panel wh-blocked" role="alert">
           {blocked.check.reasons.includes("too_soon") && blocked.check.lastDose !== null && blocked.check.nextAllowedAt !== null ? (
             <p>
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style={{ verticalAlign: "-4px", marginRight: "6px", color: "var(--vk-urgent)" }}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
                 <path d={SEVERITY_SHAPE.urgent.path} fill="currentColor" />
               </svg>
               {t("wh.dose.blocked", {

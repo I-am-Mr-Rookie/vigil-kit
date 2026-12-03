@@ -26,16 +26,16 @@ Still needed from an official Bangla source: urine output sign, vomiting count s
 
 ## Official Bangla (verified, not draft)
 
-Source S-017: IEDCR page "??????? ??? ???? ?????" (https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba), accessed 2026-12-03. Pairing with English is by meaning; confirm before showing as the same sign.
+Source S-017: IEDCR page "ডেঙ্গুর উপর একটি আপডেট" (https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba), accessed 2026-12-03. Pairing with English is by meaning; confirm before showing as the same sign.
 
 | Quote | Bangla (verbatim) | Related English |
 |---|---|---|
-| Q-B01 | ????? ???? ????? | Q-026 severe abdominal pain |
-| Q-B02 | ??????? ???, ???? ? ????? ???? | Q-018 Persistent vomiting (more than three times per day) |
-| Q-B03 | ????? ???? ??? | none |
-| Q-B04 | ???????? ??????? | Q-029 bleeding gums or nose |
-| Q-B05 | ?????, ???????? | Q-031 restlessness (also Q-030 fatigue) |
-| Q-B06 | ??????? ? ??.??. ?? ???? ?????? | none |
-| Q-B07 | ?????????? ?????? ????? ??????? ???? ??????????? ?????? | none |
+| Q-B01 | তীব্র পেটে ব্যথা | Q-026 severe abdominal pain |
+| Q-B02 | ক্রমাগত বমি, দিনে ৩ বারের বেশী | Q-018 Persistent vomiting (more than three times per day) |
+| Q-B03 | শরীরে পানি জমা | none |
+| Q-B04 | মিউকোসাল রক্তপাত | Q-029 bleeding gums or nose |
+| Q-B05 | অলসতা, অস্থিরতা | Q-031 restlessness (also Q-030 fatigue) |
+| Q-B06 | লিভারের ২ সে.মি. এর বেশী বৃদ্ধি | none |
+| Q-B07 | প্লেটলেটের সংখ্যা দ্রুত হ্রাসের সাথে হেমাটোক্রিট বৃদ্ধি | none |
 
 Official Bangla still missing: WHO list items rapid breathing, blood in vomit or stool, very thirsty, pale and cold skin, feeling weak; urine output sign; critical-phase wording; clinic card text.
