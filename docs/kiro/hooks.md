@@ -1,8 +1,8 @@
-# Kiro hooks: what exists, how to demo, what is honest
+﻿# Kiro hooks: what exists, how to demo, what is honest
 
 ## 2026-12-04: moved to the v1 hook format
 
-The old `.kiro.hook` files are the IDE 0.x format. Kiro CLI V3 loads `.kiro/hooks/*.json`. The same three on-save checks now live in `vk-guardrails.json`, plus `vk-session.json` (SessionStart) and `vk-gates.json` (SubagentStop on vk-builder: typecheck and copy lint). The three old `.kiro.hook` files are removed.
+The old `.kiro.hook` files are the IDE 0.x format. Kiro CLI V3 loads `.kiro/hooks/*.json`. The same three on-save checks now live in `vk-guardrails.json`, plus `vk-session.json` (SessionStart) and `vk-gates.json` (SubagentStop on vk-builder: typecheck and copy lint). The three old `.kiro.hook` files are removed. CI caught that the hook test still read the old files; it now checks the v1 files.
 
 Did any hook fire in UI2-K0? Only SessionStart has evidence: its `git status --short --branch` output was in the orchestrator's context at session start. The run produced no hook log. The SubagentStop gates on vk-builder and the on-save checks left no visible output, so they are not claimed. Nothing was caught.
 

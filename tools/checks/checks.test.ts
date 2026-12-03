@@ -157,15 +157,26 @@ describe("check:repo", () => {
 
 describe("kiro hooks (tests of the hook files, not catches)", () => {
   const dir = path.join(repoRoot, ".kiro/hooks");
-  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".kiro.hook")) : [];
+  type Hook = { name: string; trigger: string; matcher?: string; action: { type: string; command: string } };
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")) : [];
+  const hooks: Hook[] = files.flatMap((f) => (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as { hooks: Hook[] }).hooks);
   const scripts = (JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8")) as { scripts: Record<string, string> }).scripts;
-  it("has hooks", () => expect(files.length).toBeGreaterThan(0));
-  it.each(files)("%s is valid and runs an existing npm script", (f) => {
-    const h = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as { name: string; when: { type: string; patterns: string[] }; then: { type: string; command: string } };
+  it("has hooks", () => expect(hooks.length).toBeGreaterThanOrEqual(5));
+  it.each(hooks.map((h) => [h.name, h] as const))("%s is valid and runs an existing npm script", (_n, h) => {
     expect(h.name).toBeTruthy();
-    expect(h.when.patterns.length).toBeGreaterThan(0);
-    const m = /^npm run ([\w:-]+)/.exec(h.then.command);
-    expect(m?.[1] && scripts[m[1]]).toBeTruthy();
+    expect(h.trigger).toBeTruthy();
+    const cmd = h.action.command;
+    if (cmd.startsWith("npm run")) {
+      const m = /^npm run (?:--silent )?([\w:-]+)$/.exec(cmd);
+      expect(m?.[1] && scripts[m[1]]).toBeTruthy();
+    } else {
+      expect(h.trigger).toBe("SessionStart");
+      expect(cmd).toBe("git status --short --branch");
+    }
+    if (h.trigger === "PostFileSave") {
+      expect(h.matcher).toBeTruthy();
+      expect(() => new RegExp(h.matcher ?? "")).not.toThrow();
+    }
   });
   it("the on-save skeleton hook command fails on a planted word", () => {
     const root = tree({ "skeleton/a.ts": "export const urineCount = 1;\n" });
