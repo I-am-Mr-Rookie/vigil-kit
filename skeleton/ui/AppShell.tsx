@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { AppConfig, ScreenContext } from "../src/app/appConfig.js";
 import type { Translate } from "../src/i18n/catalog.js";
 
@@ -81,8 +81,25 @@ export function AppShell(props: {
   barExtra?: ComponentChildren;
 }) {
   const [helpOpen, setHelpOpen] = useState(false);
+  const shell = useRef<HTMLDivElement>(null);
+  // Publish bar heights so content can pad itself and never sit under sticky bars.
+  useEffect(() => {
+    const el = shell.current;
+    if (el === null) return;
+    const measure = (): void => {
+      const h = (sel: string): number => el.querySelector<HTMLElement>(sel)?.offsetHeight ?? 0;
+      el.style.setProperty("--vk-nav-h", `${h(":scope>nav")}px`);
+      el.style.setProperty("--vk-bar-h", `${h(":scope>.vk-bar")}px`);
+      el.style.setProperty("--vk-notice-h", `${[...el.querySelectorAll<HTMLElement>(":scope>.vk-undo")].reduce((n, u) => n + u.offsetHeight, 0)}px`);
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    for (const c of Array.from(el.children)) ro.observe(c);
+    return () => ro.disconnect();
+  });
   return (
-    <div class="vk-shell">
+    <div class="vk-shell" ref={shell}>
       {props.banner}
       <main class="vk-main">
         {helpOpen ? (
