@@ -21,7 +21,7 @@ export function SubjectBar(props: {
 }) {
   const { t } = props;
   return (
-    <nav class="vk-row vk-subjects" aria-label={t("core.subject.nav")} style="flex-wrap:wrap;gap:8px">
+    <div role="group" class="vk-row vk-subjects" aria-label={t("core.subject.nav")} style="flex-wrap:wrap;gap:8px">
       {props.all.map((s) => {
         const w = worstSeverity(s);
         return (
@@ -42,7 +42,7 @@ export function SubjectBar(props: {
         {"+ "}
         {t("core.subject.add")}
       </button>
-    </nav>
+    </div>
   );
 }
 

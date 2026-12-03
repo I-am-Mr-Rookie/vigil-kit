@@ -54,7 +54,7 @@ export const config: AppConfig = {
       { id: "card", labelKey: "dv.card.open", tabId: "card" },
     ],
   },
-  shell: { handoff: true, transfer: true },
+  shell: { handoff: true, transfer: true, subjects: true },
   firstRun: {
     titleKey: "app.title",
     doesKeys: ["app.does"],
