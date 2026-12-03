@@ -13,7 +13,6 @@ import { illnessDay } from "../events/illnessDay.js";
 import { buildClinicCard, renderClinicText } from "../logic/clinicCard.js";
 import { goNowReasons } from "../logic/goNow.js";
 import { GLYPHS } from "../theme.js";
-import { savedThemeId, setThemeId } from "../themeSwitch.js";
 import { Frame, logNow } from "./common.js";
 
 const def = (type: string) => EVENT_TYPES.find((d) => d.type === type);
@@ -174,25 +173,6 @@ function DayTiles(props: { ctx: ScreenContext; day: number }) {
     </ol>
   );
 }
-function ThemeButton(props: { ctx: ScreenContext }) {
-  const [id, setId] = useState(savedThemeId());
-  const next = id === "night" ? "day" : "night";
-  return (
-    <>
-      <button
-        type="button"
-        class="vk-btn dv-theme"
-        onClick={() => {
-          setThemeId(next);
-          setId(next);
-        }}
-      >
-        {props.ctx.t(next === "day" ? "dv.theme.day" : "dv.theme.night")}
-      </button>
-    </>
-  );
-}
-
 export function Home(ctx: ScreenContext) {
   const u = useUndo();
   const [sheet, setSheet] = useState(false);
@@ -208,7 +188,6 @@ export function Home(ctx: ScreenContext) {
     <Frame ctx={ctx}>
       <header class="dv-head">
         <h1>{ctx.t("dv.home.title")}</h1>
-        <ThemeButton ctx={ctx} />
       </header>
       {start === undefined || day === null ? (
         <Setup ctx={ctx} onLogged={u.set} />
