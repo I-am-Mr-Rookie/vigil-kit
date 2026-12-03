@@ -2,7 +2,7 @@
 // Scope: README.md, docs/devpost, docs/demo, apps/*/src (strings and comments excluded from code identifiers).
 // A whole string that equals a verified quote in docs/clinical/quotes.json is exempt (quotes stay verbatim).
 // Per-app scope: apps/<app>/lint-scope.json {"allowedUnits": ["ml"]} lets that app use those dose units.
-// Usage: node tools/checks/copy.mjs [--root <dir>] [--app <id>]
+// Usage: node tools/checks/copy.mjs [--root <dir>] [--app <id>] [--qmarks]  (--qmarks also fails runs of 3+ "?")
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,10 +20,13 @@ const PHRASES = [
 const BN_DOSE = /[\u09E6-\u09EF0-9]+\s*(?:\u09AE\u09BF\u09B2\u09BF|\u09AE\u09BF\u0997\u09CD\u09B0\u09BE|\u099A\u09BE\u09AE\u099A|\u09AB\u09CB\u0981\u099F\u09BE)/; // milli, migra, chamoch, fota (draft)
 const DOSE_UNITS = ["mg", "ml", "mcg", "g", "tsp", "tbsp", "drops?", "tablets?"];
 
-export function lintText(text, allowedUnits = []) {
+export function lintText(text, allowedUnits = [], qmarks = false) {
   const out = [];
   if (text.includes(EM_DASH)) out.push(["style", "em dash"]);
   if (text.includes("\uFFFD")) out.push(["encoding", "U+FFFD"]);
+  // A run of '?' is what a lossy save leaves where Bangla letters were (gap noted by CL-03).
+  // Opt-in (--qmarks): the live app data still holds such runs in derivation notes, so the default gate stays green until they are restored.
+  if (qmarks && /\?{3,}/.test(text)) out.push(["encoding", "run of ? (lost characters)"]);
   for (const [cat, re] of PHRASES) {
     const m = re.exec(text);
     if (m) out.push([cat, `"${m[0]}"`]);
@@ -46,7 +49,7 @@ function quoteSet(root) {
   }
 }
 
-export function checkCopy(root, onlyApp) {
+export function checkCopy(root, onlyApp, qmarks = false) {
   const findings = [];
   const quotes = quoteSet(root);
   const appsDir = path.join(root, "apps");
@@ -75,7 +78,7 @@ export function checkCopy(root, onlyApp) {
         if (!p.text.includes(EM_DASH) && !p.text.includes("\uFFFD")) continue;
       }
       if (quotes.has(norm(p.text))) continue;
-      for (const [code, what] of lintText(p.text, allowed)) findings.push({ file: rel, line: p.line, code, message: what });
+      for (const [code, what] of lintText(p.text, allowed, qmarks)) findings.push({ file: rel, line: p.line, code, message: what });
     }
   }
   return findings;
@@ -83,5 +86,5 @@ export function checkCopy(root, onlyApp) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = parseArgs(process.argv.slice(2), import.meta.url);
-  process.exit(report("check:copy", checkCopy(a.root, a.values.app)));
+  process.exit(report("check:copy", checkCopy(a.root, a.values.app, a.flags.has("qmarks"))));
 }
