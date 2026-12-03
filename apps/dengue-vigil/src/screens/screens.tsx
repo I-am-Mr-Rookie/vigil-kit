@@ -1,7 +1,7 @@
 // Dengue Vigil screens. They read the snapshot and log through the Vigil facade. No clinical text lives here: every
 // sentence is a catalog key, every threshold is a rule in data/rules.ts. Go to hospital now is the shell's help button.
 import { useState } from "preact/hooks";
-import { asDuration, asInstant, effectiveEvents, makeFormatter, makeTranslator, type Alert, type Lang, type ScreenContext, type VigilEvent } from "@vigil/core";
+import { asDuration, asInstant, effectiveEvents, makeFormatter, makeTranslator, type Lang, type ScreenContext, type VigilEvent } from "@vigil/core";
 import { LogButton, LogSheet, Timer, withCore } from "@vigil/core/ui";
 import { CITATIONS } from "../data/citations.js";
 import { MS_PER_DAY, MS_PER_HOUR, SIGN_CHECK_PARAM, hours } from "../data/constants.js";
@@ -13,7 +13,6 @@ import { illnessDay } from "../events/illnessDay.js";
 import { buildClinicCard, renderClinicText } from "../logic/clinicCard.js";
 import { goNowReasons } from "../logic/goNow.js";
 import { GLYPHS } from "../theme.js";
-import { savedThemeId, setThemeId } from "../themeSwitch.js";
 import { Frame, logNow } from "./common.js";
 
 const def = (type: string) => EVENT_TYPES.find((d) => d.type === type);
@@ -35,12 +34,22 @@ function useUndo() {
 function Quote(props: { ctx: ScreenContext; id: string; textKey: string }) {
   const c = CITATIONS[props.id];
   if (!c?.verified) return null;
+  const { ctx } = props;
+  // Verbatim source-language quote first, with its source link. A Bangla rendering is shown only as a labelled draft.
   return (
-    <blockquote>
-      <p>{props.ctx.t(props.textKey)}</p>
+    <blockquote class="dv-quote">
+      <p lang={c.quoteLang}>{c.quote}</p>
       <cite>
-        {c.sourceName}, {c.locator}
+        <a href={c.url} target="_blank" rel="noopener noreferrer">
+          {c.sourceName}
+        </a>
+        , {c.locator}
       </cite>
+      {ctx.lang === "bn" ? (
+        <p class="dv-draft" lang="bn">
+          <strong>{ctx.t("dv.quote.draft")}</strong> {ctx.t(props.textKey)}
+        </p>
+      ) : null}
     </blockquote>
   );
 }
@@ -63,7 +72,7 @@ function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
       <ul class="dv-signs">
         {ENABLED_SIGN_ITEM_IDS.map((id) => (
           <li key={id}>
-            <span>{ctx.t(`sign.${id}`)}</span>{" "}
+            <span class="dv-sign-name">{ctx.t(`sign.${id}`)}</span>
             <button type="button" class="vk-btn" aria-pressed={flag[id] === "yes"} onClick={() => pick(id, "yes")}>
               {flag[id] === "yes" ? "\u25A0 " : "\u25A1 "}
               {ctx.t("sign.answerYes")}
@@ -122,13 +131,13 @@ function Setup(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => 
     return (
       <section>
         <p>{ctx.t("dv.setup.started")}</p>
-        {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-          <p key={n}>
-            <button type="button" class="vk-btn vk-primary" onClick={() => start(n)}>
+        <div class="dv-grid">
+          {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+            <button key={n} type="button" class="vk-btn vk-primary" onClick={() => start(n)}>
               {n === 0 ? ctx.t("dv.setup.today") : ctx.t("dv.setup.daysAgo", { n: ctx.fmt.number(n) })}
             </button>
-          </p>
-        ))}
+          ))}
+        </div>
       </section>
     );
   return (
@@ -145,40 +154,25 @@ function Setup(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => 
   );
 }
 
-/** Day tiles. Shape plus number: filled = past day, diamond = today, hollow = later. Never color alone. */
+/** Day strip. Shape + number + word, never color alone: filled circle = past day, diamond = today, hollow circle = later. */
 function DayTiles(props: { ctx: ScreenContext; day: number }) {
-  const shown = Math.max(7, props.day);
+  const { ctx, day } = props;
+  const shown = Math.max(7, day);
   const tiles = Array.from({ length: shown }, (_, i) => i + 1);
   return (
-    <ol class="dv-days" aria-label={props.ctx.t("dv.home.timeline")}>
+    <ol class="dv-days" aria-label={ctx.t("dv.home.timeline")}>
       {tiles.map((n) => (
-        <li key={n} aria-current={n === props.day ? "step" : undefined}>
-          <span aria-hidden="true">{n < props.day ? "\u25CF" : n === props.day ? "\u25C6" : "\u25CB"}</span> {props.ctx.fmt.number(n)}
+        <li key={n} class={n === day ? "dv-day dv-today" : "dv-day"} aria-current={n === day ? "step" : undefined}>
+          <span class="dv-shape" aria-hidden="true">
+            {n < day ? "\u25CF" : n === day ? "\u25C6" : "\u25CB"}
+          </span>
+          <span class="dv-num">{ctx.fmt.number(n)}</span>
+          <span class="dv-cap">{n < day ? ctx.t("dv.day.past") : n === day ? ctx.t("dv.day.today") : ctx.t("dv.day.later")}</span>
         </li>
       ))}
     </ol>
   );
 }
-
-function ThemeButton(props: { ctx: ScreenContext }) {
-  const [id, setId] = useState(savedThemeId());
-  const next = id === "night" ? "day" : "night";
-  return (
-    <p>
-      <button
-        type="button"
-        class="vk-btn"
-        onClick={() => {
-          setThemeId(next);
-          setId(next);
-        }}
-      >
-        {props.ctx.t(next === "day" ? "dv.theme.day" : "dv.theme.night")}
-      </button>
-    </p>
-  );
-}
-
 export function Home(ctx: ScreenContext) {
   const u = useUndo();
   const [sheet, setSheet] = useState(false);
@@ -188,68 +182,85 @@ export function Home(ctx: ScreenContext) {
   const urine = lastOf(ctx, "urine");
   const vomits = eff(ctx).filter((e) => e.type === "vomit");
   const inLast = (h: number) => vomits.filter((e) => now - e.occurredAt <= hours(h) && e.occurredAt <= now).length;
-  const banner = ctx.snapshot.eval.alerts.find((a: Alert) => a.ruleId === "dv.window.who-3to7" && a.state !== "resolved");
   const temp = def("temperature");
   const urineAlert = ctx.snapshot.eval.alerts.some((a) => a.ruleId === "dv.urine.gap" && a.state !== "resolved");
   return (
     <Frame ctx={ctx}>
-      <h1>{ctx.t("dv.home.title")}</h1>
+      <header class="dv-head">
+        <h1>{ctx.t("dv.home.title")}</h1>
+      </header>
       {start === undefined || day === null ? (
         <Setup ctx={ctx} onLogged={u.set} />
       ) : (
-        <section>
-          <p aria-live="polite">{ctx.t("dv.home.day", { n: ctx.fmt.number(day) })}</p>
-          <DayTiles ctx={ctx} day={day} />
-          {banner ? (
-            <p role="note">
-              {"\u25C8 "}
-              {ctx.t("dv.banner.window")}
+        <>
+          <section class="vk-panel dv-hero" aria-label={ctx.t("dv.home.timeline")}>
+            <p class="dv-big" aria-live="polite">
+              {ctx.t("dv.home.day", { n: ctx.fmt.number(day) })}
             </p>
-          ) : null}
-          <p>
-            {ctx.t("dv.home.lastCheck")}: {lastOf(ctx, "sign_check") ? ctx.fmt.relative(lastOf(ctx, "sign_check")?.occurredAt ?? now, now) : ctx.t("dv.home.never")}
-          </p>
-          <section aria-label={ctx.t("ev.urine")}>
+            <DayTiles ctx={ctx} day={day} />
+            <p class="vk-dim">
+              {ctx.t("dv.home.lastCheck")}: {lastOf(ctx, "sign_check") ? ctx.fmt.relative(lastOf(ctx, "sign_check")?.occurredAt ?? now, now) : ctx.t("dv.home.never")}
+            </p>
+          </section>
+          <section class="vk-panel" aria-label={ctx.t("ev.urine")}>
             <h2>{ctx.t("ev.urine")}</h2>
             {urine ? (
               <Timer since={urine.occurredAt} now={now} label={ctx.t("dv.urine.since")} fmt={ctx.fmt} tone={urineAlert ? "urgent" : "calm"} />
             ) : (
-              <p>{ctx.t("dv.urine.none")}</p>
+              <p class="vk-dim">{ctx.t("dv.urine.none")}</p>
             )}
-            {urineAlert ? null : <p>{CITATIONS["Q-017"]?.verified ? "" : ctx.t("dv.urine.recordOnly")}</p>}
-            <LogButton def={need("urine")} t={ctx.t} size="primary" onLog={() => void logNow(ctx, "urine").then(u.set)} />
+            {urineAlert || CITATIONS["Q-017"]?.verified ? null : <p class="vk-dim">{ctx.t("dv.urine.recordOnly")}</p>}
           </section>
-          <section aria-label={ctx.t("ev.vomit")}>
+          <section class="vk-panel" aria-label={ctx.t("ev.vomit")}>
             <h2>{ctx.t("ev.vomit")}</h2>
-            <p>
-              {ctx.t("dv.vomit.count1h", { n: ctx.fmt.number(inLast(1)) })} · {ctx.t("dv.vomit.count6h", { n: ctx.fmt.number(inLast(6)) })}
+            <p class="dv-count">
+              <span>{ctx.t("dv.vomit.count1h", { n: ctx.fmt.number(inLast(1)) })}</span>
+              <span>{ctx.t("dv.vomit.count6h", { n: ctx.fmt.number(inLast(6)) })}</span>
             </p>
-            <LogButton def={need("vomit")} t={ctx.t} size="primary" onLog={() => void logNow(ctx, "vomit", { blood: false }).then(u.set)} />{" "}
-            <button type="button" class="vk-btn" onClick={() => void logNow(ctx, "vomit", { blood: true }).then(u.set)}>
+          </section>
+          {temp && sheet ? (
+            <LogSheet
+              def={temp}
+              t={ctx.t}
+              onCancel={() => setSheet(false)}
+              onSubmit={(data) => void logNow(ctx, "temperature", data).then((e) => (u.set(e), setSheet(false)))}
+            />
+          ) : null}
+          <div class="dv-actions" role="group" aria-label={ctx.t("dv.home.actions")}>
+            <LogButton def={need("urine")} t={ctx.t} size="primary" onLog={() => void logNow(ctx, "urine").then(u.set)} />
+            <LogButton def={need("vomit")} t={ctx.t} size="primary" onLog={() => void logNow(ctx, "vomit", { blood: false }).then(u.set)} />
+            <button type="button" class="vk-btn dv-wide" onClick={() => void logNow(ctx, "vomit", { blood: true }).then(u.set)}>
               {ctx.t("dv.vomit.withBlood")}
             </button>
-          </section>
-          <section>
             {temp ? (
-              sheet ? (
-                <LogSheet
-                  def={temp}
-                  t={ctx.t}
-                  onCancel={() => setSheet(false)}
-                  onSubmit={(data) => void logNow(ctx, "temperature", data).then((e) => (u.set(e), setSheet(false)))}
-                />
-              ) : (
-                <button type="button" class="vk-btn" onClick={() => setSheet(true)}>
-                  {ctx.t("dv.log.temperature")}
-                </button>
-              )
+              <button type="button" class="vk-btn dv-wide" onClick={() => setSheet(true)}>
+                {ctx.t("dv.log.temperature")}
+              </button>
             ) : null}
-          </section>
-        </section>
+          </div>
+        </>
       )}
-      <ThemeButton ctx={ctx} />
     </Frame>
   );
+}
+
+// The caregiver's interval is also kept here so the screen can show it after a reload; the rule reads the core copy.
+// shortcut: localStorage per watch id; replace with a core snapshot field if core exposes caregiver params.
+const everyKey = (id: string) => `dv.every.${id}`;
+function storedEvery(id: string): number | null {
+  try {
+    const v = Number(localStorage.getItem(everyKey(id)));
+    return Number.isFinite(v) && v > 0 ? v : null;
+  } catch {
+    return null;
+  }
+}
+function storeEvery(id: string, ms: number): void {
+  try {
+    localStorage.setItem(everyKey(id), String(ms));
+  } catch {
+    // without storage the choice is shown until the page closes.
+  }
 }
 
 const INTERVAL_CHOICES_MIN = [30, 60, 120, 180, 240] as const;
@@ -257,10 +268,11 @@ const INTERVAL_CHOICES_MIN = [30, 60, 120, 180, 240] as const;
 /** The watch: an hourglass drawn by hand. The sand level follows elapsed time; reduced motion shows the same static drawing. */
 export function Watch(ctx: ScreenContext) {
   const u = useUndo();
-  const [every, setEvery] = useState<number | null>(null);
+  const [every, setEvery] = useState<number | null>(() => storedEvery(ctx.snapshot.watch.id));
   const w = criticalWatchAt(ctx.snapshot.events, ctx.snapshot.now, every === null ? null : asDuration(every));
   const choose = (min: number) => {
     setEvery(min * MS_PER_MINUTE);
+    storeEvery(ctx.snapshot.watch.id, min * MS_PER_MINUTE);
     void ctx.vigil.setCaregiverParam(ctx.snapshot.watch.id, SIGN_CHECK_PARAM, min * MS_PER_MINUTE);
   };
   if (w.status === "none")

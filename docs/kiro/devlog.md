@@ -34,4 +34,5 @@ Kiro features: spec tasks WH-02..19, property tests (fast-check, reference model
 ## 2026-12-03 WH-C (Witching Hour browser run)
 Kiro features: Crew dispatch WH-C, spec tasks WH-12..19, steering design-language and clinical-safety. Playwright MCP on localhost at 390x844 found 5 usability bugs (duplicate ghost, help below fold, white inputs, help list without lead-in, unclear labels), all fixed. 7 e2e journeys written for the GQ-02 harness (not yet run). No skills, Mobbin, exa or context7 used.
 
+- 2026-12-03 06:40 (Asia/Dhaka) | DV-D | Spec, steering, Playwright MCP (localhost only: screenshots, DOM checks) | Home day strip, pinned Go to hospital now, neutral banner wording, draft-labelled Bangla quotes | The browser check showed a sticky action bar hiding the hospital button; fixed before commit | branch dv-d
 - 2026-12-03 06:25 | SK-G | Crew Core lane, spec task fix wave | Output: shell extras (help extras, theme toggle, handoff/transfer tabs, Bangla undo digits) with 5 happy-dom tests | Why: app lanes found these gaps in real-browser runs | Branch sk-g
