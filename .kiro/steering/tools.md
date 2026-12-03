@@ -18,7 +18,7 @@ Each server below was started and called successfully on 2026-12-03 before this 
 
 Mobbin:
 
-- `mobbin` is set up and signed in by Koushik in Kiro's user MCP settings (`~/.kiro/settings/mcp.json`). Crew workers do not load that file (`includeMcpJson: false`), so a worker may or may not see `@mobbin` tools. Mobbin is required in the design lane for every design work item. Pick reference apps from Mobbin's Health & Fitness Top rated and Most popular lists first. Log each reference as a link plus what was taken. Never commit Mobbin images. If a design work item has no `@mobbin` tools, continue without Mobbin and say so once in RUN-STATE "Tools". Never change MCP configuration to get it.
+- `mobbin` is in Koushik's user MCP settings, signed in by him. The vk agents load it (`includeMcpJson: true`). vk-designer uses it for every screen without an approved design. Log each reference as a link plus what was taken. Never commit Mobbin images.
 
 Not available:
 
@@ -73,3 +73,12 @@ If a server fails to start or errors twice on the same work item, stop using it 
 - Log each real MCP or skill use in `docs/kiro/devlog.md`, per `kiro-evidence.md`: the need, the tool, and what it changed.
 - List the tools used in the README "Built with" and in the Devpost "built with" field: Kiro (Crew, specs, steering, hooks), the MCP servers actually used, and the skills actually used.
 - Keep the "Third-party skills" section of `docs/PROVENANCE.md` accurate if usage changes.
+
+## Custom agents
+
+MCP config lives in `.kiro/settings/mcp.json`. Change it only on Koushik's order.
+
+- `vk-orchestrator`: plans, delegates, checks, commits, pushes and opens the PR; writes no app code.
+- `vk-designer`: Mobbin reference research and visual review against the approved PNGs.
+- `vk-builder`: code, style, copy-key and spec edits; checks library docs with Context7.
+- `vk-tester`: runs the full gate and heals stale e2e tests; reports product bugs.
