@@ -62,7 +62,7 @@ export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) 
     <section class="vk-sheet vk-panel" aria-labelledby="wh-temp-title">
       <h2 id="wh-temp-title">{t("wh.type.temp")}</h2>
       <p class="wh-note">{t("wh.temp.hint")}</p>
-      <div class="vk-row vk-wrap" style={{ gap: "24px", marginBottom: "16px" }}>
+      <div class="wh-temp-steps">
         <Step label={t("wh.temp.deg")} value={deg} min={Math.floor(lo / TENTHS_PER_DEG)} max={Math.floor(hi / TENTHS_PER_DEG)} show={(n) => fmt.number(n)} set={setDeg} />
         <Step label={t("wh.temp.tenth")} value={tenth ?? (deg === null ? null : 0)} min={0} max={TENTHS_PER_DEG - 1} show={(n) => fmt.number(n)} set={(n) => setTenth(Math.min(TENTHS_PER_DEG - 1, Math.max(0, n === START_DEG ? 0 : n)))} />
       </div>
