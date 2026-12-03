@@ -7,10 +7,8 @@ export interface DisabledItem {
 
 export const DISABLED: readonly DisabledItem[] = [
   { id: "dv.vomit.blood", needs: "a verified blood-in-vomit quote", fallbackKey: "dv.go.blood" },
-  { id: "dv.fever-break.auto", needs: "Q-020 (not verified)", fallbackKey: "dv.break.manual" },
+  { id: "dv.fever-break.auto", needs: "an automatic-detection design (Q-020 is verified; the button stays manual)", fallbackKey: "dv.break.manual" },
   { id: "dv.avoid.advice", needs: "Q-020 (not verified)", fallbackKey: "dv.avoid.none" },
-  { id: "emergency.999", needs: "Q-023 (not verified)", fallbackKey: "help.fallback" },
-  { id: "emergency.16263", needs: "Q-022 (not verified)", fallbackKey: "help.fallback" },
   { id: "dv.fluids.guidance", needs: "a verified fluids quote", fallbackKey: "dv.fluids.countOnly" },
 ];
 
