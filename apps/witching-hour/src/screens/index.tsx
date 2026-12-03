@@ -22,6 +22,7 @@ const QUICK = ["wh.feed_left", "wh.feed_right", "wh.feed_bottle", "wh.diaper_wet
 const MORE = ["wh.feed_end", "wh.sleep_end", "wh.cry_start", "wh.cry_end", "wh.temp"] as const;
 const DIAPER = new Set(["wh.diaper_wet", "wh.diaper_dirty"]);
 const SLEEP = new Set(["wh.sleep_start", "wh.sleep_end"]);
+const INPUT = { display: "block", width: "100%", minHeight: "48px", padding: "0 10px", font: "inherit", color: "var(--vk-text)", background: "var(--vk-surface)", border: "2px solid var(--vk-border)", borderRadius: "var(--vk-radius)" } as const;
 const defOf = (ctx: ScreenContext, type: string) => ctx.vigil.config.eventTypes.find((d) => d.type === type);
 
 export function errText(t: Translate, e: LogError): string {
@@ -47,8 +48,8 @@ function Ghost(props: { ctx: ScreenContext }) {
       role="img"
       aria-label={t("wh.signature.alt")}
       viewBox="0 0 24 24"
-      width="96"
-      height="96"
+      width="64"
+      height="64"
       style={{ opacity, filter: "drop-shadow(0 0 6px #E8913A)", display: "block", margin: "0 auto" }}
     >
       <path d={glyphs["ghost"] ?? ""} fill="currentColor" fillRule="evenodd" />
@@ -61,9 +62,9 @@ type View = "home" | "night" | "medicine" | "handoff" | "about" | "more" | { she
 function Nav(props: { t: Translate; go: (v: View) => void }) {
   const { t, go } = props;
   return (
-    <nav class="vk-row vk-wrap" aria-label="Main">
+    <nav class="vk-row" aria-label="Main" style={{ flexWrap: "nowrap", gap: "6px" }}>
       {(["home", "night", "medicine", "handoff", "about"] as const).map((v) => (
-        <button key={v} type="button" class="vk-btn" onClick={() => go(v)}>
+        <button key={v} type="button" class="vk-btn" style={{ padding: "0 4px", minWidth: 0, fontSize: "14px", flex: "1 1 0" }} onClick={() => go(v)}>
           {t(v === "night" ? "wh.tab.night" : `wh.nav.${v}`)}
         </button>
       ))}
@@ -156,7 +157,6 @@ function Main(ctx: ScreenContext) {
       {body}
       {view === "home" ? (
         <section aria-label={t("app.title")}>
-          <Ghost ctx={ctx} />
           {timer(feed, "wh.home.since_feed")}
           {running !== null ? (
             <p class="vk-dim">
@@ -269,7 +269,7 @@ function PlanForm(props: { ctx: ScreenContext }) {
     <label class="vk-field" style={{ display: "block" }}>
       <span>{label}</span>
       <input
-        class="wh-input"
+        style={INPUT}
         value={value}
         inputMode={numeric ? "numeric" : "text"}
         onInput={(e) => set(e.currentTarget.value)}
@@ -345,7 +345,7 @@ function Medicine(props: { ctx: ScreenContext }) {
           {blocked.check.reasons.includes("max_in_24h") ? <p>{t("wh.dose.max")}</p> : null}
           <label class="vk-field" style={{ display: "block" }}>
             <span>{t("wh.dose.reason")}</span>
-            <input class="wh-input" value={reason} onInput={(e) => setReason(e.currentTarget.value)} />
+            <input style={INPUT} value={reason} onInput={(e) => setReason(e.currentTarget.value)} />
           </label>
           <div class="vk-row vk-wrap">
             <button type="button" class="vk-btn" onClick={() => { setBlocked(null); setReason(""); }}>
