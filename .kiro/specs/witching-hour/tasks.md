@@ -20,9 +20,9 @@ Starts at G2. Order: shell (A), data (B), domain (C), screens (D), dose and hand
 ## C. Domain logic (pure, property-tested)
 
 - [x] **WH-08 P0** `domain/lastFeed.ts` and `domain/feedSide.ts` (`lastFeed`, `lastBreastSide`, `runningFeed`) with reference models in `test/reference/`. Dep: WH-03, SK-11, SK-15. Req: R1.2, R2.1, R2.5. Prop: P-WH-3, P-WH-4. Acceptance: both property tests pass at 1,000 runs.
-- [ ] **WH-09 P0** `domain/sleep.ts` and `domain/crying.ts` (pairing, clipping, 7 bins) with reference model. Dep: WH-03, SK-11. Req: R4.1, R6.1. Prop: P-WH-5. Acceptance: property test passes at 1,000 runs; shrunk counterexamples saved if found.
+- [x] **WH-09 P0** `domain/sleep.ts` and `domain/crying.ts` (pairing, clipping, 7 bins) with reference model. Dep: WH-03, SK-11. Req: R4.1, R6.1. Prop: P-WH-5. Acceptance: property test passes at 1,000 runs; shrunk counterexamples saved if found.
 - [x] **WH-10 P0** `domain/ghost.ts` (`ghostPresence`) and a monotone-bound test. Dep: WH-07. Req: R2.2, R2.3. Prop: P-WH-2. Acceptance: property passes at 1,000 runs.
-- [ ] **WH-11 P0** `domain/ageBand.ts` and `domain/diaperCounts.ts`. Interim for the Birth_Date: `weeksOld` (SK-REQ-3). Dep: WH-03, SK-15. Req: R7.1, R8.1. Prop: P-WH-8, P-WH-12. Acceptance: properties pass at 1,000 runs.
+- [x] **WH-11 P0** `domain/ageBand.ts` and `domain/diaperCounts.ts`. Interim for the Birth_Date: `weeksOld` (SK-REQ-3). Dep: WH-03, SK-15. Req: R7.1, R8.1. Prop: P-WH-8, P-WH-12. Acceptance: properties pass at 1,000 runs.
 
 ## D. Screens
 
@@ -41,7 +41,7 @@ Starts at G2. Order: shell (A), data (B), domain (C), screens (D), dose and hand
 
 ## F. P1 and P2
 
-- [ ] **WH-21 P1** Crying tab: 7-day bars, text table, age in weeks, `wh.cb.crying_peak` block with the peak marker from 6 weeks, "Need a break?" card (Q-015 only), links to Get_Help_Now. Dep: WH-09, WH-15, SK-61. Req: R6.1 to R6.4. Acceptance: Playwright; no target line; disabled coping blocks are not rendered.
+- [x] **WH-21 P1** Crying tab: 7-day bars, text table, age in weeks, `wh.cb.crying_peak` block with the peak marker from 6 weeks, "Need a break?" card (Q-015 only), links to Get_Help_Now. Dep: WH-09, WH-15, SK-61. Req: R6.1 to R6.4. Acceptance: Playwright; no target line; disabled coping blocks are not rendered.
 - [ ] **WH-22 P1** Wet-diaper tally on the Night tab: 24 h counts for wet and dirty; the Q-013 block beside the count only when the Birth_Date is set and age is at least day 5. No verdict word. Dep: WH-11, WH-14. Req: R8.1, R8.2. Prop: P-WH-12. Acceptance: Playwright with and without a Birth_Date.
 - [ ] **WH-23 P1** Handoff share and send: copy as text, share sheet, send night log through core transfer (file first, QR if SK QR task is done). Dep: WH-19, SK-64 (file), SK-72 (QR, optional). Req: R4.3. Acceptance: Playwright exports a bundle on one context and imports it on another.
 - [ ] **WH-24 P2** Wet-diaper due alert (`wh.wet_diaper_min`) behind SK-REQ-4 and a clinical review of Q-013. Dep: WH-22, SK-REQ-4, clinical lane review. Req: R8.3. Acceptance: rule stays disabled unless the review record exists.
@@ -51,7 +51,7 @@ Starts at G2. Order: shell (A), data (B), domain (C), screens (D), dose and hand
 ## G. Demo
 
 - [ ] **WH-27 P0** Copy lint (full): scans every catalog string for reassurance words, "likely", "unlikely", and dose units outside `wh.unit.*`; scans the first-run, About, and help text for required phrases. Runs in `npm run check`. Dep: WH-04, WH-16. Req: R10.2, R10.3. Prop: P-WH-10. Acceptance: passes on the catalog; fails on a planted "safe" (test of the lint).
-- [ ] **WH-28 P0** Scenario "Week six, 3 a.m." in `data/scenario.ts` with moments `early-dose`, `crying`, `handoff`, `ghost`; demo bar wiring through core; moment links. Dep: WH-18, WH-19, SK-70. Req: R11.1 to R11.6. Prop: P-WH-14. Acceptance: scenario test passes; Playwright follows each link; the demo leaves real data untouched.
+- [x] **WH-28 P0** Scenario "Week six, 3 a.m." in `data/scenario.ts` with moments `early-dose`, `crying`, `handoff`, `ghost`; demo bar wiring through core; moment links. Dep: WH-18, WH-19, SK-70. Req: R11.1 to R11.6. Prop: P-WH-14. Acceptance: scenario test passes; Playwright follows each link; the demo leaves real data untouched.
 
 ## H. Proof
 
