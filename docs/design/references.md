@@ -1,0 +1,1 @@
+﻿- 2026-12-03 DV-C: no external design references consulted (Mobbin not visible, skills not opened).

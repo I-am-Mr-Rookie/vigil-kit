@@ -13,9 +13,14 @@ import { AppShell } from "./AppShell.js";
 import { VigilContext, type VigilUi } from "./context.js";
 import { UndoBar } from "./Log.js";
 import { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle } from "./Settings.js";
+import { hasThemeChoice, THEME_META_KEY, themeFor, ThemeToggle, type ThemeChoice } from "./ThemeSwitch.js";
+import { applyTheme } from "./theme.js";
+import { HandoffView, TransferView } from "./Transfer.js";
 
 export const FIRST_RUN_META_KEY = "core.firstrun.done";
 const SETTINGS_TAB = "core.settings";
+const HANDOFF_TAB = "core.handoff";
+const TRANSFER_TAB = "core.transfer";
 
 type View = { k: "tab"; id: string } | { k: "why"; alert: Alert } | { k: "about" };
 
@@ -26,6 +31,8 @@ export interface AppProps {
   readonly watchId: WatchId;
   readonly lang: Lang;
   readonly digits: DigitStyle;
+  /** Starting day/night choice; used only when the config offers both themes. */
+  readonly themeChoice?: ThemeChoice;
   readonly firstRun: boolean;
   readonly offlineReady: boolean;
   readonly onUpdate: (() => void) | null;
@@ -42,6 +49,11 @@ export function App(props: AppProps) {
   const [snap, setSnap] = useState<WatchSnapshot | null>(null);
   const [undo, setUndo] = useState<VigilEvent | null>(null);
   const [noticeShown, setNoticeShown] = useState(true);
+  const [themeChoice, setThemeChoice] = useState<ThemeChoice>(props.themeChoice ?? "night");
+  const themed = hasThemeChoice(config);
+  useEffect(() => {
+    if (themed) applyTheme(themeFor(config, themeChoice), document.documentElement);
+  }, [config, themed, themeChoice]);
 
   const t = useMemo(() => makeTranslator(lang, withCore(config.catalogs), () => undefined), [config, lang]);
   const fmt = useMemo(() => makeFormatter(lang, digits, t), [lang, digits, t]);
@@ -73,6 +85,8 @@ export function App(props: AppProps) {
   const tabs: ReadonlyArray<{ id: string; label: string }> = [
     { id: "home", label: t("core.nav.home") },
     ...(config.screens.extraTabs ?? []).map((x) => ({ id: x.id, label: t(x.labelKey) })),
+    ...(config.shell?.handoff === true ? [{ id: HANDOFF_TAB, label: t("core.nav.handoff") }] : []),
+    ...(config.shell?.transfer === true ? [{ id: TRANSFER_TAB, label: t("core.nav.transfer") }] : []),
     { id: SETTINGS_TAB, label: t("core.nav.settings") },
   ];
 
@@ -116,6 +130,10 @@ export function App(props: AppProps) {
         <DeleteAll t={t} onDelete={wipe} />
       </>
     );
+  } else if (view.id === HANDOFF_TAB && config.shell?.handoff === true) {
+    body = <HandoffView vigil={vigil} watchId={watchId} t={t} fmt={fmt} />;
+  } else if (view.id === TRANSFER_TAB && config.shell?.transfer === true) {
+    body = <TransferView vigil={vigil} watchId={watchId} t={t} fmt={fmt} />;
   } else if (ctx !== null) {
     const extra = (config.screens.extraTabs ?? []).find((x) => x.id === view.id);
     body = extra ? (
@@ -136,6 +154,23 @@ export function App(props: AppProps) {
         config={config}
         t={t}
         onUpdate={props.onUpdate}
+        helpCtx={ctx}
+        onHelpLink={(id) => {
+          setFirstRun(false);
+          setView({ k: "tab", id });
+        }}
+        barExtra={
+          themed ? (
+            <ThemeToggle
+              choice={themeChoice}
+              t={t}
+              onChange={(c) => {
+                setThemeChoice(c);
+                void meta.setMeta(THEME_META_KEY, c);
+              }}
+            />
+          ) : null
+        }
         banner={
           snap === null || firstRun ? null : (
             <AlertStack alerts={snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />
@@ -155,6 +190,7 @@ export function App(props: AppProps) {
               <UndoBar
                 event={undo}
                 t={t}
+                fmt={fmt}
                 onUndo={(e) => {
                   setUndo(null);
                   void vigil.undo(e.id);
