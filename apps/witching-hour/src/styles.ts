@@ -50,6 +50,7 @@ ${H} input.wh-input:focus{outline:3px solid var(--vk-focus);outline-offset:2px;b
 .wh-more{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
 .wh-quote{margin:0 0 10px;padding:0 0 0 12px;border-left:3px solid var(--vk-accent);font-size:15px;line-height:1.5}
 .wh-note{font-size:15px;color:var(--vk-textDim)}
+.wh-note a,.wh-quote a{color:var(--vk-accent);text-decoration:underline;display:inline-block;min-height:24px}
 .wh-err{color:var(--vk-urgent);border:2px solid var(--vk-urgent);border-radius:var(--vk-radius);padding:10px 12px;font-size:15px}
 .wh-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .wh-ctx{display:none}
