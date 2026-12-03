@@ -28,6 +28,8 @@ test("fever breaks: the watch opens and the warning-sign check raises one urgent
   await page.getByRole("button", { name: "জ্বর কমেছে", exact: true }).click();
   await page.getByRole("button", { name: "হ্যাঁ", exact: true }).click();
   await expect(page.getByText(/জ্বর কমার পর কত সময় গেছে/)).toBeVisible();
+  // DV revision R2: the check is its own tab, opened from Today's primary button.
+  await page.locator('[data-dock="signs"]').click();
   await page.getByRole("button", { name: /হ্যাঁ/ }).first().click();
   await page.getByRole("button", { name: "দেখা সংরক্ষণ করুন" }).click();
   await expect(page.getByRole("alert")).toHaveCount(1);
@@ -59,6 +61,7 @@ test("go to hospital now is on every tab and shows the fallback, never an unveri
 
 test("urine and vomit logs update the counters", async ({ page }) => {
   await start(page);
+  await page.locator('[data-dock="log"]').click(); // the log buttons and counters are on the Log tab (DV revision R2)
   await page.getByRole("button", { name: "বমি", exact: true }).click();
   await expect(page.getByText("গত ১ ঘণ্টা: ১")).toBeVisible();
 });

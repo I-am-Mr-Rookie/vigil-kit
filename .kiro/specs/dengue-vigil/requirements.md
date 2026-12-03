@@ -255,9 +255,9 @@ A rule, banner, quote, number or phone number ships **enabled** only if its quot
 
 #### Acceptance Criteria
 
-1. THE Dengue_Vigil SHALL use the fever-watch identity in the design-language steering: the UI v2 tokens in DESIGN-SPEC section 3 and the lantern motif Bati (it replaces the hourglass); red only for urgent Alerts, Go_Now and the small hospital icon beside the 'If in doubt, go to hospital now' line. It SHALL differ from Witching Hour in palette, typeface, icons, motion and metaphor.
+1. THE Dengue_Vigil SHALL use the fever-watch identity in the design-language steering: the UI v2 tokens in DV-REVISION.md and Bati, a clay prodip (it replaces the hourglass); red only for urgent Alerts, Go_Now and the small hospital icon beside the 'If in doubt, go to hospital now' line. It SHALL differ from Witching Hour in palette, typeface, icons, motion and metaphor.
 2. THE Dengue_Vigil SHALL provide a day theme and a night theme. Both meet WCAG 2.2 AA text contrast, and the night theme has no pure white and no large bright fills.
-3. THE Critical_Watch motif SHALL show elapsed time (sand or lantern oil level) and SHALL NOT change color at 24 h or 48 h to imply a clinical threshold. The lantern's oil gauge drains linearly with elapsed time and never changes color. The watch ring's arc shows the share of the caregiver's own check interval that has passed since the last completed check.
+3. THE Critical_Watch motif SHALL show elapsed time (the elapsed number and the timeline) and SHALL NOT change color at 24 h or 48 h to imply a clinical threshold. The watch ring's arc shows the share of the caregiver's own check interval that has passed since the last completed check.
 4. State SHALL never be conveyed by color alone (shape plus label).
 5. Motion SHALL stop under reduced motion. Otherwise ambient loops are slow (cycles of 3 s or more) and screen transitions last 150 to 900 ms, per DESIGN-SPEC section 7. Primary touch targets are at least 56 x 56 CSS px.
 
@@ -344,3 +344,5 @@ Format: `date time (Asia/Dhaka) | requirement ids | change | why | impact on des
 2026-12-03 16:07 (Asia/Dhaka) | R14.3 | Added: the oil gauge drains linearly with elapsed time and never changes color; the ring arc shows the share of the caregiver's own check interval that has passed since the last completed check. Meaning of R14.3 unchanged. | UI v2, Koushik's decision 2026-12-03. | ui-v2 properties P-U2-1, P-U2-3, P-U2-9; tasks U2-C03, U2-C04, U2-C08.
 2026-12-03 16:07 (Asia/Dhaka) | R14.5 | "Motion SHALL stop under reduced-motion and be slow otherwise" replaced by: stop under reduced motion; otherwise ambient loops are slow (cycles of 3 s or more) and screen transitions last 150 to 900 ms, per DESIGN-SPEC section 7. | UI v2, Koushik's decision 2026-12-03. | ui-v2 U2-R49 to U2-R53; DECISIONS 16:07 rows on T3 and T6 durations and on loop periods.
 2026-12-03 16:07 (Asia/Dhaka) | R4.2 (gap, no rule change) | R4.2 requires yes, no or not sure for each item; the current check has no No button; UI v2 DV-S7 closes the gap. | Found while applying DESIGN-SPEC section 2 (implementation gap note). | ui-v2 U2-R31, P-U2-8; tasks U2-C06 (data fields no and complete, P0) and U2-G02 (No button, P1).
+2026-12-03 23:03 (Asia/Dhaka) | R14.1 | Tokens now in DV-REVISION.md; Bati is a clay prodip. | Koushik approved the new DV design 2026-12-03. | Run C1 revised (UI2-05R).
+2026-12-03 23:03 (Asia/Dhaka) | R14.3 | Oil gauge removed; elapsed number and timeline carry elapsed time. | Koushik approved the new DV design 2026-12-03. | Run C1 revised (UI2-05R).

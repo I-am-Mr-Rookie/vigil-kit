@@ -47,11 +47,12 @@ test.describe("English browser", () => {
   test("opens in English, with the switch on first run", async ({ page }) => {
     await openApp(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(topBtn(page, "en")).toHaveAttribute("aria-pressed", "true");
+    // The top row shows one pill: the other language (DV revision R2).
+    await expect(topBtn(page, "en")).toHaveCount(0);
     await expect(topBtn(page, "bn")).toHaveText("বাংলা");
     await expect(page.getByRole("heading", { name: "What this app does", exact: true })).toBeVisible();
     await expect(page).toHaveTitle("Dengue Vigil");
-    for (const l of ["en", "bn"]) {
+    for (const l of ["bn"]) {
       const b = await topBtn(page, l).boundingBox();
       expect(b?.width).toBeGreaterThanOrEqual(48);
       expect(b?.height).toBeGreaterThanOrEqual(48);
@@ -66,7 +67,7 @@ test.describe("English browser", () => {
     await page.getByRole("button", { name: "A child", exact: true }).click();
     await noBangla(page, "setup day");
     await page.locator("main").getByRole("button", { name: "Today", exact: true }).click();
-    await page.locator(".dv-actions button").nth(0).click();
+    await page.locator(".dv-logtile[data-tile=urine]").click();
     await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeVisible();
     await noBangla(page, "home with undo");
     await page.getByRole("button", { name: "The fever has come down", exact: true }).click();
@@ -102,7 +103,7 @@ test.describe("English browser", () => {
     await openApp(page);
     await topBtn(page, "bn").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "bn");
-    await expect(topBtn(page, "bn")).toHaveAttribute("aria-pressed", "true");
+    await expect(topBtn(page, "en")).toHaveText("English");
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("lang", "bn");
     await context.setOffline(true);
@@ -130,9 +131,8 @@ test.describe("Bangla browser", () => {
   test("opens in Bangla with Bangla digits, no broken characters", async ({ page }) => {
     await openApp(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "bn");
-    await expect(topBtn(page, "bn")).toHaveAttribute("aria-pressed", "true");
-    await expect(topBtn(page, "en")).toHaveText("EN");
-    await expect(topBtn(page, "en")).toHaveAttribute("aria-label", "English");
+    await expect(topBtn(page, "bn")).toHaveCount(0);
+    await expect(topBtn(page, "en")).toHaveText("English");
     await expectNoSeriousA11y(page, "firstrun-bn");
     await startApp(page);
     await page.locator(".dv-tile").first().click();

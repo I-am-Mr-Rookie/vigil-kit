@@ -42,7 +42,9 @@ test(`sign-check buttons meet target size and axe is clean (${lng})`, async ({ p
 });
 }
 
+// The log buttons and the urine and vomit counters moved from Today to the Log tab (DV revision R2).
 const actions = (page) => page.locator(".dv-actions button");
+const toLog = (page) => tab(page, "Log").click();
 
 test("fever breaks: the 48-hour watch opens and asks for a first sign check", async ({ page }) => {
   await setup(page);
@@ -80,6 +82,7 @@ test("urine: counter, then the urgent alert after the cited gap, with a Why view
   await tab(page, "Today").click();
   await page.getByRole("button", { name: "A child", exact: true }).click();
   await page.locator("main").getByRole("button", { name: "Today", exact: true }).click();
+  await toLog(page);
   await expect(page.getByText("No urine recorded yet.")).toBeVisible();
   await actions(page).nth(0).click();
   await expect(page.getByText("No urine recorded yet.")).toHaveCount(0);
@@ -94,6 +97,7 @@ test("urine: counter, then the urgent alert after the cited gap, with a Why view
 
 test("vomit: counters, and the urgent alert at 3 in 1 hour", async ({ page }) => {
   await setup(page);
+  await toLog(page);
   for (let i = 0; i < 3; i++) await actions(page).nth(1).click();
   await expect(page.getByText("Last 1 hour: 3")).toBeVisible();
   await expect(page.getByRole("alert")).toContainText("Vomiting 3 times in 1 hour was recorded. Go to hospital now.");
@@ -148,6 +152,7 @@ test("handoff and transfer screens work", async ({ page }) => {
 
 test("offline reload keeps the patient, urine and vomit records", async ({ page, context }) => {
   await setup(page);
+  await toLog(page);
   await actions(page).nth(0).click();
   await actions(page).nth(1).click();
   await expect(page.getByText("Last 1 hour: 1")).toBeVisible();
@@ -156,6 +161,7 @@ test("offline reload keeps the patient, urine and vomit records", async ({ page,
   await page.reload();
   await page.locator(".vk-frame").waitFor();
   await expect(page.getByText("Illness day 1")).toBeVisible();
+  await toLog(page);
   await expect(page.getByText("Last 1 hour: 1")).toBeVisible();
   await expect(page.getByText("No urine recorded yet.")).toHaveCount(0);
 });

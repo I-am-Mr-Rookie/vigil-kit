@@ -3,8 +3,8 @@ import { vigilPwa } from "@vigil/core/pwa";
 
 // Self-hosted font files (src/fonts.ts). One file per script; see docs/THIRD-PARTY.md.
 const FONT_FILES = [
-  { find: /^dv-font-latin(\?.*)?$/, replacement: "@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2$1" },
-  { find: /^dv-font-bn-display(\?.*)?$/, replacement: "@fontsource-variable/baloo-da-2/files/baloo-da-2-bengali-wght-normal.woff2$1" },
+  { find: /^dv-font-latin(\?.*)?$/, replacement: "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2$1" },
+  { find: /^dv-font-quote(\?.*)?$/, replacement: "@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2$1" },
   { find: /^dv-font-bn-body(\?.*)?$/, replacement: "@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2$1" },
 ];
 

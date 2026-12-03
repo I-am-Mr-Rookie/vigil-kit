@@ -51,7 +51,7 @@ for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
         expect(t.w, t.label).toBeGreaterThanOrEqual(48);
       }
       await expect(helpButton(page)).toBeVisible();
-      await expect(helpButton(page).locator(".vk-urgent-icon")).toBeHidden(); // below 380 px the DV pill drops its icon
+      await expect(helpButton(page).locator(".vk-urgent-icon")).toBeVisible(); // DV revision R2: the pill keeps its icon at every width
       await expectNoSeriousA11y(page, `home-360-${lang}`);
     });
 
@@ -66,9 +66,10 @@ for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
       await expect(page.locator(".vk-alert-urgent").first()).toBeVisible();
       await openSettings(page);
       const pill = await helpButton(page).boundingBox();
+      // DV revision R2: the pill sits above the full-width dock, so it ends where the dock begins.
       for (const b of await page.locator("nav button").all()) {
         const r = await b.boundingBox();
-        expect(r.x + r.width).toBeLessThanOrEqual(pill.x);
+        expect(pill.y + pill.height).toBeLessThanOrEqual(r.y);
         expect(r.y + r.height).toBeLessThanOrEqual(640);
       }
       expect(pill.y + pill.height).toBeLessThanOrEqual(640);

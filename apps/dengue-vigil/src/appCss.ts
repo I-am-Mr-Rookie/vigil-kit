@@ -1,5 +1,5 @@
-// Dengue Vigil look (brief: docs/design/dengue-vigil.md). Colors come from the theme variables; derived tints are
-// color-mix() of them, so day and night follow the theme switch. Red (--vk-urgent) is only for warning signs, urgent
+// Dengue Vigil look (DV-REVISION.md, Koushik 2026-12-03): a grey page, white cards, black ink, one amber flame. Colors come
+// from the theme variables, so day and night follow the theme switch. Red (--vk-urgent) is only for warning signs, urgent
 // alerts and the hospital action. Every icon is our own 24x24 line drawing, used as a CSS mask so it takes currentColor.
 import { fontCss } from "./fonts.js";
 import { tokenCss } from "./tokens.js";
@@ -25,7 +25,7 @@ const ICON: Readonly<Record<string, string>> = {
   adult: "M12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 22v-7.5a5.5 5.5 0 0 1 11 0V22",
   undo: "M9 7L5 11l4 4M5 11h9a5 5 0 0 1 0 10h-2",
   pencil: "M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5",
-  hourglass: "M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9",
+  lantern: "M9 6a3 3 0 0 1 6 0M8 6h8l-1 2H9zM7.5 8h9v9h-9zM12 10.5c1 1.2 1.6 2 1.6 2.8a1.6 1.6 0 0 1-3.2 0c0-.8.6-1.6 1.6-2.8zM7 17h10l-1 3H8z",
 };
 const svg = (d: string): string =>
   `url("data:image/svg+xml,${encodeURIComponent(
@@ -35,13 +35,89 @@ const iconVars = Object.entries(ICON)
   .map(([k, d]) => `--dv-i-${k}:${svg(d)};`)
   .join("");
 
+const todayCss = `
+/* Today (DV-REVISION 4). Page padding comes from the frame gutter. */
+.dv.dv-today-wrap,.dv-today{display:flex;flex-direction:column;gap:0;min-width:0}
+.vk-frame:has(.dv-today)>.vk-main{gap:0;padding-top:0}
+.dv-strip{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dv-cell{margin:0!important;height:58px;box-sizing:border-box;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--dv-muted)}
+.dv-wd{font-size:11.5px;font-weight:500;line-height:1.3;color:var(--dv-muted)}
+.dv-dn{font-size:17px;font-weight:400;line-height:1.25}
+.dv-cell-past .dv-dn,.dv-cell-today .dv-dn{font-weight:600;color:var(--dv-text)}
+.dv-dot{width:4px;height:4px;border-radius:50%;background:var(--dv-text)}
+.dv-cell-today{background:var(--dv-surface);box-shadow:inset 0 0 0 1.5px var(--dv-ink3)}
+@media (max-width:379.98px){.dv-cell{height:50px}}
+.dv-hero{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;margin:0;padding:20px 18px 18px;border-radius:32px;background:var(--dv-hero);box-shadow:var(--dv-shadow);text-align:center}
+.dv-ringwrap{position:relative;flex:none;width:184px;height:184px;margin-bottom:12px}
+.dv-ring{display:block;width:100%;height:100%}
+.dv-ring-bati{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%)}
+.dv-hero-1{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;line-height:1.35;color:var(--dv-text)}
+.dv-hero-2{margin:3px 0 0;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--dv-muted)}
+.dv-due-mark{flex:none}
+.dv-hero .dv-interval{width:100%;margin-top:12px}
+.dv-hero .vk-pill{min-height:48px;border-radius:24px;border-color:var(--dv-line);background:var(--dv-chip);color:var(--dv-text)}
+.dv-hero-act{width:100%;margin-top:auto;padding-top:16px}
+.dv-primary{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;padding:0 16px;border:0;border-radius:28px;background:var(--dv-btn);color:var(--dv-btn-ink);font:inherit;font-size:16.5px;font-weight:600;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:transform .12s}
+.dv-primary:active{transform:scale(.97)}
+@media (max-width:379.98px){
+ .dv-hero{min-height:336px;padding:16px 16px 14px;border-radius:28px}
+ .dv-ringwrap{width:164px;height:164px}
+ .dv-hero-1{font-size:15px}
+ .dv-hero-2{font-size:12.5px}
+ .dv-primary{font-size:15.5px}
+}
+.dv-draft-chip{align-self:center;box-sizing:border-box;display:flex;align-items:center;height:28px;margin:-8px 0 10px;padding:0 14px;border-radius:14px;background:var(--dv-chip);color:var(--dv-text);font-size:12px;font-weight:600;position:relative}
+.dv-doubt{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 8px 22px;font-size:14.5px;font-weight:600;line-height:1.35;text-align:center;color:var(--dv-text)}
+.dv-hospital-mark{flex:none;width:22px;height:22px;border-radius:7px;background:var(--dv-urgent);color:var(--dv-on-urgent);display:grid;place-items:center}
+.dv .dv-sec{margin:0 0 10px;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--dv-text);text-wrap:balance}
+:lang(bn) .dv .dv-sec,.dv .dv-sec:lang(bn){letter-spacing:0}
+.dv-wcard{margin:0 0 22px}
+.dv-wbox{padding:18px 18px 16px;border-radius:28px;background:var(--dv-surface);box-shadow:var(--dv-shadow)}
+.dv-grey{margin:0;font-size:13.5px;line-height:1.4;color:var(--dv-muted)}
+.dv-big{margin:4px 0;font-size:46px;font-weight:700;letter-spacing:-.035em;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--dv-text)}
+.dv-unit{margin:0 8px 0 3px;font-size:21px;font-weight:500;letter-spacing:0;color:var(--dv-muted)}
+@media (max-width:379.98px){.dv-big{font-size:40px}}
+.dv-tl{position:relative;height:44px;margin:16px 6px 4px}
+.dv-tl-track,.dv-tl-fill{position:absolute;left:0;top:10px;height:4px;border-radius:2px}
+.dv-tl-track{right:0;background:var(--dv-track)}
+.dv-tl-fill{background:var(--dv-text)}
+.dv-tl-tick{position:absolute;top:5px;width:2px;height:14px;margin-left:-1px;background:var(--dv-ink3)}
+.dv-tl-label{position:absolute;top:24px;transform:translateX(-50%);font-size:12px;line-height:1.3;white-space:nowrap;color:var(--dv-muted)}
+.dv-tl-now{position:absolute;top:4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--dv-text);box-shadow:0 0 0 4px var(--dv-surface)}
+.dv-window{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--dv-muted)}
+.dv-marker{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--dv-text)}
+.dv-diamond{flex:none;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--dv-text);border-radius:2px}
+.dv-lognow{margin:0}
+.dv-tiles{display:flex;gap:10px;overflow-x:auto;margin:0 calc(-1 * var(--vk-gutter));padding:0 var(--vk-gutter) 10px;scroll-snap-type:x proximity}
+.dv-logtile{flex:none;box-sizing:border-box;width:122px;min-height:156px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 12px;border:0;border-radius:26px;background:var(--dv-surface);box-shadow:var(--dv-shadow);color:var(--dv-text);font:inherit;text-align:center;cursor:pointer;scroll-snap-align:start;touch-action:manipulation;transition:transform .12s}
+.dv-logtile:active{transform:scale(.97)}
+.dv-logtile-ico{width:54px;height:54px;margin-bottom:6px;border-radius:50%;background:var(--dv-btn);color:var(--dv-btn-ink);display:grid;place-items:center}
+.dv-logtile-name{font-size:14px;font-weight:600;line-height:1.3}
+.dv-logtile-val{font-size:12.5px;font-weight:400;line-height:1.35;color:var(--dv-muted)}
+@media (prefers-reduced-motion:no-preference){
+ .dv-ring-arc{animation:dv-arc .9s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes dv-arc{from{stroke-dashoffset:var(--dv-circ)}}
+ .dv-spark{transform-box:fill-box;transform-origin:center;animation:dv-spark-in .3s .85s both,dv-spark-pulse 3s 1.15s infinite}
+ @keyframes dv-spark-in{from{transform:scale(.2);opacity:0}}
+ @keyframes dv-spark-pulse{50%{transform:scale(1.45);opacity:.65}}
+ .dv-flame,.dv-glow{transform-box:fill-box;transform-origin:50% 100%}
+ .dv-flame{animation:dv-flicker 3s ease-in-out infinite}
+ @keyframes dv-flicker{0%,100%{transform:scale(1)}30%{transform:scale(.95,1.06) skewX(-2.5deg)}62%{transform:scale(1.03,.97) skewX(1.8deg)}}
+ .dv-glow{transform-origin:center;animation:dv-breathe 3s ease-in-out infinite}
+ @keyframes dv-breathe{50%{opacity:.28;transform:scale(1.1)}}
+ .dv-flame-doze{animation:dv-doze 4.2s ease-in-out infinite}
+ @keyframes dv-doze{50%{transform:scale(.92,1.04)}}
+}
+`;
+
 export const appCss = `
 ${fontCss}
 ${tokenCss}
 :root{${iconVars}
---dv-tint:var(--dv-accent-tint);
---dv-tint-2:color-mix(in oklab,var(--dv-accent) 14%,var(--dv-accent-tint));
---dv-line-2:var(--dv-line-strong);
+--dv-tint:var(--dv-chip);
+--dv-tint-2:var(--dv-track);
+--dv-on-accent:var(--dv-btn-ink);
+--dv-line-2:var(--dv-ink3);
 --dv-raise:var(--dv-surface);
 --dv-red-tint:var(--dv-urgent-tint);
 --dv-r-lg:var(--dv-radius-card);--dv-r:var(--dv-radius-answer);--dv-r-sm:var(--dv-radius-icon-tile);
@@ -85,37 +161,47 @@ pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 /* Layout (UI v2 Run A): the core frame is the one scroll region (the page). The top bar is the core SK-8 bar; the dock,
    urgent pill, sheets and toast are core layers. Geometry is in the core CSS; only colours and type are set here. */
 :root{--vk-frame-max:480px}
-.dv-wordmark{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--vk-accent)}
-.dv-wordmark svg{flex:none}
-/* DV-POL3: in Bangla the top bar has a second row for the draft mark, so the mark is on every Bangla screen. */
-.dv-draftmark{box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:30px;margin:0;padding:2px 12px;border:1.5px dashed var(--dv-line-2);border-radius:999px;color:var(--vk-text);font-size:.8rem;font-weight:600;line-height:1.3}
-.dv-draftmark::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--dv-i-pencil) center/contain no-repeat;mask:var(--dv-i-pencil) center/contain no-repeat}
-.dv-top-name{font-family:var(--vk-font-display);font-weight:800;font-size:19px;color:var(--vk-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Pill track with a raised thumb on the chosen side, and a check mark in the thumb, so the state is a shape, not only a color (refs: docs/design/references.md). */
-.dv-lang{display:flex;flex:none;gap:2px;padding:3px;border-radius:999px;background:var(--dv-line);box-shadow:inset 0 0 0 1px var(--vk-border)}
-.dv-lang>.vk-btn{min-height:48px;min-width:56px;padding:0 14px;gap:6px;border:0;border-radius:999px;background:transparent;color:var(--vk-textDim);font-weight:600;transition:background-color .16s,color .16s}
-.dv-lang>.vk-btn:hover{color:var(--vk-text);background:transparent}
-.dv-lang>.vk-btn[aria-pressed="true"]{background:var(--vk-surface);color:var(--vk-text);font-weight:700;box-shadow:var(--dv-shadow),inset 0 0 0 1.5px var(--vk-accent)}
-.dv-lang-check{flex:none;color:var(--vk-accent)}
+/* Top row (DV-REVISION 4): the other language, the patient and illness day, the people button. */
+.vk-topbar{min-height:48px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.vk-topbar-left{flex:1 1 100%}
+.dv-toprow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;min-height:48px}
+.dv-pill,.dv-circle{box-sizing:border-box;height:48px;border:0;background:var(--dv-surface);box-shadow:var(--dv-shadow);color:var(--dv-text);font:inherit;cursor:pointer;touch-action:manipulation;transition:transform .12s}
+.dv-pill{justify-self:start;padding:0 16px;border-radius:24px;font-size:14px;font-weight:600;white-space:nowrap}
+.dv-circle{justify-self:end;width:48px;border-radius:50%;display:grid;place-items:center}
+.dv-pill:active,.dv-circle:active{transform:scale(.97)}
+.dv-circle:disabled{opacity:.5}
+.dv-who{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.dv-who-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px;font-weight:700;line-height:1.2;color:var(--dv-text)}
+.dv-who-day{font-size:12.5px;font-weight:500;line-height:1.3;color:var(--dv-muted)}
+@media (max-width:379.98px){.dv-who-name{font-size:17px}}
+/* Bangla draft mark: every Bangla screen, except Today, which shows its own chip under the hero. */
+.dv-draftmark{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:28px;margin:0;padding:0 14px;border-radius:14px;background:var(--dv-chip);color:var(--dv-text);font-size:12px;font-weight:600;line-height:1.3}
+.vk-frame:has(.dv-today) .dv-draftmark{display:none}
+/* Frame: the hospital pill sits above a full-width tab bar (ui.dockPlacement "above"). Page bottom padding clears it. */
+html:root{--vk-pad-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+.vk-dock{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.vk-lsheet{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+.vk-dockbar-above .vk-dock-item{border-radius:27px}
+.vk-dockbar-above>.vk-urgent{box-shadow:0 8px 22px rgba(211,47,47,.32)}
+.vk-dockbar-above>.vk-urgent.is-current{box-shadow:0 0 0 3px var(--vk-bg),0 0 0 5px var(--vk-urgent)}
+html[data-vk-theme="dengue-vigil"] .vk-dockbar-above>.vk-urgent{box-shadow:0 6px 18px rgba(0,0,0,.6)}
+html[data-vk-theme="dengue-vigil"] .vk-dockbar-above>.vk-urgent.is-current{box-shadow:0 0 0 3px var(--vk-bg),0 0 0 5px var(--vk-urgent)}
 .vk-frame>.vk-subjects,.vk-frame>.vk-stack{padding-inline:0}
 .vk-frame>.vk-stack{position:static;padding-block:0}
 .vk-frame>section[aria-label]{display:flex;flex-direction:column;gap:6px}
 .vk-frame>.vk-main{gap:16px;padding-top:4px}
 .vk-dock-item:hover{color:var(--vk-text)}
 .vk-urgent-filled:hover{background:color-mix(in oklab,var(--vk-urgent) 88%,var(--vk-text))}
-.vk-urgent-filled .vk-urgent-l1:lang(bn),.vk-urgent-filled .vk-urgent-l1:lang(en){font-family:var(--vk-font-display)}
-/* Toast countdown arc: mint on the dark day toast, deep green on the light night toast (non-text contrast at least 3:1). */
-html{--vk-toast-arc:var(--dv-accent-on-toast,#2B7350)}
-html[data-vk-theme="dengue-vigil"]{--vk-toast-arc:#2B7350}
-html[data-vk-theme="dengue-vigil-day"]{--vk-toast-arc:#7CCB9F}
+/* Toast countdown arc: the button ink, light on the dark day toast and dark on the light night toast. */
+html{--vk-toast-arc:var(--dv-btn-ink)}
 @media (min-width:600px){
  html,body{background:color-mix(in oklab,var(--vk-bg) 93%,var(--vk-text))}
 }
-/* Desktop context panel (DV-POL3), left of the phone-width app: a bone or ink paper card with the hourglass mark. */
+/* Desktop context panel (DV-POL3), left of the phone-width app: a bone or ink paper card with the lantern mark. */
 .dv-ctx{display:none}
 @media (min-width:1100px){
  .dv-ctx{display:flex;flex-direction:column;gap:10px;position:fixed;top:40px;right:calc(50% + 264px);width:min(320px,calc(50% - 300px));max-height:calc(100dvh - 80px);overflow-y:auto;box-sizing:border-box;padding:24px;border-radius:var(--dv-r-lg);background:var(--vk-surface);border:1px solid var(--dv-line);border-top:4px solid var(--vk-accent);box-shadow:var(--dv-shadow);color:var(--vk-textDim);font-size:.92rem;line-height:1.55}
- .dv-ctx::before{content:"";flex:none;width:36px;height:36px;background:var(--vk-accent);-webkit-mask:var(--dv-i-hourglass) center/contain no-repeat;mask:var(--dv-i-hourglass) center/contain no-repeat}
+ .dv-ctx::before{content:"";flex:none;width:36px;height:36px;background:var(--vk-accent);-webkit-mask:var(--dv-i-lantern) center/contain no-repeat;mask:var(--dv-i-lantern) center/contain no-repeat}
  .dv-ctx>*{flex:none}
  .dv-ctx h2{font-size:1.5rem;line-height:1.2}
  .dv-ctx h3{margin-top:8px}
@@ -164,7 +250,7 @@ html[data-vk-theme="dengue-vigil-day"]{--vk-toast-arc:#7CCB9F}
 
 /* Settings: segmented choices, fields, inputs */
 .vk-field{border:0;padding:0;margin:0 0 18px;min-width:0}
-.vk-field>legend,.dv-interval>legend{padding:0;margin-bottom:10px;font-weight:650;color:var(--vk-text)}
+.vk-field>legend{padding:0;margin-bottom:10px;font-weight:650;color:var(--vk-text)}
 .vk-field>.vk-row:not(.vk-wrap){flex-wrap:nowrap;gap:4px;padding:4px;border-radius:calc(var(--vk-radius) + 4px);background:var(--dv-line);}
 .vk-field>.vk-row:not(.vk-wrap)>.vk-btn{flex:1 1 0;min-width:0;border-color:transparent;background:transparent;min-height:48px}
 .vk-field>.vk-row:not(.vk-wrap)>.vk-btn[aria-pressed="true"]{background:var(--vk-surface);box-shadow:var(--dv-shadow),inset 0 0 0 1.5px var(--vk-accent)}
@@ -244,20 +330,6 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv-note{padding:10px 14px;border-radius:var(--dv-r);background:var(--dv-line);font-size:.9rem;color:var(--vk-textDim)}
 .dv-meta{color:var(--vk-textDim);font-weight:500}
 
-/* Illness-day hero and day strip. Shape + number + word, never color alone. */
-.dv-hero{gap:16px}
-.dv-big{font-family:var(--vk-font-display);font-size:2rem;line-height:1.15;font-weight:750;color:var(--vk-text);font-variant-numeric:tabular-nums}
-:lang(en) .dv-big{letter-spacing:-.02em}
-.dv-days{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
-.dv-day{margin:0!important;min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--dv-r);color:var(--vk-textDim);padding:8px 2px;background:var(--dv-line)}
-.dv-day .dv-shape{font-size:.7rem;line-height:1;opacity:.85}
-.dv-day .dv-num{font-family:var(--vk-font-numeric);font-size:1.3rem;font-weight:700;line-height:1.1;color:var(--vk-text);font-variant-numeric:tabular-nums}
-.dv-day .dv-cap{font-size:.72rem;white-space:nowrap;font-weight:600}
-.dv-today.dv-today{background:var(--vk-accent);color:var(--dv-on-accent);box-shadow:0 6px 18px -8px color-mix(in oklab,var(--vk-accent) 70%,transparent)}
-.dv-today .dv-num{color:var(--dv-on-accent);font-size:1.5rem}
-.dv-day:not(.dv-today):has(~ .dv-today){background:var(--dv-tint)}
-.dv-today~.dv-day{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dv-line-2)}
-
 /* Urine and vomit */
 .dv-stat{gap:12px}
 .dv-stat>h2{display:flex;align-items:center;gap:10px}
@@ -288,42 +360,16 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv-grid .dv-tile{justify-content:center;font-variant-numeric:tabular-nums}
 .dv-grid .dv-tile:first-child{grid-column:1 / -1}
 
-/* The watch: the hourglass is the signature. Sand runs as the 48 hours pass. */
-.dv-watch{gap:16px;background:linear-gradient(180deg,var(--dv-tint),var(--vk-surface) 70%)}
-.dv-watch-head{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
-.dv-watch-text{display:flex;flex-direction:column;gap:6px;min-width:0}
-.dv-glass{display:block;color:var(--vk-accent)}
-.dv-glass .dv-glass-line{fill:none;stroke:color-mix(in oklab,var(--vk-text) 55%,var(--vk-surface));stroke-width:2.2;stroke-linejoin:round}
-.dv-glass .dv-cap{fill:currentColor}
-.dv-glass .dv-sand{fill:var(--vk-accent)}
-.dv-glass .dv-cap{fill:color-mix(in oklab,var(--vk-text) 70%,var(--vk-surface))}
-.dv-glass .dv-stream{fill:var(--vk-accent);animation:dv-run var(--vk-motion,4s) ease-in-out infinite}
-@keyframes dv-run{0%,100%{opacity:.35}50%{opacity:1}}
-.dv-watch-idle .dv-glass{opacity:.75}
-/* Inside the watch the quote is a quiet aside: a thin rule, no fill, so the time stays the focus. Text stays verbatim. */
-.dv-watch .dv-quote{background:transparent;padding:2px 0 2px 14px;border-inline-start:3px solid var(--dv-line-2);border-radius:0;font-size:.95rem}
-.dv-watch .dv-quote cite{font-size:.82rem}
-/* Home: the watch card leads; the Home heading is a quiet section label below it, with air above. */
-.vk-main>.dv+.dv{margin-top:8px}
-.dv-head h1{font-size:1.05rem;font-weight:650;color:var(--vk-textDim)}
-:lang(en) .dv-head h1{text-transform:uppercase;letter-spacing:.08em;font-size:.85rem}
-.dv-elapsed{color:var(--vk-textDim);font-weight:600}
-.dv-elapsed strong{display:block;margin-top:2px;font-size:2rem;line-height:1.15;font-weight:750;color:var(--vk-text);font-variant-numeric:tabular-nums}
-:lang(en) .dv-elapsed strong{letter-spacing:-.02em}
-.dv-marker{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:var(--dv-r);background:var(--dv-line);font-weight:650}
-.dv-diamond{flex:none;width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--vk-accent);border-radius:2px}
-.dv-keep{font-weight:650}
+${todayCss}
 .dv-confirm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dv-confirm>p{grid-column:1 / -1;font-weight:650;font-size:1.1rem}
-.dv-first{gap:12px}
-.dv-first .dv-check{display:flex;flex-direction:column;gap:14px}
 
 /* Pressed-state box: hollow when off, filled with a tick when on (shape, not color alone). */
 .dv-box{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dv-line-2);transition:box-shadow .18s var(--dv-ease)}
 [aria-pressed="true"]>.dv-box{box-shadow:inset 0 0 0 6px var(--vk-accent)}
-.dv-interval{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
-.dv-interval>legend{width:100%}
-.dv-chip.dv-chip{flex:1 1 auto;min-height:48px;border-radius:999px;padding:8px 16px;font-variant-numeric:tabular-nums}
+.dv-interval{min-width:0;font-variant-numeric:tabular-nums}
+.dv-interval-set{display:flex;flex-direction:column;gap:10px}
+.dv-interval-label{margin:0;font-weight:650}
 
 /* Warning-sign check */
 .dv-check{display:flex;flex-direction:column;gap:14px}
@@ -364,22 +410,7 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv-card>.vk-btn{width:100%}
 @media (min-width:600px){.dv-card-cols{display:grid;grid-template-columns:1fr 1fr}}
 
-/* Kantha stitch (DESIGN-SPEC 3.3): dash 7, gap 6. Lines are gradients so the dash size is exact; boxes get a 1.5px dashed
-   inner border 4px inside at 30% of the tile's text color. Used from Run C on; defined here with the tokens. */
-.dv-stitch{display:block;height:2px;background:linear-gradient(90deg,var(--dv-stitch) 7px,transparent 7px) 0 0/13px 2px repeat-x}
-.dv-stitch-thread{background-image:linear-gradient(90deg,var(--dv-thread) 7px,transparent 7px)}
-.dv-stitch-gold{background-image:linear-gradient(90deg,color-mix(in srgb,var(--dv-gold) 80%,transparent) 7px,transparent 7px)}
-.dv-stitch-quote{display:block;width:3px;background:linear-gradient(180deg,var(--dv-gold) 7px,transparent 7px) 0 0/3px 13px repeat-y}
-.dv-stitch-box{position:relative}
-.dv-stitch-box::after{content:"";position:absolute;inset:4px;border:1.5px dashed color-mix(in srgb,var(--dv-tile-text,currentColor) 30%,transparent);border-radius:inherit;pointer-events:none}
-.dv-stitch-box-gold::after{border-color:color-mix(in srgb,var(--dv-gold) 55%,transparent)}
-/* Category tiles: color plus icon plus word, never color alone. */
-.dv-cat-temperature{--dv-tile-text:var(--dv-cat-temperature);color:var(--dv-cat-temperature);background:var(--dv-cat-temperature-tile)}
-.dv-cat-urine{--dv-tile-text:var(--dv-cat-urine);color:var(--dv-cat-urine);background:var(--dv-cat-urine-tile)}
-.dv-cat-vomit{--dv-tile-text:var(--dv-cat-vomit);color:var(--dv-cat-vomit);background:var(--dv-cat-vomit-tile)}
-.dv-cat-medicine{--dv-tile-text:var(--dv-cat-medicine);color:var(--dv-cat-medicine);background:var(--dv-cat-medicine-tile)}
-.dv-cat-check{--dv-tile-text:var(--dv-cat-check);color:var(--dv-cat-check);background:var(--dv-cat-check-tile)}
-@media (prefers-reduced-motion:reduce){.vk-btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.vk-btn:active{transform:none}}
 `;
 
 export function injectAppCss(): void {
