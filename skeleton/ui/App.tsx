@@ -171,7 +171,26 @@ export function App(props: AppProps) {
     setView({ k: "tab", id: tabId, via: "more" });
     scrollTop();
   };
-  const ctx: ScreenContext | null = snap === null ? null : { vigil, snapshot: snap, t, fmt, lang, go };
+  const notesInScreen = config.ui?.notesInScreen === true && !firstRun && view.k === "tab" && view.id === "home";
+  const ctx: ScreenContext | null =
+    snap === null
+      ? null
+      : {
+          vigil,
+          snapshot: snap,
+          t,
+          fmt,
+          lang,
+          go,
+          notes: notesInScreen ? (
+            <AlertStack
+              alerts={snap.eval.alerts.filter((a) => a.severity === "info")}
+              t={t}
+              onAck={(a) => void vigil.acknowledge(watchId, a.id)}
+              onWhy={(a) => setView({ k: "why", alert: a })}
+            />
+          ) : null,
+        };
   const tabs: ReadonlyArray<{ id: string; label: string }> = [
     { id: "home", label: t("core.nav.home") },
     ...(config.screens.extraTabs ?? []).map((x) => ({ id: x.id, label: t(x.labelKey) })),
@@ -276,7 +295,7 @@ export function App(props: AppProps) {
   const banner = firstRun ? null : (
     <>
       {subjects && config.ui?.peopleInTopBar !== true ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
-      {snap === null ? null : <AlertStack alerts={snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />}
+      {snap === null ? null : <AlertStack alerts={notesInScreen ? snap.eval.alerts.filter((a) => a.severity !== "info") : snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />}
       {/* Other people's alerts stay on screen, under their name, so none is hidden by the open person. */}
       {subjects
         ? all

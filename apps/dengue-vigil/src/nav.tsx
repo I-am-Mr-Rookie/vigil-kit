@@ -26,6 +26,7 @@ export const ui: UiConfig = {
   // DV revision R2: the hospital pill is centred above a full-width tab bar, and the people button is in the top row.
   dockPlacement: "above",
   peopleInTopBar: true,
+  notesInScreen: true,
   urgent: { variant: "filled", glyph: "hospital", bilingual: true },
   glyphs: DV_GLYPHS,
   wordmark: makeTopRow(withCore({ en, bn })),

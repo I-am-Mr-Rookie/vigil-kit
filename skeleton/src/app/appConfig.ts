@@ -18,6 +18,8 @@ export interface ScreenContext {
   readonly lang: Lang;
   /** Opens a tab by id: an app tab, or "core.subjects" for the people screen. */
   readonly go?: (tabId: string) => void;
+  /** Note-level alerts, drawn by the core, when `UiConfig.notesInScreen` is on and the Home tab is open. The app places this node. */
+  readonly notes?: VNode | null;
 }
 
 export interface ScreenRegistry {
@@ -157,6 +159,8 @@ export interface UiConfig {
   readonly dockPlacement?: "beside" | "above";
   /** The app draws its own people button in the top bar (it opens "core.subjects" with `ScreenContext.go`), so the core chip row is not drawn. */
   readonly peopleInTopBar?: boolean;
+  /** Urgent and due alerts stay above the screen; note-level alerts go to ScreenContext.notes on the Home tab so the app can place them below its main content. */
+  readonly notesInScreen?: boolean;
   readonly urgent: UrgentPillConfig;
   /** Stroke path data, 24 x 24 grid, drawn with a 1.8 stroke and round caps. */
   readonly glyphs: Readonly<Record<string, string>>;
