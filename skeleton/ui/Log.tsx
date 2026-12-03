@@ -144,7 +144,7 @@ export function LogSheet(props: { def: EventTypeDef; t: Translate; onSubmit: (da
 }
 
 /** Shows for UNDO_WINDOW_MS after a log. The countdown is text, so reduced motion needs no special case. */
-export function UndoBar(props: { event: VigilEvent; t: Translate; onUndo: (e: VigilEvent) => void; onExpire?: () => void }) {
+export function UndoBar(props: { event: VigilEvent; t: Translate; fmt?: Formatter; onUndo: (e: VigilEvent) => void; onExpire?: () => void }) {
   const total = Math.round(UNDO_WINDOW_MS / MS_PER_SECOND);
   const [left, setLeft] = useState(total);
   const { onExpire } = props;
@@ -159,7 +159,7 @@ export function UndoBar(props: { event: VigilEvent; t: Translate; onUndo: (e: Vi
   return (
     <div class="vk-undo" role="status">
       <span>{props.t("core.undo.logged")}</span>
-      <span class="vk-dim">{props.t("core.undo.left", { s: left })}</span>
+      <span class="vk-dim">{props.t("core.undo.left", { s: props.fmt ? props.fmt.number(left) : left })}</span>
       <button type="button" class="vk-btn vk-primary" onClick={() => props.onUndo(props.event)}>
         {props.t("core.undo.undo")}
       </button>
