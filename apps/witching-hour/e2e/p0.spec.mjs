@@ -61,6 +61,26 @@ test("Night tab shows this baby's own 7-day counts, with no target", async ({ pa
   await expect(page.getByText("Nothing here is a target or a norm.")).toBeVisible();
 });
 
+test("WH-22: diaper tally on Night; the NHS quote shows only with a birth date at least 5 days back", async ({ page }) => {
+  await openApp(page);
+  await startApp(page);
+  await page.getByRole("button", { name: "Wet diaper" }).click();
+  await page.getByRole("button", { name: "Dirty diaper" }).click();
+  await tab(page, "Night").click();
+  await expect(page.getByText("1 wet, 1 dirty, from your own log.")).toBeVisible();
+  await expect(page.getByText(/at least 6 heavy, wet nappies/)).toHaveCount(0);
+  await tab(page, "Home").click();
+  await more(page).click();
+  // eslint-disable-next-line no-restricted-syntax -- a real date for a real browser clock
+  const d = new Date();
+  d.setDate(d.getDate() - 10);
+  const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  await page.getByLabel("Baby's birth date").fill(iso);
+  await page.getByRole("button", { name: "Save birth date" }).click();
+  await tab(page, "Night").click();
+  await expect(page.getByText(/at least 6 heavy, wet nappies/)).toBeVisible();
+});
+
 test("demo night: seeded, blocks the early dose, offline, silent, leaves real data alone", async ({ page, context, baseURL }) => {
   const reqs = watchRequests(page, baseURL);
   await openApp(page);
