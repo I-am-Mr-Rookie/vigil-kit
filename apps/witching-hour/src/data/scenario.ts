@@ -34,6 +34,7 @@ const rows: readonly Row[] = [
   ["wh.cry_end", 40],
   ["wh.diaper_wet", 35],
   ["wh.feed_right", 20],
+  ["wh.feed_end", 10],
   ["core.plan", 125, { planId: "demo-plan", name: "Demo medicine", minGapMin: 240, maxPer24h: 4 }],
   ["core.dose", 120, { planId: "demo-plan" }],
   ["wh.profile", 1000, DEMO_BIRTH],

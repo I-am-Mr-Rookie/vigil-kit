@@ -60,7 +60,8 @@ ${H} input.wh-input:focus{outline:3px solid var(--vk-focus);outline-offset:2px;b
 .wh-bar{display:block;height:8px;margin-top:4px;background:var(--vk-border);border-radius:4px}
 .wh-bar>span{display:block;height:8px;background:var(--vk-accent);border-radius:4px}
 .wh-demo-link{align-self:flex-start;font-size:15px;color:var(--vk-textDim);min-height:48px;display:inline-flex;align-items:center}
-.wh-demo-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;padding:8px 12px;border:2px dashed var(--vk-accent);border-radius:var(--vk-radius);margin:8px 12px 0}
+.wh-demo-banner a{color:var(--vk-accent);font-weight:600;white-space:nowrap}
+.wh-demo-banner{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px;line-height:1.3;padding:2px 10px;border:2px dashed var(--vk-accent);border-radius:var(--vk-radius);margin:8px 12px 0}
 @media (min-width:900px){
   ${H}{background:#070504}
   .wh-ctx{display:block;position:fixed;top:48px;left:calc(50% + 260px);width:280px;font-size:15px;line-height:1.5;color:var(--vk-textDim)}

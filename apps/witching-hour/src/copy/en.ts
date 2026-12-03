@@ -171,7 +171,7 @@ export const en: Catalog = {
   "wh.birth.age": r("Age from the birth date you entered: {w} weeks"),
   "wh.birth.none": r("No birth date entered"),
   "wh.demo.link": r("Demo night for judges"),
-  "wh.demo.banner": r("Demo: a made-up night. Your own log is not touched."),
+  "wh.demo.banner": r("Demo night. Your own log is not touched."),
   "wh.demo.exit": r("Leave demo"),
   "wh.cb.coping_title": r("Need a break?"),
   // Demo
