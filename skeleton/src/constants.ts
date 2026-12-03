@@ -45,3 +45,29 @@ export const HEX_BASE = 16;
 export const MONTH_OFFSET = 1;
 /** Ring timer: seconds of progress shown as a full ring; a UI scale (one hour). */
 export const TIMER_RING_FULL_MS = 3_600_000;
+
+// --- UI v2 Run A (U2-A01 to U2-A05): frame, dock, urgent pill, sheet, toast. CSS px and UI timings only (DESIGN-SPEC 4, 7). ---
+/** Dock: exactly this many items; the last one opens the More sheet. */
+export const DOCK_ITEM_COUNT = 4;
+/** Viewport width below which the narrow (360 x 640) frame geometry applies. */
+export const FRAME_NARROW_BELOW_PX = 380;
+/** Frame and dock geometry at a 390 px wide viewport (DESIGN-SPEC SK-1, SK-2, SK-3, SK-8). */
+export const FRAME_WIDE = {
+  gutter: 16, gap: 12, padBottom: 120, topBar: 60,
+  dockSide: 12, dockBottom: 14, dockHeight: 68, dockRadius: 34, dockGap: 8, dockPad: 6,
+  itemMinWidth: 48, itemMinHeight: 56, pillMinWidthFilled: 150, pillMinWidthRing: 118,
+} as const;
+/** The same geometry below FRAME_NARROW_BELOW_PX (DESIGN-SPEC "at 360 x 640"). */
+export const FRAME_NARROW = {
+  gutter: 12, gap: 12, padBottom: 120, topBar: 52,
+  dockSide: 10, dockBottom: 10, dockHeight: 60, dockRadius: 30, dockGap: 6, dockPad: 4,
+  itemMinWidth: 48, itemMinHeight: 52, pillMinWidthFilled: 124, pillMinWidthRing: 112,
+} as const;
+/** Sheet (SK-4): a downward drag longer than this closes it; CSS px. */
+export const SHEET_SWIPE_CLOSE_PX = 64;
+/** Sheet rise (T5); UI timing. */
+export const SHEET_OPEN_MS = 350;
+/** Sheet close (reverse T5); UI timing. */
+export const SHEET_CLOSE_MS = 250;
+/** Toast countdown ring radius in its 30 x 30 box (SK-5). */
+export const TOAST_RING_R = 12.5;

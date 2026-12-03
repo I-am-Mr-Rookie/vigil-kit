@@ -14,17 +14,17 @@ test("offline: after one visit the app reloads and works with no network", async
   });
   expect(cached, "service worker precached files").toBeGreaterThan(1);
   await page.reload(); // now controlled
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await context.setOffline(true);
   await page.reload();
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await expect(firstRunStart(page)).toBeVisible();
   await startApp(page);
   const n = await navButtons(page).count();
   for (let i = 0; i < n; i++) await navButtons(page).nth(i).click();
   // Data written offline survives an offline reload.
   await page.reload();
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await expect(navButtons(page).first()).toBeVisible();
   await context.setOffline(false);
 });

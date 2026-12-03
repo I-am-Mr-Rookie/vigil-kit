@@ -96,4 +96,65 @@ export interface AppConfig {
     /** Several people watched at once: a switcher in the shell, every person's alerts always shown. Off by default. */
     readonly subjects?: boolean;
   };
+  /**
+   * UI v2 frame (DESIGN-SPEC SK-1 to SK-5, SK-8): top bar, dock with 4 items plus a More sheet, urgent pill, sheets, toast.
+   * Optional: without it the older tab bar renders (skeleton tests only).
+   */
+  readonly ui?: UiConfig;
+}
+
+/** Where a dock item or More row leads. Every `extraTabs` id and "home" is a valid tab. */
+export type UiTarget =
+  | { readonly kind: "tab"; readonly id: string }
+  | { readonly kind: "core"; readonly id: "settings" | "handoff" | "transfer" | "about" | "subjects" }
+  | { readonly kind: "href"; readonly href: string };
+
+/** One dock destination. The first three are tab ids; the fourth has id "more" and opens the More sheet. */
+export interface DockItem {
+  readonly id: string;
+  readonly labelKey: string;
+  /** Key in `UiConfig.glyphs` (or a skeleton fallback glyph). */
+  readonly glyph: string;
+}
+
+export interface MoreRow {
+  readonly id: string;
+  readonly labelKey: string;
+  readonly subtitleKey?: string;
+  readonly glyph: string;
+  /** App-defined tint name for the icon tile, set as `data-tone`. */
+  readonly tone?: string;
+  readonly target: UiTarget;
+}
+
+export interface UrgentPillConfig {
+  /** filled: solid urgent colour. ring: surface with an urgent ring, tinted while an urgent alert is open. */
+  readonly variant: "filled" | "ring";
+  readonly glyph: string;
+  /** Adds a second, smaller line with the label in the other language. */
+  readonly bilingual?: boolean;
+}
+
+/** What the app gets to draw in the top bar. */
+export interface TopBarContext {
+  readonly lang: Lang;
+  readonly t: Translate;
+  readonly setLang: (l: Lang) => void;
+  /** Null during first run or while the snapshot loads. */
+  readonly ctx: ScreenContext | null;
+}
+
+export interface UiConfig {
+  /** Exactly 4 items; the last has id "more". */
+  readonly dock: readonly [DockItem, DockItem, DockItem, DockItem];
+  readonly more: readonly MoreRow[];
+  readonly urgent: UrgentPillConfig;
+  /** Stroke path data, 24 x 24 grid, drawn with a 1.8 stroke and round caps. */
+  readonly glyphs: Readonly<Record<string, string>>;
+  readonly wordmark: (c: TopBarContext) => VNode;
+  readonly topRight?: (c: TopBarContext) => VNode | null;
+  /** A second top-bar row, for example a draft-language mark. */
+  readonly topBelow?: (c: TopBarContext) => VNode | null;
+  /** App controls drawn at the top of core Settings. */
+  readonly settings?: (ctx: ScreenContext) => VNode;
 }

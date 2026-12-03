@@ -32,7 +32,7 @@ export default defineConfig({
   projects: apps.map((a) => ({
     name: a.id,
     // apps/<id>/e2e specs belong to that app only; shared specs run on every app.
-    testIgnore: APPS.filter((o) => o.id !== a.id).map((o) => `**/apps/${o.id}/e2e/**`),
+    testIgnore: ["**/.worktrees/**", "**/node_modules/**", ...APPS.filter((o) => o.id !== a.id).map((o) => `**/apps/${o.id}/e2e/**`)],
     use: { baseURL: urlOf(a) + "/" },
     metadata: { appId: a.id },
   })),

@@ -41,7 +41,7 @@ for (const [label, lang, theme, viewport] of COMBOS) {
   };
   // ?lang= picks the language before first run (DV-LANG), so both languages get a first-run shot.
   await page.goto(`${base}?lang=${lang}`);
-  await page.locator(".vk-shell").waitFor();
+  await page.locator(".vk-frame").waitFor();
   await page.evaluate(() => globalThis.document.fonts.ready);
   await shot("firstrun");
   await page.locator("main section.vk-panel > .vk-primary").click();
@@ -75,7 +75,7 @@ for (const [label, lang, theme, viewport] of COMBOS) {
   await nav(page).first().click();
   await page.locator(".vk-main").evaluate((m) => m.scrollTo(0, 0));
   await shot("alert");
-  await page.locator(".vk-bar .vk-primary").click();
+  await page.locator(".vk-urgent").click();
   await shot("help");
   await page.locator("section[aria-labelledby=vk-help-title] .vk-primary-big").click();
   await shot("card");

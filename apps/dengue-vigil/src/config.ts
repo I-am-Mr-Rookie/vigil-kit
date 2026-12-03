@@ -7,7 +7,8 @@ import { bn } from "./i18n/bn.js";
 import { en } from "./i18n/en.js";
 import { Numbers, Reasons } from "./screens/goExtras.js";
 import { MedsScreen } from "./screens/meds.js";
-import { ClinicCard, Home, SignsScreen, Watch } from "./screens/screens.js";
+import { ui } from "./nav.js";
+import { ClinicCard, Home, LogScreen, SignsScreen, Watch } from "./screens/screens.js";
 import { dayTheme, nightTheme } from "./theme.js";
 
 const MS_PER_MINUTE = 60_000;
@@ -35,6 +36,7 @@ export const config: AppConfig = {
       { id: "signs", labelKey: "sign.checkTitle", render: SignsScreen },
       { id: "meds", labelKey: "dv.med.title", render: MedsScreen },
       { id: "card", labelKey: "dv.card.title", render: ClinicCard },
+      { id: "log", labelKey: "dv.nav.log", render: LogScreen },
     ],
   },
   help: {
@@ -55,6 +57,7 @@ export const config: AppConfig = {
     ],
   },
   shell: { handoff: true, transfer: true, subjects: true },
+  ui,
   firstRun: {
     titleKey: "app.title",
     doesKeys: ["app.does"],

@@ -148,4 +148,24 @@ export const en: Catalog = {
   // Language switch: each option is named in its own language (DV-LANG).
   "core.lang.en": r("English"),
   "core.lang.bn": r("বাংলা"),
+
+  // UI v2 Run A (U2-A07): dock, More sheet, top bar. DESIGN-SPEC section 10 and dv-more.png.
+  "dv.nav.today": r("Today"),
+  "dv.nav.check": r("Check"),
+  "dv.nav.log": r("Log"),
+  "dv.nav.more": r("More"),
+  "dv.lang.short.en": r("EN"),
+  "dv.log.title": r("Log"),
+  "dv.more.meds.sub": r("Plans from your label"),
+  "dv.more.card.sub": r("English and Bangla, for the doctor"),
+  "dv.more.people": r("Patients and family"),
+  "dv.more.people.sub": r("Rename or remove the person you are watching"),
+  "dv.more.handoff": r("Handoff summary"),
+  "dv.more.handoff.sub": r("For the next person on watch"),
+  "dv.more.transfer": r("Move to another phone"),
+  "dv.more.transfer.sub": r("Transfer this record"),
+  "dv.more.settings": r("Settings"),
+  "dv.more.settings.sub": r("Language, digits, day or night colors"),
+  "dv.more.about": r("About and sources"),
+  "dv.more.about.sub": r("What this app does and does not do"),
 };
