@@ -1,7 +1,10 @@
 // Dengue Vigil screen styles. Colors come only from the theme variables. Red (--vk-urgent) is not used here: it is for urgent alerts.
 export const appCss = `
 /* Go to hospital now stays pinned to the bottom of the screen, on every screen. shortcut: app-side override until core pins the bar itself. */
-.vk-bar{position:sticky;bottom:0;z-index:5;border-top:3px solid var(--vk-urgent)}
+/* QA-DV-G5: a sticky bar covered the controls scrolled under it (axe target-size). The shell now scrolls above the bar, so nothing sits under it. */
+.vk-shell.vk-shell{height:calc(100dvh - var(--vk-bar-h,0px));min-height:0;overflow-y:auto}
+.vk-shell .vk-main{padding-bottom:calc(var(--vk-space) * 2)}
+.vk-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:5;border-top:3px solid var(--vk-urgent)}
 .vk-bar .vk-primary{border-color:var(--vk-urgent);border-width:3px;font-weight:700;font-size:1.1rem}
 .dv{display:flex;flex-direction:column;gap:calc(var(--vk-space) * 2)}
 .dv h1,.dv h2{margin:0;font-family:var(--vk-font-display);font-weight:600}
@@ -29,7 +32,7 @@ export const appCss = `
 .dv-src{color:var(--vk-textDim)}
 .dv-src a{color:var(--vk-info)}
 /* QA-DV-G5: links were 20-23px tall. Give every tap target 48px. shortcut: app-side override of core links (tel and source), core to own it later. */
-.dv-src a,.dv-quote a,a[href^="tel:"],.vk-why a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
+.dv-quote a,a[href^="tel:"],.vk-why a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
 .dv-quote{margin:0;padding:var(--vk-space) calc(var(--vk-space) * 2);border-left:4px solid var(--vk-info);background:var(--vk-surface)}
 .dv-quote cite{display:block;color:var(--vk-textDim);font-size:.85rem;margin-top:4px}
 .dv-quote a{color:var(--vk-info)}
