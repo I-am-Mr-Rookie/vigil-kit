@@ -132,6 +132,7 @@ export function Home(ctx: ScreenContext) {
           {t("wh.feed.running")} {fmt.absolute(running.occurredAt, vigil.clock.tzOffsetMin())}
         </p>
       ) : null}
+      <div class="wh-bottom">
       {when}
       <div class="wh-grid">
         <p class="wh-cap" style={{ gridColumn: "1 / -1" }}>{t("wh.grp.feed")}</p>
@@ -146,6 +147,7 @@ export function Home(ctx: ScreenContext) {
         <button type="button" class="vk-btn" style={{ gridColumn: "1 / -1", marginTop: "6px" }} onClick={() => setView("more")}>
           {t("wh.home.more")}
         </button>
+      </div>
       </div>
     </div>
   );
