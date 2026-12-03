@@ -3,6 +3,8 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { makeFormatter, makeTranslator, missingKeys, pendingReview } from "@vigil/core";
 import { fcRuns } from "@vigil/core/testing";
+import { CITATIONS } from "../src/data/citations.js";
+import { BN_OFFICIAL } from "../src/data/warningSigns.js";
 import { bn } from "../src/i18n/bn.js";
 import { en } from "../src/i18n/en.js";
 
@@ -14,12 +16,16 @@ describe("catalogs", () => {
     expect(missingKeys({ en, bn })).toEqual([]);
     expect(Object.keys(bn).sort()).toEqual(Object.keys(en).sort());
   });
-  it("every clinical bn key is draft, none is source-verbatim", () => {
+  it("bn is draft, except the four IEDCR items, which equal their verified official quote", () => {
+    const official = Object.fromEntries(Object.entries(BN_OFFICIAL).map(([id, q]) => [`sign.${id}`, CITATIONS[q]?.quote]));
     for (const [k, e] of Object.entries(bn)) {
-      expect(e.status, k).toBe("draft");
+      if (k in official) {
+        expect(e.status, k).toBe("source-verbatim");
+        expect(e.text, k).toBe(official[k]);
+        expect(e.text.length, k).toBeGreaterThan(0);
+      } else expect(e.status, k).toBe("draft");
     }
-  });
-  it("pendingReview is true when a draft clinical key is shown", () => {
+  });  it("pendingReview is true when a draft clinical key is shown", () => {
     expect(pendingReview({ en, bn }, "bn", ["help.button"])).toBe(true);
   });
   it("no forbidden word, dose unit or em dash in app words (quotes excluded)", () => {

@@ -5,8 +5,7 @@ import { RULES } from "./data/rules.js";
 import { EVENT_TYPES } from "./events/eventTypes.js";
 import { bn } from "./i18n/bn.js";
 import { en } from "./i18n/en.js";
-import { emergencyNumbers } from "./data/emergency.js";
-import { Reasons } from "./screens/goExtras.js";
+import { Numbers, Reasons } from "./screens/goExtras.js";
 import { MedsScreen } from "./screens/meds.js";
 import { ClinicCard, Home, SignsScreen, Watch } from "./screens/screens.js";
 import { dayTheme, nightTheme } from "./theme.js";
@@ -46,9 +45,11 @@ export const config: AppConfig = {
       { id: "watch", textKey: "sign.watch", citation: CITATIONS["Q-004"] ?? null },
     ],
     // Only entries whose quote is verified (R9.3). Empty while Q-022 and Q-023 are unverified.
-    numbers: emergencyNumbers(),
+    // The core list hides the fallback line when it has numbers, so the verified numbers (Q-022, Q-023) are drawn by the "numbers" extra.
+    numbers: [],
     fallbackKey: "help.fallback",
     extras: [
+      { id: "numbers", labelKey: "dv.go.numbers", render: Numbers },
       { id: "reasons", labelKey: "dv.go.reasons", render: Reasons },
       { id: "card", labelKey: "dv.card.open", tabId: "card" },
     ],
