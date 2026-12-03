@@ -29,7 +29,7 @@ All 49 records in `quotes.json` are verified (CL-03, 2026-12-03). CL-03 added Q-
 
 1. **999 and 16263 are now verified** (Q-023 on the national portal, Q-022 on the DGHS helpline site). 16263 is a health advice line, not an emergency line; label it so. Apps may show 999 as "Emergency (999)".
 2. **Official Bangla exists** for 7 dengue warning signs (Q-B01 to Q-B07, IEDCR). Its list differs from the WHO list; pairings are by meaning (see each derivation). Keep BANGLA-DRAFT lines only where no official line exists.
-3. **Bangla vomiting wording matches WHO 2025**: "??????? ???, ???? ? ????? ????" (Q-B02) and Q-018. The DGHS 5th ed. itself uses the CDC wording (?3 in 1 hr or ?4 in 6 hrs), same as Q-007.
+3. **Bangla vomiting wording matches WHO 2025**: "ক্রমাগত বমি, দিনে ৩ বারের বেশী" (Q-B02) and Q-018. The DGHS 5th ed. itself uses the CDC wording (≥3 in 1 hr or ≥4 in 6 hrs), same as Q-007.
 4. **Urine 4-6 h** is now also in the DGHS guideline (Q-040) besides WHO Q-017. Earliest bound 4 h.
 5. **NHS "Call 111"** in Q-011, Q-012 is UK-only. Do not show it in Bangladesh.
 6. **DGHS 5th ed. has no Bangla text** in its PDF text layer.
