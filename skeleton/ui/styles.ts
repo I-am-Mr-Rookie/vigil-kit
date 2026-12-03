@@ -14,6 +14,9 @@ const vars = (m: typeof FRAME_WIDE | typeof FRAME_NARROW): string =>
  * Z-order: content, scrim 40, sheet 41, toast 45, dock bar 50 (dock and urgent pill are never covered).
  */
 export const frameCss = `
+.vk-digits{white-space:nowrap;font-variant-numeric:tabular-nums}
+.vk-digit{display:inline-block;width:.62em;text-align:center}
+@media (prefers-reduced-motion:no-preference){html.vk-theme-fade,html.vk-theme-fade *{transition:background-color .4s,color .4s,border-color .4s,fill .4s,stroke .4s,box-shadow .4s!important}}
 :root{${vars(FRAME_WIDE)}}
 @media (max-width:${FRAME_NARROW_BELOW_PX - 0.02}px){:root{${vars(FRAME_NARROW)}}}
 html{scroll-padding-bottom:calc(var(--vk-dock-bottom) + var(--vk-dock-h) + 84px + ${SAFE_B})}

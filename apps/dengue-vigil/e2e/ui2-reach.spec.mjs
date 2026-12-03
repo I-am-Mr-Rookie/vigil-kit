@@ -24,7 +24,7 @@ const ITEMS = [
   ["transfer", ["dock:more", "more:transfer"], (p) => btn(p, "Save a copy to a file")],
   ["settings: language (top bar)", [], (p) => p.locator("header .dv-lang")],
   ["settings: language, digits (Settings)", ["dock:more", "more:settings"], (p) => main(p).locator("fieldset").nth(1)],
-  ["settings: theme", ["dock:more", "more:settings"], (p) => main(p).getByRole("button", { name: /^Screen:/ })],
+  ["settings: theme", ["dock:more", "more:settings"], (p) => main(p).getByRole("button", { name: /Auto/ })],
   ["about and sources", ["dock:more", "more:about"], (p) => main(p).getByRole("heading", { name: "About" })],
   ["log tab", ["dock:log"], (p) => main(p).getByRole("heading", { name: "Log" })],
 ];

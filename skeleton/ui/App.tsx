@@ -1,5 +1,5 @@
 import type { VNode } from "preact";
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { AppConfig, MoreRow, ScreenContext, TopBarContext, UiConfig, UiTarget } from "../src/app/appConfig.js";
 import type { SubjectAlerts, Vigil, WatchSnapshot } from "../src/app/createVigil.js";
 import { makeTranslator, type Translate } from "../src/i18n/catalog.js";
@@ -17,14 +17,16 @@ import { BackChip, FALLBACK_GLYPHS, Frame, TopBar } from "./Frame.js";
 import { UndoBar } from "./Log.js";
 import { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle } from "./Settings.js";
 import { MoreSheet } from "./Sheet.js";
-import { hasThemeChoice, THEME_META_KEY, themeFor, ThemeToggle, type ThemeChoice } from "./ThemeSwitch.js";
-import { applyTheme } from "./theme.js";
+import { devicePrefersDark, hasThemeChoice, resolveTheme, THEME_META_KEY, themeFor, ThemeChoiceField, ThemeToggle, type ThemeChoice } from "./ThemeSwitch.js";
+import { applyTheme, applyThemeFaded, localMinutes, type ThemeMode } from "./theme.js";
+import { prefersReducedMotion } from "./Sheet.js";
 import { Notice, Toast } from "./Toast.js";
 import { HandoffView, TransferView } from "./Transfer.js";
 import { SubjectBar, SubjectManage } from "./Subjects.js";
 
 export const FIRST_RUN_META_KEY = "core.firstrun.done";
 export const SUBJECT_META_KEY = "core.subject.selected";
+const THEME_RECHECK_MS = 60_000;
 const SETTINGS_TAB = "core.settings";
 const HANDOFF_TAB = "core.handoff";
 const TRANSFER_TAB = "core.transfer";
@@ -85,15 +87,38 @@ export function App(props: AppProps) {
   const [snap, setSnap] = useState<WatchSnapshot | null>(null);
   const [undo, setUndo] = useState<VigilEvent | null>(null);
   const [noticeShown, setNoticeShown] = useState(true);
-  const [themeChoice, setThemeChoice] = useState<ThemeChoice>(props.themeChoice ?? "night");
+  const [themeChoice, setThemeChoice] = useState<ThemeChoice>(props.themeChoice ?? "auto");
   // Frame state (config.ui): the More sheet, the help panel behind the urgent pill, and the last dock tab.
   const [moreOpen, setMoreOpen] = useState(false);
   const [help, setHelp] = useState(false);
   const [lastDock, setLastDock] = useState("home");
   const themed = hasThemeChoice(config);
+  // Auto is re-evaluated every minute and when the page becomes visible again; the clock is the injected one.
+  const clock = props.vigil.clock;
+  const nowMode = (): ThemeMode => resolveTheme(themeChoice, devicePrefersDark(window), localMinutes(clock.now(), clock.tzOffsetMin()));
+  const [mode, setMode] = useState<ThemeMode>(nowMode);
   useEffect(() => {
-    if (themed) applyTheme(themeFor(config, themeChoice), document.documentElement);
-  }, [config, themed, themeChoice]);
+    if (!themed) return undefined;
+    const check = (): void => setMode(nowMode());
+    check();
+    if (themeChoice !== "auto") return undefined;
+    const id = setInterval(check, THEME_RECHECK_MS);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [themed, themeChoice, clock]);
+  const first = useRef(true);
+  useEffect(() => {
+    if (!themed) return;
+    const tokens = themeFor(config, mode);
+    // The first paint was set by mountApp; only later swaps crossfade.
+    if (first.current) {
+      first.current = false;
+      applyTheme(tokens, document.documentElement);
+    } else applyThemeFaded(tokens, document.documentElement, prefersReducedMotion());
+  }, [config, themed, mode]);
 
   const t = useMemo(() => makeTranslator(lang, withCore(config.catalogs), () => undefined), [config, lang]);
   const fmt = useMemo(() => makeFormatter(lang, digits, t), [lang, digits, t]);
@@ -171,16 +196,11 @@ export function App(props: AppProps) {
     setDigits(d);
     void saveDigits(meta, d);
   };
-  const themeToggle = themed ? (
-    <ThemeToggle
-      choice={themeChoice}
-      t={t}
-      onChange={(c) => {
-        setThemeChoice(c);
-        void meta.setMeta(THEME_META_KEY, c);
-      }}
-    />
-  ) : null;
+  const changeTheme = (c: ThemeChoice): void => {
+    setThemeChoice(c);
+    void meta.setMeta(THEME_META_KEY, c);
+  };
+  const themeToggle = themed ? <ThemeToggle choice={themeChoice} t={t} onChange={changeTheme} /> : null;
 
   let body;
   if (firstRun) {
@@ -195,7 +215,7 @@ export function App(props: AppProps) {
         {config.ui?.settings !== undefined && ctx !== null ? config.ui.settings(ctx) : null}
         <LanguageToggle lang={lang} t={t} onChange={changeLang} />
         <DigitStyleToggle digits={digits} t={t} onChange={changeDigits} />
-        {config.ui !== undefined ? themeToggle : null}
+        {config.ui !== undefined && themed ? <ThemeChoiceField choice={themeChoice} t={t} onChange={changeTheme} /> : null}
         <button type="button" class="vk-btn" onClick={() => setView({ k: "about", back: SETTINGS_TAB })}>
           {t("core.settings.about")}
         </button>
