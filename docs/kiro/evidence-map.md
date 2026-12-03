@@ -31,6 +31,6 @@ Log of all uses: [`devlog.md`](devlog.md). Dispatch ledger: [`../run/RUNS.md`](.
 
 - **Custom agents and Kiro powers:** none used in this run.
 - **A hook catching a real problem:** has not happened. Rows 5 and 6 say what exists and what is only a test.
-- **Screenshots of Kiro itself** (spec view, hook firing, property-test output, Crew lanes): `docs/kiro/screens/` holds none yet. TODO for Koushik: capture them from the Kiro IDE and Crew dashboard. They cannot be made from the repo alone.
+- **Screenshots of Kiro itself** (spec view, hook firing, property-test output, Crew lanes): `docs/kiro/screens/` holds none yet. TODO for Koushik: capture them from the Kiro IDE and Crew dashboard. They cannot be made from the repo alone. The file list and steps are in [`../demo/KIRO-SCREENS.md`](../demo/KIRO-SCREENS.md). A staged hook trigger for the video is in [`../demo/SHOT-LIST.md`](../demo/SHOT-LIST.md); it is a demo trigger, not a catch.
 - **Credits used:** not visible to the run. TODO for Koushik.
 - **Which model ran each lane:** recorded only for the design lanes (Claude Opus 5.5 at high effort, [`RUN-STATE.md`](../run/RUN-STATE.md)). TODO for Koushik for the rest.

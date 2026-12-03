@@ -2,12 +2,12 @@
 
 [![CI](https://github.com/I-am-Mr-Rookie/vigil-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/I-am-Mr-Rookie/vigil-kit/actions/workflows/ci.yml)
 
-**An open-source, offline foundation for night-watch caregiving apps, shown by two apps built on it.** At 3 a.m. a tired caregiver runs on memory. Vigil Kit keeps a record, shows what is due, and blocks a second dose given too soon. It is a record, not a diagnosis.
+**An open-source, offline foundation for night-watch caregiving apps, shown by two apps built on it.** At 3 a.m. a tired caregiver runs on memory. Vigil Kit keeps a record, shows what is due, and blocks a second dose given too soon (the caregiver can still log it, with a reason). It is a record, not a diagnosis.
 
 | App | Who it is for | Live (no login, works offline after the first visit) |
 |---|---|---|
 | **Witching Hour** | Parents of a baby aged 0 to 3 months, often two adults on night shifts | https://witching-hour-production-abcea114.up.railway.app |
-| **Dengue Vigil** | Families in Bangladesh watching a dengue patient at home. Bangla first, English too | https://dengue-vigil-production.up.railway.app |
+| **Dengue Vigil** | Families in Bangladesh watching a dengue patient at home. Bangla and English | https://dengue-vigil-production.up.railway.app (English: [`?lang=en`](https://dengue-vigil-production.up.railway.app/?lang=en), Bangla: [`?lang=bn`](https://dengue-vigil-production.up.railway.app/?lang=bn)) |
 
 | Witching Hour | Dengue Vigil |
 |---|---|
@@ -27,7 +27,8 @@ These figures are context only. They are not shown as advice inside the apps.
 
 - Logs events in one or two taps, with no typing: feeds, diapers, sleep, crying, temperature, medicine doses, urine, vomiting, warning signs.
 - Shows what is due and what is overdue, and why. Every alert opens a "Why am I seeing this?" view with the verbatim source quote and a link.
-- Blocks a second dose that would come too soon (the Dose_Guard). The interval and daily maximum are typed in by the caregiver from the prescription or label. There are no defaults.
+- Blocks a second dose that would come too soon (the Dose_Guard), with a logged override. The block shows the time the next dose is allowed. "Log it anyway" asks for a reason, records the dose as an override, and lists it in the hand-over. The interval and daily maximum are typed in by the caregiver from the prescription or label. There are no defaults.
+- Dengue Vigil opens in Bangla or English. The first language is the `?lang=` link, then the saved choice, then the browser language. An EN | Bangla switch is at the top of every screen.
 - Hands a night over to another caregiver as text or a file, and keeps every open alert in it.
 - Moves a log between phones as a checksummed file. No server is involved.
 - Witching Hour adds a ghost timer that grows more present as time since the last feed grows, a 7-day view of its own log, and "Get help now".
@@ -49,6 +50,32 @@ These figures are context only. They are not shown as advice inside the apps.
 /apps/dengue-vigil        event types, cited rules, copy (en, bn), theme, screens
 ```
 
+### One core, two apps
+
+```mermaid
+flowchart TB
+  subgraph core["/skeleton  (@vigil/core): 45 files, 4,180 lines"]
+    direction LR
+    A["src: 118 exports<br/>event log, rule engine,<br/>Dose_Guard, handoff, bundles"]
+    B["ui: 41 exports<br/>night UI, shell, settings"]
+    C["pwa: 3 exports<br/>service worker, update"]
+    D["testing: 14 exports<br/>fake clock, demo session"]
+  end
+  core -->|"one AppConfig seam<br/>176 public exports, frozen in<br/>skeleton/api-surface.snap.txt"| WH
+  core -->|"same seam"| DV
+  WH["/apps/witching-hour<br/>27 files, 1,870 lines<br/>newborn events, cited rules,<br/>English copy, ember theme"]
+  DV["/apps/dengue-vigil<br/>24 files, 2,187 lines<br/>dengue events, cited rules,<br/>English and Bangla copy, ink and bone theme"]
+```
+
+| | Skeleton | Witching Hour | Dengue Vigil |
+|---|---|---|---|
+| Source files, no tests | 45 | 27 | 24 |
+| Source lines, no tests | 4,180 | 1,870 | 2,187 |
+| Supplies | Mechanism | Event types, cited rules, copy, theme, screens | Event types, cited rules, copy (en, bn), theme, screens |
+| Imports | No app code | `@vigil/core` only | `@vigil/core` only |
+
+Counts were measured on `main` at 01427a8 (2026-12-03): `.ts`, `.tsx`, `.css`, `.mjs` files under `skeleton/`, `apps/witching-hour/src/`, `apps/dengue-vigil/src/`, excluding test, e2e, and script folders. Export counts are the entries in `skeleton/api-surface.snap.txt` (180 lines, 176 entries).
+
 - Each app supplies only event types, cited rules, copy, and a theme. Apps use the skeleton through its public interface only ([`skeleton/CONTRACT.md`](skeleton/CONTRACT.md)). The skeleton never imports an app, and the apps never import each other.
 - The log is event-sourced. Times are UTC epoch milliseconds. The core reads time only from an injectable clock, so the same inputs give the same outputs.
 - A check fails the build if app words (feed, dengue, urine and so on) or clinical numbers appear in `/skeleton`: `npm run check:skeleton`.
@@ -60,7 +87,7 @@ These figures are context only. They are not shown as advice inside the apps.
 1. **A record, not a diagnosis.** The rules in [`.kiro/steering/clinical-safety.md`](.kiro/steering/clinical-safety.md) forbid diagnosis, reassurance, dose amounts, and unsourced numbers. `npm run check:copy` enforces the wording rules on the README, the Devpost text, the demo text, and app copy.
 2. **Cited rules.** Every clinical number lives in data with a source id, locator, verbatim quote, derivation note, and access date ([`docs/clinical/quotes.json`](docs/clinical/quotes.json), audit in [`docs/clinical/QUOTE-AUDIT.md`](docs/clinical/QUOTE-AUDIT.md)). When a source gives a range, the rule fires at the bound that comes first. `npm run check:citations` fails if a rule cites a missing or unverified quote.
 3. **Unverified means disabled.** A rule whose quote could not be checked against the live official page does not ship. `node docs/clinical/check-quotes.mjs` reports the registry state (49 of 49 quotes verified on 2026-12-03, per [`docs/run/RUN-STATE.md`](docs/run/RUN-STATE.md)).
-4. **Dose_Guard.** The next dose time is never earlier than the caregiver's interval allows, for any order of logged, merged, or backdated doses. This is a property test over generated histories (`skeleton/test`), compared with a brute-force model.
+4. **Dose_Guard: blocks, with a logged override.** The guard computes the next allowed dose time and blocks a dose before it. A tired caregiver can still choose "Log it anyway" and give a reason. That dose is stored as an override with the reason, raises an urgent alert, and appears in the hand-over, so the next caregiver sees it. The guard never silently allows an early dose. The next allowed time is never earlier than the caregiver's interval allows, for any order of logged, merged, or backdated doses. This is a property test over generated histories (`skeleton/test`), compared with a brute-force model.
 5. **Property tests.** Each correctness property in the specs has a fast-check test. Fast mode runs 50 cases and full mode runs 1,000 (`npm run test:full`). Properties include: the rule engine matches a simple reference model, a handoff never drops an open alert, a tampered bundle changes nothing, and undone events never count.
 6. **Escalation is always visible.** "Get help now" (Witching Hour) and "Go to hospital now" (Dengue Vigil) are on every screen. The emergency number 999 is shown only through a verified official source (Q-023). 16263 is shown as a health advice line.
 
