@@ -71,3 +71,16 @@ export const SHEET_OPEN_MS = 350;
 export const SHEET_CLOSE_MS = 250;
 /** Toast countdown ring radius in its 30 x 30 box (SK-5). */
 export const TOAST_RING_R = 12.5;
+
+// --- UI v2 Run C1 (U2-C01): controls and alert cards. CSS px and UI timings only (DESIGN-SPEC SK-6, SK-7). ---
+/** Disabled primary turns enabled with this colour fade (M6); UI timing. */
+export const CONTROL_FADE_MS = 200;
+/** Primary button height (SK-6). */
+export const PRIMARY_H_PX = 56;
+/** Segmented control item height and track padding (SK-6); the item's hit area is grown to TOUCH_SECONDARY_PX. */
+export const SEGMENT_ITEM_PX = 40;
+export const SEGMENT_PAD_PX = 4;
+
+/** Urgent pill when it sits above the dock (`ui.dockPlacement: "above"`, DV revision R2): height and radius in CSS px. */
+export const URGENT_ABOVE_H_PX = 56;
+export const URGENT_ABOVE_R_PX = 28;

@@ -165,7 +165,13 @@ export function App(props: AppProps) {
   const current = all.find((s) => s.watch.id === watchId);
 
   const ui: VigilUi = { vigil, watchId, t, fmt, lang, digits };
-  const ctx: ScreenContext | null = snap === null ? null : { vigil, snapshot: snap, t, fmt, lang };
+  const go = (tabId: string): void => {
+    setMoreOpen(false);
+    setHelp(false);
+    setView({ k: "tab", id: tabId, via: "more" });
+    scrollTop();
+  };
+  const ctx: ScreenContext | null = snap === null ? null : { vigil, snapshot: snap, t, fmt, lang, go };
   const tabs: ReadonlyArray<{ id: string; label: string }> = [
     { id: "home", label: t("core.nav.home") },
     ...(config.screens.extraTabs ?? []).map((x) => ({ id: x.id, label: t(x.labelKey) })),
@@ -236,7 +242,9 @@ export function App(props: AppProps) {
   } else if (view.id === SUBJECTS_TAB && subjects && current !== undefined) {
     // The people switcher is in the banner on every screen; this view adds rename and remove for the open person.
     body = (
-      <SubjectManage
+      <>
+        {config.ui?.peopleInTopBar === true ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
+        <SubjectManage
         key={watchId}
         vigil={vigil}
         watchId={watchId}
@@ -245,6 +253,7 @@ export function App(props: AppProps) {
         t={t}
         onRemoved={() => void removed()}
       />
+      </>
     );
   } else if (view.id === HANDOFF_TAB && config.shell?.handoff === true) {
     body = <HandoffView vigil={vigil} watchId={watchId} t={t} fmt={fmt} />;
@@ -266,7 +275,7 @@ export function App(props: AppProps) {
 
   const banner = firstRun ? null : (
     <>
-      {subjects ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
+      {subjects && config.ui?.peopleInTopBar !== true ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
       {snap === null ? null : <AlertStack alerts={snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />}
       {/* Other people's alerts stay on screen, under their name, so none is hidden by the open person. */}
       {subjects
@@ -472,7 +481,7 @@ function FramedApp(p: {
       </main>
       {p.firstRun ? null : <MoreSheet open={p.moreOpen} title={moreLabel} rows={ui.more} t={t} glyphs={ui.glyphs} onPick={p.onRow} onClose={p.onCloseMore} />}
       {p.toast}
-      <div class="vk-dockbar">
+      <div class={ui.dockPlacement === "above" ? "vk-dockbar vk-dockbar-above" : "vk-dockbar"}>
         {p.firstRun ? null : (
           <Dock items={ui.dock} active={activeDockItem(ui, p.view, p.moreOpen, p.help)} moreOpen={p.moreOpen} label={t("core.nav.main")} t={t} glyphs={ui.glyphs} onPick={p.onDock} />
         )}

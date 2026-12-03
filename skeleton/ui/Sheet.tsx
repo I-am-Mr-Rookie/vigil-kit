@@ -7,7 +7,8 @@ import type { MoreRow } from "../src/app/appConfig.js";
 import { SHEET_CLOSE_MS, SHEET_SWIPE_CLOSE_PX } from "../src/constants.js";
 import type { Translate } from "../src/i18n/catalog.js";
 import { MORE_ID } from "./Dock.js";
-import { FALLBACK_GLYPHS, Glyph } from "./Frame.js";
+import { Row } from "./controls.js";
+import { FALLBACK_GLYPHS } from "./Frame.js";
 
 const EASE_PUSH = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 const EASE_FADE = "cubic-bezier(0.4, 0, 0.2, 1)";
@@ -186,16 +187,14 @@ export function MoreSheet(props: {
       <ul class="vk-mrows">
         {props.rows.map((r) => (
           <li key={r.id}>
-            <button type="button" class="vk-mrow" data-row={r.id} onClick={() => props.onPick(r)}>
-              <span class="vk-mrow-tile" data-tone={r.tone}>
-                <Glyph d={props.glyphs[r.glyph] ?? FALLBACK_GLYPHS[r.glyph]} />
-              </span>
-              <span class="vk-mrow-text">
-                <span class="vk-mrow-title">{t(r.labelKey)}</span>
-                {r.subtitleKey !== undefined ? <span class="vk-mrow-sub">{t(r.subtitleKey)}</span> : null}
-              </span>
-              <Glyph d={FALLBACK_GLYPHS["chevron"]} size={18} class="vk-mrow-chev" />
-            </button>
+            <Row
+              id={r.id}
+              title={t(r.labelKey)}
+              subtitle={r.subtitleKey === undefined ? undefined : t(r.subtitleKey)}
+              glyph={props.glyphs[r.glyph] ?? FALLBACK_GLYPHS[r.glyph]}
+              tone={r.tone}
+              onPress={() => props.onPick(r)}
+            />
           </li>
         ))}
       </ul>

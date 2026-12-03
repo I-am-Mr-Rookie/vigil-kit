@@ -7,6 +7,7 @@ Bundle: export interface Bundle { readonly schema: number; readonly app: string;
 BundleError: export type BundleError = "malformed" | "integrity" | "schema_unsupported" | "wrong_app";
 BundleResult: export type BundleResult = { ok: true; bundle: Bundle } | { ok: false; code: BundleError; detail: string };
 CHANNEL_MAX: const CHANNEL_MAX: 255
+CONTROL_FADE_MS: const CONTROL_FADE_MS: 200
 CaregiverParamDef: export interface CaregiverParamDef { readonly key: string; readonly labelKey: string; readonly unitKey: string; readonly min: number; readonly max: number; readonly fromLabelKey: string; }
 CaregiverParams: export interface CaregiverParams { readonly [key: string]: number | undefined; }
 Catalog: export type Catalog = Readonly<Record<string, CatalogEntry>>;
@@ -64,6 +65,7 @@ MigrationTx: export interface MigrationTx { readonly fromVersion: number; }
 MoreRow: export interface MoreRow { readonly id: string; readonly labelKey: string; readonly subtitleKey?: string; readonly glyph: string; /** App-defined tint name for the icon tile, set as `data-tone`. */ readonly tone?: string; readonly target: UiTarget; }
 NewEvent: export interface NewEvent { readonly watchId: WatchId; readonly type: string; readonly occurredAt?: Instant; readonly data: EventData; }
 PAD_WIDTH: const PAD_WIDTH: 2
+PRIMARY_H_PX: const PRIMARY_H_PX: 56
 Param: export type Param<T> = | { readonly kind: "fixed"; readonly value: T } | { readonly kind: "caregiver"; readonly key: string };
 PhaseState: export interface PhaseState { readonly ruleId: string; readonly phaseId: string | null; readonly anchorEventId: EventId | null; readonly sinceAnchor: Duration | null; readonly phaseStartedAt: Instant | null; readonly phaseEndsAt: Instant | null; }
 Projection: export interface Projection { lastOf(sel: EventSelector): VigilEvent | null; /** Events in (now - window, now]. */ countIn(sel: EventSelector, window: Duration): number; sinceLast(sel: EventSelector): Duration | null; sumField(sel: EventSelector, field: string, window: Duration): number; }
@@ -71,11 +73,13 @@ REFRESH_TICK_MS: const REFRESH_TICK_MS: number
 ReviewStatus: export type ReviewStatus = "source-verbatim" | "reviewed" | "draft";
 RuleLoadError: export type RuleLoadError = | { code: "missing_citation_field"; ruleId: string; field: keyof Citation } | { code: "unverified_citation"; ruleId: string } | { code: "duplicate_id"; ruleId: string } | { code: "unknown_kind"; ruleId: string } | { code: "unknown_message_key"; ruleId: string; key: string };
 RuleSpec: export type RuleSpec = RuleBase & ( | { kind: "elapsed"; event: EventSelector | readonly EventSelector[]; after: Param<Duration> } | { kind: "interval"; event: EventSelector; minGap: Param<Duration> } | { kind: "count"; event: EventSelector; window: Duration; op: "gte" | "lte"; n: number } | { kind: "threshold"; event: EventSelector; field: string; op: "gte" | "lte" | "eq"; value: number } | { kind: "checklist"; event: EventSelector; itemIds: readonly string[]; op: "any" | "all"; /** Event data field holding the answers. Default "answers". */ field?: string; /** "bool": the field lists checked item ids. "tri": it maps item id to "yes" | "no" | "unsure". Default "bool". */ answers?: "bool" | "tri"; /** Tri answers that count as a hit. Default ["yes"]. */ match?: readonly ("yes" | "unsure")[]; } | { kind: "phase"; anchor: EventSelector; phases: ReadonlyArray<{ id: string; from: Duration; to: Duration | null; alertSeverity?: Severity }>; } );
+SEGMENT_ITEM_PX: const SEGMENT_ITEM_PX: 40
+SEGMENT_PAD_PX: const SEGMENT_PAD_PX: 4
 SHEET_CLOSE_MS: const SHEET_CLOSE_MS: 250
 SHEET_OPEN_MS: const SHEET_OPEN_MS: 350
 SHEET_SWIPE_CLOSE_PX: const SHEET_SWIPE_CLOSE_PX: 64
 Scenario: export interface Scenario { readonly id: string; readonly titleKey: string; /** ISO instant in UTC; the demo clock starts here. */ readonly startAt: string; readonly events: ReadonlyArray<Omit<VigilEvent, "watchId" | "recordedAt" | "tzOffsetMin"> & { atOffsetMin: number }>; readonly caregiverParams: CaregiverParams; readonly moments: ReadonlyArray<{ id: string; labelKey: string; atOffsetMin: number }>; readonly steps: readonly Duration[]; }
-ScreenContext: export interface ScreenContext { readonly vigil: Vigil; readonly snapshot: WatchSnapshot; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; }
+ScreenContext: export interface ScreenContext { readonly vigil: Vigil; readonly snapshot: WatchSnapshot; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; /** Opens a tab by id: an app tab, or "core.subjects" for the people screen. */ readonly go?: (tabId: string) => void; }
 ScreenRegistry: export interface ScreenRegistry { readonly home: (ctx: ScreenContext) => VNode; readonly extraTabs?: ReadonlyArray<{ id: string; labelKey: string; render: (ctx: ScreenContext) => VNode }>; readonly signature: (ctx: ScreenContext) => VNode; }
 Severity: export type Severity = "info" | "due" | "urgent";
 SubjectAlerts: export interface SubjectAlerts { readonly watch: Watch; readonly alerts: readonly Alert[]; }
@@ -88,7 +92,9 @@ ThemeTokens: export interface ThemeTokens { readonly id: string; readonly color:
 TopBarContext: export interface TopBarContext { readonly lang: Lang; readonly t: Translate; readonly setLang: (l: Lang) => void; /** Null during first run or while the snapshot loads. */ readonly ctx: ScreenContext | null; }
 Translate: export type Translate = (key: string, params?: Readonly<Record<string, string | number>>) => string;
 UNDO_WINDOW_MS: const UNDO_WINDOW_MS: number
-UiConfig: export interface UiConfig { /** Exactly 4 items; the last has id "more". */ readonly dock: readonly [DockItem, DockItem, DockItem, DockItem]; readonly more: readonly MoreRow[]; readonly urgent: UrgentPillConfig; /** Stroke path data, 24 x 24 grid, drawn with a 1.8 stroke and round caps. */ readonly glyphs: Readonly<Record<string, string>>; readonly wordmark: (c: TopBarContext) => VNode; readonly topRight?: (c: TopBarContext) => VNode | null; /** A second top-bar row, for example a draft-language mark. */ readonly topBelow?: (c: TopBarContext) => VNode | null; /** App controls drawn at the top of core Settings. */ readonly settings?: (ctx: ScreenContext) => VNode; }
+URGENT_ABOVE_H_PX: const URGENT_ABOVE_H_PX: 56
+URGENT_ABOVE_R_PX: const URGENT_ABOVE_R_PX: 28
+UiConfig: export interface UiConfig { /** Exactly 4 items; the last has id "more". */ readonly dock: readonly [DockItem, DockItem, DockItem, DockItem]; readonly more: readonly MoreRow[]; /** * Where the urgent pill sits (DV revision R2). "beside" (default): in the dock row. "above": centred above a full-width dock. * (Named `dockPlacement` because `dock` is a tuple.) */ readonly dockPlacement?: "beside" | "above"; /** The app draws its own people button in the top bar (it opens "core.subjects" with `ScreenContext.go`), so the core chip row is not drawn. */ readonly peopleInTopBar?: boolean; readonly urgent: UrgentPillConfig; /** Stroke path data, 24 x 24 grid, drawn with a 1.8 stroke and round caps. */ readonly glyphs: Readonly<Record<string, string>>; readonly wordmark: (c: TopBarContext) => VNode; readonly topRight?: (c: TopBarContext) => VNode | null; /** A second top-bar row, for example a draft-language mark. */ readonly topBelow?: (c: TopBarContext) => VNode | null; /** App controls drawn at the top of core Settings. */ readonly settings?: (ctx: ScreenContext) => VNode; }
 UiTarget: export type UiTarget = | { readonly kind: "tab"; readonly id: string } | { readonly kind: "core"; readonly id: "settings" | "handoff" | "transfer" | "about" | "subjects" } | { readonly kind: "href"; readonly href: string };
 UrgentPillConfig: export interface UrgentPillConfig { /** filled: solid urgent colour. ring: surface with an urgent ring, tinted while an urgent alert is open. */ readonly variant: "filled" | "ring"; readonly glyph: string; /** Adds a second, smaller line with the label in the other language. */ readonly bilingual?: boolean; }
 Vigil: export interface Vigil { readonly config: AppConfig; readonly clock: Clock; watches(): Promise<readonly Watch[]>; createWatch(label: string): Promise<Watch>; /** Changes the label of a watch. Resolves to false when the watch is unknown or the label is empty. */ renameWatch(watchId: WatchId, label: string): Promise<boolean>; /** Removes a watch with its events and settings. Cannot be undone. */ deleteWatch(watchId: WatchId): Promise<void>; /** Open and acknowledged alerts of every watch, in creation order. */ alertsAll(): Promise<readonly SubjectAlerts[]>; alertsAll$(fn: (s: readonly SubjectAlerts[]) => void): () => void; log(e: NewEvent): Promise<LogResult<VigilEvent>>; logDose(e: { watchId: WatchId; planId: string; occurredAt?: Instant; override?: { reason: string }; }): Promise<LogResult<VigilEvent>>; undo(id: EventId): Promise<LogResult<VigilEvent>>; acknowledge(watchId: WatchId, alertId: string): Promise<LogResult<VigilEvent>>; savePlan( watchId: WatchId, p: Omit<MedicinePlanData, "planId"> & { planId?: string }, ): Promise<LogResult<VigilEvent>>; setCaregiverParam(watchId: WatchId, key: string, value: number): Promise<void>; snapshot(watchId: WatchId): Promise<WatchSnapshot>; watch$(watchId: WatchId, fn: (s: WatchSnapshot) => void): () => void; handoff(watchId: WatchId, periodStart?: Instant): Promise<HandoffSummary>; confirmHandoff(h: HandoffSummary): Promise<LogResult<VigilEvent>>; exportBundle(watchIds: readonly WatchId[]): Promise<Bundle>; importBundle(text: string): Promise<ImportReport>; lastReceivedFrom(watchId: WatchId): Promise<ReadonlyArray<{ caregiver: string; at: Instant }>>; deleteAllData(): Promise<void>; startDemo(scenarioId: string, at?: string): Promise<DemoSession>; }
@@ -134,9 +140,14 @@ validateEvent: export function validateEvent(_def: EventTypeDef, _data: EventDat
 ## ui/index.ts
 About: export function About(props: { config: FirstRunConfig; t: Translate; onClose: () => void })
 AlertBanner: export function AlertBanner(props: { alert: Alert; t: Translate; onAck: (a: Alert) => void; onWhy: (a: Alert) => void })
+AlertCard: export function AlertCard(props: { severity: Severity; t: Translate; tone?: "page" | "prompt"; children?: ComponentChildren })
+AlertMark: export function AlertMark(props: { severity: Severity; t: Translate })
 AlertStack: export function AlertStack(props: { alerts: readonly Alert[]; t: Translate; onAck: (a: Alert) => void; onWhy: (a: Alert) => void })
 AppShell: export function AppShell(props: { config: AppConfig; t: Translate; children?: ComponentChildren; /** Set when a new service worker is waiting. Call to apply it. */ onUpdate?: (() => void) | null; /** Pinned above the content on every screen, for example an `AlertStack`. */ banner?: ComponentChildren; /** Above the bottom bar: undo bar, offline notice. */ notice?: ComponentChildren; /** Tab row above the bottom bar. */ nav?: ComponentChildren; /** Screen context for components the app draws inside the help panel. */ helpCtx?: ScreenContext | null; /** Called when a help entry links to an app tab. The panel closes first. */ onHelpLink?: (tabId: string) => void; /** Extra controls in the bottom bar, before the help button (theme switch). */ barExtra?: ComponentChildren; })
 BackChip: export function BackChip(props: { label: string; name: string; glyph?: string | undefined; onBack: () => void })
+Chip: export function Chip(props: { label: ComponentChildren; glyph?: string | undefined; glass?: boolean; pressed?: boolean; class?: string; onPress: () => void })
+ChoiceRow: export function ChoiceRow<T extends string | number>(props: { label: string; options: readonly ControlOption<T>[]; value: T | null; class?: string; onChange: (v: T) => void })
+ControlOption: export interface ControlOption<T extends string | number> { readonly id: T; readonly label: string; /** Language of the label, when it differs from the page (for example a language switch). */ readonly lang?: string; }
 DIGITS_META_KEY: const DIGITS_META_KEY: "core.digits"
 DIGIT_BOX_EM: const DIGIT_BOX_EM: 0.62
 DeleteAll: export function DeleteAll(props: { t: Translate; onDelete: () => Promise<void> })
@@ -162,7 +173,11 @@ MetaStore: export interface MetaStore { getMeta<T extends JsonValue>(key: string
 MoreSheet: export function MoreSheet(props: { open: boolean; title: string; rows: readonly MoreRow[]; t: Translate; glyphs: Readonly<Record<string, string>>; onPick: (row: MoreRow) => void; onClose: () => void; })
 MountDeps: export interface MountDeps { readonly store?: EventStore; readonly clock?: Clock; }
 Notice: export function Notice(props: { text?: string; button: string; onPress: () => void })
+PrimaryButton: export function PrimaryButton(props: { label: ComponentChildren; glyph?: string | undefined; disabled?: boolean; class?: string; onPress: () => void })
+Row: export function Row(props: { id: string; title: string; subtitle?: string | undefined; glyph: string | undefined; tone?: string | undefined; onPress: () => void })
 SEVERITY_SHAPE: const SEVERITY_SHAPE: Readonly<Record<Severity, { glyph: string; path: string; }>>
+SecondaryButton: export function SecondaryButton(props: { label: ComponentChildren; glyph?: string | undefined; onSurface?: boolean; class?: string; onPress: () => void })
+Segmented: export function Segmented<T extends string>(props: { label: string; options: readonly ControlOption<T>[]; value: T; onChange: (v: T) => void })
 SeverityMark: export function SeverityMark(props: { severity: Severity; t: Translate })
 Sheet: export function Sheet(props: { id: string; title: string; open?: boolean; onClose: () => void; /** Where focus goes back to. Default: the focused element when the sheet opened (Safari does not focus a tapped button). */ returnFocusTo?: () => Element | null; children?: ComponentChildren; })
 THEME_FADE_MS: const THEME_FADE_MS: 400
@@ -180,7 +195,9 @@ UndoBar: export function UndoBar(props: { event: VigilEvent; t: Translate; fmt?:
 UrgentPill: export function UrgentPill(props: { variant: "filled" | "ring"; glyph: string | undefined; line1: string; line2?: { text: string; lang: string } | null; current: boolean; alertOpen: boolean; onPress: () => void; })
 VigilContext: const VigilContext: Context<VigilUi | null>
 VigilUi: export interface VigilUi { readonly vigil: Vigil; readonly watchId: WatchId; readonly t: Translate; readonly fmt: Formatter; readonly lang: Lang; readonly digits: DigitStyle; }
+WhenRow: export function WhenRow<T extends string>(props: { label: string; options: readonly ControlOption<T>[]; value: T; class?: string; onChange: (v: T) => void })
 WhyView: export function WhyView(props: { alert: Alert; t: Translate; onBack: () => void })
+alertOrder: export function alertOrder(a: Pick<Alert, "severity" | "firedAt" | "id">, b: Pick<Alert, "severity" | "firedAt" | "id">): number
 applyTheme: export function applyTheme(t: ThemeTokens, root: HTMLElement): void
 applyThemeFaded: export function applyThemeFaded(t: ThemeTokens, root: HTMLElement, reduced: boolean): void
 autoTheme: export function autoTheme(prefersDark: boolean, minutes: number): ThemeMode
