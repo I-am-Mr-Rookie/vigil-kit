@@ -1,3 +1,4 @@
+/* global URL, setTimeout, process, navigator */
 // SK-UPD: a new service worker arriving while a sheet is open must not close the sheet or show the update button until the sheet closes.
 // Serves build A, opens the bottle sheet, swaps to build B (changed sw.js) and asks the browser to check for an update.
 import { test, expect } from "@playwright/test";
