@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import type { AppConfig, ScreenContext } from "../src/app/appConfig.js";
-import type { Vigil, WatchSnapshot } from "../src/app/createVigil.js";
+import type { SubjectAlerts, Vigil, WatchSnapshot } from "../src/app/createVigil.js";
 import { makeTranslator } from "../src/i18n/catalog.js";
 import { withCore } from "../src/i18n/core.js";
 import { saveDigits, saveLang, type DigitStyle, type MetaStore } from "../src/i18n/prefs.js";
@@ -16,8 +16,10 @@ import { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle } from "./
 import { hasThemeChoice, THEME_META_KEY, themeFor, ThemeToggle, type ThemeChoice } from "./ThemeSwitch.js";
 import { applyTheme } from "./theme.js";
 import { HandoffView, TransferView } from "./Transfer.js";
+import { SubjectBar, SubjectManage } from "./Subjects.js";
 
 export const FIRST_RUN_META_KEY = "core.firstrun.done";
+export const SUBJECT_META_KEY = "core.subject.selected";
 const SETTINGS_TAB = "core.settings";
 const HANDOFF_TAB = "core.handoff";
 const TRANSFER_TAB = "core.transfer";
@@ -96,6 +98,25 @@ export function App(props: AppProps) {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  const subjects = config.shell?.subjects === true;
+  const [all, setAll] = useState<readonly SubjectAlerts[]>([]);
+  useEffect(() => (subjects ? vigil.alertsAll$(setAll) : undefined), [vigil, subjects]);
+  const pick = (id: WatchId): void => {
+    setView({ k: "tab", id: "home" });
+    setUndo(null);
+    setWatchId(id);
+    void meta.setMeta(SUBJECT_META_KEY, id);
+  };
+  const addSubject = async (): Promise<void> => {
+    const w = await vigil.createWatch(t("core.subject.default", { n: fmt.number(all.length + 1) }));
+    pick(w.id);
+  };
+  const removed = async (): Promise<void> => {
+    const rest = (await vigil.watches()).filter((w) => w.id !== watchId);
+    const next = rest[0] ?? (await vigil.createWatch(t("core.watch.default")));
+    pick(next.id);
+  };
+  const current = all.find((s) => s.watch.id === watchId);
 
   const ui: VigilUi = { vigil, watchId, t, fmt, lang, digits };
   const ctx: ScreenContext | null = snap === null ? null : { vigil, snapshot: snap, t, fmt, lang };
@@ -145,6 +166,17 @@ export function App(props: AppProps) {
         <button type="button" class="vk-btn" onClick={() => setView({ k: "about" })}>
           {t("core.settings.about")}
         </button>
+        {subjects && current !== undefined ? (
+          <SubjectManage
+            key={watchId}
+            vigil={vigil}
+            watchId={watchId}
+            label={current.watch.label}
+            canRemove={all.length > 1}
+            t={t}
+            onRemoved={() => void removed()}
+          />
+        ) : null}
         <DeleteAll t={t} onDelete={wipe} />
       </>
     );
@@ -190,8 +222,31 @@ export function App(props: AppProps) {
           ) : null
         }
         banner={
-          snap === null || firstRun ? null : (
-            <AlertStack alerts={snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />
+          firstRun ? null : (
+            <>
+              {subjects ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
+              {snap === null ? null : (
+                <AlertStack alerts={snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />
+              )}
+              {/* Other people's alerts stay on screen, under their name, so none is hidden by the open person. */}
+              {subjects
+                ? all
+                    .filter((s) => s.watch.id !== watchId && s.alerts.length > 0)
+                    .map((s) => (
+                      <section key={s.watch.id} aria-label={s.watch.label}>
+                        <button type="button" class="vk-btn" style="min-height:56px" onClick={() => pick(s.watch.id)}>
+                          {s.watch.label}
+                        </button>
+                        <AlertStack
+                          alerts={s.alerts}
+                          t={t}
+                          onAck={(a) => void vigil.acknowledge(s.watch.id, a.id)}
+                          onWhy={(a) => setView({ k: "why", alert: a })}
+                        />
+                      </section>
+                    ))
+                : null}
+            </>
           )
         }
         notice={

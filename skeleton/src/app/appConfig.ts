@@ -90,5 +90,10 @@ export interface AppConfig {
   readonly handoffLabels?: readonly string[];
   readonly handoffExtras?: HandoffExtras;
   /** Core views the shell mounts as tabs. Off unless set. */
-  readonly shell?: { readonly handoff?: boolean; readonly transfer?: boolean };
+  readonly shell?: {
+    readonly handoff?: boolean;
+    readonly transfer?: boolean;
+    /** Several people watched at once: a switcher in the shell, every person's alerts always shown. Off by default. */
+    readonly subjects?: boolean;
+  };
 }
