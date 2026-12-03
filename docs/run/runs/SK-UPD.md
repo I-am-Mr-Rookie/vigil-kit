@@ -7,3 +7,4 @@
 - Update path: scripts/sw-update-local.mjs on both apps: UPDATED (button shows on reload, tap swaps cache, old cache deleted). Offline e2e specs pass.
 - Skipped: live URLs (needs redeploy by Release lane); WebKit update-path run; sheet-open-during-update checked by unit test only, not a browser.
 - Risk: whenIdle waits while any `form` is in the page; an app that keeps a form always mounted would never show the update.
+- Follow-up: merged origin/main (devlog conflict, kept both). Added apps/witching-hour/e2e/update.spec.mjs: sheet open, new sw.js arrives, sheet stays and no Update button until Cancel. Fails (button shown at once) without whenIdle, passes with it.
