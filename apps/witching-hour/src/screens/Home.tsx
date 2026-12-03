@@ -1,16 +1,15 @@
-import { asDuration, asInstant, MS_PER_HOUR, MS_PER_MINUTE, type EventData, type ScreenContext } from "@vigil/core";
+import { asInstant, MS_PER_HOUR, MS_PER_MINUTE, type EventData, type ScreenContext } from "@vigil/core";
 import { LogButton, LogSheet } from "@vigil/core/ui";
 import { useState } from "preact/hooks";
 import { citedBlocks } from "../data/citedBlocks.js";
-import { latestOf, runningFeed } from "../domain/feed.js";
+import { runningFeed } from "../domain/feed.js";
 import { BirthDate } from "./Birth.js";
 import { BottleSheet } from "./Bottle.js";
+import { Cited } from "./Cited.js";
 import { TempSheet } from "./Temp.js";
 import { defOf, errText } from "./util.js";
 
 const AGO = [0, 5, 15, 30] as const;
-const DIAPER = new Set(["wh.diaper_wet", "wh.diaper_dirty"]);
-const SLEEP = new Set(["wh.sleep_start", "wh.sleep_end"]);
 const CRY = "wh.cry_start";
 
 type View = "home" | "more" | { sheet: string };
@@ -95,32 +94,10 @@ export function Home(ctx: ScreenContext) {
             {btn("wh.cry_end", "secondary")}
           </div>
           <p class="wh-note">{t("wh.cry.count", { n: fmt.number(cries) })}</p>
-          {cry?.citation ? (
-            <div>
-              {cry.leadKey ? <p class="wh-note">{t(cry.leadKey)}</p> : null}
-              <blockquote class="wh-quote" lang={cry.citation.quoteLang}>
-                {cry.citation.quote}
-              </blockquote>
-              <p class="wh-note">
-                <a href={cry.citation.url} rel="noopener noreferrer" target="_blank">
-                  {cry.citation.sourceName}
-                </a>
-              </p>
-            </div>
-          ) : null}
+          {cry ? <Cited block={cry} t={t} /> : null}
           <div>
             <p class="wh-cap">{t("wh.cb.coping_title")}</p>
-            {coping.map((b) =>
-              b.citation ? (
-                <div key={b.id}>
-                  {b.leadKey ? <p class="wh-note">{t(b.leadKey)}</p> : null}
-                  <blockquote class="wh-quote" lang={b.citation.quoteLang}>{b.citation.quote}</blockquote>
-                  <p class="wh-note">
-                    <a href={b.citation.url} rel="noopener noreferrer" target="_blank">{b.citation.sourceName}</a>
-                  </p>
-                </div>
-              ) : null,
-            )}
+            {coping.map((b) => <Cited key={b.id} block={b} t={t} />)}
           </div>
           <BirthDate ctx={ctx} />
           <p class="wh-cap">{t("wh.grp.temp")}</p>
@@ -135,29 +112,18 @@ export function Home(ctx: ScreenContext) {
     );
   }
 
-  const demoHref = typeof location !== "undefined" && !location.search.includes("demo") ? "?demo=1" : null;
   const running = runningFeed(snapshot.events);
-  const since = (types: ReadonlySet<string>, key: string): string => {
-    const e = latestOf(snapshot.events, types);
-    return t(key, { d: e === null ? t("wh.status.none") : fmt.duration(asDuration(Math.max(0, snapshot.now - e.occurredAt))) });
-  };
   return (
     <div class="wh-home">
       {error}
-      <p class="wh-status">
-        <span>{since(DIAPER, "wh.status.diaper")}</span>
-        <span>{since(SLEEP, "wh.status.sleep")}</span>
-        {running !== null ? (
-          <span class="wh-running">
-            {t("wh.feed.running")} {fmt.absolute(running.occurredAt, vigil.clock.tzOffsetMin())}
-          </span>
-        ) : null}
-      </p>
-      {demoHref !== null ? <a class="wh-demo-link" href={demoHref}>{t("wh.demo.link")}</a> : null}
       {when}
-      <button type="button" class="vk-btn wh-morebtn" onClick={() => setView("more")}>
-        {t("wh.home.more")}
-      </button>
+      <div class={`wh-actions${running !== null ? " wh-actions-run" : ""}`}>
+        {/* QA-WH-G4 #4: while a breast feed runs, ending it is one tap on Home, not hidden under More. */}
+        {running !== null ? btn("wh.feed_end") : null}
+        <button type="button" class="vk-btn wh-morebtn" onClick={() => setView("more")}>
+          {t("wh.home.more")}
+        </button>
+      </div>
       <div class="wh-bottom">
         <div class="wh-grid" role="group" aria-label={t("wh.home.since_feed")}>
           {btn("wh.feed_left")}

@@ -40,7 +40,7 @@ ${H} .vk-main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:con
 ${H} .vk-main>*{flex:none}
 ${H} .vk-main:focus{outline:none}
 ${H} .vk-main:focus-visible{outline:3px solid var(--vk-focus);outline-offset:-3px;border-radius:12px}
-${H} .vk-main>.wh-home{flex:1 0 auto}
+${H} .vk-main>.wh-hero{flex:1 0 auto}
 ${H} .vk-main h1,${H} .vk-main h2{font-family:var(--vk-font-display);font-variation-settings:"SOFT" 100;font-weight:560;letter-spacing:-.01em;line-height:1.2;color:var(--vk-text)}
 ${H} .vk-main h1{font-size:26px;margin:0 0 12px}
 ${H} .vk-main h2{font-size:22px;margin:0 0 12px}
@@ -100,6 +100,12 @@ ${H} .vk-panel>p:has(>strong){margin:16px 0 4px;padding:12px 14px;border-radius:
 ${H} section[aria-labelledby="vk-help-title"]{border-color:color-mix(in srgb,var(--vk-urgent) 35%,transparent)}
 ${H} section[aria-labelledby="vk-help-title"] ul>li::before{background:var(--vk-urgent)}
 ${H} .vk-help-extra{margin:8px 0}
+/* The local-number line comes right after the cited list; source and break quotes follow. */
+${H} section[aria-labelledby="vk-help-title"]{display:flex;flex-direction:column}
+${H} section[aria-labelledby="vk-help-title"]>p{order:1;font-weight:650;color:var(--vk-text);padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--vk-urgent) 9%,var(--vk-surface));border:1px solid color-mix(in srgb,var(--vk-urgent) 35%,transparent)}
+${H} section[aria-labelledby="vk-help-title"]>.vk-help-extra{order:2}
+${H} section[aria-labelledby="vk-help-title"]>.vk-btn{order:3}
+${H} .vk-help-extra>h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vk-textDim);margin:12px 0 8px}
 
 /* Alerts: tinted card, shape marker from core, coloured edge. */
 ${H} .vk-stack{position:relative;flex:none;max-height:45dvh;overflow-y:auto;padding:12px 16px 0;gap:8px;background:var(--vk-bg)}
@@ -134,7 +140,7 @@ ${H} .vk-undo .vk-btn.vk-primary{flex:none;min-height:48px;padding:0 20px;font-s
 
 /* Tab dock */
 ${H} .vk-shell>nav{position:relative;flex:none;z-index:3;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;height:${NAV}px;padding:6px 8px;background:var(--vk-surface);border:1px solid var(--wh-line);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px -20px rgba(0,0,0,.9)}
-${H} .vk-shell>nav .vk-tab{min-height:56px;min-width:0;padding:4px 2px;border:0;border-radius:16px;background:transparent;color:var(--vk-textDim);font-size:12px;font-weight:600;gap:4px;letter-spacing:0;transition:color 160ms var(--wh-ease),background-color 160ms var(--wh-ease)}
+${H} .vk-shell>nav .vk-tab{min-height:56px;min-width:0;padding:4px 2px;border:0;border-radius:16px;background:transparent;color:var(--vk-textDim);font-size:12px;font-weight:600;gap:4px;letter-spacing:0;white-space:nowrap;overflow:hidden;transition:color 160ms var(--wh-ease),background-color 160ms var(--wh-ease)}
 ${H} .vk-shell>nav .vk-tab svg{display:none}
 ${H} .vk-shell>nav .vk-tab::before{${icon(22)};border-radius:0}
 ${TAB_ICONS.map((n, i) => `${H} .vk-shell>nav .vk-tab:nth-child(${i + 1})::before{${mask(n)}}`).join("\n")}
@@ -160,38 +166,48 @@ ${H} input.wh-input::-webkit-datetime-edit-fields-wrapper{padding:0}
 ${H} .wh-field{display:block;margin-bottom:16px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vk-textDim)}
 ${H} .wh-field>input{text-transform:none;letter-spacing:0}
 
-/* Ghost timer: the signature. A quiet card; the ghost carries the time, the numbers carry the meaning. */
-${H} .wh-hero{position:relative;display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:28px;background:radial-gradient(120px 120px at 62px 50%,var(--wh-glow),transparent 70%),var(--vk-surface);border:1px solid var(--wh-line)}
-${H} .wh-hero svg{flex:none;width:76px;height:76px;color:var(--vk-text)}
+/* Ghost timer: the signature. It takes the spare height of the screen, so the log controls stay together at
+   the bottom and no empty gap opens between them. Everything you read (feed, diaper, sleep) sits in this card. */
+${H} .wh-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 20px 8px;border-radius:28px;background:radial-gradient(150px 130px at 50% 40%,var(--wh-glow),transparent 70%),var(--vk-surface);border:1px solid var(--wh-line)}
+${H} .wh-hero-main{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left}
+${H} .wh-hero svg{flex:none;width:72px;height:72px;color:var(--vk-text)}
 ${H} .wh-hero-text{min-width:0}
 ${H} .wh-hero-label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vk-textDim)}
-${H} .wh-hero-time{font-family:var(--vk-font-numeric);font-variation-settings:"SOFT" 100;font-weight:480;font-size:40px;line-height:1.08;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums;color:var(--vk-text)}
+${H} .wh-hero-time{font-family:var(--vk-font-numeric);font-variation-settings:"SOFT" 100;font-weight:480;font-size:44px;line-height:1.08;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums;color:var(--vk-text)}
+${H} .wh-hero-empty .wh-hero-time{font-size:34px;color:var(--vk-textDim)}
+${H} .wh-hero .wh-status>span{background:color-mix(in srgb,var(--vk-bg) 55%,var(--vk-surface))}
+${H} .wh-hero .wh-demo-link{margin-top:-6px}
 ${H} .wh-ghost{animation:wh-float calc(var(--vk-motion) * 4) ease-in-out infinite alternate}
 @keyframes wh-float{from{translate:0 0}to{translate:0 -5px}}
 
 /* Home */
-${H} .wh-home{flex:1;display:flex;flex-direction:column;gap:12px}
+${H} .wh-home{display:flex;flex-direction:column;gap:12px}
 ${H} .wh-status{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:13px;font-weight:550;color:var(--vk-textDim);margin:0}
 ${H} .wh-status>span{padding:4px 12px;border-radius:999px;background:var(--vk-surface);border:1px solid var(--wh-line)}
-${H} .wh-status>.wh-running{color:var(--vk-text);border-color:color-mix(in srgb,var(--vk-accent) 45%,transparent)}
+${H} .wh-status>.wh-running{color:var(--vk-text);border-color:color-mix(in srgb,var(--vk-accent) 55%,transparent)}
+${H} .wh-status>.wh-running::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--vk-accent);vertical-align:1px}
 /* One toast at a time: while an undo is offered, the offline notice (always first) waits. */
 ${H} .vk-undo:has(+.vk-undo){display:none}
 ${H} .wh-when{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:20px;background:var(--vk-surface);border:1px solid var(--wh-line)}
 ${H} .wh-when-label{font-size:13px;font-weight:650;line-height:1.2;color:var(--vk-textDim);max-width:76px;margin-right:6px}
-${H} .wh-when .vk-btn{min-height:48px;min-width:0;padding:0 4px;font-size:14px;border-radius:16px;border-color:transparent;background:transparent;color:var(--vk-textDim)}
+${H} .wh-when .vk-btn{min-height:48px;min-width:0;padding:0 4px;font-size:14px;white-space:nowrap;border-radius:16px;border-color:transparent;background:transparent;color:var(--vk-textDim)}
 ${H} .wh-when .vk-btn:hover{color:var(--vk-text);background:color-mix(in srgb,var(--vk-text) 5%,transparent)}
 ${H} .wh-when .vk-btn[aria-pressed="true"]{background:var(--wh-raised);color:var(--vk-accent);border-color:var(--wh-line-strong);box-shadow:0 4px 12px -6px rgba(0,0,0,.8)}
 ${H} .wh-morebtn{align-self:stretch;justify-content:space-between;min-height:56px;padding:0 16px 0 20px;border-radius:20px;background:var(--vk-surface)}
 ${H} .wh-morebtn::after{${icon(20)};${mask("chevron")};color:var(--vk-textDim)}
 ${H} .wh-bottom{margin-top:0;display:flex;flex-direction:column;gap:10px}
-${H} .wh-home>.wh-when:has(~.wh-bottom){margin-top:auto}
+/* More, and Feed done while a breast feed runs: one row, Feed done first and in the candle fill. */
+${H} .wh-actions{display:grid;grid-template-columns:1fr;gap:8px}
+${H} .wh-actions-run{grid-template-columns:1.25fr 1fr}
+${H} .wh-actions>button.vk-primary-big{min-height:56px;border-radius:20px;padding:0 12px;gap:8px}
+${H} .wh-actions>button.vk-primary-big::before{${icon(20)};${mask("check")}}
 ${H} .vk-sheet>output.vk-timer-num{font-size:28px}
 ${H} .vk-panel>h3:first-child{margin-top:0;font-family:var(--vk-font-display);font-variation-settings:"SOFT" 100;font-size:20px;font-weight:560}
 ${H} .wh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 ${H} .wh-grid .vk-btn{flex-direction:column;gap:6px;width:100%;min-height:68px;padding:8px 4px;border-radius:20px;font-size:14px;font-weight:650;line-height:1.15;text-align:center;color:var(--vk-text);background:var(--wh-raised);border:1px solid var(--wh-line);box-shadow:none}
 ${H} .wh-grid .vk-btn::before{${icon(24)};color:var(--vk-accent)}
 ${GRID_ICONS.map((n, i) => `${H} .wh-grid>.vk-btn:nth-child(${i + 1})::before{${mask(n)}}`).join("\n")}
-${H} .wh-grid .vk-btn:hover{border-color:color-mix(in srgb,var(--vk-accent) 40%,transparent)}
+${H} .wh-grid .vk-btn:hover{border-color:color-mix(in srgb,var(--vk-accent) 40%,transparent);background:color-mix(in srgb,var(--vk-text) 6%,var(--wh-raised))}
 ${H} .wh-grid .vk-btn:active{background:color-mix(in srgb,var(--vk-accent) 12%,var(--wh-raised))}
 ${H} .wh-more{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
 ${H} .wh-more .vk-btn{width:100%;min-height:56px;padding:0 8px}
@@ -243,18 +259,30 @@ ${H} .wh-ctx{display:none}
 
 /* Tall phones: the ghost card takes the spare room. */
 @media (min-height:780px){
-  ${H} .wh-hero{padding:26px 22px;gap:22px;background:radial-gradient(150px 150px at 70px 50%,var(--wh-glow),transparent 70%),var(--vk-surface)}
+  ${H} .wh-hero{gap:14px;padding:24px 20px 8px;background:radial-gradient(190px 160px at 50% 40%,var(--wh-glow),transparent 70%),var(--vk-surface)}
+  ${H} .wh-hero-main{gap:20px}
   ${H} .wh-hero svg{width:96px;height:96px}
-  ${H} .wh-hero-time{font-size:48px}
+  ${H} .wh-hero-time{font-size:52px}
+  ${H} .wh-hero-empty .wh-hero-time{font-size:36px}
 }
-/* Short phones (360x640): the whole log grid must stay on screen, even with the undo toast showing. */
+/* Narrow phones (360 px): labels stay on one line. */
+@media (max-width:380px){
+  ${H} .vk-shell>nav{padding:6px 4px}
+  ${H} .vk-shell>nav .vk-tab{font-size:11px}
+  ${H} .wh-when-label{font-size:12px;max-width:64px;margin-right:2px}
+  ${H} .wh-when .vk-btn{font-size:13px}
+}
+/* Short phones (360x640): the whole log grid must stay on screen, even with the undo toast showing.
+   The ghost card turns into one row: ghost, then the time. */
 @media (max-height:700px){
   ${H} .vk-main{padding:10px 16px;gap:6px}
   ${H} .wh-status>span{padding:2px 10px;font-size:12px}
-  ${H} .wh-hero{padding:10px 16px;gap:12px;border-radius:22px;background:radial-gradient(70px 70px at 38px 50%,var(--wh-glow),transparent 70%),var(--vk-surface)}
-  ${H} .wh-hero svg{width:44px;height:44px}
+  ${H} .wh-hero{gap:6px;padding:10px 14px 2px;border-radius:22px;background:radial-gradient(90px 80px at 50% 40%,var(--wh-glow),transparent 70%),var(--vk-surface)}
+  ${H} .wh-hero-main{gap:12px}
+  ${H} .wh-hero svg{width:48px;height:48px}
   ${H} .wh-hero-label{font-size:12px}
-  ${H} .wh-hero-time{font-size:26px}
+  ${H} .wh-hero-time,${H} .wh-hero-empty .wh-hero-time{font-size:28px}
+  ${H} .wh-hero .wh-demo-link{margin-top:-4px}
   ${H} .wh-home{gap:6px}
   ${H} .wh-when{padding:2px 2px 2px 12px}
   ${H} .wh-morebtn{min-height:48px}

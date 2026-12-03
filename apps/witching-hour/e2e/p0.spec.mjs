@@ -110,6 +110,26 @@ test("demo night: seeded, blocks the early dose, offline, silent, leaves real da
   expect(reqs.thirdParty()).toEqual([]);
 });
 
+test("DS-WH2: Feed done is on Home while a breast feed runs, and ends it", async ({ page }) => {
+  await openApp(page);
+  await startApp(page);
+  await expect(page.getByRole("button", { name: "Feed done" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Feed right" }).click();
+  await expect(page.getByText("Feeding now")).toBeVisible();
+  await page.getByRole("button", { name: "Feed done" }).click();
+  await expect(page.getByText("Feeding now")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Feed done" })).toHaveCount(0);
+});
+
+test("DS-WH2: Get help now names its source and shows the break quotes", async ({ page }) => {
+  await openApp(page);
+  await startApp(page);
+  await page.getByRole("button", { name: /Get help now/ }).click();
+  await expect(page.getByRole("link", { name: /NHS: High temperature/ })).toHaveAttribute("href", /nhs\.uk/);
+  await expect(page.getByText("never shake your baby")).toBeAttached();
+  await expect(page.getByText("Call your local emergency number.")).toBeVisible();
+});
+
 test.describe("360x640", () => {
   test.use({ viewport: { width: 360, height: 640 } });
   test("every P0 log type is at most 2 taps, targets are big, tabs fit, help is in view", async ({ page }) => {

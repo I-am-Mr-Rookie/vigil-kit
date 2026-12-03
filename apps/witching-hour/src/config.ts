@@ -5,9 +5,12 @@ import { eventTypes } from "./data/eventTypes.js";
 import { rules } from "./data/rules.js";
 import { candleTheme } from "./data/theme.js";
 import { screens } from "./screens/index.js";
+import { helpExtras } from "./screens/Cited.js";
 
 // Get help items come from enabled cited blocks only. Disabled blocks never render.
-const helpItems = enabledBlocks("get_help").map((b) => ({ id: b.id, textKey: b.id, citation: b.citation }));
+const helpBlocks = enabledBlocks("get_help");
+const helpItems = helpBlocks.map((b) => ({ id: b.id, textKey: b.id, citation: b.citation }));
+const helpSource = helpBlocks.find((b) => b.citation !== null)?.citation ?? null;
 const blockCatalog: Catalog = Object.fromEntries(
   citedBlocks.flatMap((b) =>
     b.enabled && b.citation ? [[b.id, { text: b.citation.quote, status: "source-verbatim" as const, clinical: true }]] : [],
@@ -30,6 +33,9 @@ export const config: AppConfig = {
     buttonLabelKey: "help.button",
     titleKey: "help.title",
     items: helpItems,
+    // QA-WH-G4 #3: the cited list stays short (only verified quotes ship), so the panel also shows where it
+    // comes from and the verified "need a break" quotes for a parent at the end of their rope.
+    extras: helpExtras(helpSource),
     numbers: [],
     fallbackKey: "help.fallback",
   },
