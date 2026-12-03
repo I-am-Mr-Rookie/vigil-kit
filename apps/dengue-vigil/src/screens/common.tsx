@@ -1,30 +1,14 @@
-// Shared screen parts: alert stack with "Why am I seeing this?", undo bar, and a logging helper.
+// Shared screen parts. The shell already shows urgent alerts (with Why) and the undo bar, so screens add neither.
 import type { ComponentChildren } from "preact";
-import { useState } from "preact/hooks";
-import type { Alert, EventData, ScreenContext, VigilEvent } from "@vigil/core";
-import { AlertStack, WhyView } from "@vigil/core/ui";
+import type { EventData, Instant, ScreenContext, VigilEvent } from "@vigil/core";
 
-/** Wraps a screen: urgent alerts pinned above content, a Why view, and and nothing else: the shell shows the undo bar. */
+/** Wraps a screen's content. */
 export function Frame(props: { ctx: ScreenContext; children: ComponentChildren }) {
-  const { ctx } = props;
-  const [why, setWhy] = useState<Alert | null>(null);
-  const open = ctx.snapshot.eval.alerts.filter((a) => a.state !== "resolved" && a.severity !== "info");
-  if (why) return <WhyView alert={why} t={ctx.t} onBack={() => setWhy(null)} />;
-  return (
-    <div>
-      <AlertStack
-        alerts={open}
-        t={ctx.t}
-        onAck={(a) => void ctx.vigil.acknowledge(ctx.snapshot.watch.id, a.id)}
-        onWhy={setWhy}
-      />
-      {props.children}
-    </div>
-  );
+  return <div>{props.children}</div>;
 }
 
-/** Logs one event now. Returns the stored event, or null when the log refused it. */
-export async function logNow(ctx: ScreenContext, type: string, data: EventData = {}): Promise<VigilEvent | null> {
-  const r = await ctx.vigil.log({ watchId: ctx.snapshot.watch.id, type, data });
+/** Logs one event (now, unless `occurredAt` is given). Returns the stored event, or null when the log refused it. */
+export async function logNow(ctx: ScreenContext, type: string, data: EventData = {}, occurredAt?: Instant): Promise<VigilEvent | null> {
+  const r = await ctx.vigil.log({ watchId: ctx.snapshot.watch.id, type, data, ...(occurredAt === undefined ? {} : { occurredAt }) });
   return r.ok ? r.value : null;
 }
