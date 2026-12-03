@@ -172,6 +172,8 @@ export function TodayHero(props: {
 }) {
   const { view, t, fmt } = props;
   const narrow = useNarrow();
+  const [editing, setEditing] = useState(false);
+  const changeable = view.phase !== "before" && view.phase !== "open-no-interval" && view.intervalMin !== null;
   const size = batiSize(narrow ? "ringNarrow" : "ring").w;
   const ringLabel = view.arc === null || view.intervalMin === null ? null : t("dv.ring.label", { n: fmt.number(view.minutesPassed ?? 0), m: fmt.number(view.intervalMin) });
   const n = view.intervalMin === null ? "" : fmt.number(view.intervalMin);
@@ -205,9 +207,32 @@ export function TodayHero(props: {
       <WatchRing view={view} label={ringLabel}>
         <Bati state={view.bati} class="dv-ring-bati" size={size} />
       </WatchRing>
-      {line1 === null ? null : <p class="dv-hero-1">{line1}</p>}
-      {line2 === null ? null : <p class="dv-hero-2">{line2}</p>}
+      {line1 === null ? null : changeable ? (
+        <button type="button" class="dv-hero-1" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+          {line1}
+        </button>
+      ) : (
+        <p class="dv-hero-1">{line1}</p>
+      )}
+      {line2 === null ? null : changeable ? (
+        <button type="button" class="dv-hero-2" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+          {line2}
+        </button>
+      ) : (
+        <p class="dv-hero-2">{line2}</p>
+      )}
       {view.phase === "open-no-interval" ? <IntervalChoice t={t} fmt={fmt} valueMin={null} onChoose={props.onChoose} /> : null}
+      {changeable && editing ? (
+        <IntervalChoice
+          t={t}
+          fmt={fmt}
+          valueMin={view.intervalMin}
+          onChoose={(min) => {
+            props.onChoose(min);
+            setEditing(false);
+          }}
+        />
+      ) : null}
       <div class="dv-hero-act">
         {view.phase === "before" ? (
           props.before

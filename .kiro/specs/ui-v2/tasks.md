@@ -1,4 +1,4 @@
-# Tasks: UI v2
+﻿# Tasks: UI v2
 
 Status: plan by Kiro (task UI2-02), 2026-12-03. Requirement ids (`U2-Rn`) are in `requirements.md`; properties (`P-U2-n`) and the architecture are in `design.md`. DESIGN-SPEC is `docs/design/ui-v2/DESIGN-SPEC.md`; PNGs are in `docs/design/ui-v2/screens/`, filmstrips in `docs/design/ui-v2/motion/`. "12.n" is acceptance check n of DESIGN-SPEC section 12 (U2-R61.n).
 
@@ -37,8 +37,8 @@ Deadline: P0 (Runs A to F) green on live by 2026-12-04 15:00, or apply the fallb
 - [x] **U2-C05 P0** Stitched timeline with 24 h and 48 h markers, labels, now dot, the required label from the Q-001 registry entry, and the Q-004 fallback; new copy `dv.today.window` (Bangla DRAFT for Koushik's review). Dep: U2-B05. Req: U2-R21, dengue-vigil R3.4, R3.8. DESIGN-SPEC: 5.4, 10. PNG: `dv-today.png`, `dv-today-night.png`, `dv-today-bn.png`. Prop: P-U2-4, P-U2-19. Acceptance: 12.9 (S for e = 31.2 and e = 52.3), 12.12.
 - [x] **U2-C06 P0** `sign_check` fields `no` and `complete`, `lastCompleteCheck` projection, legacy rule, and the interim Save behavior (design 3). Dep: none. Req: U2-R31.6, dengue-vigil R4.2, R4.3. DESIGN-SPEC: 6 DV-S7 (Data). Prop: P-U2-8. Acceptance: property at 1,000 runs; incomplete checks still on the Log and clinic card.
 - [x] **U2-C07 P0** Today screens: DV-S3 (day strip, `dv.watch.notStarted`, "The fever has come down", tiles), DV-S4 (elapsed row, timeline, If in doubt line, next-check card, Check warning signs now, tiles, hidden summary), DV-S4s layout, DV-S5 (Bangla, draft chip, due state), DV-S6 (night past 48 h, `dv.watch.keep`); floating Top_Bar with patient chip; new copy `dv.today.*`, `dv.watch.chooseInterval`. Dep: U2-C01 to U2-C06, U2-B03, U2-B04. Req: U2-R26, U2-R28, U2-R29, U2-R30, U2-R59. DESIGN-SPEC: 6 DV-S3 to DV-S6, 10. PNG: `dv-today-before.png`, `dv-today.png`, `dv-today-s.png`, `dv-today-s-guide.png`, `dv-today-bn.png`, `dv-today-night.png`. Acceptance: 12.4 (DV-S4 primary top at y ≥ 384 and above the Dock at 360 x 640), 12.6, 12.8, 12.12.
-- [ ] **U2-C08 P0** Property: no color token depends on 24 h or 48 h; the watch shows open while an unvoided Fever_Break exists, past 48 h too. Dep: U2-C07. Req: U2-R19.10, U2-R30.6, dengue-vigil R3.5, R14.3. Prop: P-U2-9. Acceptance: 12.9 property at 1,000 runs.
-- [ ] **U2-C09 P0** Run C e2e and evidence: Today journeys in both languages and themes, 360 x 640, axe, screenshots side by side with the PNGs in `docs/design/ui-v2/compare/` (DV-S3, DV-S4, DV-S4s, DV-S5, DV-S6). Dep: U2-C07, U2-C08. Req: U2-R61.2, U2-R61.4, U2-R61.6. Acceptance: 12.2 (P0 scores at least 4), 12.4, 12.6.
+- [x] **U2-C08 P0** Property: no color token depends on 24 h or 48 h; the watch shows open while an unvoided Fever_Break exists, past 48 h too. Dep: U2-C07. Req: U2-R19.10, U2-R30.6, dengue-vigil R3.5, R14.3. Prop: P-U2-9. Acceptance: 12.9 property at 1,000 runs.
+- [x] **U2-C09 P0** Run C e2e and evidence: Today journeys in both languages and themes, 360 x 640, axe, screenshots side by side with the PNGs in `docs/design/ui-v2/compare/` (DV-S3, DV-S4, DV-S4s, DV-S5, DV-S6). Dep: U2-C07, U2-C08. Req: U2-R61.2, U2-R61.4, U2-R61.6. Acceptance: 12.2 (P0 scores at least 4), 12.4, 12.6.
 
 ## Run D (P0): DV-S8 Log, DV-S12 More, WH-S8 More
 
