@@ -8,9 +8,11 @@ import { URL, fileURLToPath } from "node:url";
 
 const base = process.argv[2] ?? "http://localhost:4172/";
 const only = process.argv[3];
-const out = (n) => fileURLToPath(new URL(`../../../docs/demo/screens/${n}.png`, import.meta.url));
+const out = (n) => process.env.DV_SHOTS_DIR ? `${process.env.DV_SHOTS_DIR}/${n}.png` : fileURLToPath(new URL(`../../../docs/demo/screens/${n}.png`, import.meta.url));
 const PHONE = { width: 390, height: 844 };
+const SMALL = { width: 360, height: 640 };
 const DESK = { width: 1280, height: 800 };
+// DV_SHOTS_360=1 adds the 360x640 regression pass (write it to DV_SHOTS_DIR; those shots are not kept in the repo).
 const COMBOS = [
   ["bn-night-390", "bn", "night", PHONE],
   ["en-night-390", "en", "night", PHONE],
@@ -18,6 +20,7 @@ const COMBOS = [
   ["en-day-390", "en", "day", PHONE],
   ["bn-night-1280", "bn", "night", DESK],
   ["en-day-1280", "en", "day", DESK],
+  ...(process.env.DV_SHOTS_360 ? [["bn-night-360", "bn", "night", SMALL], ["en-night-360", "en", "night", SMALL], ["bn-day-360", "bn", "day", SMALL], ["en-day-360", "en", "day", SMALL]] : []),
 ].filter((c) => !only || c[0] === only);
 
 const L = {
