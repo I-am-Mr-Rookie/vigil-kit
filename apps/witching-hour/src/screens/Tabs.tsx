@@ -1,6 +1,7 @@
 import { asInstant, type DoseCheck, type MedicinePlan, type ScreenContext, type VigilEvent } from "@vigil/core";
 import { SEVERITY_SHAPE } from "@vigil/core/ui";
 import { useState } from "preact/hooks";
+import { dayBins } from "../domain/bins.js";
 import { handoffLines } from "../domain/handoffLines.js";
 import { defOf, errText } from "./util.js";
 
@@ -21,6 +22,7 @@ export function Night(ctx: ScreenContext) {
     return def ? t(def.labelKey) : e.type;
   };
   return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
     <section class="vk-panel">
       <h2>{t("wh.night.title")}</h2>
       {err !== null ? <p class="wh-err" role="alert">{err}</p> : null}
@@ -32,6 +34,32 @@ export function Night(ctx: ScreenContext) {
             <button type="button" class="vk-btn" onClick={() => void vigil.undo(e.id).then((r) => !r.ok && setErr(errText(t, r.error)))}>
               {t("core.undo.undo")}
             </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <Week ctx={ctx} />
+    </div>
+  );
+}
+
+/** This baby's own log only: counts and minutes per 24 hours. No norms, targets or verdicts. */
+function Week(props: { ctx: ScreenContext }) {
+  const { snapshot, t, fmt } = props.ctx;
+  const bins = dayBins(snapshot.events, snapshot.now);
+  const top = Math.max(1, ...bins.map((b) => b.cryMin));
+  const label = (i: number): string => (i === 0 ? t("wh.week.today") : i === 1 ? t("wh.week.ago1") : t("wh.week.ago", { n: fmt.number(i) }));
+  return (
+    <section class="vk-panel" aria-labelledby="wh-week">
+      <h2 id="wh-week">{t("wh.week.title")}</h2>
+      <p class="wh-note">{t("wh.week.note")}</p>
+      <ul class="wh-week" aria-label={t("wh.week.bars")}>
+        {bins.map((b) => (
+          <li key={b.daysAgo}>
+            <span>{t("wh.week.row", { day: label(b.daysAgo), n: fmt.number(b.cryCount), c: fmt.number(b.cryMin), s: fmt.number(b.sleepMin) })}</span>
+            <span class="wh-bar" aria-hidden="true">
+              <span style={{ width: `${Math.round((b.cryMin / top) * 100)}%` }} />
+            </span>
           </li>
         ))}
       </ul>
