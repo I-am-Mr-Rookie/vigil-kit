@@ -10,7 +10,8 @@ export const GLYPHS: Readonly<Record<string, string>> = {
 };
 
 const serif = 'Georgia, "Times New Roman", serif';
-const sans = 'system-ui, "Noto Sans Bengali", "Segoe UI", sans-serif';
+// Local Bangla fonts only (no remote font, nothing shipped): each platform has one of these.
+const sans = 'system-ui, "Noto Sans Bengali", "Nirmala UI", "Kohinoor Bangla", "Bangla Sangam MN", "Shonar Bangla", "Segoe UI", sans-serif';
 
 export const nightTheme: ThemeTokens = {
   id: "dengue-vigil",

@@ -1,0 +1,1 @@
+Rename `journeys.spec.ts.txt` to `journeys.spec.ts` once the shared harness (tools/e2e, GQ-02) installs @playwright/test and the root tsconfig/ESLint cover it. It is a .txt now so `npm run typecheck` stays green without the package.
