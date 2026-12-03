@@ -3,6 +3,8 @@ import { LogButton, LogSheet } from "@vigil/core/ui";
 import { useState } from "preact/hooks";
 import { citedBlocks } from "../data/citedBlocks.js";
 import { latestOf, runningFeed } from "../domain/feed.js";
+import { BirthDate } from "./Birth.js";
+import { BottleSheet } from "./Bottle.js";
 import { TempSheet } from "./Temp.js";
 import { defOf, errText } from "./util.js";
 
@@ -61,7 +63,9 @@ export function Home(ctx: ScreenContext) {
       <div class="wh-home">
         {error}
         {when}
-        {view.sheet === "wh.temp" ? (
+        {view.sheet === "wh.feed_bottle" ? (
+          <BottleSheet ctx={ctx} onSubmit={(d) => void log(def.type, d)} onCancel={() => setView("home")} />
+        ) : view.sheet === "wh.temp" ? (
           <TempSheet ctx={ctx} onSubmit={(d) => void log(def.type, d)} onCancel={() => setView("home")} />
         ) : (
           <LogSheet def={def} t={t} onSubmit={(d) => void log(def.type, d)} onCancel={() => setView("home")} />
@@ -72,6 +76,7 @@ export function Home(ctx: ScreenContext) {
 
   if (view === "more") {
     const cry = citedBlocks.find((b) => b.use === "crying_peak" && b.enabled && b.citation !== null);
+    const coping = citedBlocks.filter((b) => b.use === "coping" && b.enabled);
     const cutoff = snapshot.now - 24 * MS_PER_HOUR;
     const cries = snapshot.events.filter((e) => e.type === CRY && e.occurredAt >= cutoff).length;
     return (
@@ -103,6 +108,21 @@ export function Home(ctx: ScreenContext) {
               </p>
             </div>
           ) : null}
+          <div>
+            <p class="wh-cap">{t("wh.cb.coping_title")}</p>
+            {coping.map((b) =>
+              b.citation ? (
+                <div key={b.id}>
+                  {b.leadKey ? <p class="wh-note">{t(b.leadKey)}</p> : null}
+                  <blockquote class="wh-quote" lang={b.citation.quoteLang}>{b.citation.quote}</blockquote>
+                  <p class="wh-note">
+                    <a href={b.citation.url} rel="noopener noreferrer" target="_blank">{b.citation.sourceName}</a>
+                  </p>
+                </div>
+              ) : null,
+            )}
+          </div>
+          <BirthDate ctx={ctx} />
           <p class="wh-cap">{t("wh.grp.temp")}</p>
           <div class="wh-more">{btn("wh.temp", "secondary")}</div>
           <p class="wh-cap">{t("wh.grp.medicine")}</p>
@@ -115,6 +135,7 @@ export function Home(ctx: ScreenContext) {
     );
   }
 
+  const demoHref = typeof location !== "undefined" && !location.search.includes("demo") ? "?demo=1" : null;
   const running = runningFeed(snapshot.events);
   const since = (types: ReadonlySet<string>, key: string): string => {
     const e = latestOf(snapshot.events, types);
@@ -132,6 +153,7 @@ export function Home(ctx: ScreenContext) {
           {t("wh.feed.running")} {fmt.absolute(running.occurredAt, vigil.clock.tzOffsetMin())}
         </p>
       ) : null}
+      {demoHref !== null ? <a class="wh-demo-link" href={demoHref}>{t("wh.demo.link")}</a> : null}
       <div class="wh-bottom">
       {when}
       <div class="wh-grid">

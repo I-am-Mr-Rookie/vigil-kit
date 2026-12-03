@@ -1,7 +1,30 @@
+import { asInstant, FakeClock, memoryStore } from "@vigil/core";
 import { mountApp } from "@vigil/core/ui";
 import { config } from "./config.js";
+import { DEMO_NOW, DEMO_TZ_MIN, demoEvents, demoWatch } from "./data/scenario.js";
 import { en } from "./copy/en.js";
 import { installAppStyles } from "./styles.js";
+
+// Demo (WH-28): same app on a memory store and a fixed clock. IndexedDB is never opened, so real data is untouched.
+// shortcut: core startDemo is not implemented (SK frozen), so the app seeds the store itself; move to core when it lands.
+async function mountDemo(root: HTMLElement, tx: (k: string) => string): Promise<void> {
+  const store = memoryStore();
+  await store.putWatch(demoWatch);
+  await store.append(demoEvents);
+  await store.setMeta("core.firstrun.done", true);
+  const bar = document.createElement("div");
+  bar.className = "wh-demo-banner";
+  bar.setAttribute("role", "status");
+  const text = document.createElement("span");
+  text.textContent = tx("wh.demo.banner");
+  const leave = document.createElement("a");
+  leave.href = location.pathname;
+  leave.textContent = tx("wh.demo.exit");
+  leave.style.cssText = "min-height:48px;display:inline-flex;align-items:center";
+  bar.append(text, leave);
+  root.before(bar);
+  await mountApp(config, root, { store, clock: new FakeClock(asInstant(DEMO_NOW), DEMO_TZ_MIN) });
+}
 
 // Boot is core's job (SK-F). The app supplies config, screens and its own CSS.
 const root = document.getElementById("app");
@@ -16,5 +39,6 @@ if (root) {
     doesNot: [1, 2, 3].map((n) => tx(`firstrun.doesNot.${n}`)),
     care: tx("app.seekCare"),
   });
-  void mountApp(config, root);
+  if (new URLSearchParams(location.search).has("demo")) void mountDemo(root, tx);
+  else void mountApp(config, root);
 }

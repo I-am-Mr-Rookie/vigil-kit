@@ -52,8 +52,12 @@ export const eventTypes: readonly EventTypeDef[] = [
     iconId: "moon",
     quickLog: false,
     singleton: true,
-    // shortcut: weeksOld stands in for a birth date until SK-REQ-3 lands.
-    fields: [{ name: "weeksOld", kind: "count", min: 0, max: 20, labelKey: "wh.field.weeksOld", required: true }],
+    // Birth date typed in by the caregiver as year, month, day. Form limits, not clinical numbers.
+    fields: [
+      { name: "birthY", kind: "count", min: 2000, max: 2100, labelKey: "wh.field.birthY", required: true },
+      { name: "birthM", kind: "count", min: 1, max: 12, labelKey: "wh.field.birthM", required: true },
+      { name: "birthD", kind: "count", min: 1, max: 31, labelKey: "wh.field.birthD", required: true },
+    ],
   },
   { type: "wh.note", labelKey: "wh.type.note", iconId: "candle", quickLog: false, fields: [] },
 ];

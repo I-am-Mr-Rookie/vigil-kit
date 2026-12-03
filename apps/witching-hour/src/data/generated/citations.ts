@@ -67,5 +67,27 @@ export const CITATIONS: Readonly<Record<string, Citation>> = {
     "accessed": "2026-12-03",
     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Crying_baby_infant_distress/",
     "verified": true
+  },
+  "Q-024": {
+    "sourceId": "S-016",
+    "sourceName": "NHS: Soothing a crying baby",
+    "locator": "Getting help with a crying baby (page reviewed 22 April 2026)",
+    "quote": "If you do not have anyone who can take care of your baby for a short time and the crying is making you stressed, put your baby in their cot or pram, make sure they're safe, close the door, go into another room and try to calm yourself down.",
+    "quoteLang": "en",
+    "derivation": "Shown as a quote only. No number is taken from it.",
+    "accessed": "2026-12-03",
+    "url": "https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/",
+    "verified": true
+  },
+  "Q-039": {
+    "sourceId": "S-016",
+    "sourceName": "NHS: Soothing a crying baby",
+    "locator": "Never shake your baby",
+    "quote": "No matter how frustrated you feel, you must never shake your baby.",
+    "quoteLang": "en",
+    "derivation": "Shown as a quote only. No number is taken from it.",
+    "accessed": "2026-12-03",
+    "url": "https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/",
+    "verified": true
   }
 };
