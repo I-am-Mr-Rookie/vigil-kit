@@ -7,7 +7,7 @@ import { memoryStore, openIdbStore, type EventStore } from "../src/storage/store
 import { SystemClock, type Clock } from "../src/time/clock.js";
 import { makeTranslator } from "../src/i18n/catalog.js";
 import { withCore } from "../src/i18n/core.js";
-import { App, FIRST_RUN_META_KEY } from "./App.js";
+import { App, FIRST_RUN_META_KEY, SUBJECT_META_KEY } from "./App.js";
 import { registerServiceWorker } from "./registerSw.js";
 import { shellCss } from "./styles.js";
 import { applyTheme } from "./theme.js";
@@ -56,7 +56,9 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
   const vigil = await createVigil({ config, store, clock, ids });
   const prefs = await loadLangPrefs(store, config.defaultLang);
   const known = await vigil.watches();
+  const saved = await store.getMeta<string>(SUBJECT_META_KEY);
   const watch =
+    known.find((w) => w.id === saved) ??
     known[0] ??
     (await vigil.createWatch(makeTranslator(prefs.lang, withCore(config.catalogs), () => undefined)("core.watch.default")));
   const themeChoice = await loadThemeChoice(store, doc.defaultView ?? {});
