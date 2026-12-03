@@ -190,7 +190,7 @@ export function Home(ctx: ScreenContext) {
   const day = start ? illnessDay(start.occurredAt, ctx.snapshot.now) : null;
   return (
     <Frame ctx={ctx}>
-      {start === undefined || day === null ? <Setup ctx={ctx} onLogged={() => undefined} /> : <TodayBody ctx={ctx} day={day} startAt={start.occurredAt} />}
+      {start === undefined || day === null ? <><Setup ctx={ctx} onLogged={() => undefined} />{ctx.notes}</> : <TodayBody ctx={ctx} day={day} startAt={start.occurredAt} />}
     </Frame>
   );
 }
@@ -236,6 +236,7 @@ function TodayBody(props: { ctx: ScreenContext; day: number; startAt: number }) 
           {ctx.t("app.seekCare")}
         </p>
       )}
+      {ctx.notes}
       <WatchCard view={view} t={ctx.t} fmt={ctx.fmt} lang={ctx.lang} tzOffsetMin={tz} />
       <LogNowTiles ctx={ctx} watching={watching} tzOffsetMin={tz} />
     </div>
