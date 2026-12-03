@@ -1,7 +1,10 @@
 import { asInstant, type DoseCheck, type MedicinePlan, type ScreenContext, type VigilEvent } from "@vigil/core";
 import { SEVERITY_SHAPE } from "@vigil/core/ui";
 import { useState } from "preact/hooks";
+import { citedBlocks } from "../data/citedBlocks.js";
+import { ageDays, birthDateOf } from "../domain/ageBand.js";
 import { dayBins } from "../domain/bins.js";
+import { diaperCounts } from "../domain/diaperCounts.js";
 import { handoffLines } from "../domain/handoffLines.js";
 import { defOf, errText } from "./util.js";
 
@@ -38,8 +41,32 @@ export function Night(ctx: ScreenContext) {
         ))}
       </ul>
     </section>
+    <Diapers ctx={ctx} />
     <Week ctx={ctx} />
     </div>
+  );
+}
+
+/** Q-013 sits beside the count only when a birth date is set and the baby is at least 5 days old (the quote starts at day 5). */
+function Diapers(props: { ctx: ScreenContext }) {
+  const { snapshot, t, fmt, vigil } = props.ctx;
+  const c = diaperCounts(snapshot.events, snapshot.now);
+  const b = birthDateOf(snapshot.events);
+  const block = b !== null && ageDays(b, snapshot.now, vigil.clock.tzOffsetMin()) >= 5 ? citedBlocks.find((x) => x.use === "diaper_context" && x.enabled && x.citation !== null) : undefined;
+  return (
+    <section class="vk-panel" aria-labelledby="wh-diaper">
+      <h2 id="wh-diaper">{t("wh.diaper.title")}</h2>
+      <p>{t("wh.diaper.count", { w: fmt.number(c.wet), d: fmt.number(c.dirty) })}</p>
+      {block?.citation ? (
+        <div>
+          {block.leadKey ? <p class="wh-note">{t(block.leadKey)}</p> : null}
+          <blockquote class="wh-quote" lang={block.citation.quoteLang}>{block.citation.quote}</blockquote>
+          <p class="wh-note">
+            <a href={block.citation.url} rel="noopener noreferrer" target="_blank">{block.citation.sourceName}</a>
+          </p>
+        </div>
+      ) : null}
+    </section>
   );
 }
 
