@@ -47,7 +47,9 @@ export function dayBins(events: readonly VigilEvent[], now: number): readonly Da
       Math.round(s.reduce((n, [a, b]) => n + overlap(a, b, now, i), 0) / MS_PER_MINUTE);
     return {
       daysAgo: i,
-      cryCount: starts.filter((e) => e.occurredAt > hi - BIN_MS && e.occurredAt <= hi).length,
+      // Same half-open bins as the minute overlap, [hi - day, hi), except the newest bin also holds `now` itself.
+      // Found by P-WH-5 on CI: a start exactly 7 days back fell in no bin (shrunk counterexample cry_start at 0).
+      cryCount: starts.filter((e) => e.occurredAt >= hi - BIN_MS && (i === 0 ? e.occurredAt <= hi : e.occurredAt < hi)).length,
       cryMin: sum(cry),
       sleepMin: sum(sleep),
     };

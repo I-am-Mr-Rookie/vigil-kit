@@ -56,6 +56,13 @@ describe("P-WH-5 day bins", () => {
       { numRuns: fcRuns() },
     );
   });
+  it("counts a crying start exactly at a bin edge once (shrunk counterexample from CI, DS-WH2)", () => {
+    const at = (min: number): number => dayBins([ev(0, "wh.cry_start", min)], NOW).reduce((n, b) => n + b.cryCount, 0);
+    expect(at(0)).toBe(1);
+    expect(at(NOW_MIN)).toBe(1);
+    expect(at(NOW_MIN - 24 * 60)).toBe(1);
+    expect(dayBins([ev(0, "wh.cry_start", NOW_MIN - 24 * 60)], NOW)[0]?.cryCount).toBe(1);
+  });
   it("counts each crying start in exactly one bin and never exceeds a day", () => {
     fc.assert(
       fc.property(arb, (rows) => {
