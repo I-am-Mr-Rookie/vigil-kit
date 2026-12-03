@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
-import type { AppConfig } from "../src/app/appConfig.js";
+import type { AppConfig, ScreenContext } from "../src/app/appConfig.js";
 import type { Translate } from "../src/i18n/catalog.js";
 
 export function HelpButton(props: { label: string; onPress: () => void }) {
@@ -12,7 +12,13 @@ export function HelpButton(props: { label: string; onPress: () => void }) {
   );
 }
 
-function HelpPanel(props: { config: AppConfig; t: Translate; onClose: () => void }) {
+function HelpPanel(props: {
+  config: AppConfig;
+  t: Translate;
+  ctx: ScreenContext | null;
+  onLink: (tabId: string) => void;
+  onClose: () => void;
+}) {
   const { help } = props.config;
   return (
     <section class="vk-panel" aria-labelledby="vk-help-title">
@@ -22,6 +28,20 @@ function HelpPanel(props: { config: AppConfig; t: Translate; onClose: () => void
           <li key={i.id}>{props.t(i.textKey)}</li>
         ))}
       </ul>
+      {(help.extras ?? []).map((x) => (
+        <div key={x.id} class="vk-help-extra">
+          {x.tabId !== undefined ? (
+            <button type="button" class="vk-btn vk-primary-big" onClick={() => props.onLink(x.tabId as string)}>
+              {props.t(x.labelKey)}
+            </button>
+          ) : (
+            <>
+              <h3>{props.t(x.labelKey)}</h3>
+              {x.render !== undefined && props.ctx !== null ? x.render(props.ctx) : null}
+            </>
+          )}
+        </div>
+      ))}
       {help.numbers.length === 0 ? (
         <p>{props.t(help.fallbackKey)}</p>
       ) : (
@@ -53,6 +73,12 @@ export function AppShell(props: {
   notice?: ComponentChildren;
   /** Tab row above the bottom bar. */
   nav?: ComponentChildren;
+  /** Screen context for components the app draws inside the help panel. */
+  helpCtx?: ScreenContext | null;
+  /** Called when a help entry links to an app tab. The panel closes first. */
+  onHelpLink?: (tabId: string) => void;
+  /** Extra controls in the bottom bar, before the help button (theme switch). */
+  barExtra?: ComponentChildren;
 }) {
   const [helpOpen, setHelpOpen] = useState(false);
   return (
@@ -60,7 +86,16 @@ export function AppShell(props: {
       {props.banner}
       <main class="vk-main">
         {helpOpen ? (
-          <HelpPanel config={props.config} t={props.t} onClose={() => setHelpOpen(false)} />
+          <HelpPanel
+            config={props.config}
+            t={props.t}
+            ctx={props.helpCtx ?? null}
+            onLink={(id) => {
+              setHelpOpen(false);
+              props.onHelpLink?.(id);
+            }}
+            onClose={() => setHelpOpen(false)}
+          />
         ) : (
           props.children
         )}
@@ -73,6 +108,7 @@ export function AppShell(props: {
             {props.t("core.update")}
           </button>
         ) : null}
+        {props.barExtra}
         <HelpButton label={props.t(props.config.help.buttonLabelKey)} onPress={() => setHelpOpen(true)} />
       </div>
     </div>

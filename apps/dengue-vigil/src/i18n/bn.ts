@@ -54,6 +54,7 @@ export const bn: Catalog = {
   "dv.avoid.none": d("কোনো পরামর্শ দেখানো হচ্ছে না।"),
   "dv.fluids.countOnly": d("শুধু গণনা।"),
 
+  "dv.go.reasons": d("যে কারণগুলো লেখা হয়েছে"),
   "dv.quote.draft": d("খসড়া অনুবাদ:"),
   "dv.day.past": d("গেছে"),
   "dv.day.today": d("আজ"),

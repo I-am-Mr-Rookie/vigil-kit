@@ -32,7 +32,15 @@ export interface HelpConfig {
   readonly items: ReadonlyArray<{ id: string; textKey: string; citation: Citation | null }>;
   /** Phone numbers shown only when verified on an official source. */
   readonly numbers: ReadonlyArray<{ labelKey: string; number: string; citation: Citation }>;
-  /** Shown when `numbers` is empty. */
+  /** App-supplied entries in the help panel: a link to one of the app's tabs, or a component drawn in the panel. */
+  readonly extras?: ReadonlyArray<{
+    id: string;
+    labelKey: string;
+    /** Opens this tab (an `extraTabs` id, or "home"). */
+    tabId?: string;
+    /** Drawn under the label when no `tabId` is set. */
+    render?: (ctx: ScreenContext) => VNode;
+  }>;  /** Shown when `numbers` is empty. */
   readonly fallbackKey: string;
 }
 
@@ -81,4 +89,6 @@ export interface AppConfig {
   readonly scenarios: readonly Scenario[];
   readonly handoffLabels?: readonly string[];
   readonly handoffExtras?: HandoffExtras;
+  /** Core views the shell mounts as tabs. Off unless set. */
+  readonly shell?: { readonly handoff?: boolean; readonly transfer?: boolean };
 }

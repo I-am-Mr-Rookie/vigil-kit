@@ -54,6 +54,7 @@ export const en: Catalog = {
   "dv.avoid.none": r("No advice shown."),
   "dv.fluids.countOnly": r("Count only."),
 
+  "dv.go.reasons": r("Reasons recorded"),
   "dv.quote.draft": r("DRAFT translation:"),
   "dv.day.past": r("done"),
   "dv.day.today": r("today"),

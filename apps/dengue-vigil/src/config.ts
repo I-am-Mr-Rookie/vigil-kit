@@ -6,6 +6,7 @@ import { EVENT_TYPES } from "./events/eventTypes.js";
 import { bn } from "./i18n/bn.js";
 import { en } from "./i18n/en.js";
 import { emergencyNumbers } from "./data/emergency.js";
+import { Reasons } from "./screens/goExtras.js";
 import { MedsScreen } from "./screens/meds.js";
 import { ClinicCard, Home, SignsScreen, Watch } from "./screens/screens.js";
 import { dayTheme, nightTheme } from "./theme.js";
@@ -47,7 +48,12 @@ export const config: AppConfig = {
     // Only entries whose quote is verified (R9.3). Empty while Q-022 and Q-023 are unverified.
     numbers: emergencyNumbers(),
     fallbackKey: "help.fallback",
+    extras: [
+      { id: "reasons", labelKey: "dv.go.reasons", render: Reasons },
+      { id: "card", labelKey: "dv.card.open", tabId: "card" },
+    ],
   },
+  shell: { handoff: true, transfer: true },
   firstRun: {
     titleKey: "app.title",
     doesKeys: ["app.does"],
