@@ -22,6 +22,23 @@ const SETTINGS_TAB = "core.settings";
 const HANDOFF_TAB = "core.handoff";
 const TRANSFER_TAB = "core.transfer";
 
+const ICONS: Readonly<Record<string, string>> = {
+  home: "M3 11l9-8 9 8v10h-6v-6H9v6H3z",
+  [HANDOFF_TAB]: "M4 12h12m0 0l-4-4m4 4l-4 4M20 4v16",
+  [TRANSFER_TAB]: "M7 4v14m0 0l-4-4m4 4l4-4M17 20V6m0 0l-4 4m4-4l4 4",
+  [SETTINGS_TAB]: "M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4",
+};
+const DEFAULT_ICON = "M12 4a8 8 0 100 16 8 8 0 000-16z";
+
+/** Hand-made tab icon. Decorative: the label carries the name. */
+function TabIcon(props: { id: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d={ICONS[props.id] ?? DEFAULT_ICON} />
+    </svg>
+  );
+}
+
 type View = { k: "tab"; id: string } | { k: "why"; alert: Alert } | { k: "about" };
 
 export interface AppProps {
@@ -91,9 +108,10 @@ export function App(props: AppProps) {
   ];
 
   const ack = (a: Alert): void => void vigil.acknowledge(watchId, a.id);
-  const done = (): void => {
+  const done = async (): Promise<void> => {
+    // Save the flag first: a reload right after Start must not show first run again.
+    await meta.setMeta(FIRST_RUN_META_KEY, true);
     setFirstRun(false);
-    void meta.setMeta(FIRST_RUN_META_KEY, true);
   };
   const wipe = async (): Promise<void> => {
     await props.vigil.deleteAllData();
@@ -106,7 +124,7 @@ export function App(props: AppProps) {
 
   let body;
   if (firstRun) {
-    body = <FirstRun config={config.firstRun} t={t} onStart={done} />;
+    body = <FirstRun config={config.firstRun} t={t} onStart={() => void done()} />;
   } else if (view.k === "about") {
     body = <About config={config.firstRun} t={t} onClose={() => setView({ k: "tab", id: SETTINGS_TAB })} />;
   } else if (view.k === "why") {
@@ -202,16 +220,17 @@ export function App(props: AppProps) {
         }
         nav={
           firstRun ? null : (
-            <nav class="vk-row vk-wrap" aria-label={t("core.nav.home")}>
+            <nav class="vk-nav" aria-label={t("core.nav.home")}>
               {tabs.map((x) => (
                 <button
                   key={x.id}
                   type="button"
-                  class="vk-btn"
+                  class="vk-btn vk-tab"
                   aria-current={view.k === "tab" && view.id === x.id ? "page" : undefined}
                   onClick={() => setView({ k: "tab", id: x.id })}
                 >
-                  {x.label}
+                  <TabIcon id={x.id} />
+                  <span>{x.label}</span>
                 </button>
               ))}
             </nav>
