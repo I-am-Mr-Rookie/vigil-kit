@@ -1,0 +1,11 @@
+# DV-E: Dengue Vigil target sizes, verified 999 and Bangla, P0 journeys - DONE (PR #37)
+
+Branch `dv-e`, PR #37. Chromium only, one browser, localhost.
+Changes: (1) Sign-check rows are a 2-column grid, buttons min 56x56, no overlap whatever the font fallback. Local axe is clean in en and bn; the CI Linux no-Bangla-font case was not reproduced here (CI will show). (2) citations.ts now includes Q-022, Q-023 and IEDCR Q-B01/B02/B04/B05 (quoteLang bn). Help panel: "Phone numbers" extra shows "Emergency (999)" (tel:999) and "Health helpline (DGHS), advice only" (tel:16263), each with its source link, only from verified records; core fallback "Call your local emergency number." stays below. Bangla sign items abdominal, vomiting, bleeding, restless use the official IEDCR text (source-verbatim) with a source link; all other Bangla signs show a DRAFT tag. Unpaired IEDCR items Q-B03, B06, B07 are not used.
+(3) e2e `apps/dengue-vigil/e2e/p0.spec.mjs`, 12 tests: setup and day strip, target size and axe (en, bn), fever-breaks watch, sign check alert and Why, urine alert after 4 h (fake clock) and Why, vomit alert 3 in 1 h, Go to hospital on every tab with 999/16263 and links, clinic card bn+en, IEDCR links and DRAFT tags, handoff and transfer, offline reload keeps data.
+Checks: typecheck ok; vitest dengue-vigil 25/25; npm test earlier showed only the emergency test now fixed; npm run check ok (DV 36.8 KB gz); e2e DV 12/12 new + 16 earlier passed. CI: see PR #37.
+Screens: docs/demo/screens/dv-{urine,vomit}-alert-{en,bn}-{day,night}-{390,1280}.png (16).
+Ticked: DV-32, 33, 35, 36, 37, 38, 39.
+Skipped: (4) multi-patient: core has one watch and no switcher; needs a skeleton change (not mine). Full-suite `npm test` after final edit not rerun; CI covers it.
+Risks: all Bangla outside the four IEDCR items is DRAFT. IEDCR pairing is by meaning (needs human confirm). Q-023 quote is shown as source link only, not as quote text.
+Tools: Playwright (e2e and screenshots), no MCP servers, no skills opened beyond steering.
