@@ -28,6 +28,8 @@ export const appCss = `
 .dv-signs button{min-width:56px;min-height:56px}
 .dv-src{color:var(--vk-textDim)}
 .dv-src a{color:var(--vk-info)}
+/* QA-DV-G5: links were 20-23px tall. Give every tap target 48px. shortcut: app-side override of core links (tel and source), core to own it later. */
+.dv-src a,.dv-quote a,a[href^="tel:"],.vk-why a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
 .dv-quote{margin:0;padding:var(--vk-space) calc(var(--vk-space) * 2);border-left:4px solid var(--vk-info);background:var(--vk-surface)}
 .dv-quote cite{display:block;color:var(--vk-textDim);font-size:.85rem;margin-top:4px}
 .dv-quote a{color:var(--vk-info)}
