@@ -11,7 +11,7 @@ import { buildHandoff, type HandoffSummary } from "../handoff/summary.js";
 import { effectiveEvents, validateEvent, type LogError, type LogResult, type NewEvent } from "../log/eventLog.js";
 import type { IdSource } from "../model/ids.js";
 import { asInstant, type EventId, type Instant, type VigilEvent, type Watch, type WatchId } from "../model/types.js";
-import { evaluate, loadRules, type CaregiverParams, type EvalResult, type LoadedRules } from "../rules/types.js";
+import { evaluate, loadRules, type Alert, type CaregiverParams, type EvalResult, type LoadedRules } from "../rules/types.js";
 import type { EventStore } from "../storage/store.js";
 import type { Clock } from "../time/clock.js";
 import type { AppConfig } from "./appConfig.js";
@@ -23,6 +23,12 @@ export interface WatchSnapshot {
   readonly eval: EvalResult;
   readonly plans: readonly MedicinePlan[];
   readonly lastReceived: ReadonlyArray<{ caregiver: string; at: Instant }>;
+}
+
+/** Open and acknowledged alerts of one watch (one person being watched). */
+export interface SubjectAlerts {
+  readonly watch: Watch;
+  readonly alerts: readonly Alert[];
 }
 
 export interface ImportReport {
@@ -37,6 +43,13 @@ export interface Vigil {
   readonly clock: Clock;
   watches(): Promise<readonly Watch[]>;
   createWatch(label: string): Promise<Watch>;
+  /** Changes the label of a watch. Resolves to false when the watch is unknown or the label is empty. */
+  renameWatch(watchId: WatchId, label: string): Promise<boolean>;
+  /** Removes a watch with its events and settings. Cannot be undone. */
+  deleteWatch(watchId: WatchId): Promise<void>;
+  /** Open and acknowledged alerts of every watch, in creation order. */
+  alertsAll(): Promise<readonly SubjectAlerts[]>;
+  alertsAll$(fn: (s: readonly SubjectAlerts[]) => void): () => void;
   log(e: NewEvent): Promise<LogResult<VigilEvent>>;
   logDose(e: {
     watchId: WatchId;
@@ -145,6 +158,13 @@ export function createVigil(_deps: {
     };
   };
 
+  const alertsAll = async (): Promise<readonly SubjectAlerts[]> => {
+    const all = [...(await store.watches())].sort((a, b) => a.createdAt - b.createdAt || (a.id < b.id ? -1 : 1));
+    return Promise.all(
+      all.map(async (watch) => ({ watch, alerts: (await snapshot(watch.id)).eval.alerts.filter((a) => a.state !== "resolved") })),
+    );
+  };
+
   const vigil: Vigil = {
     config,
     clock,
@@ -153,6 +173,36 @@ export function createVigil(_deps: {
       const w: Watch = { id: ids.nextWatchId(), label, createdAt: clock.now(), isDemo: false };
       await store.putWatch(w);
       return w;
+    },
+    renameWatch: async (watchId, label) => {
+      const w = (await store.watches()).find((x) => x.id === watchId);
+      const name = label.trim();
+      if (w === undefined || name === "") return false;
+      await store.putWatch({ ...w, label: name });
+      return true;
+    },
+    deleteWatch: (watchId) => store.deleteWatch(watchId),
+    alertsAll,
+    alertsAll$: (fn) => {
+      let live = true;
+      let seq = 0;
+      const push = (): void => {
+        const mine = ++seq;
+        void alertsAll().then(
+          (s) => {
+            if (live && mine === seq) fn(s);
+          },
+          () => undefined,
+        );
+      };
+      const unsub = store.subscribe(push);
+      const timer = setInterval(push, REFRESH_TICK_MS);
+      push();
+      return () => {
+        live = false;
+        unsub();
+        clearInterval(timer);
+      };
     },
     log: async (e) => {
       if (e.type.startsWith("core.")) return fail({ code: "reserved_type" });
@@ -253,7 +303,7 @@ export function createVigil(_deps: {
       const now = clock.now();
       const hasHandoff = events.some((e) => e.type === "core.handoff");
       const start = periodStart ?? (hasHandoff ? undefined : watch.createdAt);
-      const s = buildHandoff({
+      const s0 = buildHandoff({
         rules: getRules(),
         events,
         watchId,
@@ -261,6 +311,14 @@ export function createVigil(_deps: {
         caregiverParams: params,
         ...(start === undefined ? {} : { periodStart: start }),
       });
+      // With several subjects, every other subject's open alerts ride along so none is dropped at handover.
+      const others =
+        config.shell?.subjects === true
+          ? (await alertsAll())
+              .filter((x) => x.watch.id !== watchId && x.alerts.length > 0)
+              .map((x) => ({ watchId: x.watch.id, label: x.watch.label, alerts: x.alerts }))
+          : [];
+      const s = others.length > 0 ? { ...s0, others } : s0;
       if (config.handoffExtras === undefined) return s;
       try {
         const tr = makeTranslator(config.defaultLang, withCore(config.catalogs), () => undefined);

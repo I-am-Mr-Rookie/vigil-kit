@@ -45,7 +45,8 @@ export function TransferView(props: { vigil: Vigil; watchId: WatchId; t: Transla
   const { vigil, watchId, t, fmt } = props;
   const [msg, setMsg] = useState<string | null>(null);
   const save = async (): Promise<void> => {
-    const b = await vigil.exportBundle([watchId]);
+    const ids = vigil.config.shell?.subjects === true ? (await vigil.watches()).map((w) => w.id) : [watchId];
+    const b = await vigil.exportBundle(ids);
     const url = URL.createObjectURL(new Blob([encodeBundle(b)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
