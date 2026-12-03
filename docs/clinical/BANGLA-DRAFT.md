@@ -1,6 +1,6 @@
-﻿# Bangla draft (DRAFT, needs review by Koushik)
+# Bangla draft (DRAFT, needs review by Koushik)
 
-No official Bangla clinical text was reachable (DGHS guideline is a PDF the tool cannot read). Nothing below is official. Every line is **DRAFT**. Use official Bangla from the DGHS guideline (Q-021) once a human verifies it.
+CL-03 found official Bangla for 7 dengue warning signs (IEDCR, section below). The draft lines below stay DRAFT where no official line exists. For signs that have an official line, the app should show the official Bangla (Q-B01 to Q-B07) instead of the draft.
 
 Plain-language drafts of verified English items. Do not ship until reviewed.
 
@@ -23,3 +23,19 @@ Plain-language drafts of verified English items. Do not ship until reviewed.
 | in-doubt | If in doubt, seek care now. (app label, no source) | DRAFT: সন্দেহ হলে এখনই চিকিৎসা নিন। |
 
 Still needed from an official Bangla source: urine output sign, vomiting count sign, critical-phase wording, clinic card text.
+
+## Official Bangla (verified, not draft)
+
+Source S-017: IEDCR page "??????? ??? ???? ?????" (https://iedcr.portal.gov.bd/site/page/9febfd4b-6451-4ae4-a31d-d18296cc1aba), accessed 2026-12-03. Pairing with English is by meaning; confirm before showing as the same sign.
+
+| Quote | Bangla (verbatim) | Related English |
+|---|---|---|
+| Q-B01 | ????? ???? ????? | Q-026 severe abdominal pain |
+| Q-B02 | ??????? ???, ???? ? ????? ???? | Q-018 Persistent vomiting (more than three times per day) |
+| Q-B03 | ????? ???? ??? | none |
+| Q-B04 | ???????? ??????? | Q-029 bleeding gums or nose |
+| Q-B05 | ?????, ???????? | Q-031 restlessness (also Q-030 fatigue) |
+| Q-B06 | ??????? ? ??.??. ?? ???? ?????? | none |
+| Q-B07 | ?????????? ?????? ????? ??????? ???? ??????????? ?????? | none |
+
+Official Bangla still missing: WHO list items rapid breathing, blood in vomit or stool, very thirsty, pale and cold skin, feeling weak; urine output sign; critical-phase wording; clinic card text.

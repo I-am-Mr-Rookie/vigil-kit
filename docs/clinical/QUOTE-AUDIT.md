@@ -1,4 +1,4 @@
-# Quote audit (CL-01, updated CL-02)
+# Quote audit (CL-01, updated CL-02, CL-03)
 
 Method: pages fetched live on 2026-12-03 (web_fetch, or Invoke-WebRequest plus text extraction; PDFs with pdftotext). A quote is `verified` only if the exact string appears in fetched text. Dashes and symbols are matched as written (UTF-8).
 
@@ -23,12 +23,12 @@ Method: pages fetched live on 2026-12-03 (web_fetch, or Invoke-WebRequest plus t
 | Q-017 | S-011 | yes | Downloaded the live PDF with Invoke-WebRequest on 2026-12-03, extracted text with pdftotext -layout, collapsed whitespace; exact string found. PDF is WHO 2025 "Dengue case management for primary health care and home-based care". |
 | Q-018 | S-011 | yes | Downloaded the live PDF with Invoke-WebRequest on 2026-12-03, extracted text with pdftotext -layout, collapsed whitespace; exact string found. PDF is WHO 2025 "Dengue case management for primary health care and home-based care". |
 | Q-019 | S-011 | yes | Downloaded the live PDF with Invoke-WebRequest on 2026-12-03, extracted text with pdftotext -layout, collapsed whitespace; exact string found. PDF is WHO 2025 "Dengue case management for primary health care and home-based care". |
-| Q-020 | S-012 | **no** | PARTIAL: the 2009 guideline PDF was not reached (IRIS handle is a landing page; NCBI mirror gives reCAPTCHA). The 2025 WHO booklet gave Q-036 to Q-038 instead. 2009 defervescence definition and home-care card stay unverified. |
-| Q-021 | S-013 | **no** | UNREACHABLE (PDF, found by search only; not downloaded in CL-02). No official Bangla text seen. Stays unverified. |
-| Q-022 | S-014 | **no** | NOT FOUND: dghs.gov.bd home page downloaded again 2026-12-03 with Invoke-WebRequest; no 16263 in the text. Stays unverified. |
-| Q-023 | S-015 | **no** | UNREACHABLE: www.999.gov.bd fails TLS validation (Invoke-WebRequest, 2026-12-03). TLS was not bypassed. Apps must show "Call your local emergency number". |
-| Q-024 | S-016 | **no** | NOT FOUND: five guessed nhs.uk URLs returned 404. Only RCH (Q-014, Q-015) is verified for crying. |
-| Q-025 | S-010 | **no** | UNREACHABLE: page returned a vulnerability-disclosure stub. README context only. |
+| Q-020 | S-012 | yes | CL-03: live WHO/TDR 2009 PDF (copy on paho.org) downloaded 2026-12-03, pdftotext -layout, exact string found by script. Degree sign extracts as "o". |
+| Q-021 | S-013 | yes | CL-03: DGHS 5th ed. 2025 PDF downloaded 2026-12-03, pdftotext, exact string found by script. English only; no Bangla text in the PDF. |
+| Q-022 | S-014 | yes | CL-03: exa web_fetch_exa of https://16263.dghs.gov.bd/ on 2026-12-03; exact Bangla string present. |
+| Q-023 | S-015 | yes | CL-03: exa web_fetch_exa of the national portal hotline page (bangladesh.gov.bd) on 2026-12-03; exact Bangla string present. 999.gov.bd itself still fails TLS and was not used. |
+| Q-024 | S-016 | yes | CL-03: exa web_fetch_exa of nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/ on 2026-12-03; exact string present. |
+| Q-025 | S-010 | yes | CL-03: exa web_fetch_exa of the PubMed abstract on 2026-12-03; exact string present. |
 | Q-026 | S-001 | yes | Downloaded the live page with Invoke-WebRequest on 2026-12-03 and extracted text (HTML tags stripped, whitespace collapsed); exact string found. Parent list sentence: "severe abdominal pain persistent vomiting ... feeling weak". |
 | Q-027 | S-001 | yes | Downloaded the live page with Invoke-WebRequest on 2026-12-03 and extracted text (HTML tags stripped, whitespace collapsed); exact string found. Parent list sentence: "severe abdominal pain persistent vomiting ... feeling weak". |
 | Q-028 | S-001 | yes | Downloaded the live page with Invoke-WebRequest on 2026-12-03 and extracted text (HTML tags stripped, whitespace collapsed); exact string found. Parent list sentence: "severe abdominal pain persistent vomiting ... feeling weak". |
@@ -42,3 +42,14 @@ Method: pages fetched live on 2026-12-03 (web_fetch, or Invoke-WebRequest plus t
 | Q-036 | S-011 | yes | Downloaded the live PDF with Invoke-WebRequest on 2026-12-03, extracted text with pdftotext -layout, collapsed whitespace; exact string found. PDF is WHO 2025 "Dengue case management for primary health care and home-based care". |
 | Q-037 | S-011 | yes | Downloaded the live PDF with Invoke-WebRequest on 2026-12-03, extracted text with pdftotext -layout, collapsed whitespace; exact string found. PDF is WHO 2025 "Dengue case management for primary health care and home-based care". |
 | Q-038 | S-011 | yes | Downloaded the live PDF with Invoke-WebRequest on 2026-12-03, extracted text with pdftotext -layout, collapsed whitespace; exact string found. PDF is WHO 2025 "Dengue case management for primary health care and home-based care". |
+| Q-039 | S-016 | yes | CL-03: exa web_fetch_exa, NHS crying page, 2026-12-03. |
+| Q-040 | S-013 | yes | CL-03: DGHS 5th ed. PDF, pdftotext, script check, 2026-12-03. |
+| Q-041 | S-010 | yes | CL-03: exa web_fetch_exa, PubMed abstract, 2026-12-03. |
+| Q-042 | S-010 | yes | CL-03: exa web_fetch_exa, PubMed abstract, 2026-12-03. |
+| Q-B01 | S-017 | yes | CL-03: exa web_fetch_exa of the IEDCR national portal page (official Bangla), 2026-12-03; exact string present. |
+| Q-B02 | S-017 | yes | CL-03: exa web_fetch_exa of the IEDCR national portal page (official Bangla), 2026-12-03; exact string present. |
+| Q-B03 | S-017 | yes | CL-03: exa web_fetch_exa of the IEDCR national portal page (official Bangla), 2026-12-03; exact string present. |
+| Q-B04 | S-017 | yes | CL-03: exa web_fetch_exa of the IEDCR national portal page (official Bangla), 2026-12-03; exact string present. |
+| Q-B05 | S-017 | yes | CL-03: exa web_fetch_exa of the IEDCR national portal page (official Bangla), 2026-12-03; exact string present. |
+| Q-B06 | S-017 | yes | CL-03: exa web_fetch_exa of the IEDCR national portal page (official Bangla), 2026-12-03; exact string present. |
+| Q-B07 | S-017 | yes | CL-03: exa web_fetch_exa of the IEDCR national portal page (official Bangla), 2026-12-03; exact string present. |
