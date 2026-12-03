@@ -73,6 +73,10 @@ export const en: Catalog = {
   "dv.card.open": r("Open clinic card"),
   "dv.card.asOf": r("As of"),
   "dv.lang.draftNotice": r("Bangla text is a draft and is waiting for review."),
+  // DV-POL3: the always-on Bangla mark (top bar) and the desktop context panel.
+  "dv.lang.draftMark": r("Bangla draft, under review"),
+  "dv.ctx.what": r("A night-watch record for a family caring for someone with dengue at home in Bangladesh. It works offline, and the records stay on this device."),
+  "dv.ctx.demo": r("Open the demo in"),
 
   "ev.illnessStart": r("Fever started"),
   "ev.ageGroup": r("Age group"),
