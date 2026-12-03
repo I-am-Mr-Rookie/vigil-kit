@@ -84,7 +84,7 @@ function PlanRow(props: { ctx: ScreenContext; plan: MedicinePlan }) {
 
 export function MedsScreen(ctx: ScreenContext) {
   return (
-    <Frame ctx={ctx} undo={null} onUndone={() => undefined}>
+    <Frame ctx={ctx}>
       <h1>{ctx.t("dv.med.title")}</h1>
       <ul>
         {ctx.snapshot.plans
