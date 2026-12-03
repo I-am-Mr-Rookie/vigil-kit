@@ -71,3 +71,5 @@ Kiro features: Crew dispatch WH-C, spec tasks WH-12..19, steering design-languag
 - Output: main CI failed in voided.test.ts, seed 1509973262. Replay reproduced it. Cause: the test id source was not order-preserving ("e10" < "e9") and the core breaks time ties by id. Fixed in the test oracle with padded ids. Shrunk input saved to apps/witching-hour/test/regressions/wh-voided-tied-time-id-order.json and replayed in the test.
 - Why it mattered: an intermittent CI failure became a deterministic regression case. The property was not loosened.
 - Link: docs/run/runs/WH-VOID.md
+
+- 2026-12-03 11:10 | RD-DEP2 | Release lane, deploy script | Redeployed both apps from main 3afd99a (SK-UPD fix); live e2e 55 pass/1 skip, headers ok, no false Update ready on fresh install | report docs/run/runs/RD-DEP2.md
