@@ -7,5 +7,6 @@ Screens: 16 new docs/demo/screens/wh-*.png (390x844: firstrun, home, more, bottl
 Checks: tsc ok, eslint ok, npm test 163/163, build ok (WH 30.7 KB gz), npm run check all ok. axe: skipped, GQ-02 not on main. e2e file not run (no @playwright/test). CI: see PR #32.
 Not done: WH-09 (sleep/crying bins), crying 7-day bars (WH-21), WH-11 ageBand from birth date, demo scenario WH-28. Tasks not ticked (WH-12/WH-20 Playwright acceptance at 360x640 not run by harness).
 Core requests: (a) Bottle amount stepper is +1 per tap up to 500; needs bigger steps or presets. (b) Sticky AlertStack stays tall after 'Got it' and covers content tops; offer a collapsed 'Seen' state. (c) TransferView buttons have no gap. (d) 6 tab labels are tight at 360 px; consider an icon+label variant.
+QA F1/F2 (GQ-02): fixed. App draws no undo bar or nav (shell only); one nav seen after 'Feed left'. Help bar and tab bar are sticky: on About at 390x844 'Get help now' box y=778..834, one nav at y=710 (Playwright snapshot). test.fail markers not removed: PR #29 still open; remove when it merges.
 Risks: 390-px shots of medicine/night/handoff/help show 5 tabs (taken before Transfer tab); node_modules junction in worktree; host memory low.
 Tools: Playwright MCP (localhost only). No skills, exa, context7, Mobbin.
