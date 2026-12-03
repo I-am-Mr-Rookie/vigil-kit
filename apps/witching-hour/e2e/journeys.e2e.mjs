@@ -26,7 +26,7 @@ test("log a feed in one tap, see the timer, undo", async ({ page }) => {
   await page.getByRole("button", { name: "Feed left" }).click();
   await expect(page.getByRole("timer")).toContainText("Since the last feed");
   await page.getByRole("button", { name: "Undo" }).click();
-  await expect(page.getByText("Since the last feed: Nothing yet")).toBeVisible();
+  await expect(page.getByRole("timer")).toContainText("Nothing yet");
 });
 
 test("backdated feed is accepted", async ({ page }) => {
@@ -63,8 +63,8 @@ test("handoff lists the plan and the last feed", async ({ page }) => {
 
 test("Get help now is on every screen and shows cited text only", async ({ page }) => {
   await start(page);
-  for (const name of ["Home", "Night", "Medicine", "Handoff", "About"]) {
-    await page.getByRole("button", { name, exact: true }).first().click();
+  for (const name of ["Home", "Night", "Medicine", "Handoff", "Transfer", "Settings"]) {
+    await page.getByRole("navigation").getByRole("button", { name, exact: true }).click();
     await expect(page.getByRole("button", { name: /Get help now/ })).toBeInViewport();
   }
   await page.getByRole("button", { name: /Get help now/ }).click();
