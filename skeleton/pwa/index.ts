@@ -18,6 +18,10 @@ export interface PwaOptions {
   readonly themeColor: string;
   readonly backgroundColor: string;
   readonly icons: readonly PwaIcon[];
+  /** Manifest language tag, for example "en". Optional. */
+  readonly lang?: string;
+  /** Short store-style description. Optional. */
+  readonly description?: string;
 }
 
 /** Vite plugin: emits manifest.webmanifest and sw.js with a precache list built from the bundle. */
@@ -41,6 +45,8 @@ export function vigilPwa(o: PwaOptions): Plugin {
           display: "standalone",
           theme_color: o.themeColor,
           background_color: o.backgroundColor,
+          ...(o.lang ? { lang: o.lang } : {}),
+          ...(o.description ? { description: o.description } : {}),
           icons: o.icons,
         },
         null,
