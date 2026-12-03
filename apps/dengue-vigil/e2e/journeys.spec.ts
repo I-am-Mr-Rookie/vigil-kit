@@ -3,7 +3,8 @@
 // Status: written against the Playwright API and not yet run by a harness (Playwright is not installed in the repo yet).
 import { expect, test, type Page } from "@playwright/test";
 
-const BASE = process.env["BASE_URL"] ?? "http://localhost:8080/";
+// The harness (tools/e2e/playwright.config.mjs) sets baseURL per app, local or live.
+const BASE = "./";
 const HOUR = 3_600_000;
 
 const start = async (page: Page, daysAgoLabel = "আজ") => {
@@ -30,10 +31,15 @@ test("fever breaks: the watch opens and the warning-sign check raises one urgent
 });
 
 test("critical watch shows the 24 hour marker after 24 hours", async ({ page }) => {
+  // Warm visit first: fake timers would stall the wait for the service worker, so install the clock after it.
+  await page.goto(BASE);
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await page.clock.install();
   await start(page);
   await page.getByRole("button", { name: "জ্বর কমেছে", exact: true }).click();
   await page.getByRole("button", { name: "হ্যাঁ", exact: true }).click();
+  // Wait until the fever-break log is saved, or the jump lands before it.
+  await expect(page.getByText(/জ্বর কমার পর কত সময় গেছে/)).toBeVisible();
   await page.clock.fastForward(25 * HOUR);
   await expect(page.getByText(/২৪ ঘণ্টা হয়েছে/)).toBeVisible();
 });
@@ -61,10 +67,10 @@ test("language toggle switches to English", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Settings" })).toBeVisible();
 });
 
-test("network silence: only same-origin requests", async ({ page }) => {
+test("network silence: only same-origin requests", async ({ page, baseURL }) => {
   const foreign: string[] = [];
   page.on("request", (r) => {
-    if (new URL(r.url()).origin !== new URL(BASE).origin) foreign.push(r.url());
+    if (new URL(r.url()).origin !== new URL(baseURL ?? BASE).origin) foreign.push(r.url());
   });
   await start(page);
   expect(foreign).toEqual([]);
