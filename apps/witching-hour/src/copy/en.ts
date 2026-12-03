@@ -84,6 +84,8 @@ export const en: Catalog = {
   "help.title": r("Get help now if your baby:"),
   "help.fallback": r("Call your local emergency number. This is not a full list. If in doubt, seek care now."),
   "help.notfull": r("This is not a full list. If in doubt, seek care now."),
+  "wh.help.source": r("Where this list comes from"),
+  "wh.help.source_note": r("Each line above is quoted word for word from this page:"),
   "wh.lead.nhs": r("A health service (NHS) says:"),
   "wh.lead.rch": r("A children's hospital (RCH) says:"),
 
@@ -108,7 +110,7 @@ export const en: Catalog = {
   "wh.nav.about": r("About"),
   "wh.nav.back": r("Back"),
   "wh.more.title": r("More"),
-  "wh.feed.running": r("Feeding now, since"),
+  "wh.feed.running": r("Feeding now"),
   "wh.timer.none": r("Nothing yet"),
   "wh.night.at": r("{what} at {when}"),
   "wh.plan.name": r("Medicine name, as on the label"),
