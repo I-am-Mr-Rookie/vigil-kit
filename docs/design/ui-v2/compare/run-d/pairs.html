@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>pairs</title>
+<style>body{margin:0;background:#888;display:flex;width:780px;height:844px}img{width:390px;height:844px;display:block;object-fit:cover}</style>
+<body><img id="a"><img id="b">
+<script>
+const s=new URLSearchParams(location.search);
+document.getElementById('a').src='_proto-'+s.get('p')+'.png';
+document.getElementById('b').src='_app-'+s.get('a')+'.png';
+</script>

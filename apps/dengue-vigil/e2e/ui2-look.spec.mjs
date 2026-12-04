@@ -103,7 +103,7 @@ test.describe("Day, Night and Auto", () => {
     test("17:59 is day, 18:00 is night, 05:59 is night, 06:00 is day", async ({ page }) => {
       for (const [at, want] of [["17:59", "dengue-vigil-day"], ["18:00", "dengue-vigil"], ["05:59", "dengue-vigil"], ["06:00", "dengue-vigil-day"]]) {
         await page.clock.install({ time: new Date(`2026-12-03T${at}:00+06:00`) });
-        await page.goto("./");
+        await page.goto("watch/");
         await page.locator(".vk-frame").waitFor();
         expect(await themeOf(page), at).toBe(want);
       }

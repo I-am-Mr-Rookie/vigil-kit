@@ -2,6 +2,7 @@ import type { AppConfig } from "../src/app/appConfig.js";
 import type { Translate } from "../src/i18n/catalog.js";
 import type { MetaStore } from "../src/i18n/prefs.js";
 import type { ThemeTokens } from "../src/theme/tokens.js";
+import { FALLBACK_GLYPHS, Glyph } from "./Frame.js";
 import { autoTheme, type ThemeMode } from "./theme.js";
 
 export const THEME_META_KEY = "core.theme";
@@ -42,15 +43,18 @@ export function ThemeToggle(props: { choice: ThemeChoice; t: Translate; onChange
 }
 
 /** Settings choice: Day, Night or Auto, as one segmented group. */
-export function ThemeChoiceField(props: { choice: ThemeChoice; t: Translate; onChange: (c: ThemeChoice) => void }) {
+export function ThemeChoiceField(props: { choice: ThemeChoice; t: Translate; onChange: (c: ThemeChoice) => void; hints?: Readonly<Partial<Record<ThemeChoice, string>>> | undefined }) {
   return (
     <fieldset class="vk-field">
       <legend>{props.t("core.theme.label")}</legend>
       <div class="vk-row">
         {CHOICES.map((c) => (
           <button key={c} type="button" class="vk-btn" aria-pressed={props.choice === c} onClick={() => props.onChange(c)}>
-            {c === props.choice ? "\u2713 " : ""}
-            {props.t(`core.theme.${c}`)}
+            <span class="vk-choice-text">
+              <span class="vk-choice-label">{props.t(`core.theme.${c}`)}</span>
+              {props.hints?.[c] === undefined ? null : <span class="vk-choice-hint">{props.hints[c]}</span>}
+            </span>
+            {c === props.choice ? <Glyph d={FALLBACK_GLYPHS["tick"]} size={20} class="vk-choice-tick" /> : null}
           </button>
         ))}
       </div>

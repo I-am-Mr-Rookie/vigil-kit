@@ -1,6 +1,6 @@
 import { gzipSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
-import { firstRunStart } from "../helpers.mjs";
+import { firstRunStart, toolPath } from "../helpers.mjs";
 
 const LOAD_BUDGET_MS = 3000;
 const JS_BUDGET_BYTES = 200 * 1024;
@@ -20,7 +20,7 @@ test("mobile profile: interactive in under 3 s and first-load JS within 200 KB g
     }
   });
   const t0 = Date.now();
-  await page.goto("./");
+  await page.goto(toolPath());
   await firstRunStart(page).waitFor({ state: "visible" });
   const ms = Date.now() - t0;
   await Promise.all(pending);

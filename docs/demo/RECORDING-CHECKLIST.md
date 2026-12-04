@@ -6,7 +6,7 @@ Rules from the official Kiroween page, per [`docs/run/OFFICIAL-SOURCES.md`](../r
 
 - [ ] Close other tabs and apps. Turn off notifications. Hide bookmarks and any personal tabs.
 - [ ] `git pull` on `main`. Run `npm ci` once if the install is old.
-- [ ] Open both live apps once and confirm they load: https://witching-hour-production-abcea114.up.railway.app and https://dengue-vigil-production.up.railway.app/?lang=en
+- [ ] Open both live apps once and confirm they load: https://witching-hour-production-abcea114.up.railway.app and https://dengue-vigil-production.up.railway.app/watch/?lang=en
 - [ ] Check `/healthz` on both returns ok.
 - [ ] Use a clean browser profile or a private window, so first run shows. Clear site data for both apps if you reuse a profile.
 - [ ] Read [`SCRIPT.md`](SCRIPT.md) aloud with a timer. Target 2:35.
@@ -22,9 +22,10 @@ Rules from the official Kiroween page, per [`docs/run/OFFICIAL-SOURCES.md`](../r
 
 ## Links to use on camera
 
-- English Dengue Vigil: https://dengue-vigil-production.up.railway.app/?lang=en (the language also changes from the EN | Bangla switch at the top of every screen)
-- Bangla Dengue Vigil: https://dengue-vigil-production.up.railway.app/?lang=bn
-- Witching Hour demo night: https://witching-hour-production-abcea114.up.railway.app/?demo=1 (Dengue Vigil has no demo night. Set up a patient by hand: pick who is sick and the start day, then tap "Fever came down".)
+- English Dengue Vigil: https://dengue-vigil-production.up.railway.app/watch/?lang=en (the language also changes from the EN | Bangla switch at the top of every screen)
+- Bangla Dengue Vigil: https://dengue-vigil-production.up.railway.app/watch/?lang=bn
+- Dengue Vigil home page: https://dengue-vigil-production.up.railway.app/ and demo: https://dengue-vigil-production.up.railway.app/demo/?lang=en
+- Witching Hour demo night: https://witching-hour-production-abcea114.up.railway.app/?demo=1 (Dengue Vigil has its own demo at /demo/.)
 - Repo: https://github.com/I-am-Mr-Rookie/vigil-kit
 
 ## Offline demo (shot 7)

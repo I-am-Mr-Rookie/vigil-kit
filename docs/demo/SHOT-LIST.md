@@ -6,8 +6,10 @@ Live URLs (checked 2026-12-03):
 
 - Witching Hour: https://witching-hour-production-abcea114.up.railway.app
 - Witching Hour demo night: https://witching-hour-production-abcea114.up.railway.app/?demo=1
-- Dengue Vigil (English): https://dengue-vigil-production.up.railway.app/?lang=en
-- Dengue Vigil (Bangla): https://dengue-vigil-production.up.railway.app/?lang=bn
+- Dengue Vigil home page: https://dengue-vigil-production.up.railway.app/
+- Dengue Vigil demo (Day 4, the fever breaks): https://dengue-vigil-production.up.railway.app/demo/?lang=en
+- Dengue Vigil (English): https://dengue-vigil-production.up.railway.app/watch/?lang=en
+- Dengue Vigil (Bangla): https://dengue-vigil-production.up.railway.app/watch/?lang=bn
 
 | # | Time | Show (exact URL or file) | Click | Say |
 |---|---|---|---|---|
@@ -16,7 +18,7 @@ Live URLs (checked 2026-12-03):
 | 3 | 0:40 to 1:05 | Kiro IDE. (a) `.kiro/specs/dengue-vigil/requirements.md` open in the spec view. (b) `.kiro/steering/clinical-safety.md`. (c) the hook moment below. | (a) scroll to a requirement and the property table in `design.md`. (b) scroll to "Forbidden". (c) save the scratch edit. | Script shot 3 |
 | 4 | 1:05 to 1:30 | README diagram "One core, two apps", then `skeleton/api-surface.snap.txt` (176 entries, 180 lines) | Scroll the README diagram. Open the snapshot file. | Script shot 4 |
 | 5 | 1:30 to 1:50 | Witching Hour, Medicine tab. Screenshot to match: `docs/demo/screens/wh-demo-dose-blocked-390.png` | Enter an interval and a daily maximum from a made-up label. Log a dose. Try a second. Show the block and the time. Tap "Log it anyway", type a reason. | Script shot 5 |
-| 6 | 1:50 to 2:15 | Dengue Vigil: `/?lang=en`, then the language switch at the top (EN or Bangla), then back | On first run pick who is sick and the start day. Tap "Fever came down". Show the 48-hour watch. Open a warning sign and "Why am I seeing this?". Tap "Go to hospital now". | Script shot 6 |
+| 6 | 1:50 to 2:15 | Dengue Vigil: `/demo/?lang=en` (opens on Day 4 with the watch open), then the language switch at the top (EN or Bangla), then back | On first run pick who is sick and the start day. Tap "Fever came down". Show the 48-hour watch. Open a warning sign and "Why am I seeing this?". Tap "Go to hospital now". | Script shot 6 |
 | 7 | 2:15 to 2:30 | Either app on a phone. Turn on airplane mode, reload. | Show the app still loads and logs. | Script shot 7 |
 | 8 | 2:30 to 2:40 | Dengue Vigil home or README title | None | Script shot 8 |
 

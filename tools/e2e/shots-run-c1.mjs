@@ -22,7 +22,7 @@ async function open(viewport, locale = "en-US") {
   const ctx = await browser.newContext({ viewport, locale, colorScheme: "light", timezoneId: "Asia/Dhaka", deviceScaleFactor: 2 });
   const page = await ctx.newPage();
   await page.clock.install({ time: new Date(START) });
-  await page.goto(DV);
+  await page.goto(`${DV}watch/`);
   await page.locator(".vk-frame").waitFor();
   return { ctx, page };
 }
