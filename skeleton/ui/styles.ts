@@ -130,11 +130,16 @@ html{scroll-padding-bottom:calc(var(--vk-dock-bottom) + var(--vk-dock-h) + 84px 
 .vk-toast-btn>span{display:grid;place-items:center;height:40px;padding:0 18px;border-radius:20px;background:var(--vk-toast-btn,color-mix(in srgb,var(--vk-on-toast,var(--vk-bg)) 16%,var(--vk-toast,var(--vk-text))))}
 ${controlCss}
 @media (prefers-reduced-motion:no-preference){
-.vk-scrim{animation:vk-fade ${SHEET_OPEN_MS}ms cubic-bezier(0.4,0,0.2,1) both}
+.vk-scrim{animation:vk-fade 250ms ease both}
 .vk-lsheet{animation:vk-rise ${SHEET_OPEN_MS}ms cubic-bezier(0.2,0.8,0.2,1) both}
+.vk-toast{animation:vk-toast-in 220ms cubic-bezier(0.2,0.8,0.2,1) both}
+.vk-dock-item,.vk-urgent,.vk-mrow,.vk-toast-btn{transition:transform 120ms ease,background-color 200ms}
+.vk-dock-item:active,.vk-urgent:active,.vk-mrow:active,.vk-toast-btn:active{transform:scale(.97)}
 }
 @keyframes vk-fade{from{opacity:0}to{opacity:1}}
 @keyframes vk-rise{from{transform:translateY(100%)}to{transform:none}}
+@keyframes vk-toast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important}
 `;
 
 /** Base shell CSS, injected once by mountApp. Colours come from theme variables only. */
@@ -181,4 +186,5 @@ html,body{margin:0;background:var(--vk-bg);color:var(--vk-text);font-family:var(
 .vk-sheet{position:sticky;bottom:0}
 .vk-undo{display:flex;gap:var(--vk-space);align-items:center;padding:var(--vk-space);background:var(--vk-surface);border-top:1px solid var(--vk-border)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important}
 `;

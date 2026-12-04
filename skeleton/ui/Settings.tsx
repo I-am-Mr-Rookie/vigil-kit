@@ -3,6 +3,7 @@ import type { FirstRunConfig } from "../src/app/appConfig.js";
 import type { Translate } from "../src/i18n/catalog.js";
 import type { DigitStyle } from "../src/i18n/prefs.js";
 import type { Lang } from "../src/time/format.js";
+import type { Motion } from "./motion.js";
 
 function Choice<T extends string>(props: { legend: string; value: T; options: readonly { v: T; label: string }[]; onChange: (v: T) => void }) {
   return (
@@ -42,6 +43,20 @@ export function DigitStyleToggle(props: { digits: DigitStyle; t: Translate; onCh
       options={[
         { v: "native", label: props.t("core.digits.native") },
         { v: "western", label: props.t("core.digits.western") },
+      ]}
+      onChange={props.onChange}
+    />
+  );
+}
+
+export function MotionToggle(props: { motion: Motion; t: Translate; onChange: (m: Motion) => void }) {
+  return (
+    <Choice
+      legend={props.t("core.motion.label")}
+      value={props.motion}
+      options={[
+        { v: "on", label: props.t("core.motion.on") },
+        { v: "reduced", label: props.t("core.motion.reduced") },
       ]}
       onChange={props.onChange}
     />

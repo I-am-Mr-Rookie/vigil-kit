@@ -7,6 +7,7 @@ import { memoryStore, openIdbStore, type EventStore } from "../src/storage/store
 import { SystemClock, type Clock } from "../src/time/clock.js";
 import { makeTranslator } from "../src/i18n/catalog.js";
 import { withCore } from "../src/i18n/core.js";
+import { applyMotion, loadMotion } from "./motion.js";
 import { App, FIRST_RUN_META_KEY, SUBJECT_META_KEY } from "./App.js";
 import { registerServiceWorker, whenIdle } from "./registerSw.js";
 import { frameCss, shellCss } from "./styles.js";
@@ -61,6 +62,8 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
     known.find((w) => w.id === saved) ??
     known[0] ??
     (await vigil.createWatch(makeTranslator(prefs.lang, withCore(config.catalogs), () => undefined)("core.watch.default")));
+  const motion = await loadMotion(store);
+  applyMotion(motion, doc);
   const themeChoice = await loadThemeChoice(store);
   if (hasThemeChoice(config)) {
     const mode = resolveTheme(themeChoice, devicePrefersDark(doc.defaultView ?? {}), localMinutes(clock.now(), clock.tzOffsetMin()));
@@ -80,6 +83,7 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
         lang={prefs.lang}
         digits={prefs.digits}
         themeChoice={themeChoice}
+        motion={motion}
         firstRun={firstRun}
         offlineReady={offlineReady}
         onUpdate={apply}

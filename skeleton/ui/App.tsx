@@ -1,5 +1,5 @@
 import type { VNode } from "preact";
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { AppConfig, MoreRow, ScreenContext, TopBarContext, UiConfig, UiTarget } from "../src/app/appConfig.js";
 import type { SubjectAlerts, Vigil, WatchSnapshot } from "../src/app/createVigil.js";
 import { makeTranslator, type Translate } from "../src/i18n/catalog.js";
@@ -15,7 +15,8 @@ import { VigilContext, type VigilUi } from "./context.js";
 import { Dock, MORE_ID, UrgentPill } from "./Dock.js";
 import { BackChip, FALLBACK_GLYPHS, Frame, TopBar } from "./Frame.js";
 import { UndoBar } from "./Log.js";
-import { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle } from "./Settings.js";
+import { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle, MotionToggle } from "./Settings.js";
+import { applyMotion, moveFor, moveIn, saveMotion, type Motion, type ScreenMove } from "./motion.js";
 import { MoreSheet } from "./Sheet.js";
 import { devicePrefersDark, hasThemeChoice, resolveTheme, THEME_META_KEY, themeFor, ThemeChoiceField, ThemeToggle, type ThemeChoice } from "./ThemeSwitch.js";
 import { applyTheme, applyThemeFaded, localMinutes, type ThemeMode } from "./theme.js";
@@ -68,6 +69,8 @@ export interface AppProps {
   /** Starting day/night choice; used only when the config offers both themes. */
   readonly themeChoice?: ThemeChoice;
   readonly firstRun: boolean;
+  /** The caregiver's Motion choice, already applied to the page by mountApp. Default on. */
+  readonly motion?: Motion;
   readonly offlineReady: boolean;
   readonly onUpdate: (() => void) | null;
 }
@@ -87,6 +90,7 @@ export function App(props: AppProps) {
   const [snap, setSnap] = useState<WatchSnapshot | null>(null);
   const [undo, setUndo] = useState<VigilEvent | null>(null);
   const [noticeShown, setNoticeShown] = useState(true);
+  const [motion, setMotion] = useState<Motion>(props.motion ?? "on");
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>(props.themeChoice ?? "auto");
   // Frame state (config.ui): the More sheet, the help panel behind the urgent pill, and the last dock tab.
   const [moreOpen, setMoreOpen] = useState(false);
@@ -221,6 +225,11 @@ export function App(props: AppProps) {
     setDigits(d);
     void saveDigits(meta, d);
   };
+  const changeMotion = (m: Motion): void => {
+    setMotion(m);
+    applyMotion(m);
+    void saveMotion(meta, m);
+  };
   const changeTheme = (c: ThemeChoice): void => {
     setThemeChoice(c);
     void meta.setMeta(THEME_META_KEY, c);
@@ -240,6 +249,7 @@ export function App(props: AppProps) {
         {config.ui?.settings !== undefined && ctx !== null ? config.ui.settings(ctx) : null}
         <LanguageToggle lang={lang} t={t} onChange={changeLang} />
         <DigitStyleToggle digits={digits} t={t} onChange={changeDigits} />
+        <MotionToggle motion={motion} t={t} onChange={changeMotion} />
         {config.ui !== undefined && themed ? <ThemeChoiceField choice={themeChoice} t={t} onChange={changeTheme} /> : null}
         <button type="button" class="vk-btn" onClick={() => setView({ k: "about", back: SETTINGS_TAB })}>
           {t("core.settings.about")}
@@ -485,6 +495,18 @@ function FramedApp(p: {
   const moreItem = ui.dock[ui.dock.length - 1];
   const moreLabel = moreItem ? t(moreItem.labelKey) : MORE_ID;
   const fromMore = p.view.k === "tab" && p.view.via === "more" && !p.help && !p.firstRun;
+  // T1 / T4: the screen moves in when the view changes. Rank: dock order, then screens opened from More, then help (rises).
+  const main = useRef<HTMLElement>(null);
+  const rank = useRef<{ key: string; n: number } | null>(null);
+  const key = p.help ? "help" : p.view.k === "tab" ? p.view.id : p.view.k;
+  const n = p.help ? 1000 : p.view.k === "tab" && p.view.via !== "more" ? Math.max(0, ui.dock.findIndex((d) => d.id === (p.view as { id: string }).id)) : 100;
+  useLayoutEffect(() => {
+    const was = rank.current;
+    rank.current = { key, n };
+    if (was === null || was.key === key || p.firstRun || main.current === null) return;
+    const move: ScreenMove = p.help ? "rise" : moveFor(was.n, n);
+    moveIn(main.current, move);
+  }, [key]);
   const other: Lang = lang === "en" ? "bn" : "en";
   const tOther = makeTranslator(other, withCore(config.catalogs), () => undefined);
   return (
@@ -495,7 +517,7 @@ function FramedApp(p: {
         below={ui.topBelow?.(tbc) ?? null}
       />
       {p.banner}
-      <main class="vk-main">
+      <main class="vk-main" ref={main}>
         {p.help ? <HelpPanel config={config} t={t} ctx={p.ctx} onLink={p.onHelpLink} onClose={p.onHelpClose} /> : p.body}
       </main>
       {p.firstRun ? null : <MoreSheet open={p.moreOpen} title={moreLabel} rows={ui.more} t={t} glyphs={ui.glyphs} onPick={p.onRow} onClose={p.onCloseMore} />}

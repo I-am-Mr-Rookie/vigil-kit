@@ -9,13 +9,14 @@ import type { Translate } from "../src/i18n/catalog.js";
 import { MORE_ID } from "./Dock.js";
 import { Row } from "./controls.js";
 import { FALLBACK_GLYPHS } from "./Frame.js";
+import { motionReduced } from "./motion.js";
 
 const EASE_PUSH = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 const EASE_FADE = "cubic-bezier(0.4, 0, 0.2, 1)";
 
-/** True when the user asked for reduced motion. */
+/** True when the user asked for reduced motion, on the device or with the Motion switch in Settings. */
 export function prefersReducedMotion(win: { matchMedia?: Window["matchMedia"] } | undefined = typeof window === "undefined" ? undefined : window): boolean {
-  return win?.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  return motionReduced(win);
 }
 
 type HistoryState = { vkSheet?: string } | null;

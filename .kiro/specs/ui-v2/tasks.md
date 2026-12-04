@@ -79,7 +79,7 @@ Deadline: P0 (Runs A to F) green on live by 2026-12-04 15:00, or apply the fallb
 
 ## Run I (P1): motion T1 to T5, other moments, ambient loops
 
-- [ ] **U2-I01 P1** Motion engine `motion.ts`: easing tokens, View Transitions with WAAPI fallback and instant swap, Reduced_Motion path, fixed Dock and pill, interrupt on tap. Dep: Run A. Req: U2-R49. DESIGN-SPEC: 7.1. Prop: P-U2-16. Acceptance: 12.10.
+- [x] **U2-I01 P1** Motion engine `motion.ts`: easing tokens, View Transitions with WAAPI fallback and instant swap, Reduced_Motion path, fixed Dock and pill, interrupt on tap. Dep: Run A. Req: U2-R49. DESIGN-SPEC: 7.1. Prop: P-U2-16. Acceptance: 12.10.
 - [ ] **U2-I02 P1** T1 horizontal push (every dock change and Back chip), T5 sheet rise and 250 ms close, dock highlight slide. Dep: U2-I01. Req: U2-R50.1, U2-R50.5, U2-R52.3. DESIGN-SPEC: 7.2. Filmstrip: `film-T1.png`, `film-T5.png`. Acceptance: 12.3.
 - [ ] **U2-I03 P1** T2 answering No and T3 save to breather. Dep: U2-I01, U2-G04. Req: U2-R50.2, U2-R50.3. DESIGN-SPEC: 7.2. Filmstrip: `film-T2.png`, `film-T3.png`. Acceptance: 12.3.
 - [ ] **U2-I04 P1** T4 urgent pill grows into Go to hospital now (`go-now`), also from a Yes or Not sure button. Dep: U2-I01, U2-G05. Req: U2-R50.4. DESIGN-SPEC: 7.2. Filmstrip: `film-T4.png`. Acceptance: 12.3; DV-S9 usable within 1 s.
