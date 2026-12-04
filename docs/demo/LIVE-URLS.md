@@ -1,6 +1,6 @@
 # Live URLs
 
-Railway project `vigil-kit` (production). Redeployed 2026-12-03 10:25 (Asia/Dhaka) by RD-FG1 from main @ 3fae357. Smoke PASS on both; live e2e 55/55 pass.
+Railway project `vigil-kit` (production). Redeployed 2026-12-04 19:25 (Asia/Dhaka) by C-02 (Claude, at Koushik's request) from main @ 56fc9dc. Smoke PASS on both; live e2e 168 pass, 6 skipped, 0 failed.
 
 A scheduled workflow (.github/workflows/live-smoke.yml) re-checks both every 6 hours.
 
