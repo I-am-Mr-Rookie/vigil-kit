@@ -1,6 +1,7 @@
 import { memoryStore, openIdbStore, type EventStore } from "@vigil/core";
 import { LANG_META_KEY, mountApp, saveLang, withCore } from "@vigil/core/ui";
 import { config } from "./config.js";
+import { FAMILY } from "./fonts.js";
 import { injectAppCss } from "./appCss.js";
 import { pickLang } from "./lang.js";
 import { mountContext } from "./screens/context.js";
@@ -30,6 +31,8 @@ async function boot(root: HTMLElement): Promise<void> {
   // mountApp adds the shell CSS before its first await, so the app CSS added next comes later and wins at equal specificity.
   const ready = mountApp({ ...config, defaultLang: lang }, root, { store });
   injectAppCss();
+  // The quote face is only fetched when a quote first shows. Ask for it now, so no request is made after load (network silence).
+  void document.fonts.load(`italic 400 17px "${FAMILY.quote}"`).catch(() => undefined);
   const side = document.getElementById("dv-ctx");
   if (side) mountContext(side, withCore(config.catalogs));
   await ready;

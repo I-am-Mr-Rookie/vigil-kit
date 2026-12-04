@@ -4,18 +4,17 @@ import { useState } from "preact/hooks";
 import { asInstant, effectiveEvents, makeFormatter, makeTranslator, type Lang, type ScreenContext, type VigilEvent } from "@vigil/core";
 import { LogButton, LogSheet, Timer, withCore } from "@vigil/core/ui";
 import { CITATIONS } from "../data/citations.js";
-import { MS_PER_DAY, SIGN_CHECK_PARAM, hours } from "../data/constants.js";
+import { MS_PER_DAY, hours } from "../data/constants.js";
 import { emergencyNumbers } from "../data/emergency.js";
-import { BN_OFFICIAL, ENABLED_SIGN_ITEM_IDS } from "../data/warningSigns.js";
-import { bn } from "../i18n/bn.js";
 import { criticalWatchAt } from "../events/criticalWatch.js";
 import { EVENT_TYPES } from "../events/eventTypes.js";
 import { illnessDay } from "../events/illnessDay.js";
 import { buildClinicCard, renderClinicText } from "../logic/clinicCard.js";
-import { signCheckData, type SignAnswer } from "../logic/checks.js";
 import { goNowReasons } from "../logic/goNow.js";
 import { todayView } from "../logic/today.js";
 import { Frame, logNow } from "./common.js";
+import { INTERVAL_MS, MS_PER_MINUTE, saveInterval, storedEvery } from "./interval.js";
+import { FeverBreak } from "./startWatch.js";
 import { DayStrip, G, LogNowTiles, TodayHero, WatchCard, useThemeMode } from "./today.js";
 
 const def = (type: string) => EVENT_TYPES.find((d) => d.type === type);
@@ -26,140 +25,11 @@ const need = (type: string) => {
 };
 const eff = (ctx: ScreenContext) => effectiveEvents(ctx.snapshot.events);
 const lastOf = (ctx: ScreenContext, type: string): VigilEvent | undefined => eff(ctx).filter((e) => e.type === type).pop();
-const MS_PER_MINUTE = 60_000;
 
 /** State shared by one screen: the last logged event, for the undo bar. */
 function useUndo() {
   const [undo, setUndo] = useState<VigilEvent | null>(null);
   return { undo, set: setUndo, clear: () => setUndo(null) };
-}
-
-function Quote(props: { ctx: ScreenContext; id: string; textKey: string }) {
-  const c = CITATIONS[props.id];
-  if (!c?.verified) return null;
-  const { ctx } = props;
-  // Verbatim source-language quote first, with its source link. A Bangla rendering is shown only as a labelled draft.
-  return (
-    <blockquote class="dv-quote">
-      <p lang={c.quoteLang}>{c.quote}</p>
-      <cite>
-        <a href={c.url} target="_blank" rel="noopener noreferrer">
-          {c.sourceName}
-        </a>
-        , {c.locator}
-      </cite>
-      {ctx.lang === "bn" ? (
-        <p class="dv-draft" lang="bn">
-          <strong>{ctx.t("dv.quote.draft")}</strong> {ctx.t(props.textKey)}
-        </p>
-      ) : null}
-    </blockquote>
-  );
-}
-
-/** Bangla only: a link to the official source, or a DRAFT tag when the Bangla is our translation. */
-// A source missing from the registry table arrives as its raw id ("S-017"); show the official site's host instead.
-const sourceLabel = (name: string, url: string): string => (/^S-\d+$/.test(name) ? new URL(url).hostname : name);
-function SignSource(props: { ctx: ScreenContext; id: string }) {
-  const { ctx, id } = props;
-  if (ctx.lang !== "bn") return null;
-  const c = CITATIONS[BN_OFFICIAL[id] ?? ""];
-  if (c?.verified === true)
-    return (
-      <small class="dv-src">
-        {" "}
-        <a href={c.url} target="_blank" rel="noopener noreferrer">
-          {sourceLabel(c.sourceName, c.url)}
-        </a>
-      </small>
-    );
-  return bn[`sign.${id}`]?.status === "draft" ? <small class="dv-src"> [{ctx.t("dv.tag.draft")}]</small> : null;
-}
-
-/** Sign check: each listed item is Yes or Not sure. Anything flagged is recorded and opens an urgent Alert (R4.2). */
-function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => void }) {
-  const { ctx } = props;
-  const [flag, setFlag] = useState<Record<string, "yes" | "unsure">>({});
-  const pick = (id: string, v: "yes" | "unsure") => setFlag((f) => (f[id] === v ? Object.fromEntries(Object.entries(f).filter(([k]) => k !== id)) : { ...f, [id]: v }));
-  const save = async () => {
-    // Interim Save (UI v2 design 3, until DV-S7 lands): every item not flagged is the screen's implicit No, so a
-    // saved check has every item answered and is complete.
-    const given: Record<string, SignAnswer> = {};
-    for (const id of ENABLED_SIGN_ITEM_IDS) given[id] = flag[id] ?? "no";
-    props.onLogged(await logNow(ctx, "sign_check", { ...signCheckData(given, ENABLED_SIGN_ITEM_IDS, "save") }));
-    setFlag({});
-  };
-  return (
-    <section class="dv-check" aria-labelledby="dv-sign-title">
-      <h2 id="dv-sign-title">{ctx.t("sign.checkTitle")}</h2>
-      <Quote ctx={ctx} id="Q-004" textKey="sign.watch" />
-      <ul class="dv-signs">
-        {ENABLED_SIGN_ITEM_IDS.map((id) => (
-          <li key={id}>
-            <span class="dv-sign-name">
-              <span lang={ctx.lang}>{ctx.t(`sign.${id}`)}</span>
-              <SignSource ctx={ctx} id={id} />
-            </span>
-            <button type="button" class="vk-btn dv-opt dv-opt-yes" aria-pressed={flag[id] === "yes"} onClick={() => pick(id, "yes")}>
-              <Box on={flag[id] === "yes"} />
-              {ctx.t("sign.answerYes")}
-            </button>{" "}
-            <button type="button" class="vk-btn dv-opt" aria-pressed={flag[id] === "unsure"} onClick={() => pick(id, "unsure")}>
-              <Box on={flag[id] === "unsure"} />
-              {ctx.t("sign.answerUnsure")}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <button type="button" class="vk-btn vk-primary dv-cta" onClick={() => void save()}>
-        {ctx.t("dv.sign.save")}
-      </button>
-    </section>
-  );
-}
-
-/** The pill's round mark. A tick draws in when the answer is picked (motion off: the tick is simply there). */
-function Box(props: { on: boolean }) {
-  return (
-    <span class="dv-box" aria-hidden="true">
-      {props.on ? (
-        <svg class="dv-tick" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12.5l4.5 4.5L19 7.5" />
-        </svg>
-      ) : null}
-    </span>
-  );
-}
-
-export function SignsScreen(ctx: ScreenContext) {
-  const u = useUndo();
-  return (
-    <Frame ctx={ctx}>
-      <SignCheck ctx={ctx} onLogged={u.set} />
-    </Frame>
-  );
-}
-
-function FeverBreak(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => void; cls?: string }) {
-  const { ctx } = props;
-  const [ask, setAsk] = useState(false);
-  if (!ask)
-    return (
-      <button type="button" class={props.cls ?? "vk-btn vk-primary dv-cta"} onClick={() => setAsk(true)}>
-        {ctx.t("dv.break.manual")}
-      </button>
-    );
-  return (
-    <div class="dv-confirm" role="group" aria-label={ctx.t("dv.break.confirm")}>
-      <p>{ctx.t("dv.break.confirm")}</p>
-      <button type="button" class="vk-btn vk-primary" onClick={() => void logNow(ctx, "fever_break").then((e) => (props.onLogged(e), setAsk(false)))}>
-        {ctx.t("sign.answerYes")}
-      </button>{" "}
-      <button type="button" class="vk-btn" onClick={() => setAsk(false)}>
-        {ctx.t("sign.answerNo")}
-      </button>
-    </div>
-  );
 }
 
 function Setup(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null) => void }) {
@@ -216,8 +86,7 @@ function TodayBody(props: { ctx: ScreenContext; day: number; startAt: number }) 
   const view = todayView({ events: ctx.snapshot.events, now: ctx.snapshot.now, intervalMin: every === null ? null : every / MS_PER_MINUTE, mode });
   const choose = (min: number) => {
     setEvery(INTERVAL_MS(min));
-    storeEvery(ctx.snapshot.watch.id, INTERVAL_MS(min));
-    void ctx.vigil.setCaregiverParam(ctx.snapshot.watch.id, SIGN_CHECK_PARAM, INTERVAL_MS(min));
+    saveInterval(ctx, min);
   };
   const watching = view.phase !== "before";
   const past48 = view.elapsedMs !== null && view.elapsedMs >= hours(48);
@@ -232,7 +101,7 @@ function TodayBody(props: { ctx: ScreenContext; day: number; startAt: number }) 
         tzOffsetMin={tz}
         onChoose={choose}
         onCheck={() => ctx.go?.("signs")}
-        before={<FeverBreak ctx={ctx} onLogged={() => undefined} cls="dv-primary" />}
+        before={<FeverBreak ctx={ctx} onChoose={choose} cls="dv-primary" />}
       />
       {ctx.lang === "bn" ? (
         <p class="dv-draft-chip" lang="bn">
@@ -319,6 +188,11 @@ function Stats(props: { ctx: ScreenContext }) {
 
 /** Interim Log tab (UI v2 Run A, until DV-S8 lands): the existing quick logs, plus "The fever has come down" before the watch opens. */
 export function LogScreen(ctx: ScreenContext) {
+  return <LogBody ctx={ctx} />;
+}
+
+function LogBody(props: { ctx: ScreenContext }) {
+  const { ctx } = props;
   const u = useUndo();
   const start = lastOf(ctx, "illness_start");
   const open = criticalWatchAt(ctx.snapshot.events, ctx.snapshot.now, null).status !== "none";
@@ -333,33 +207,12 @@ export function LogScreen(ctx: ScreenContext) {
         <>
           <Stats ctx={ctx} />
           <QuickLogs ctx={ctx} onLogged={u.set} hasTemp={def("temperature") !== undefined} />
-          {open ? null : <FeverBreak ctx={ctx} onLogged={u.set} />}
+          {open ? null : <FeverBreak ctx={ctx} onChoose={(min) => saveInterval(ctx, min)} />}
         </>
       )}
     </Frame>
   );
 }
-
-// The caregiver's interval is also kept here so the screen can show it after a reload; the rule reads the core copy.
-// shortcut: localStorage per watch id; replace with a core snapshot field if core exposes caregiver params.
-const everyKey = (id: string) => `dv.every.${id}`;
-function storedEvery(id: string): number | null {
-  try {
-    const v = Number(localStorage.getItem(everyKey(id)));
-    return Number.isFinite(v) && v > 0 ? v : null;
-  } catch {
-    return null;
-  }
-}
-function storeEvery(id: string, ms: number): void {
-  try {
-    localStorage.setItem(everyKey(id), String(ms));
-  } catch {
-    // without storage the choice is shown until the page closes.
-  }
-}
-
-const INTERVAL_MS = (min: number): number => min * MS_PER_MINUTE;
 
 /** The signature slot above Home. Today is one screen drawn by Home (DV revision R2), so this draws nothing. */
 export function Watch(_ctx: ScreenContext) {

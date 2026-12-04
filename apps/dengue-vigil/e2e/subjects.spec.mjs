@@ -21,8 +21,7 @@ test("alert for person 2 stays visible while person 1 is open", async ({ page })
 
   // Person 2 is open: report a warning sign.
   await tab(page, "Check").click();
-  await page.locator(".dv-signs li").first().locator("button").first().click();
-  await page.getByRole("button", { name: "Save check", exact: true }).click();
+  await page.locator(".dv-signs li").first().locator("button").first().click(); // a Yes saves the check and opens Go to hospital now
   await expect(page.getByRole("alert")).toContainText("A warning sign was reported. Go to hospital now.");
 
   // Switch to person 1: no own alert, but person 2's alert is on screen, under their name.

@@ -20,6 +20,7 @@ export function HelpPanel(props: {
   onClose: () => void;
 }) {
   const { help } = props.config;
+  if (help.screen !== undefined && props.ctx !== null) return help.screen(props.ctx, { onClose: props.onClose, onLink: props.onLink });
   return (
     <section class="vk-panel" aria-labelledby="vk-help-title">
       <h2 id="vk-help-title">{props.t(help.titleKey)}</h2>

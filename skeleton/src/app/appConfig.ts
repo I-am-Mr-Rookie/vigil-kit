@@ -18,6 +18,8 @@ export interface ScreenContext {
   readonly lang: Lang;
   /** Opens a tab by id: an app tab, or "core.subjects" for the people screen. */
   readonly go?: (tabId: string) => void;
+  /** Opens the help panel (the screen behind the urgent action), as a tap on that action does. Set only when the app has a frame (`ui`). */
+  readonly openHelp?: () => void;
   /** Note-level alerts, drawn by the core, when `UiConfig.notesInScreen` is on and the Home tab is open. The app places this node. */
   readonly notes?: VNode | null;
 }
@@ -44,7 +46,13 @@ export interface HelpConfig {
     tabId?: string;
     /** Drawn under the label when no `tabId` is set. */
     render?: (ctx: ScreenContext) => VNode;
-  }>;  /** Shown when `numbers` is empty. */
+  }>;
+  /**
+   * When set, the app draws the whole help page and `items`, `extras`, `numbers` and the OK button are not shown. The page keeps
+   * `aria-labelledby="vk-help-title"` on its region and calls `onClose` to leave and `onLink` to open one of the app's tabs.
+   */
+  readonly screen?: (ctx: ScreenContext, api: { readonly onClose: () => void; readonly onLink: (tabId: string) => void }) => VNode;
+  /** Shown when `numbers` is empty. */
   readonly fallbackKey: string;
 }
 

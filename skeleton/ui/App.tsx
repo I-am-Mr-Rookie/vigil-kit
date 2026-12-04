@@ -169,10 +169,23 @@ export function App(props: AppProps) {
   const current = all.find((s) => s.watch.id === watchId);
 
   const ui: VigilUi = { vigil, watchId, t, fmt, lang, digits };
+  // The help page is a layer over the screens: opening an alert's Why view closes it, or the Why view would stay hidden behind it.
+  const showWhy = (a: Alert): void => {
+    setHelp(false);
+    setView({ k: "why", alert: a });
+  };
+  const openHelp = (): void => {
+    setMoreOpen(false);
+    setHelp(true);
+    scrollTop();
+  };
   const go = (tabId: string): void => {
     setMoreOpen(false);
     setHelp(false);
-    setView({ k: "tab", id: tabId, via: "more" });
+    // A dock screen opened from another screen (Today to Check) is a dock move, not a screen from More: no Back chip.
+    const dock = config.ui?.dock.some((d) => d.id === tabId && d.id !== MORE_ID) === true;
+    if (dock) setLastDock(tabId);
+    setView(dock ? { k: "tab", id: tabId } : { k: "tab", id: tabId, via: "more" });
     scrollTop();
   };
   const notesInScreen = config.ui?.notesInScreen === true && !firstRun && view.k === "tab" && view.id === "home";
@@ -186,12 +199,13 @@ export function App(props: AppProps) {
           fmt,
           lang,
           go,
+          ...(config.ui !== undefined ? { openHelp } : {}),
           notes: notesInScreen ? (
             <AlertStack
               alerts={snap.eval.alerts.filter((a) => a.severity === "info")}
               t={t}
               onAck={(a) => void vigil.acknowledge(watchId, a.id)}
-              onWhy={(a) => setView({ k: "why", alert: a })}
+              onWhy={showWhy}
             />
           ) : null,
         };
@@ -305,7 +319,7 @@ export function App(props: AppProps) {
   const banner = firstRun ? null : (
     <>
       {subjects && config.ui?.peopleInTopBar !== true ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
-      {snap === null ? null : <AlertStack alerts={notesInScreen ? snap.eval.alerts.filter((a) => a.severity !== "info") : snap.eval.alerts} t={t} onAck={ack} onWhy={(a) => setView({ k: "why", alert: a })} />}
+      {snap === null ? null : <AlertStack alerts={notesInScreen ? snap.eval.alerts.filter((a) => a.severity !== "info") : snap.eval.alerts} t={t} onAck={ack} onWhy={showWhy} />}
       {/* Other people's alerts stay on screen, under their name, so none is hidden by the open person. */}
       {subjects
         ? all
@@ -315,7 +329,7 @@ export function App(props: AppProps) {
                 <button type="button" class="vk-btn" style="min-height:56px" onClick={() => pick(s.watch.id)}>
                   {s.watch.label}
                 </button>
-                <AlertStack alerts={s.alerts} t={t} onAck={(a) => void vigil.acknowledge(s.watch.id, a.id)} onWhy={(a) => setView({ k: "why", alert: a })} />
+                <AlertStack alerts={s.alerts} t={t} onAck={(a) => void vigil.acknowledge(s.watch.id, a.id)} onWhy={showWhy} />
               </section>
             ))
         : null}
@@ -382,11 +396,7 @@ export function App(props: AppProps) {
           setView({ k: "tab", id: lastDock });
           setMoreOpen(true);
         }}
-        onUrgent={() => {
-          setMoreOpen(false);
-          setHelp(true);
-          scrollTop();
-        }}
+        onUrgent={openHelp}
         onHelpLink={(id) => {
           setHelp(false);
           setFirstRun(false);

@@ -193,4 +193,16 @@ export const bn: Catalog = {
   "dv.unit.hShort": d("\u0998\u09A3\u09CD\u099F\u09BE"),
   "dv.unit.mShort": d("\u09AE\u09BF\u09A8\u09BF\u099F"),
   "dv.today.person": d("\u09B0\u09CB\u0997\u09C0 \u0993 \u09AA\u09B0\u09BF\u09AC\u09BE\u09B0"),
+  // UI v2 Run D (U2-G01 to G05). DRAFT for Koushik's review (U2-R59.2).
+  "dv.watch.start": d("নজরদারি শুরু করুন"),
+  "dv.check.progress": d("এখন যা দেখছেন তার উত্তর দিন \u00B7 {name} \u00B7 {t}টির মধ্যে {a}টি"),
+  "dv.check.close": dc("কোনো বিপদ-লক্ষণ দেখা দিলে এখনই চিকিৎসা নিন।"),
+  "dv.check.answerAll": d("আগে সবগুলোর উত্তর দিন"),
+  "dv.saved.title": d("দেখা সংরক্ষিত, {time}"),
+  "dv.saved.body": d("ক্লিনিক কার্ডে যোগ হয়েছে। পরের দেখা {time}-এ।"),
+  "dv.saved.added": d("ক্লিনিক কার্ডে যোগ হয়েছে।"),
+  "dv.saved.back": d("আজ-এ ফিরুন"),
+  "dv.go.none": dc("চিন্তা হলে এখনই হাসপাতালে যান"),
+  "dv.go.call": d("{n}-এ কল করুন"),
+  "dv.go.cardRow": d("সময় {time} \u00B7 ইংরেজি ও বাংলা"),
 };

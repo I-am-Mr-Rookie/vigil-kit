@@ -79,4 +79,20 @@ export async function expectNoSeriousA11y(page, label) {
   return violations;
 }
 
+/**
+ * Dengue Vigil (UI v2 DV-S3b): the Start-the-watch sheet is open. Optionally picks an interval chip (index into 30, 60, 120,
+ * 180, 240 min), then taps Start. Waits until the sheet is gone.
+ */
+export async function dvStartWatch(page, chip = null) {
+  const sheet = page.locator("#dv-start");
+  await sheet.waitFor();
+  if (chip !== null) await sheet.locator(".vk-pill").nth(chip).click();
+  await sheet.locator(".dv-primary").click();
+  await sheet.waitFor({ state: "detached" });
+}
 
+/** Dengue Vigil (DV-S7): answers No on every card that has no No yet, so Save check is enabled. A chosen No is left alone (a second tap would clear it). */
+export async function dvAnswerAllNo(page) {
+  const open = page.locator('.dv-signs .dv-ans-row button:nth-child(2):not([aria-pressed="true"])');
+  for (let n = await open.count(); n > 0; n = await open.count()) await open.first().click();
+}
