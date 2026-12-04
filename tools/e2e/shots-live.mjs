@@ -2,7 +2,7 @@
 // Usage: node tools/e2e/shots-live.mjs
 import { chromium } from "@playwright/test";
 import { fileURLToPath } from "node:url";
-import { langButtons, navButtons, openSettings } from "./helpers.mjs";
+import { navButtons } from "./helpers.mjs";
 
 const WH = "https://witching-hour.up.railway.app/";
 const DV = "https://dengue-vigil.up.railway.app/";
@@ -32,24 +32,27 @@ for (const [label, viewport] of SIZES) {
   await ctx.close();
 
   // Dengue Vigil: per language, first run, set up a patient on day 1, then every tab.
-  for (const [lng, idx] of [["bn", 1], ["en", 0]]) {
+  for (const lng of ["bn", "en"]) {
     ctx = await browser.newContext({ viewport, reducedMotion: "reduce" });
     page = await ctx.newPage();
-    await page.goto(`${DV}watch/`);
+    // A new visitor opens in English; ?lang=bn picks Bangla before the app boots (see chooseBangla in helpers.mjs).
+    await page.goto(`${DV}watch/${lng === "bn" ? "?lang=bn" : ""}`);
     await page.locator(".vk-frame").waitFor();
     await start(page);
-    await openSettings(page);
-    await langButtons(page).nth(idx).click();
-    await page.reload();
-    await page.locator(".vk-frame").waitFor();
+    await page.waitForFunction((l) => document.documentElement.lang === l, lng);
     await navButtons(page).first().click();
-    await page.locator(".dv-actions button, main button").first().waitFor();
+    // Setup: who is sick, then when the fever started ("Today").
+    const adult = page.getByRole("button", { name: /^(An adult|একজন প্রাপ্তবয়স্ক)$/ });
+    await adult.waitFor();
     await page.screenshot({ path: out(`dv-${lng}-setup-${label}`) });
-    // Setup: who (first choice) and when the fever started (first date choice, "Today").
-    const choices = page.locator("main button");
-    await choices.nth(0).click();
-    await page.getByRole("button", { name: /^(Today|আজ)$/ }).click().catch(() => {});
-    await page.waitForTimeout(300);
+    await adult.click();
+    // Not getByRole: the dock's first item is also named "Today".
+    const today = page.locator(".dv-tile").filter({ hasText: /^(Today|আজ)$/ });
+    await today.click();
+    await today.waitFor({ state: "detached" });
+    // Let the 10 s "Fever started logged … Undo" toast run out so it does not cover the home screen.
+    await page.locator(".vk-toast").first().waitFor({ state: "detached", timeout: 20_000 }).catch(() => {});
+    await page.waitForTimeout(500);
     const dvTabs = await navButtons(page).count();
     for (let i = 0; i < dvTabs; i++) {
       await navButtons(page).nth(i).click();
