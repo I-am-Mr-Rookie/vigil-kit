@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 180" aria-hidden="true">
+  <!-- Witching Hour ghost, approved by Koushik 2026-12-03/04. Drawn for Vigil Kit. Colors are fixed in both themes.
+       The candle halo (class wh-candle-halo) opacity = 0.08 + 0.22 x presence; set it from code. Default shown: presence 0.40. -->
+  <path d="M24 114 C10 114 6 128 11 136" fill="none" stroke="#F1E3D0" stroke-width="10" stroke-linecap="round"/>
+  <path d="M22 72 C22 34 46 10 75 10 C104 10 128 34 128 72 L128 152 L117 142 L106 152 L95 142 L84 152 L75 143 L66 152 L55 142 L44 152 L33 142 L22 152 Z" fill="#F1E3D0" stroke="#F1E3D0" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="57" cy="73" rx="6.6" ry="8.2" fill="#141110"/>
+  <ellipse cx="93" cy="73" rx="6.6" ry="8.2" fill="#141110"/>
+  <circle cx="59.6" cy="69.6" r="2.4" fill="#FFF8EE"/>
+  <circle cx="95.6" cy="69.6" r="2.4" fill="#FFF8EE"/>
+  <ellipse cx="44" cy="89" rx="8" ry="4.6" fill="#F2A08A" opacity=".75"/>
+  <ellipse cx="106" cy="89" rx="8" ry="4.6" fill="#F2A08A" opacity=".75"/>
+  <path d="M66 91 Q75 99 84 91" fill="none" stroke="#141110" stroke-width="3.6" stroke-linecap="round"/>
+  <circle class="wh-candle-halo" cx="133" cy="118" r="17" fill="#F2A33A" opacity=".17"/>
+  <rect x="126" y="122" width="14" height="22" rx="3" fill="#F6E7B8"/>
+  <path d="M126 122 C122 122 120 128 123 132" fill="none" stroke="#F1E3D0" stroke-width="9" stroke-linecap="round"/>
+  <g class="wh-flame">
+    <path d="M133 104 C137.5 110 139 115 133 120 C127 115 128.5 110 133 104Z" fill="#F2A33A"/>
+    <path d="M133 111 C135 114 135.5 116.5 133 118.5 C130.5 116.5 131 114 133 111Z" fill="#FFD98C"/>
+  </g>
+</svg>

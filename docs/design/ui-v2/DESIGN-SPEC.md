@@ -160,12 +160,7 @@ All values are hex. Ratios are WCAG 2.2 contrast, computed by Claude on 2026-12-
 
 ### 3.5 Witching Hour look
 
-- **Font: Fredoka** (variable, `wght` 300 to 700), OFL-1.1, via `@fontsource-variable/fredoka` (verify on npm). Display weight 600, body 400 to 500. It replaces Fraunces and Plus Jakarta Sans.
-- Tokens (keeps the candlelit palette): bg `#14100D`, surface `#1F1915`, s2 `#2A221C`, line `#3A2F27`, line-strong `#6F5D50`, text `#F3E7D9`, muted `#C2AE9A`, accent `#F2A65A`, on-accent `#14100D`, accent-tint `#3A2A1B`, due `#E8B04F`, due-tint `#33261A`, urgent `#FF9580`, urgent-tint `#3A1D17`, toast `#F3E7D9` with `#14100D` text, scrim `rgba(5,3,2,.62)`.
-- Category colors (text / tile): feed `#F8C48C` / `#3B2A1B` (8.7), diaper `#9FD6CC` / `#1C302E` (8.6), sleep `#C6B6F2` / `#29233F` (8.1), temperature `#F5B27A` / `#3A2616` (7.9), medicine `#E8B04F` / `#33261A` (7.5).
-- Checked: text on bg 15.5, muted on bg 8.8, muted on surface 8.1, accent on bg 9.4, bg text on accent 9.4, urgent on bg 8.9, urgent on surface 8.2, bg text on feed color 12.0, dial labels on the dial track 6.1.
-- No pure white, no large bright fills. Bright fills allowed only on buttons up to 64 tall.
-- Type: wordmark 20/600; H1 30/600; timer 52/600, units 24 (360 px: 40); eyebrow 12/600 uppercase, tracking 0.05em; tile label 14/500; dock label 11.5/500.
+**Replaced by WH-REVISION (Koushik, 2026-12-04).** The Witching Hour look is now the same family as Dengue Vigil R2: night by default, day as in DV, grey or white cards, ink text, an amber candle, and red only for Get help now. Tokens, type (Figtree, Newsreader italic, Fredoka 600 for the big elapsed numbers only), the frame and the theme picker are in [`WH-REVISION.md`](WH-REVISION.md) sections 1 to 3. The brown candlelit palette, the Fredoka-everywhere rule and the old category tile colors are gone.
 
 ## 4. Shared skeleton components (both apps)
 
@@ -321,35 +316,11 @@ ViewBox `0 0 112 150`. Size 104 x 139 at left 143, top 158 (centered in the ring
 
 ### 5.5 WH ghost
 
-ViewBox `0 0 150 180`. Size 148 x 178 centered at x195, top 186 (360 x 640: 100 x 120, top 136).
-
-- **Body path:** a rounded dome from (75,8) down to y150 with a five-scallop hem, plus arms (stroke 10) curving out at y112. Fill `#F1E3D0`.
-- **Presence (R2.2, existing formula):** `presence = 0.15 + 0.85 x smooth(min(elapsed / 6 h, 1))` with `smooth(x) = x²(3 − 2x)`. Worked examples: 0 min gives 0.15; 2 h 10 m gives 0.40; 3 h gives 0.575; 6 h or more gives 1.00.
-- **What presence changes:** only the body **fill** opacity. These stay at full strength so the ghost always reads:
-  - outline (same path, stroke 3, `#F1E3D0` at 70%);
-  - eyes (sclera ellipses 7 x 9 `#F3E7D9` with pupils 5 x 7 `#14100D` at (57,71) and (93,71));
-  - cheeks (`#F2A08A` at 75%);
-  - smile (stroke 3.5 `#F3E7D9`).
-- **Candle**, always full strength: holder rect x122 y118 w14 h22 r3 `#F6E7B8`, flame teardrop at (129,104) `#F2A65A`, halo r22 `#FFC768` at 16%.
-- Behind the ghost: a glow circle r118 at the dial center, `#F2A65A` from 30% to 0%.
+**Replaced by WH-REVISION section 4 (resolves PENDING S2).** The ghost is `assets/wh/ghost.svg`, always solid cream. Presence (R2.2, same formula and worked values) drives only the amber glow behind it: glow radius `70 + 60 x presence` and glow opacity `(0.18 + 0.62 x presence) x glowA`, plus the candle halo opacity. It no longer changes the body opacity. See [`WH-REVISION.md`](WH-REVISION.md) section 4.
 
 ### 5.6 WH night dial
 
-ViewBox `0 0 390 520`, placed at top 0, 390 x 520 (360 x 640: 300 x 400 at left 30, top −22). Center (195,270), radius 150.
-
-- **Track:** circle r150, stroke 22, `#3A2F27`; plus a dotted inner line r150, stroke 1.5, `#4A3D33`, dash 3 gap 9.
-- **Time mapping:** 8 pm sits at 9 o'clock. The dial runs clockwise to 8 am at 6 o'clock: **22.5 degrees per hour**, 270 degrees in all. The quarter from 6 o'clock to 9 o'clock is daytime and stays an empty track. Angle from 12 o'clock, clockwise: `θ = (270 + 22.5 x hoursSince20:00) mod 360`. Point: `x = 195 + r sin θ`, `y = 270 − r cos θ`.
-  - Worked examples: 8 pm gives 270° (left); midnight gives 0° (top); 2:31 am gives 56.6°, point (320.4, 187.6) on r150; 4 am gives 90° (right); 4:41 am gives 105.4°; 8 am gives 180° (bottom).
-- **Labels:** "8p", "12a", "4a", "8a" at r178 to r184, Fredoka 12/500, `muted`.
-- **Events tonight (20:00 to now):**
-  - Feed: dot r9 `#F8C48C`.
-  - Diaper: dot r7 `#9FD6CC`.
-  - Sleep: arc on the track from start to end, stroke 22, round caps, `#C6B6F2` at 90%.
-  - A running feed: arc from its start to now in `#F8C48C` at full strength. While a feed runs, the other events dim to 55 to 60%.
-  - Events before 20:00 or after 08:00 are not drawn.
-- **Now-hand:** from the center to r118 at the current angle, stroke 3 `#F2A65A` at 90%, ending in a dot r7. It moves once a minute (T: 300 ms ease).
-- **Hanging mobile above the dial:** three strings from y0 (x120 to y54, x195 to y34, x270 to y62, stroke 1.2 `#6F5D50`): a star 26 px `#F6E7B8` at 90%, a crescent r10 `#F6E7B8` at 85%, a star 22 px `#F2A65A` at 85%.
-- **Legend** under the number: three dots (9 px) with the words feeds, diapers, sleep, 13 `muted`. It is required, because color is not the only cue.
+**Replaced by WH-REVISION sections 5 and 6.** The dial is a 320 x 320 box with ring radius 122, 14 px track, feed dots, diaper diamonds, sleep bands, an amber now hand and the hanging mobile in the hero card's corners. See [`WH-REVISION.md`](WH-REVISION.md) sections 5 and 6. The 22.5 degrees per hour mapping is unchanged.
 
 ## 6. Screens
 

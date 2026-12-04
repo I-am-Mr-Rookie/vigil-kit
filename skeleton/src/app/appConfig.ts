@@ -56,6 +56,12 @@ export interface HelpConfig {
   readonly screen?: (ctx: ScreenContext, api: { readonly onClose: () => void; readonly onLink: (tabId: string) => void }) => VNode;
   /** Shown when `numbers` is empty. */
   readonly fallbackKey: string;
+  /** Optional line under the title, for example who is speaking. */
+  readonly leadKey?: string;
+  /** Optional back button in the header (its accessible name). When set it replaces the bottom close button. */
+  readonly backKey?: string;
+  /** Draw each item's source name under it. */
+  readonly itemSources?: boolean;
 }
 
 /** Content for first run and About. Shape added in SK-A; apps fill it. */

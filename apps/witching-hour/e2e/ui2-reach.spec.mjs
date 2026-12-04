@@ -3,7 +3,7 @@
 // Tonight, in at most 2 taps; the Get help pill (ring, tinted while an urgent alert is open is covered by the unit
 // test); the undo toast; axe on every screen (12.6). Paths match test/ui2-reach.test.ts. Taps are counted.
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousA11y, helpButton, openApp, openMore, startApp } from "../../../tools/e2e/helpers.mjs";
+import { expectNoSeriousA11y, helpButton, openApp, openMore, openMoreRow, startApp } from "../../../tools/e2e/helpers.mjs";
 
 const main = (page) => page.locator("main");
 const btn = (page, name) => main(page).getByRole("button", { name, exact: true });
@@ -15,9 +15,6 @@ const ITEMS = [
   ["wet diaper", [], (p) => btn(p, "Wet diaper")],
   ["dirty diaper", [], (p) => btn(p, "Dirty diaper")],
   ["sleep starts", [], (p) => btn(p, "Sleep starts")],
-  ["demo (link on Tonight)", [], (p) => main(p).getByRole("link", { name: "Demo night for judges" })],
-  ["feed done", ["home:moreLogs"], (p) => btn(p, "Feed done")],
-  ["woke", ["home:moreLogs"], (p) => btn(p, "Woke")],
   ["crying", ["dock:more", "more:crying"], (p) => btn(p, "Crying")],
   ["calm again", ["dock:more", "more:crying"], (p) => btn(p, "Calm again")],
   ["temperature", ["dock:more", "more:temp"], (p) => p.locator("#wh-temp-title")],
@@ -34,8 +31,7 @@ async function walk(page, path) {
   let taps = 0;
   for (const step of path) {
     const [k, id] = step.split(":");
-    if (k === "home") await btn(page, "More logs").click();
-    else await page.locator(k === "dock" ? `[data-dock="${id}"]` : `[data-row="${id}"]`).click();
+    await page.locator(k === "dock" ? `[data-dock="${id}"]` : `[data-row="${id}"]`).click();
     taps++;
   }
   return taps;
@@ -64,6 +60,21 @@ test("P-U2-12: every WH item in the section 1 list opens in at most 2 taps from 
   const over = results.filter(([, n]) => n > 2);
   console.log(`WH reach: ${results.length} items, ${results.length - over.length} in at most 2 taps`);
   expect(over).toEqual([]);
+});
+
+test("Feed done and Woke are on Tonight while they apply (WH-REVISION 7)", async ({ page }) => {
+  await openApp(page);
+  await startApp(page);
+  await expect(btn(page, "Feed done")).toHaveCount(0);
+  await btn(page, "Feed left").click();
+  await expect(btn(page, "Feed done")).toBeVisible();
+  await expect(btn(page, "Switch")).toBeVisible();
+  await btn(page, "Feed done").click();
+  await expect(btn(page, "Feed done")).toHaveCount(0);
+  await btn(page, "Sleep starts").click();
+  await expect(btn(page, "Woke")).toBeVisible();
+  await btn(page, "Woke").click();
+  await expect(btn(page, "Sleep starts")).toBeVisible();
 });
 
 test("toast: one at a time, role status, event name and time, Undo removes the log", async ({ page }) => {
@@ -99,7 +110,7 @@ test("axe: zero serious or critical on every screen, the More sheet, help and th
     await expectNoSeriousA11y(page, id);
   }
   await page.locator('[data-dock="home"]').click();
-  await btn(page, "More logs").click();
+  await openMoreRow(page, "crying");
   await expectNoSeriousA11y(page, "more-logs");
   await helpButton(page).click();
   await expectNoSeriousA11y(page, "help");
