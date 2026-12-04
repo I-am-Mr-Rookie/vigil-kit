@@ -6,8 +6,8 @@ A scheduled workflow (.github/workflows/live-smoke.yml) re-checks both every 6 h
 
 | App | URL | Health |
 |---|---|---|
-| Witching Hour | https://witching-hour-production-abcea114.up.railway.app | /healthz |
-| Dengue Vigil | https://dengue-vigil-production.up.railway.app | /healthz |
+| Witching Hour | https://witching-hour.up.railway.app | /healthz |
+| Dengue Vigil | https://dengue-vigil.up.railway.app | /healthz |
 
 Dengue Vigil routes (UI v2): `/` home page, `/watch/` the tool, `/demo/` the demo (Day 4, the fever breaks; in memory), `/hospital/` Go to hospital now. Old links `/?lang=en`, `/?lang=bn` and `/?demo` redirect to them.
 
