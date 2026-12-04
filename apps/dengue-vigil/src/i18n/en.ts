@@ -191,4 +191,16 @@ export const en: Catalog = {
   "dv.unit.hShort": r("h"),
   "dv.unit.mShort": r("m"),
   "dv.today.person": r("Patients and family"),
+  // UI v2 Run D (U2-G01 to G05): start the watch, the check, check saved, Go to hospital now. DESIGN-SPEC 10.
+  "dv.watch.start": r("Start the watch"),
+  "dv.check.progress": r("Answer what you see now \u00B7 {name} \u00B7 {a} of {t}"),
+  "dv.check.close": r("If any warning sign appears, seek care now."),
+  "dv.check.answerAll": r("Answer every item first"),
+  "dv.saved.title": r("Check saved, {time}"),
+  "dv.saved.body": r("Added to the clinic card. Next check at {time}."),
+  "dv.saved.added": r("Added to the clinic card."),
+  "dv.saved.back": r("Back to Today"),
+  "dv.go.none": r("Go to hospital now if you are worried"),
+  "dv.go.call": r("Call {n}"),
+  "dv.go.cardRow": r("As of {time} \u00B7 English and Bangla"),
 };

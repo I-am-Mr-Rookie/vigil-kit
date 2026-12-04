@@ -26,12 +26,11 @@ test("setup puts the patient on the right illness day", async ({ page }) => {
 test("fever breaks: the watch opens and the warning-sign check raises one urgent alert", async ({ page }) => {
   await start(page);
   await page.getByRole("button", { name: "জ্বর কমেছে", exact: true }).click();
-  await page.getByRole("button", { name: "হ্যাঁ", exact: true }).click();
+  await page.getByRole("button", { name: "নজরদারি শুরু করুন", exact: true }).click(); // the Start the watch sheet
   await expect(page.getByText(/জ্বর কমার পর কত সময় গেছে/)).toBeVisible();
   // DV revision R2: the check is its own tab, opened from Today's primary button.
   await page.locator('[data-dock="signs"]').click();
-  await page.getByRole("button", { name: /হ্যাঁ/ }).first().click();
-  await page.getByRole("button", { name: "দেখা সংরক্ষণ করুন" }).click();
+  await page.getByRole("button", { name: /হ্যাঁ/ }).first().click(); // a Yes saves the check and opens Go to hospital now
   await expect(page.getByRole("alert")).toHaveCount(1);
 });
 
@@ -42,21 +41,23 @@ test("critical watch shows the 24 hour marker after 24 hours", async ({ page }) 
   await page.clock.install();
   await start(page);
   await page.getByRole("button", { name: "জ্বর কমেছে", exact: true }).click();
-  await page.getByRole("button", { name: "হ্যাঁ", exact: true }).click();
+  await page.getByRole("button", { name: "নজরদারি শুরু করুন", exact: true }).click();
   // Wait until the fever-break log is saved, or the jump lands before it.
   await expect(page.getByText(/জ্বর কমার পর কত সময় গেছে/)).toBeVisible();
   await page.clock.fastForward(25 * HOUR);
   await expect(page.getByText(/২৪ ঘণ্টা হয়েছে/)).toBeVisible();
 });
 
-test("go to hospital now is on every tab and shows the fallback, never an unverified number", async ({ page }) => {
+test("go to hospital now is on every tab and shows only verified call rows, else the fallback", async ({ page }) => {
   await start(page);
   for (const tab of ["আজ", "লক্ষণ", "লিখুন", "আরও"]) {
     await page.getByRole("navigation").getByRole("button", { name: tab, exact: true }).click();
     await expect(page.getByRole("button", { name: /এখনই হাসপাতালে যান/ })).toBeVisible();
   }
   await page.getByRole("button", { name: /এখনই হাসপাতালে যান/ }).click();
-  await expect(page.getByText("আপনার এলাকার জরুরি নম্বরে কল করুন।")).toBeVisible();
+  // 999 and 16263 are verified (Q-023, Q-022): their rows show and the local-number line does not (U2-R36.4).
+  await expect(page.locator('a.dv-hospital-row[href="tel:999"]')).toBeVisible();
+  await expect(page.getByText("আপনার এলাকার জরুরি নম্বরে কল করুন।")).toHaveCount(0);
 });
 
 test("urine and vomit logs update the counters", async ({ page }) => {

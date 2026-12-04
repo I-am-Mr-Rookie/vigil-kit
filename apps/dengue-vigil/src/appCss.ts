@@ -1,7 +1,7 @@
 // Dengue Vigil look (DV-REVISION.md, Koushik 2026-12-03): a grey page, white cards, black ink, one amber flame. Colors come
 // from the theme variables, so day and night follow the theme switch. Red (--vk-urgent) is only for warning signs, urgent
 // alerts and the hospital action. Every icon is our own 24x24 line drawing, used as a CSS mask so it takes currentColor.
-import { fontCss } from "./fonts.js";
+import { FAMILY, fontCss } from "./fonts.js";
 import { tokenCss } from "./tokens.js";
 
 const ICON: Readonly<Record<string, string>> = {
@@ -116,13 +116,90 @@ button.dv-hero-1:focus-visible,button.dv-hero-2:focus-visible{outline:2px solid 
  .dv-saved>*{animation:dv-fu .42s cubic-bezier(.2,.8,.2,1) both}
  .dv-saved>*:nth-child(2){animation-delay:.08s}.dv-saved>*:nth-child(3){animation-delay:.16s}.dv-saved>*:nth-child(4){animation-delay:.24s}.dv-saved>*:nth-child(5){animation-delay:.32s}.dv-saved>*:nth-child(6){animation-delay:.4s}
  @keyframes dv-fu{from{opacity:0;transform:translateY(10px)}}
- .dv-signs button{transition:background-color .16s,color .16s,border-color .16s,transform .12s}
+ .dv-ans{transition:background-color .16s,color .16s,border-color .16s,transform .12s}
+ .dv-prog i{transition:background-color .2s}
+ .dv-toast{animation:dv-toast-in .22s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes dv-toast-in{from{opacity:0;transform:translateY(12px)}}
  @keyframes dv-breathe{50%{opacity:.28;transform:scale(1.1)}}
  .dv-flame-doze{animation:dv-doze 4.2s ease-in-out infinite}
  @keyframes dv-doze{50%{transform:scale(.92,1.04)}}
 }
 `;
 
+const flowCss = `
+/* Start the watch sheet (DV-S3b) */
+.dv-start{display:flex;flex-direction:column;gap:12px}
+.dv-cap{margin:0 4px;font-size:13.5px;line-height:1.4;color:var(--dv-muted)}
+.dv-start .dv-primary{margin-top:6px}
+.dv-start .dv-interval{margin:4px 0 0}
+
+/* Check (DV-S7, DV-S7b): one card per item, three answers, never red */
+.dv-check{display:flex;flex-direction:column}
+h1.dv-ttl,h1.dv-ttl:lang(bn){margin:4px 8px 6px;font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.18;text-align:center}
+.dv-tsub{margin:0 10px;font-size:14px;line-height:1.4;text-align:center;color:var(--dv-muted)}
+.dv-prog{display:flex;gap:4px;margin:16px 4px 18px}
+.dv-prog i{flex:1;height:5px;border-radius:3px;background:var(--dv-track)}
+.dv-prog i.on{background:var(--dv-text)}
+.dv-signs{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dv-signs>li{margin:0}
+.dv-sg{padding:16px;border-radius:26px;background:var(--dv-surface);box-shadow:var(--dv-shadow);outline:2px dashed transparent;outline-offset:-3px;transition:outline-color .2s}
+.dv-sg.dv-miss{outline-color:var(--dv-text)}
+.dv-sg-no{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--dv-muted)}
+.dv-sg-name{margin:4px 0 2px;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--dv-text)}
+.dv-sg-sub{margin:0 0 12px;font-size:14.5px;line-height:1.4;color:var(--dv-muted)}
+.dv-ans-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dv-ans{box-sizing:border-box;height:50px;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 4px;border:1.5px solid var(--dv-line);border-radius:25px;background:var(--dv-surface);color:var(--dv-text);font:inherit;font-size:15.5px;font-weight:600;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.dv-ans:active{transform:scale(.96)}
+.dv-ans[aria-pressed="true"]{background:var(--dv-text);border-color:var(--dv-text);color:var(--dv-surface)}
+.dv-src{display:block;color:var(--vk-textDim);font-size:.82rem;font-weight:600}
+.dv-src a{color:var(--vk-accent)}
+.dv-close{display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:18px;border-radius:26px;background:var(--dv-surface);text-align:start}
+.dv-close-t{margin:0;font-size:17px;font-weight:700;line-height:1.3}
+.dv-close-src{display:flex;flex-wrap:wrap;gap:0 16px;margin:0}
+.dv-close-src a{display:inline-flex;align-items:center;min-height:48px;font-size:12.5px;font-weight:600}
+.dv-save{margin-top:4px}
+.dv-dim{opacity:.35}
+.dv-toast{position:fixed;z-index:45;left:16px;right:16px;bottom:calc(176px + env(safe-area-inset-bottom,0px));box-sizing:border-box;max-width:calc(var(--vk-frame-max,480px) - 32px);min-height:50px;margin:0 auto;display:flex;align-items:center;justify-content:center;padding:6px 20px;border-radius:25px;background:var(--dv-btn);color:var(--dv-btn-ink);font-size:14.5px;font-weight:500;text-align:center}
+
+/* Check saved (DV-S7c): the page colour is behind Bati, so its cut lines take it */
+.dv-saved{display:flex;flex-direction:column;align-items:center;padding:34px 6px 0;text-align:center;--dv-cut:var(--dv-bg)}
+h1.dv-mix,h1.dv-mix:lang(bn){margin:18px 0 8px;font-size:27px;font-weight:400;letter-spacing:-.02em;line-height:1.2}
+.dv-mix span{display:block;font-weight:400}
+.dv-mix b{font-weight:700}
+.dv-saved .dv-tsub{font-size:15.5px}
+.dv-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 18px}
+.dv-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:17px;background:var(--dv-chip);color:var(--dv-text);font-size:13.5px;font-weight:600}
+.dv-saved .dv-close{width:100%;box-sizing:border-box;margin:0 0 18px}
+.dv-saved>.dv-primary{width:100%}
+
+/* Go to hospital now (DV-S9). Day: the red block. Night: the soft red tint with red-family type. */
+.dv-hospital{display:flex;flex-direction:column;gap:14px}
+.dv-hospital-head{padding:10px 18px 46px;border-radius:28px;background:var(--dv-urgent);color:var(--dv-on-urgent)}
+html[data-vk-theme="dengue-vigil"] .dv-hospital-head{background:var(--dv-urgent-tint);color:var(--dv-urgent-text)}
+.dv-hospital-back{box-sizing:border-box;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:color-mix(in oklab,currentColor 18%,transparent);color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;margin-left:auto}
+.dv-hospital-icon{display:grid;place-items:center;width:60px;height:60px;margin:8px 0 14px;border-radius:20px;background:color-mix(in oklab,currentColor 18%,transparent)}
+.dv-hospital-head h2,.dv-hospital-head h2:lang(bn){margin:0;font-size:33px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:inherit}
+.dv-hospital-other{margin:6px 0 10px;font-size:18px;font-weight:700;line-height:1.4}
+.dv-hospital-bring{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.dv-hospital-reasons{display:flex;flex-direction:column;gap:10px;margin:-30px 6px 0;padding:16px 18px;border:2px solid var(--dv-urgent);border-radius:26px;background:var(--dv-surface);position:relative}
+.dv-hospital-caps{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--dv-urgent-text)}
+.dv-hospital-none{margin:0;font-size:15px;font-weight:600;line-height:1.35}
+.dv-hospital-list{list-style:none;margin:0;padding:0}
+.dv-hospital-list li{display:flex;justify-content:space-between;gap:10px;margin:0;padding:8px 0;border-top:1px solid var(--dv-line);font-size:15px;font-weight:600}
+.dv-hospital-list li:first-child{border-top:0}
+.dv-hospital-list time{flex:none;white-space:nowrap;font-weight:500;color:var(--dv-muted)}
+.dv-hospital-fallback{margin:0;padding:16px;border-radius:24px;background:var(--dv-surface);box-shadow:var(--dv-shadow);font-size:15px;font-weight:600;line-height:1.35}
+.dv-hospital-rows{list-style:none;margin:0;padding:0;overflow:hidden;border-radius:24px;background:var(--dv-surface);box-shadow:var(--dv-shadow)}
+.dv-hospital-rows>li{margin:0;border-top:1px solid var(--dv-line)}
+.dv-hospital-rows>li:first-child{border-top:0}
+.dv-hospital-rows .dv-src{padding:0 16px 8px 70px}
+.dv-hospital a.dv-hospital-row,.dv-hospital button.dv-hospital-row{box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:0;padding:12px 16px;border:0;border-radius:0;background:transparent;color:var(--dv-text);font:inherit;text-align:start;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.dv-hospital-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dv-btn);color:var(--dv-btn-ink)}
+.dv-hospital-tx{flex:1;min-width:0}
+.dv-hospital-tx b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.dv-hospital-tx span{display:block;margin-top:1px;font-size:13px;line-height:1.35;color:var(--dv-muted)}
+.dv-hospital-chev{flex:none;color:var(--dv-muted)}
+`;
 export const appCss = `
 ${fontCss}
 ${tokenCss}
@@ -245,7 +322,7 @@ html{--vk-toast-arc:var(--dv-btn-ink)}
 .vk-dim{color:var(--vk-textDim)}
 
 /* Icons drawn by CSS mask in currentColor. */
-.dv-ico::before,.vk-tab::before,.vk-bar .vk-primary::before,.dv-actions>.vk-btn::before,.dv-stat>h2::before,.dv-tile.dv-i-child::before,.dv-tile.dv-i-adult::before,a[href^="tel:"]::before,.vk-bar .vk-btn:not(.vk-primary)::before,.vk-undo .vk-primary::before{content:"";flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--dv-icon) center/contain no-repeat;mask:var(--dv-icon) center/contain no-repeat}
+.dv-ico::before,.vk-tab::before,.vk-bar .vk-primary::before,.dv-actions>.vk-btn::before,.dv-stat>h2::before,.dv-tile.dv-i-child::before,.dv-tile.dv-i-adult::before,.vk-bar .vk-btn:not(.vk-primary)::before,.vk-undo .vk-primary::before{content:"";flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--dv-icon) center/contain no-repeat;mask:var(--dv-icon) center/contain no-repeat}
 
 /* Cards */
 .vk-panel{padding:20px;border:1px solid var(--dv-line);border-radius:var(--dv-r-lg);background:var(--vk-surface);box-shadow:var(--dv-shadow);display:flex;flex-direction:column;gap:14px}
@@ -313,20 +390,7 @@ input:not([type="file"]):focus-visible{outline:none;border-color:var(--vk-accent
 .vk-panel dd{margin:0}
 .vk-panel dd blockquote,.dv-quote{margin:0;padding:14px 16px;border-radius:var(--dv-r);background:var(--dv-tint);border-inline-start:4px solid var(--vk-accent);font-weight:500}
 /* QA-DV-G5: links were 20-23px tall. Every tap target is at least 48px. */
-.dv-quote a,a[href^="tel:"],.vk-panel>p>a,.dv-src a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
-
-/* Go to hospital now sheet */
-section[aria-labelledby="vk-help-title"]{border-top:4px solid var(--vk-urgent)}
-#vk-help-title{display:flex;align-items:center;gap:10px;font-size:1.45rem;color:var(--vk-text)}
-#vk-help-title::before{content:"";flex:none;width:28px;height:28px;background:var(--vk-urgent);-webkit-mask:var(--dv-i-hospital) center/contain no-repeat;mask:var(--dv-i-hospital) center/contain no-repeat}
-.vk-help-extra{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--dv-line)}
-.vk-help-extra ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
-.vk-help-extra li{margin:0}
-a[href^="tel:"]{gap:10px;margin-inline-start:6px;min-height:56px;padding:0 22px;border-radius:999px;background:var(--dv-red-tint);border:1.5px solid var(--vk-urgent);color:var(--vk-text);font-weight:750;font-size:1.25rem;text-decoration:none;font-variant-numeric:tabular-nums;--dv-icon:var(--dv-i-phone)}
-a[href^="tel:"]::before{color:var(--vk-urgent)}
-.vk-help-extra small{display:block;margin-top:2px}
-.vk-help-extra small a{display:inline-flex;align-items:center;min-height:48px}
-.vk-help-extra .vk-primary-big{--dv-icon:var(--dv-i-card)}
+.dv-quote a,.vk-panel>p>a,.dv-src a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
 
 /* Handoff and transfer */
 .vk-panel>pre{padding:16px;border-radius:var(--dv-r);background:var(--vk-bg);border:1px solid var(--dv-line)}
@@ -375,33 +439,14 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv-grid .dv-tile:first-child{grid-column:1 / -1}
 
 ${todayCss}
-.dv-confirm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dv-confirm>p{grid-column:1 / -1;font-weight:650;font-size:1.1rem}
-
-/* Pressed-state box: hollow when off, filled with a tick when on (shape, not color alone). */
-.dv-box{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--vk-bg);box-shadow:inset 0 0 0 2px var(--dv-line-2);transition:box-shadow .18s var(--dv-ease)}
-[aria-pressed="true"]>.dv-box{box-shadow:inset 0 0 0 10px var(--vk-accent)}
+${flowCss}
 .dv-interval{min-width:0;font-variant-numeric:tabular-nums}
 .dv-interval-set{display:flex;flex-direction:column;gap:10px}
 .dv-interval-label{margin:0;font-weight:650}
 
-/* Warning-sign check */
-.dv-check{display:flex;flex-direction:column;gap:14px}
-.dv-signs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-/* Two equal columns: the buttons never overlap or shrink below 56px. */
-.dv-signs li{margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px;padding:14px;border:1px solid var(--dv-line);border-radius:var(--dv-r-lg);background:var(--vk-surface);transition:border-color .18s,background-color .18s}
-.dv-signs li:has([aria-pressed="true"]){border-color:var(--dv-line-2)}
-.dv-signs li:has(.dv-opt-yes[aria-pressed="true"]){border-color:color-mix(in oklab,var(--vk-urgent) 55%,var(--vk-surface));background:var(--dv-red-tint)}
-.dv-sign-name{grid-column:1 / -1;overflow-wrap:anywhere;font-weight:650;font-size:1.05rem;padding:0 2px 4px}
-.dv-signs button{min-width:56px;min-height:56px;justify-content:flex-start;padding-inline:14px}
-.dv-opt-yes[aria-pressed="true"]{border-color:var(--vk-urgent);box-shadow:inset 0 0 0 1px var(--vk-urgent);background:var(--vk-surface)}
-.dv-opt-yes[aria-pressed="true"]>.dv-box{box-shadow:inset 0 0 0 10px var(--vk-urgent)}
-.dv-src{display:block;color:var(--vk-textDim);font-size:.82rem;font-weight:600}
-.dv-src a{color:var(--vk-accent)}
-.dv-check>.dv-cta{width:100%}
-
 /* Quotes */
 .dv-quote p{font-weight:500}
+.dv-quote p[lang="en"]:not(.dv-draft){font-family:"${FAMILY.quote}",Georgia,serif;font-style:italic;font-size:17px;line-height:1.4}
 .dv-quote cite{display:block;color:var(--vk-text);font-size:.85rem;font-style:inherit;margin-top:6px}
 .dv-quote a{color:var(--vk-accent)}
 .dv-draft{margin-top:10px!important;padding-top:10px;border-top:1px dashed var(--dv-line-2);color:var(--vk-text)}

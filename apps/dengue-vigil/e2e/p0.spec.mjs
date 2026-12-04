@@ -1,6 +1,6 @@
 // Dengue Vigil P0 journeys (DV-E), English UI. Time travel uses page.clock after a warm visit.
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousA11y, langButtons, openApp, openMoreRow, openSettings, startApp } from "../../../tools/e2e/helpers.mjs";
+import { dvStartWatch, expectNoSeriousA11y, langButtons, openApp, openMoreRow, openSettings, startApp } from "../../../tools/e2e/helpers.mjs";
 
 const HOUR = 3_600_000;
 const tab = (page, name) => page.locator("nav").getByRole("button", { name, exact: true });
@@ -50,7 +50,7 @@ test("fever breaks: the 48-hour watch opens and asks for a first sign check", as
   await setup(page);
   await expect(page.getByText("The watch starts when you record that the fever has come down.")).toBeVisible();
   await page.getByRole("button", { name: "The fever has come down", exact: true }).click();
-  await page.getByRole("button", { name: "Yes", exact: true }).click();
+  await dvStartWatch(page);
   await expect(page.getByText("Time since the fever came down")).toBeVisible();
   await expect(page.getByText("Do the first warning-sign check now.")).toBeVisible();
   await expect(page.getByText("Keep watching until a clinician confirms recovery.")).toBeVisible();
@@ -59,8 +59,9 @@ test("fever breaks: the 48-hour watch opens and asks for a first sign check", as
 test("warning sign: one urgent alert, with a Why view that quotes the source", async ({ page }) => {
   await setup(page);
   await tab(page, "Check").click();
+  // A Yes saves the check at once and opens Go to hospital now; the alert is on screen there too.
   await page.locator(".dv-signs li").first().locator("button").first().click();
-  await page.getByRole("button", { name: "Save check", exact: true }).click();
+  await expect(page.locator(".vk-urgent")).toHaveAttribute("aria-current", "page");
   const alert = page.getByRole("alert");
   await expect(alert).toHaveCount(1);
   await expect(alert).toContainText("A warning sign was reported. Go to hospital now.");
@@ -115,11 +116,13 @@ test("Go to hospital now: on every tab; 999 and 16263 come from verified records
   await page.locator(".vk-urgent").click();
   const panel = page.locator("section[aria-labelledby=vk-help-title]");
   await expect(panel).toContainText("Emergency (999)");
-  await expect(panel.getByRole("link", { name: "999", exact: true })).toHaveAttribute("href", "tel:999");
+  // DV-S9 call rows: "Call 999" over the line name, the whole row is the link; the source link is under it.
+  await expect(panel.locator("a.dv-hospital-row[href='tel:999']")).toContainText("Call 999");
   await expect(panel).toContainText("Health helpline (DGHS), advice only");
-  await expect(panel.getByRole("link", { name: "16263", exact: true })).toHaveAttribute("href", "tel:16263");
+  await expect(panel.locator("a.dv-hospital-row[href='tel:16263']")).toContainText("Call 16263");
   await expect(panel.locator("small a")).toHaveCount(2);
-  await expect(panel).toContainText("Call your local emergency number.");
+  // U2-R36.4: the local-number line shows only when no number is verified.
+  await expect(panel).not.toContainText("Call your local emergency number.");
   await panel.getByRole("button", { name: "Open clinic card" }).click();
   await expect(page.getByRole("heading", { name: "Clinic card" })).toBeVisible();
 });
