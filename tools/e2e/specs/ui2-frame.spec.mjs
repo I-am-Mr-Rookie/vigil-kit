@@ -30,7 +30,8 @@ test("R11.6: Settings, Handoff and Transfer through More; a Back chip returns to
   await expect(page.locator("main h2").first()).toBeVisible();
   await openMoreRow(page, rows.transfer);
   await expect(page.locator("main").getByRole("button", { name: "Save a copy to a file" })).toBeVisible();
-  const chip = page.locator("header .vk-backchip");
+  // Dengue Vigil (Run D): a round Back button; Witching Hour keeps the chip.
+  const chip = page.locator(appOf() === "dengue-vigil" ? "header .vk-backcircle" : "header .vk-backchip");
   await expect(chip).toHaveAttribute("aria-label", /More/);
   await chip.click();
   await expect(page.locator("#vk-more")).toBeVisible();
@@ -46,10 +47,13 @@ test("dock: nav named Main with 4 items, aria-current on the open tab, More open
   await expect(navButtons(page).nth(1)).toHaveAttribute("aria-current", "page");
   await expect(navButtons(page).first()).not.toHaveAttribute("aria-current", "page");
   await openMore(page);
-  await expect(navButtons(page).last()).toHaveAttribute("aria-expanded", "true");
+  // Dengue Vigil's More is a page: the item is the current page, not a popup.
+  if (appOf() === "dengue-vigil") await expect(navButtons(page).last()).toHaveAttribute("aria-current", "page");
+  else await expect(navButtons(page).last()).toHaveAttribute("aria-expanded", "true");
 });
 
 test("sheet: closes on scrim, Escape and Back; focus returns to More; the pill stays on top and works", async ({ page }) => {
+  test.skip(appOf() === "dengue-vigil", "Dengue Vigil's More is a full page (Run D); its Start and Temperature sheets are covered in ui2-flow and ui2-log");
   await openApp(page);
   await startApp(page);
   const more = page.locator('[data-dock="more"]');
@@ -130,6 +134,7 @@ for (const vp of [{ width: 360, height: 640, h: 52 }, { width: 390, height: 844,
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("12.10: opening and closing the More sheet starts no animation", async ({ page }) => {
+    test.skip(appOf() === "dengue-vigil", "Dengue Vigil's More is a full page (Run D)");
     await openApp(page);
     await startApp(page);
     await openMore(page);

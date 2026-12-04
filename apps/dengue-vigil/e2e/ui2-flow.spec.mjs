@@ -153,7 +153,7 @@ test.describe("English, 390 x 844", () => {
     await expect(go.locator(".dv-hospital-list li", { hasText: "persistent vomiting" })).toContainText("Yes");
     await expect(go).toContainText("People with these severe symptoms should seek care immediately.");
     await expect(go.locator("h2")).toHaveText("Go to hospital now");
-    await expect(go.locator('[lang="bn"]').first()).toContainText("\u09B9\u09BE\u09B8\u09AA\u09BE\u09A4\u09BE\u09B2"); // the Bangla title line
+    await expect(go.locator(".dv-hospital-other")).toContainText("\u09B9\u09BE\u09B8\u09AA\u09BE\u09A4\u09BE\u09B2"); // the Bangla title line
     await expect(go.locator("a.dv-hospital-row")).toHaveCount(2);
     await expect(go.getByRole("button", { name: /Open clinic card/ })).toBeVisible();
     await expect(page.getByRole("alert")).toHaveCount(1);

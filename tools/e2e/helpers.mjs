@@ -82,6 +82,16 @@ export async function openSettings(page) {
 /** Language buttons in Settings: [0] English, [1] Bangla. */
 export const langButtons = (page) => page.locator("fieldset").first().locator("button");
 
+/** Sets the language in Settings: Dengue Vigil has one Language row that switches it; Witching Hour has English and Bangla buttons. */
+export async function setLang(page, lang) {
+  const row = page.locator("[data-lang-row]");
+  if (await row.count()) {
+    if ((await page.locator("html").getAttribute("lang")) !== lang) await row.click();
+    return;
+  }
+  await langButtons(page).nth(lang === "en" ? 0 : 1).click();
+}
+
 /** Fails on serious or critical axe violations. Returns all violations for logging. */
 export async function expectNoSeriousA11y(page, label) {
   // Scan the settled screen, not a frame of a sheet rising (T5).

@@ -7,7 +7,7 @@ import { asDuration, effectiveEvents, type Instant, makeFormatter, makeTranslato
 import { withCore } from "@vigil/core/ui";
 import { emergencyNumbers } from "../data/emergency.js";
 import { buildClinicCard, renderClinicText } from "../logic/clinicCard.js";
-import { clock12 } from "../logic/clock.js";
+import { clock12, dayOfWeek, weekdayShort } from "../logic/clock.js";
 import { G } from "./today.js";
 
 function Row(props: { en: string; bn: string; children: ComponentChildren }) {
@@ -19,6 +19,34 @@ function Row(props: { en: string; bn: string; children: ComponentChildren }) {
       </div>
       <div class="dv-vv">{props.children}</div>
     </div>
+  );
+}
+
+/** The card as plain text, English then Bangla (what Copy card text puts on the clipboard). */
+function clinicText(ctx: ScreenContext): string {
+  const card = buildClinicCard(ctx.snapshot);
+  const tz = ctx.vigil.clock.tzOffsetMin();
+  const cat = withCore(ctx.vigil.config.catalogs);
+  const side = (lang: Lang): string => {
+    const tr = makeTranslator(lang, cat, () => undefined);
+    return renderClinicText(card, tr, makeFormatter(lang, lang === "bn" ? "native" : "western", tr), tz);
+  };
+  return [side("en"), side("bn")].join("\n\n");
+}
+
+/** The round copy button in the top bar (the prototype's second circle on the clinic card). */
+export function ClinicCopyCircle(props: { ctx: ScreenContext }) {
+  const { ctx } = props;
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      class="dv-circle dv-noprint"
+      aria-label={copied ? ctx.t("dv.card.copied") : ctx.t("dv.card.copy")}
+      onClick={() => void navigator.clipboard?.writeText(clinicText(ctx)).then(() => setCopied(true))}
+    >
+      <G id="copy" size={20} />
+    </button>
   );
 }
 
@@ -36,7 +64,8 @@ export function ClinicCard(ctx: ScreenContext) {
   const [copied, setCopied] = useState(false);
   const numbers = emergencyNumbers();
   const none = t("dv.card.none");
-  const at = (i: Instant | null): string => (i === null ? none : fmt.absolute(i, tz));
+  // Weekday and clock time, as on the prototype ("Tue 8:40 pm"), in the language of the screen.
+  const at = (i: Instant | null): string => (i === null ? none : `${weekdayShort(ctx.lang, dayOfWeek(i, tz))} ${clock12(i, tz, ctx.lang, fmt)}`);
   const pair = (k: string): { en: string; bn: string } => ({ en: en.t(k), bn: bn.t(k) });
   const row = (k: string, value: ComponentChildren) => {
     const l = pair(k);
@@ -111,7 +140,7 @@ export function ClinicCard(ctx: ScreenContext) {
         <button
           type="button"
           class="dv-ghost"
-          onClick={() => void navigator.clipboard?.writeText([en.text, bn.text].join("\n\n")).then(() => setCopied(true))}
+          onClick={() => void navigator.clipboard?.writeText(clinicText(ctx)).then(() => setCopied(true))}
         >
           <G id="copy" size={20} />
           {copied ? t("dv.card.copied") : t("dv.card.copy")}

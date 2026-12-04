@@ -291,7 +291,6 @@ export function WatchCard(props: { view: TodayView; t: Translate; fmt: Formatter
           <span class="dv-tl-now" style={`left:${pct(tl.now)}`} />
         </div>
         {tl.label ? <p class="dv-window">{t("dv.today.window")}</p> : null}
-        {view.elapsedMs < 48 * MS_PER_HOUR ? <p class="dv-marker dv-keep">{t("dv.watch.keep")}</p> : null}
         {tl.label && view.elapsedMs >= 24 * MS_PER_HOUR ? (
           <p class="dv-marker">
             <span class="dv-diamond" aria-hidden="true" />

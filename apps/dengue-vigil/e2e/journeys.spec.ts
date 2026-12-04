@@ -71,7 +71,7 @@ test("language toggle switches to English", async ({ page }) => {
   await start(page);
   await page.getByRole("navigation").getByRole("button", { name: "আরও", exact: true }).click();
   await page.locator('[data-row="settings"]').click();
-  await page.locator("fieldset").getByRole("button", { name: "English" }).click();
+  await page.locator("[data-lang-row]").click();
   await expect(page.getByRole("navigation").getByRole("button", { name: "More", exact: true })).toBeVisible();
 });
 

@@ -55,7 +55,7 @@ test.describe("English, 390 x 844", () => {
   test("DV-S8 Log: title, four square cards in order, one-tap urine and vomit, toast, Undo then Undone, rows slide in", async ({ page }) => {
     await setup(page);
     await toLog(page);
-    await expect(main(page).getByRole("heading", { level: 1 })).toHaveText("log.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("log."); // the title is in the top row (Run D)
     await expect(page.locator(".dv-actions [data-sq]")).toHaveCount(5); // four cards, and the With blood chip
     await expect(page.locator(".dv-sq")).toHaveCount(4);
     await expect(page.locator(".dv-sq-main b")).toHaveText(["Temperature", "Passed urine", "Vomited", "Medicines"]);
@@ -115,10 +115,14 @@ test.describe("English, 390 x 844", () => {
     await shot(page, "dv-more-390x844-en-day");
     await expectNoSeriousA11y(page, "more");
     await page.locator('[data-row="settings"]').click();
-    await expect(page.locator(".dv-set-note")).toContainText("Auto uses night colors from 6 pm to 6 am");
-    await expect(page.locator(".dv-set-interval .vk-pill")).toHaveCount(5);
-    await page.locator(".dv-set-interval .vk-pill").nth(2).click();
-    await expect(page.locator('.dv-set-interval .vk-pill[aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("settings.");
+    await expect(page.locator(".vk-choice-hint")).toContainText("Auto uses night colors from 6 pm to 6 am");
+    // Run D: Language and Check every are two chevron rows; Check every opens a sheet with the five chips.
+    await page.locator("[data-every-row]").click();
+    await expect(page.locator("#dv-every .vk-pill")).toHaveCount(5);
+    await page.locator("#dv-every .vk-pill").nth(2).click();
+    await page.locator("#dv-every").waitFor({ state: "detached" });
+    await expect(page.locator("[data-every-row] em")).toHaveText("2 h");
     await shot(page, "dv-settings-390x844-en-day");
     await expectNoSeriousA11y(page, "settings");
     await page.locator('[data-dock="home"]').click();
@@ -177,7 +181,7 @@ test.describe("Bangla, 390 x 844", () => {
   test("Log, temperature, Settings and the card in Bangla (draft), no serious a11y findings", async ({ page }) => {
     await setup(page);
     await toLog(page);
-    await expect(main(page).getByRole("heading", { level: 1 })).toHaveText("\u09B2\u09BF\u0996\u09C1\u09A8");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("\u09B2\u09BF\u0996\u09C1\u09A8");
     await expect(page.locator(".dv-pill-o")).toHaveText("\u09B0\u0995\u09CD\u09A4\u09B8\u09B9");
     await shot(page, "dv-log-390x844-bn-day");
     await expectNoSeriousA11y(page, "bn log");

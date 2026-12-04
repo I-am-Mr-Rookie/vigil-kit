@@ -24,11 +24,12 @@ const ITEMS = [
   ["handoff summary", ["dock:more", "more:handoff"], (p) => btn(p, "Confirm handoff")],
   ["transfer", ["dock:more", "more:transfer"], (p) => btn(p, "Save a copy to a file")],
   ["settings: language (top bar)", [], (p) => p.locator("header .dv-pill")],
-  ["settings: language, digits (Settings)", ["dock:more", "more:settings"], (p) => main(p).locator("fieldset").nth(1)],
-  ["settings: check interval (Settings)", ["dock:more", "more:settings"], (p) => p.locator(".dv-set-interval")],
+  ["settings: language (Settings)", ["dock:more", "more:settings"], (p) => p.locator("[data-lang-row]")],
+  ["settings: digits (Settings)", ["dock:more", "more:settings"], (p) => main(p).locator("fieldset").first()],
+  ["settings: check interval (Settings)", ["dock:more", "more:settings"], (p) => p.locator("[data-every-row]")],
   ["settings: theme", ["dock:more", "more:settings"], (p) => main(p).getByRole("button", { name: /Auto/ })],
   ["about and sources", ["dock:more", "more:about"], (p) => main(p).getByRole("heading", { name: "About" })],
-  ["log tab", ["dock:log"], (p) => main(p).getByRole("heading", { name: "Log" })],
+  ["log tab", ["dock:log"], (p) => p.getByRole("heading", { name: "log." })],
 ];
 
 async function walk(page, path) {

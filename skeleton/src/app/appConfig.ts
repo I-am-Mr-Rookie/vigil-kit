@@ -18,6 +18,8 @@ export interface ScreenContext {
   readonly lang: Lang;
   /** Opens a tab by id: an app tab, or "core.subjects" for the people screen. */
   readonly go?: (tabId: string) => void;
+  /** Switches the app language and saves it, as the top bar language button does. Set only when the app has a frame (`ui`). */
+  readonly setLang?: (l: Lang) => void;
   /** Opens the help panel (the screen behind the urgent action), as a tap on that action does. Set only when the app has a frame (`ui`). */
   readonly openHelp?: () => void;
   /** Note-level alerts, drawn by the core, when `UiConfig.notesInScreen` is on and the Home tab is open. The app places this node. */
@@ -136,6 +138,8 @@ export interface MoreRow {
   readonly glyph: string;
   /** App-defined tint name for the icon tile, set as `data-tone`. */
   readonly tone?: string;
+  /** With `UiConfig.morePage`: rows with the same group id share one card, in order. */
+  readonly group?: string;
   readonly target: UiTarget;
 }
 
@@ -154,6 +158,8 @@ export interface TopBarContext {
   readonly setLang: (l: Lang) => void;
   /** Null during first run or while the snapshot loads. */
   readonly ctx: ScreenContext | null;
+  /** The screen under the bar: its tab id ("home", an app tab, "core.settings", "core.more", ...), whether the help page is open, and whether it was opened from the More page. */
+  readonly screen?: { readonly id: string; readonly help: boolean; readonly fromMore: boolean };
 }
 
 export interface UiConfig {
@@ -178,4 +184,13 @@ export interface UiConfig {
   readonly topBelow?: (c: TopBarContext) => VNode | null;
   /** App controls drawn at the top of core Settings. */
   readonly settings?: (ctx: ScreenContext) => VNode;
+  /**
+   * More is a full page (rows in grouped cards) and not a sheet, and screens opened from it have a round Back button to it.
+   * `titleKey` names the page (the app draws the title in its top bar). The page root is `#vk-more`.
+   */
+  readonly morePage?: { readonly titleKey: string };
+  /** Hints under the Auto, Day and Night choices in Settings (for example when Auto turns night colors on). */
+  readonly themeHints?: (ctx: ScreenContext) => Readonly<Partial<Record<"auto" | "day" | "night", string>>>;
+  /** The app draws the language choice itself in `settings` (with `ScreenContext.setLang`), so core Settings omits it. */
+  readonly settingsOwnsLanguage?: boolean;
 }

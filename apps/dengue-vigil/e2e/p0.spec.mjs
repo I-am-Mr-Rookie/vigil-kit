@@ -1,6 +1,6 @@
 // Dengue Vigil P0 journeys (DV-E), English UI. Time travel uses page.clock after a warm visit.
 import { expect, test } from "@playwright/test";
-import { dvStartWatch, expectNoSeriousA11y, langButtons, openApp, openMoreRow, openSettings, startApp } from "../../../tools/e2e/helpers.mjs";
+import { dvStartWatch, expectNoSeriousA11y, setLang, openApp, openMoreRow, openSettings, startApp } from "../../../tools/e2e/helpers.mjs";
 
 const HOUR = 3_600_000;
 const tab = (page, name) => page.locator("nav").getByRole("button", { name, exact: true });
@@ -11,7 +11,7 @@ async function setup(page, { clock = false } = {}) {
   if (clock) await page.clock.install();
   await startApp(page);
   await openSettings(page);
-  await langButtons(page).nth(0).click();
+  await setLang(page, "en");
   await tab(page, "Today").click();
   await page.getByRole("button", { name: "A child", exact: true }).click();
   await page.locator("main").getByRole("button", { name: "Today", exact: true }).click();
@@ -29,7 +29,7 @@ test(`sign-check buttons meet target size and axe is clean (${lng})`, async ({ p
   await setup(page);
   if (lng === "bn") {
     await openSettings(page);
-    await langButtons(page).nth(1).click();
+    await setLang(page, "bn");
   }
   await page.locator("nav button").nth(1).click();
   await expectNoSeriousA11y(page, "signs-" + lng);
@@ -53,7 +53,8 @@ test("fever breaks: the 48-hour watch opens and asks for a first sign check", as
   await dvStartWatch(page);
   await expect(page.getByText("Time since the fever came down")).toBeVisible();
   await expect(page.getByText("Do the first warning-sign check now.")).toBeVisible();
-  await expect(page.getByText("Keep watching until a clinician confirms recovery.")).toBeVisible();
+  // Run D (prototype): the keep-watching line shows only past 48 hours, not at the start of the watch.
+  await expect(page.getByText("Keep watching until a clinician confirms recovery.")).toHaveCount(0);
 });
 
 test("warning sign: one urgent alert, with a Why view that quotes the source", async ({ page }) => {
@@ -79,7 +80,7 @@ test("urine: counter, then the urgent alert after the cited gap, with a Why view
   await page.reload(); // the app must start under the fake clock
   await startApp(page);
   await openSettings(page);
-  await langButtons(page).nth(0).click();
+  await setLang(page, "en");
   await tab(page, "Today").click();
   await page.getByRole("button", { name: "A child", exact: true }).click();
   await page.locator("main").getByRole("button", { name: "Today", exact: true }).click();
@@ -137,7 +138,7 @@ test("clinic card shows the English label with the Bangla label under it", async
 test("Bangla sign check shows official IEDCR text with its source link; other items are tagged DRAFT", async ({ page }) => {
   await setup(page);
   await openSettings(page);
-  await langButtons(page).nth(1).click();
+  await setLang(page, "bn");
   await page.locator("nav button").nth(1).click();
   await expect(page.locator(".dv-src a")).toHaveCount(4);
   await expect(page.locator(".dv-src a").first()).toHaveAttribute("href", /iedcr\.portal\.gov\.bd/);

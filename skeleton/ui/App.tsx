@@ -13,11 +13,11 @@ import { AlertStack, WhyView } from "./Alerts.js";
 import { AppShell, HelpPanel } from "./AppShell.js";
 import { VigilContext, type VigilUi } from "./context.js";
 import { Dock, MORE_ID, UrgentPill } from "./Dock.js";
-import { BackChip, FALLBACK_GLYPHS, Frame, TopBar } from "./Frame.js";
+import { BackChip, BackCircle, FALLBACK_GLYPHS, Frame, TopBar } from "./Frame.js";
 import { UndoBar } from "./Log.js";
 import { About, DeleteAll, DigitStyleToggle, FirstRun, LanguageToggle, MotionToggle } from "./Settings.js";
 import { applyMotion, moveFor, moveIn, saveMotion, type Motion, type ScreenMove } from "./motion.js";
-import { MoreSheet } from "./Sheet.js";
+import { MorePage, MoreSheet } from "./Sheet.js";
 import { devicePrefersDark, hasThemeChoice, resolveTheme, THEME_META_KEY, themeFor, ThemeChoiceField, ThemeToggle, type ThemeChoice } from "./ThemeSwitch.js";
 import { applyTheme, applyThemeFaded, localMinutes, type ThemeMode } from "./theme.js";
 import { prefersReducedMotion } from "./Sheet.js";
@@ -30,6 +30,7 @@ export const SUBJECT_META_KEY = "core.subject.selected";
 const THEME_RECHECK_MS = 60_000;
 const UNDONE_MS = 2200;
 const SETTINGS_TAB = "core.settings";
+const MORE_TAB = "core.more";
 const HANDOFF_TAB = "core.handoff";
 const TRANSFER_TAB = "core.transfer";
 const SUBJECTS_TAB = "core.subjects";
@@ -58,7 +59,7 @@ function TabIcon(props: { id: string }) {
 }
 
 /** `via: "more"` marks a screen opened from the More sheet: its top bar shows a Back chip to More. */
-type View = { k: "tab"; id: string; via?: "more" } | { k: "why"; alert: Alert } | { k: "about"; back: string };
+type View = { k: "tab"; id: string; via?: "more"; back?: { id: string; via?: "more" } } | { k: "why"; alert: Alert } | { k: "about"; back: string };
 
 export interface AppProps {
   readonly config: AppConfig;
@@ -195,8 +196,38 @@ export function App(props: AppProps) {
     // A dock screen opened from another screen (Today to Check) is a dock move, not a screen from More: no Back chip.
     const dock = config.ui?.dock.some((d) => d.id === tabId && d.id !== MORE_ID) === true;
     if (dock) setLastDock(tabId);
-    setView(dock ? { k: "tab", id: tabId } : { k: "tab", id: tabId, via: "more" });
+    const from = view.k === "tab" && view.id !== tabId ? { back: { id: view.id, ...(view.via === undefined ? {} : { via: view.via }) } } : {};
+    setView(dock ? { k: "tab", id: tabId } : { k: "tab", id: tabId, via: "more", ...from });
     scrollTop();
+  };
+  const morePage = config.ui?.morePage !== undefined;
+  const openRow = (r: MoreRow): void => {
+    if (r.target.kind === "href") {
+      // The page is replaced; the sheet's history entry stays behind it, which Back handles as a plain reload.
+      globalThis.location.assign(r.target.href);
+      return;
+    }
+    setMoreOpen(false);
+    setHelp(false);
+    const tg = r.target;
+    if (tg.kind === "core") {
+      if (tg.id === "about") setView({ k: "about", back: morePage ? MORE_TAB : lastDock });
+      else setView({ k: "tab", id: CORE_TAB[tg.id], via: "more" });
+    } else setView({ k: "tab", id: tg.id, via: "more" });
+    scrollTop();
+  };
+  const goBack = (): void => {
+    if (!morePage) {
+      setView({ k: "tab", id: lastDock });
+      setMoreOpen(true);
+      return;
+    }
+    setView(view.k === "tab" && view.back !== undefined ? { k: "tab", id: view.back.id, ...(view.back.via === undefined ? {} : { via: view.back.via }) } : { k: "tab", id: MORE_TAB });
+    scrollTop();
+  };
+  const changeLang = (l: Lang): void => {
+    setLang(l);
+    void saveLang(meta, l);
   };
   const notesInScreen = config.ui?.notesInScreen === true && !firstRun && view.k === "tab" && view.id === "home";
   const ctx: ScreenContext | null =
@@ -209,7 +240,7 @@ export function App(props: AppProps) {
           fmt,
           lang,
           go,
-          ...(config.ui !== undefined ? { openHelp } : {}),
+          ...(config.ui !== undefined ? { openHelp, setLang: changeLang } : {}),
           notes: notesInScreen ? (
             <AlertStack
               alerts={snap.eval.alerts.filter((a) => a.severity === "info")}
@@ -241,10 +272,6 @@ export function App(props: AppProps) {
     setWatchId(w.id);
     setFirstRun(true);
   };
-  const changeLang = (l: Lang): void => {
-    setLang(l);
-    void saveLang(meta, l);
-  };
   const changeDigits = (d: DigitStyle): void => {
     setDigits(d);
     void saveDigits(meta, d);
@@ -271,10 +298,10 @@ export function App(props: AppProps) {
     body = (
       <>
         {config.ui?.settings !== undefined && ctx !== null ? config.ui.settings(ctx) : null}
-        <LanguageToggle lang={lang} t={t} onChange={changeLang} />
+        {config.ui?.settingsOwnsLanguage === true ? null : <LanguageToggle lang={lang} t={t} onChange={changeLang} />}
         <DigitStyleToggle digits={digits} t={t} onChange={changeDigits} />
         <MotionToggle motion={motion} t={t} onChange={changeMotion} />
-        {config.ui !== undefined && themed ? <ThemeChoiceField choice={themeChoice} t={t} onChange={changeTheme} /> : null}
+        {config.ui !== undefined && themed ? <ThemeChoiceField choice={themeChoice} t={t} onChange={changeTheme} hints={ctx !== null ? config.ui.themeHints?.(ctx) : undefined} /> : null}
         <button type="button" class="vk-btn" onClick={() => setView({ k: "about", back: SETTINGS_TAB })}>
           {t("core.settings.about")}
         </button>
@@ -292,6 +319,8 @@ export function App(props: AppProps) {
         <DeleteAll t={t} onDelete={wipe} />
       </>
     );
+  } else if (view.id === MORE_TAB && config.ui?.morePage !== undefined) {
+    body = <MorePage rows={config.ui.more} t={t} glyphs={config.ui.glyphs} label={t(config.ui.morePage.titleKey)} onPick={openRow} />;
   } else if (view.id === SUBJECTS_TAB && subjects && current !== undefined) {
     // The people switcher is in the banner on every screen; this view adds rename and remove for the open person.
     body = (
@@ -385,32 +414,21 @@ export function App(props: AppProps) {
         setLang={changeLang}
         onDock={(id) => {
           setHelp(false);
+          if (id === MORE_ID && morePage) {
+            setMoreOpen(false);
+            setView({ k: "tab", id: MORE_TAB });
+            scrollTop();
+            return;
+          }
           if (id === MORE_ID) return setMoreOpen((o) => !o);
           setMoreOpen(false);
           setView({ k: "tab", id });
           setLastDock(id);
           scrollTop();
         }}
-        onRow={(r) => {
-          if (r.target.kind === "href") {
-            // The page is replaced; the sheet's history entry stays behind it, which Back handles as a plain reload.
-            globalThis.location.assign(r.target.href);
-            return;
-          }
-          setMoreOpen(false);
-          setHelp(false);
-          const tg = r.target;
-          if (tg.kind === "core") {
-            if (tg.id === "about") setView({ k: "about", back: lastDock });
-            else setView({ k: "tab", id: CORE_TAB[tg.id], via: "more" });
-          } else setView({ k: "tab", id: tg.id, via: "more" });
-          scrollTop();
-        }}
+        onRow={openRow}
         onCloseMore={() => setMoreOpen(false)}
-        onBackToMore={() => {
-          setView({ k: "tab", id: lastDock });
-          setMoreOpen(true);
-        }}
+        onBackToMore={goBack}
         onUrgent={openHelp}
         onHelpLink={(id) => {
           setHelp(false);
@@ -487,7 +505,10 @@ function eventLabel(config: AppConfig, snap: WatchSnapshot | null, t: Translate,
 /** Which dock item is lit: More while its sheet is open; a dock tab when it is the open screen; else none. */
 export function activeDockItem(ui: UiConfig, view: { k: string; id?: string; via?: string }, moreOpen: boolean, help: boolean): string | null {
   if (moreOpen) return MORE_ID;
-  if (help || view.k !== "tab" || view.via === "more") return null;
+  if (help) return null;
+  // With a More page, More stays lit on the page and on every screen opened from it.
+  if (ui.morePage !== undefined && (view.k === "about" || (view.k === "tab" && (view.id === MORE_TAB || view.via === "more")))) return MORE_ID;
+  if (view.k !== "tab" || view.via === "more") return null;
   return ui.dock.some((d) => d.id === view.id && d.id !== MORE_ID) ? (view.id ?? null) : null;
 }
 
@@ -516,10 +537,12 @@ function FramedApp(p: {
   onHelpClose: () => void;
 }) {
   const { ui, config, t, lang } = p;
-  const tbc: TopBarContext = { lang, t, setLang: p.setLang, ctx: p.ctx };
   const moreItem = ui.dock[ui.dock.length - 1];
   const moreLabel = moreItem ? t(moreItem.labelKey) : MORE_ID;
   const fromMore = p.view.k === "tab" && p.view.via === "more" && !p.help && !p.firstRun;
+  const tbc: TopBarContext = { lang, t, setLang: p.setLang, ctx: p.ctx, screen: { id: p.help ? "help" : p.view.k === "tab" ? p.view.id : p.view.k, help: p.help, fromMore } };
+  const backTo = p.view.k === "tab" && p.view.back !== undefined ? ui.dock.find((d) => d.id === (p.view as { back: { id: string } }).back.id && d.id !== MORE_ID) : undefined;
+  const backLabel = backTo !== undefined ? t(backTo.labelKey) : moreLabel;
   // T1 / T4: the screen moves in when the view changes. Rank: dock order, then screens opened from More, then help (rises).
   const main = useRef<HTMLElement>(null);
   const rank = useRef<{ key: string; n: number } | null>(null);
@@ -537,7 +560,17 @@ function FramedApp(p: {
   return (
     <Frame>
       <TopBar
-        left={fromMore ? <BackChip label={moreLabel} name={t("core.nav.backTo", { place: moreLabel })} glyph={ui.glyphs["back"]} onBack={p.onBackToMore} /> : ui.wordmark(tbc)}
+        left={
+          fromMore ? (
+            ui.morePage !== undefined ? (
+              <BackCircle name={t("core.nav.backTo", { place: backLabel })} glyph={ui.glyphs["back"]} onBack={p.onBackToMore} />
+            ) : (
+              <BackChip label={moreLabel} name={t("core.nav.backTo", { place: moreLabel })} glyph={ui.glyphs["back"]} onBack={p.onBackToMore} />
+            )
+          ) : (
+            ui.wordmark(tbc)
+          )
+        }
         right={ui.topRight?.(tbc) ?? null}
         below={ui.topBelow?.(tbc) ?? null}
       />
@@ -545,11 +578,12 @@ function FramedApp(p: {
       <main class="vk-main" ref={main}>
         {p.help ? <HelpPanel config={config} t={t} ctx={p.ctx} onLink={p.onHelpLink} onClose={p.onHelpClose} /> : p.body}
       </main>
-      {p.firstRun ? null : <MoreSheet open={p.moreOpen} title={moreLabel} rows={ui.more} t={t} glyphs={ui.glyphs} onPick={p.onRow} onClose={p.onCloseMore} />}
+      {p.firstRun || ui.morePage !== undefined ? null : <MoreSheet open={p.moreOpen} title={moreLabel} rows={ui.more} t={t} glyphs={ui.glyphs} onPick={p.onRow} onClose={p.onCloseMore} />}
       {p.toast}
       <div class={ui.dockPlacement === "above" ? "vk-dockbar vk-dockbar-above" : "vk-dockbar"}>
+        {ui.dockPlacement === "above" ? <div class="vk-fade" aria-hidden="true" /> : null}
         {p.firstRun ? null : (
-          <Dock items={ui.dock} active={activeDockItem(ui, p.view, p.moreOpen, p.help)} moreOpen={p.moreOpen} label={t("core.nav.main")} t={t} glyphs={ui.glyphs} onPick={p.onDock} />
+          <Dock items={ui.dock} active={activeDockItem(ui, p.view, p.moreOpen, p.help)} moreOpen={p.moreOpen} morePage={ui.morePage !== undefined} label={t("core.nav.main")} t={t} glyphs={ui.glyphs} onPick={p.onDock} />
         )}
         <UrgentPill
           variant={ui.urgent.variant}
