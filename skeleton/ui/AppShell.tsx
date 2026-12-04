@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { AppConfig, ScreenContext } from "../src/app/appConfig.js";
 import type { Translate } from "../src/i18n/catalog.js";
+import { FALLBACK_GLYPHS, Glyph } from "./Frame.js";
 
 export function HelpButton(props: { label: string; onPress: () => void }) {
   return (
@@ -20,12 +21,37 @@ export function HelpPanel(props: {
   onClose: () => void;
 }) {
   const { help } = props.config;
+  const title = <h2 id="vk-help-title">{props.t(help.titleKey)}</h2>;
+  // Optional header block (back button, title, lead line). Apps that set neither get the plain title.
+  const head =
+    help.backKey === undefined && help.leadKey === undefined ? (
+      title
+    ) : (
+      <div class="vk-help-head">
+        {help.backKey !== undefined ? (
+          <button type="button" class="vk-help-back" aria-label={props.t(help.backKey)} onClick={props.onClose}>
+            <Glyph d={FALLBACK_GLYPHS["back"]} size={22} />
+          </button>
+        ) : null}
+        {title}
+        {help.leadKey !== undefined ? <p class="vk-help-lead">{props.t(help.leadKey)}</p> : null}
+      </div>
+    );
   return (
     <section class="vk-panel" aria-labelledby="vk-help-title">
-      <h2 id="vk-help-title">{props.t(help.titleKey)}</h2>
+      {head}
       <ul>
         {help.items.map((i) => (
-          <li key={i.id}>{props.t(i.textKey)}</li>
+          <li key={i.id}>
+            {help.itemSources === true && i.citation !== null ? (
+              <>
+                <span class="vk-help-q">{props.t(i.textKey)}</span>
+                <span class="vk-help-src">{i.citation.sourceName}</span>
+              </>
+            ) : (
+              props.t(i.textKey)
+            )}
+          </li>
         ))}
       </ul>
       {(help.extras ?? []).map((x) => (
@@ -53,9 +79,11 @@ export function HelpPanel(props: {
           ))}
         </ul>
       )}
-      <button type="button" class="vk-btn" onClick={props.onClose}>
-        {props.t("core.ok")}
-      </button>
+      {help.backKey === undefined ? (
+        <button type="button" class="vk-btn" onClick={props.onClose}>
+          {props.t("core.ok")}
+        </button>
+      ) : null}
     </section>
   );
 }

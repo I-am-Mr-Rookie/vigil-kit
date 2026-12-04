@@ -3,7 +3,7 @@ import { en } from "./copy/en.js";
 import { citedBlocks, enabledBlocks } from "./data/citedBlocks.js";
 import { eventTypes } from "./data/eventTypes.js";
 import { rules } from "./data/rules.js";
-import { candleTheme } from "./data/theme.js";
+import { dayTheme, nightTheme } from "./data/theme.js";
 import { screens } from "./screens/index.js";
 import { helpExtras } from "./screens/Cited.js";
 import { ui } from "./nav.js";
@@ -28,7 +28,8 @@ export const config: AppConfig = {
   // English only in v1 (SK-REQ-6): bn stays empty.
   catalogs: { en: { ...en, ...blockCatalog }, bn: {} },
   defaultLang: "en",
-  theme: candleTheme,
+  theme: nightTheme,
+  themes: { night: nightTheme, day: dayTheme },
   screens,
   help: {
     buttonLabelKey: "help.button",
@@ -39,6 +40,10 @@ export const config: AppConfig = {
     extras: helpExtras(helpSource),
     numbers: [],
     fallbackKey: "help.fallback",
+    // Prototype: a back button, "A health service (NHS) says:" under the title (both quotes are NHS), and each quote's source line.
+    leadKey: "wh.lead.nhs",
+    backKey: "wh.help.back",
+    itemSources: true,
   },
   firstRun: {
     titleKey: "app.title",

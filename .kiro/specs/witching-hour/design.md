@@ -114,7 +114,7 @@ All functions take `VigilEvent[]` already filtered by `effectiveEvents`, and `In
 |---|---|---|
 | Home (`ScreenRegistry.home`) | Top: `AlertStack` (urgent pinned). Center: ghost + Ghost_Timer (largest). Below: diaper timer, sleep timer, running breast-feed timer if any, one card per Medicine_Plan (last dose, next allowed). Bottom 40%: 2 by 3 grid of 56 px `LogButton`s: Left, Right, Bottle, Wet, Dirty, Sleep. A "More" button opens a sheet with cry start/end, temperature, medicine dose, note. | R1, R2, R3 |
 | Log sheets | `LogSheet` for bottle, temperature, backdate. `DoseSheet` for doses. The age question (R7.1) when needed. | R1, R3, R7 |
-| Signature (`signature`) | The ghost, drawn by the app: an SVG glyph whose opacity is `ghostPresence`. Static when reduced motion. | R2 |
+| Signature (`signature`) | The hero card: the dial, the ghost drawn from `ghost.svg`, and the number block. `ghostPresence` drives the amber glow radius and opacity behind the ghost. Static when reduced motion, except that the glow still updates. | R2 |
 | Tab "Night" (`extraTabs`) | Timeline of today's events, with undo for any event, and the diaper counts for 24 h. | R1, R8 |
 | Tab "Crying" (P1) | 7-day bars, text table, `wh.cb.crying_peak` beside age in weeks, the "Need a break?" card, links to Get_Help_Now. | R6 |
 | Handoff | Core `HandoffView`, fed by `buildHandoff` plus the app's extra lines. | R4 |
@@ -144,7 +144,7 @@ Fonts: Fredoka (variable, `wght` 300 to 700, OFL-1.1, bundled from `@fontsource-
 
 Glyphs: ghost (rounded sheet shape with two eyes), candle, bottle, drop, moon, thermometer. Shapes accompany every state, so color is never the only cue. Urgent alerts use the core octagon marker plus text.
 
-Ghost: `ghostPresence(elapsed) = floor + (1 - floor) * smooth(min(elapsed / GHOST_FULL, 1))` with `floor = 0.15`, `GHOST_FULL = 6 h`, and `smooth` a fixed S-curve (`x*x*(3-2x)`). These are visual constants in `theme.ts`, labeled "visual only, no clinical meaning", and are not tied to any rule. The ghost position never moves; only opacity and a soft glow change. The palette claim in R9.3 is only reduced glare.
+Ghost: `ghostPresence(elapsed) = floor + (1 - floor) * smooth(min(elapsed / GHOST_FULL, 1))` with `floor = 0.15`, `GHOST_FULL = 6 h`, and `smooth` a fixed S-curve (`x*x*(3-2x)`). These are visual constants in `theme.ts`, labeled "visual only, no clinical meaning", and are not tied to any rule. The ghost drawing never changes; presence drives the glow behind it: radius `70 + 60 x presence`, opacity `(0.18 + 0.62 x presence) x glowA`. A running feed gives the floor. The palette claim in R9.3 is only reduced glare.
 
 ## 8. Dose_Guard and Handoff_Summary use
 
@@ -193,7 +193,7 @@ Each has one test file under `apps/witching-hour/test/props/`. Counts: 1,000 run
 | Id | Property | Reqs | Test file |
 |---|---|---|---|
 | P-WH-1 | **No early dose through the app.** For any plan, any events from both caregivers in any order, and any attempt path through `logDose` without override, the log never contains two doses closer than the gap, and never exceeds the daily maximum within any 24 h window. A blocked attempt reports the true latest dose and `nextAllowedAt`. | R3.1, R3.2 | `dose.prop.test.ts` |
-| P-WH-2 | **Ghost is monotone and bounded.** `ghostPresence` is non-decreasing, within `[floor, 1]`, continuous (no jump above a small epsilon between near values), and independent of any rule or alert. The home view's timer color tokens are the same at 1 minute and at 20 hours. | R2.2, R2.3, R9.4 | `ghost.prop.test.ts` |
+| P-WH-2 | **Ghost presence (the glow) is monotone and bounded.** `ghostPresence`, and the glow radius and opacity derived from it, are non-decreasing, within `[floor, 1]`, continuous (no jump above a small epsilon between near values), and independent of any rule or alert. The home view's timer color tokens are the same at 1 minute and at 20 hours. | R2.2, R2.3, R9.4 | `ghost.prop.test.ts`, `ui2-ghost.prop.test.ts` |
 | P-WH-3 | **Last feed is the latest of three.** `lastFeed` equals a reference scan, for any order, and `sinceLast` is never negative (including events up to 5 minutes in the future). | R2.1, R2.5 | `lastfeed.prop.test.ts` |
 | P-WH-4 | **Breast side and running timer.** `lastBreastSide` and `runningFeed` equal a reference model for any event order. A stop-and-switch always yields a running feed on the other side. After `merge`, results do not depend on merge order. | R1.2 | `breast.prop.test.ts` |
 | P-WH-5 | **Pairing totals.** `sleepTotal` and `cryMinutesPerDay` equal a reference model; are never negative; never exceed the window; ignore a duplicate start or an orphan end; and the 7 bins sum to the total over the same span. Results are equal for shuffled input. | R4.1, R6.1 | `pairing.prop.test.ts` |
@@ -220,3 +220,5 @@ Traceability: every requirement has at least one property or test. R9.1 and R9.3
 | English only | Add Bangla | The product spec has Bangla for Dengue Vigil only. |
 | Fever rule on, wet-diaper rule off | Both on | The first has a Verified, single-bound quote. The second would give a verdict from an ambiguous quote. |
 | Bottle unit text allowed as `wh.unit.*` | Ban all units | The caregiver needs to log what they measured. It is not a dose. Flagged for the clinical lane. |
+
+2026-12-04 12:00 (Asia/Dhaka) | design 7, P-WH-2 | Presence drives the glow radius and opacity, not the ghost's opacity; the ghost is `ghost.svg`. | Koushik's decision 2026-12-04 (WH-REVISION.md section 4). | `apps/witching-hour/test/ui2-ghost.prop.test.ts`.

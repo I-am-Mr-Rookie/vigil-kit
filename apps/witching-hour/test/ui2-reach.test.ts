@@ -4,16 +4,16 @@ import { describe, expect, it } from "vitest";
 import { dockProblems } from "@vigil/core/ui";
 import { config } from "../src/config.js";
 
-/** Taps from Tonight. "dock:<id>" taps a dock item; "more:<id>" a More row; "home:moreLogs" the More logs button. */
+/** Taps from Tonight. "dock:<id>" taps a dock item; "more:<id>" a More row. Feed done and Woke are on Tonight while they apply (WH-REVISION 7). */
 export const REACH: Readonly<Record<string, readonly string[]>> = {
   "feed left": [],
   "feed right": [],
   bottle: [],
-  "feed done": ["home:moreLogs"],
+  "feed done": [],
   "wet diaper": [],
   "dirty diaper": [],
   "sleep starts": [],
-  woke: ["home:moreLogs"],
+  woke: [],
   crying: ["dock:more", "more:crying"],
   "calm again": ["dock:more", "more:crying"],
   temperature: ["dock:more", "more:temp"],
@@ -34,7 +34,8 @@ describe("U2-A08 Witching Hour dock and More", () => {
     const tabs = ["home", ...(config.screens.extraTabs ?? []).map((x) => x.id)];
     expect(dockProblems(ui?.dock ?? [], tabs, ui?.more ?? [])).toEqual([]);
     expect(ui?.dock.map((d) => d.labelKey)).toEqual(["wh.nav.tonight", "wh.nav.night", "wh.nav.medicine", "wh.nav.more"]);
-    expect(ui?.urgent.variant).toBe("ring");
+    expect(ui?.urgent.variant).toBe("filled");
+    expect(ui?.dockPlacement).toBe("above");
   });
   it("every listed item is at most 2 taps, and every step exists", () => {
     const dock = new Set(ui?.dock.map((d) => d.id));
@@ -47,7 +48,7 @@ describe("U2-A08 Witching Hour dock and More", () => {
         else if (kind === "more") {
           expect(path[i - 1], `${name}: More is opened first`).toBe("dock:more");
           expect(more.has(id ?? ""), `${name}: ${step}`).toBe(true);
-        } else expect(step, name).toBe("home:moreLogs");
+        } else throw new Error(`${name}: unknown step ${step}`);
       });
     }
   });

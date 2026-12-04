@@ -1,8 +1,7 @@
-// UI v2 Run A (U2-A08): Witching Hour in the shared frame. Dock Tonight, Night, Medicine, More; the More sheet holds
-// every other existing screen until WH-S8 replaces it (Run D). The Get help pill opens the existing Get help now panel.
+// UI v2 (U2-A08, revised by WH-REVISION 3 and 7): Witching Hour in the shared frame. Dock Tonight, Night, Medicine, More; the More
+// sheet holds every other existing screen. The Get help pill floats above the dock, as in Dengue Vigil.
 import type { TopBarContext, UiConfig } from "@vigil/core";
 import { ageDays, ageWeeks, birthDateOf } from "./domain/ageBand.js";
-import { glyphs } from "./glyphs/index.js";
 import { BirthDate } from "./screens/Birth.js";
 
 /** Hand-drawn 24 x 24 stroke glyphs (1.8 stroke, round caps), DESIGN-SPEC 3.3. Path data only. */
@@ -20,27 +19,42 @@ export const NAV_GLYPHS: Readonly<Record<string, string>> = {
   book: "M6 4h12v16H6zM6 13h12",
   play: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8.5v7l6-3.5z",
   back: "M15 5l-7 7 7 7",
+  person: "M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20a7 7 0 0 1 14 0",
+  swap: "M7 9h12l-3-3M17 15H5l3 3",
 };
 
-function Wordmark(c: TopBarContext) {
-  return (
-    <span class="wh-wordmark">
-      <svg viewBox="0 0 24 24" width="22" height="26" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
-        <path d={glyphs["ghost"] ?? ""} fill="currentColor" fill-rule="evenodd" />
-      </svg>
-      <span class="wh-wordmark-name">{c.t("app.title")}</span>
-    </span>
-  );
-}
+const Ico = (props: { d: string; size: number; sw?: number }) => (
+  <svg class="wh-ico" viewBox="0 0 24 24" width={props.size} height={props.size} aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width={props.sw ?? 1.8} stroke-linecap="round" stroke-linejoin="round">
+    <path d={props.d} />
+  </svg>
+);
 
-/** "Baby · {age}", only when the caregiver entered a birth date. Text only, no norm. */
-function BabyChip(c: TopBarContext) {
-  if (c.ctx === null) return null;
-  const { snapshot, vigil, fmt, t } = c.ctx;
-  const b = birthDateOf(snapshot.events);
-  if (b === null) return null;
-  const w = ageWeeks(ageDays(b, snapshot.now, vigil.clock.tzOffsetMin()));
-  return <span class="wh-babychip">{w === 1 ? t("wh.top.baby1") : t("wh.top.baby", { w: fmt.number(w) })}</span>;
+/** The top row (WH-REVISION 7): the Hand over pill, who and the age, and the person circle to Settings. Text only, no norm. */
+function TopRow(c: TopBarContext) {
+  const { t, ctx } = c;
+  let age: string | null = null;
+  if (ctx !== null) {
+    const b = birthDateOf(ctx.snapshot.events);
+    if (b !== null) {
+      const w = ageWeeks(ageDays(b, ctx.snapshot.now, ctx.vigil.clock.tzOffsetMin()));
+      age = w === 1 ? t("wh.top.week1") : t("wh.top.weeks", { w: ctx.fmt.number(w) });
+    }
+  }
+  return (
+    <div class="wh-toprow">
+      <button type="button" class="wh-pw" disabled={ctx?.go === undefined} onClick={() => ctx?.go?.("handoff")}>
+        <Ico d={NAV_GLYPHS["swap"] ?? ""} size={18} sw={2} />
+        {t("wh.handoff.confirm")}
+      </button>
+      <div class="wh-who">
+        <b>{t("wh.type.profile")}</b>
+        {age !== null ? <span>{age}</span> : null}
+      </div>
+      <button type="button" class="wh-circ" aria-label={t("wh.more.settings")} disabled={ctx?.go === undefined} onClick={() => ctx?.go?.("core.settings")}>
+        <Ico d={NAV_GLYPHS["person"] ?? ""} size={22} />
+      </button>
+    </div>
+  );
 }
 
 export const ui: UiConfig = {
@@ -59,9 +73,10 @@ export const ui: UiConfig = {
     { id: "about", labelKey: "wh.nav.about", subtitleKey: "wh.more.about.sub", glyph: "book", target: { kind: "core", id: "about" } },
     { id: "demo", labelKey: "wh.demo.link", subtitleKey: "wh.demo.title", glyph: "play", target: { kind: "href", href: "?demo=1" } },
   ],
-  urgent: { variant: "ring", glyph: "help" },
+  // WH-REVISION 3: the Get help pill is centred above a full-width tab bar, 56 tall, as in Dengue Vigil.
+  dockPlacement: "above",
+  urgent: { variant: "filled", glyph: "help" },
   glyphs: NAV_GLYPHS,
-  wordmark: Wordmark,
-  topRight: BabyChip,
+  wordmark: TopRow,
   settings: (ctx) => <BirthDate ctx={ctx} />,
 };

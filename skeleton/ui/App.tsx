@@ -72,6 +72,12 @@ export interface AppProps {
   readonly onUpdate: (() => void) | null;
 }
 
+/** Which way a screen change moves. Apps read it as `html[data-vk-nav]` in CSS to pick an entrance motion; the core adds none. */
+export type NavDir = "fade" | "fwd" | "back" | "up";
+const setNav = (dir: NavDir): void => {
+  if (typeof document !== "undefined") document.documentElement.dataset["vkNav"] = dir;
+};
+
 const scrollTop = (): void => {
   if (typeof window !== "undefined") window.scrollTo?.(0, 0);
 };
@@ -166,6 +172,7 @@ export function App(props: AppProps) {
 
   const ui: VigilUi = { vigil, watchId, t, fmt, lang, digits };
   const go = (tabId: string): void => {
+    setNav("fwd");
     setMoreOpen(false);
     setHelp(false);
     setView({ k: "tab", id: tabId, via: "more" });
@@ -345,6 +352,7 @@ export function App(props: AppProps) {
         }
         setLang={changeLang}
         onDock={(id) => {
+          setNav("fade");
           setHelp(false);
           if (id === MORE_ID) return setMoreOpen((o) => !o);
           setMoreOpen(false);
@@ -353,6 +361,7 @@ export function App(props: AppProps) {
           scrollTop();
         }}
         onRow={(r) => {
+          setNav("fwd");
           if (r.target.kind === "href") {
             // The page is replaced; the sheet's history entry stays behind it, which Back handles as a plain reload.
             globalThis.location.assign(r.target.href);
@@ -369,20 +378,26 @@ export function App(props: AppProps) {
         }}
         onCloseMore={() => setMoreOpen(false)}
         onBackToMore={() => {
+          setNav("back");
           setView({ k: "tab", id: lastDock });
           setMoreOpen(true);
         }}
         onUrgent={() => {
+          setNav("up");
           setMoreOpen(false);
           setHelp(true);
           scrollTop();
         }}
         onHelpLink={(id) => {
+          setNav("fwd");
           setHelp(false);
           setFirstRun(false);
           setView({ k: "tab", id });
         }}
-        onHelpClose={() => setHelp(false)}
+        onHelpClose={() => {
+          setNav("back");
+          setHelp(false);
+        }}
       />
     );
     return <VigilContext.Provider value={ui}>{frame}</VigilContext.Provider>;

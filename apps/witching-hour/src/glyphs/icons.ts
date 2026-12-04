@@ -1,4 +1,4 @@
-// Hand-drawn line icons, 24 by 24, one stroke weight (1.8, round caps and joins). No third-party icons.
+﻿// Hand-drawn line icons, 24 by 24, one stroke weight (1.8, round caps and joins). No third-party icons.
 // Used as CSS masks, so they take the text colour of the control they sit in.
 const S = 'fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
 const F = 'fill="#000"';
@@ -17,9 +17,11 @@ export const icons: Readonly<Record<string, string>> = {
   drop: `<path ${S} d="M12 3.5c3.2 4 5.5 7 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.5 8.8 7.5 12 3.5z"/>`,
   diaper: `<path ${S} d="M4 7h16v3a8 8 0 0 1-16 0z"/><path ${S} d="M8.5 7v2.5M15.5 7v2.5"/>`,
   sleep: `<path ${S} d="M17 14.8A6.5 6.5 0 0 1 8.2 6a6.5 6.5 0 1 0 8.8 8.8z"/><path ${S} d="M14.5 3.5h4l-4 4h4"/>`,
+  swap: `<path ${S} d="M7 7h11l-3-3M17 17H6l3 3"/>`,
   chevron: `<path ${S} d="M9.5 6l6 6-6 6"/>`,
   check: `<path ${B} d="M5 12.5l4.5 4.5L19 7.5"/>`,
   dash: `<path ${B} d="M6 12h12"/>`,
+  warn: `<path ${S} d="M12 4l9 16H3zM12 10v4M12 17h.01"/>`,
   ghost: `<path ${F} fill-rule="evenodd" d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2 2-2.5-2-2.5 2-2-2zM8.6 10.5a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zM13.2 10.5a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0z"/>`,
 };
 

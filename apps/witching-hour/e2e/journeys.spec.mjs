@@ -29,16 +29,20 @@ test("first run shows the framing text once", async ({ page }) => {
 test("log a feed in one tap, see the timer, undo", async ({ page }) => {
   await start(page);
   await page.getByRole("button", { name: "Feed left" }).click();
+  // UI v2: a feed tap starts a running feed; "Feed done" ends it.
+  await page.getByRole("button", { name: "Feed done" }).click();
   await expect(page.getByRole("timer")).toContainText("Since the last feed");
   await page.getByRole("button", { name: "Undo" }).click();
-  await expect(page.getByRole("timer")).toContainText("Nothing yet");
+  await expect(page.getByRole("timer")).toContainText("Feeding now"); // Undo reverts "Feed done" to the running feed
 });
 
 test("backdated feed is accepted", async ({ page }) => {
   await start(page);
+  // WH-REVISION 7: the grid always logs now; "When did it happen?" is in the Bottle sheet.
+  await page.getByRole("button", { name: "Bottle" }).click();
   await page.getByRole("button", { name: "15 min", exact: true }).click();
-  await page.getByRole("button", { name: "Feed right" }).click();
-  await expect(page.getByRole("timer")).toContainText("15 min");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByRole("timer")).toContainText(/1[45]\s*m/);
 });
 
 test("second dose too soon is blocked, override needs a reason", async ({ page }) => {
@@ -51,7 +55,10 @@ test("second dose too soon is blocked, override needs a reason", async ({ page }
   const log = page.getByRole("button", { name: "Log a dose now" });
   await log.click();
   await log.click();
-  await expect(page.getByText(/Too soon/)).toBeVisible();
+  await expect(page.getByText(/Too soon/).first()).toBeVisible();
+  // wh-app.html scrReason: "Log it anyway" first opens the reason box, and the second tap logs it.
+  await page.getByRole("button", { name: "Log it anyway" }).click();
+  await expect(page.getByLabel("Why are you logging it anyway?")).toBeVisible();
   await page.getByRole("button", { name: "Log it anyway" }).click();
   await expect(page.getByRole("alert").last()).toBeVisible();
   await page.getByLabel("Why are you logging it anyway?").fill("Told by the nurse");

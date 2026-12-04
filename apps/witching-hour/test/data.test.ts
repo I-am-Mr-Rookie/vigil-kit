@@ -11,7 +11,7 @@ import { citedBlocks } from "../src/data/citedBlocks.js";
 import { eventTypes } from "../src/data/eventTypes.js";
 import { CITATIONS } from "../src/data/generated/citations.js";
 import { rules } from "../src/data/rules.js";
-import { candleTheme } from "../src/data/theme.js";
+import { dayTheme, nightTheme } from "../src/data/theme.js";
 import { en } from "../src/copy/en.js";
 import { config } from "../src/config.js";
 
@@ -57,9 +57,11 @@ describe("event types and copy", () => {
 });
 
 describe("theme", () => {
-  it("passes the contrast report and uses no pure white", () => {
-    for (const row of contrastReport(candleTheme)) expect(row.pass, row.pair).toBe(true);
-    for (const v of Object.values(candleTheme.color)) expect(v.toUpperCase()).not.toBe("#FFFFFF");
+  // WH-REVISION 1: #FFFFFF is allowed in WH day on the same terms as DV day (the card); night never uses it.
+  it("passes the contrast report in both themes; pure white only as the day card", () => {
+    for (const th of [nightTheme, dayTheme]) for (const row of contrastReport(th)) expect(row.pass, th.id + " " + row.pair).toBe(true);
+    for (const v of Object.values(nightTheme.color)) expect(v.toUpperCase()).not.toBe("#FFFFFF");
+    for (const [k, v] of Object.entries(dayTheme.color)) if (v.toUpperCase() === "#FFFFFF") expect(k).toBe("surface");
   });
 });
 

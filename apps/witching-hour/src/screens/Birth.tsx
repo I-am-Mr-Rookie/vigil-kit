@@ -1,4 +1,4 @@
-import type { ScreenContext } from "@vigil/core";
+﻿import type { ScreenContext } from "@vigil/core";
 import { useState } from "preact/hooks";
 import { ageDays, ageWeeks, birthDateOf } from "../domain/ageBand.js";
 import { errText } from "./util.js";
@@ -20,7 +20,7 @@ export function BirthDate(props: { ctx: ScreenContext }) {
     setMsg(Date.UTC(y, mo - 1, d) > snapshot.now + tz * 60_000 ? t("wh.birth.bad") : null);
   };
   return (
-    <section>
+    <section class="wh-card">
       <p class="wh-cap">{t("wh.birth.title")}</p>
       <p class="wh-note">{t("wh.birth.hint")}</p>
       <p class="wh-note">
