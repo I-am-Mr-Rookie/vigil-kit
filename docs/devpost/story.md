@@ -15,7 +15,7 @@ At 3 a.m., memory fails exactly when it matters. Among 696,937 children under 6 
 Vigil Kit is an open-source, offline foundation for night-watch apps. Two apps prove it.
 
 - **Witching Hour** is a night log for a baby aged 0 to 3 months. One-tap logging, a ghost timer that grows more present as time since the last feed grows, a 7-day view, a hand-over for the other caregiver, and "Get help now" on every screen.
-- **Dengue Vigil** is a home watch for a dengue patient, in Bangla and English (English link: https://dengue-vigil-production.up.railway.app/?lang=en; an EN | Bangla switch is on every screen). It has an illness-day strip, a 48-hour watch that opens when the caregiver records that the fever has come down, a warning-sign check, and "Go to hospital now" with a bilingual clinic card.
+- **Dengue Vigil** is a home watch for a dengue patient, in Bangla and English (home page: https://dengue-vigil-production.up.railway.app/; demo: https://dengue-vigil-production.up.railway.app/demo/; English tool link: https://dengue-vigil-production.up.railway.app/watch/?lang=en; an EN | Bangla switch is on every screen). It has an illness-day strip, a 48-hour watch that opens when the caregiver records that the fever has come down, a warning-sign check, and "Go to hospital now" with a bilingual clinic card.
 
 Both block a second dose that would come too soon, using the interval the caregiver copies from the prescription or label. The block has a logged override: the caregiver can choose "Log it anyway", must give a reason, and the dose shows as an override in the hand-over. Every alert opens a view with the verbatim quote and link from an official source.
 

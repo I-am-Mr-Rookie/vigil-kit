@@ -7,7 +7,7 @@
 | App | Who it is for | Live (no login, works offline after the first visit) |
 |---|---|---|
 | **Witching Hour** | Parents of a baby aged 0 to 3 months, often two adults on night shifts | https://witching-hour-production-abcea114.up.railway.app |
-| **Dengue Vigil** | Families in Bangladesh watching a dengue patient at home. Bangla and English | https://dengue-vigil-production.up.railway.app (English: [`?lang=en`](https://dengue-vigil-production.up.railway.app/?lang=en), Bangla: [`?lang=bn`](https://dengue-vigil-production.up.railway.app/?lang=bn)) |
+| **Dengue Vigil** | Families in Bangladesh watching a dengue patient at home. Bangla and English | https://dengue-vigil-production.up.railway.app/ (open the tool: [`/watch/`](https://dengue-vigil-production.up.railway.app/watch/), demo: [`/demo/`](https://dengue-vigil-production.up.railway.app/demo/); English: [`?lang=en`](https://dengue-vigil-production.up.railway.app/watch/?lang=en), Bangla: [`?lang=bn`](https://dengue-vigil-production.up.railway.app/watch/?lang=bn)) |
 
 | Witching Hour | Dengue Vigil |
 |---|---|
@@ -28,7 +28,7 @@ These figures are context only. They are not shown as advice inside the apps.
 - Logs events in one or two taps, with no typing: feeds, diapers, sleep, crying, temperature, medicine doses, urine, vomiting, warning signs.
 - Shows what is due and what is overdue, and why. Every alert opens a "Why am I seeing this?" view with the verbatim source quote and a link.
 - Blocks a second dose that would come too soon (the Dose_Guard), with a logged override. The block shows the time the next dose is allowed. "Log it anyway" asks for a reason, records the dose as an override, and lists it in the hand-over. The interval and daily maximum are typed in by the caregiver from the prescription or label. There are no defaults.
-- Dengue Vigil opens in Bangla or English. The first language is the `?lang=` link, then the saved choice, then the browser language. An EN | Bangla switch is at the top of every screen.
+- Dengue Vigil opens in Bangla or English. The first language is the `?lang=` link on `/watch/` or `/demo/`, then the saved choice, then the browser language. An EN | Bangla switch is at the top of every screen.
 - Hands a night over to another caregiver as text or a file, and keeps every open alert in it.
 - Moves a log between phones as a checksummed file. No server is involved.
 - Witching Hour adds a ghost timer that grows more present as time since the last feed grows, a 7-day view of its own log, and "Get help now".

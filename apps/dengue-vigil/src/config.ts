@@ -5,10 +5,11 @@ import { RULES } from "./data/rules.js";
 import { EVENT_TYPES } from "./events/eventTypes.js";
 import { bn } from "./i18n/bn.js";
 import { en } from "./i18n/en.js";
-import { Numbers, Reasons } from "./screens/goExtras.js";
+import { SignsScreen } from "./screens/check.js";
+import { helpScreen } from "./screens/go.js";
 import { MedsScreen } from "./screens/meds.js";
 import { ui } from "./nav.js";
-import { ClinicCard, Home, LogScreen, SignsScreen, Watch } from "./screens/screens.js";
+import { ClinicCard, Home, LogScreen, Watch } from "./screens/screens.js";
 import { dayTheme, nightTheme } from "./theme.js";
 
 const MS_PER_MINUTE = 60_000;
@@ -50,11 +51,8 @@ export const config: AppConfig = {
     // The core list hides the fallback line when it has numbers, so the verified numbers (Q-022, Q-023) are drawn by the "numbers" extra.
     numbers: [],
     fallbackKey: "help.fallback",
-    extras: [
-      { id: "numbers", labelKey: "dv.go.numbers", render: Numbers },
-      { id: "reasons", labelKey: "dv.go.reasons", render: Reasons },
-      { id: "card", labelKey: "dv.card.open", tabId: "card" },
-    ],
+    // DV-S9: the app draws the whole page (screens/go.tsx): reasons, quotes, verified call rows, the clinic card row.
+    screen: helpScreen,
   },
   shell: { handoff: true, transfer: true, subjects: true },
   ui,

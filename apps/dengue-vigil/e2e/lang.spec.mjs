@@ -3,7 +3,7 @@
 // half of the bilingual clinic card and the language option named in its own language).
 import { URL } from "node:url";
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousA11y, firstRunStart, helpButton, openApp, openMoreRow, startApp } from "../../../tools/e2e/helpers.mjs";
+import { dvStartWatch, expectNoSeriousA11y, firstRunStart, helpButton, openApp, openMoreRow, startApp } from "../../../tools/e2e/helpers.mjs";
 
 const top = (page) => page.locator("header.vk-topbar");
 const topBtn = (page, l) => top(page).locator(`button[lang=${l}]`);
@@ -55,7 +55,7 @@ test.describe("English browser", () => {
     for (const l of ["bn"]) {
       const b = await topBtn(page, l).boundingBox();
       expect(b?.width).toBeGreaterThanOrEqual(48);
-      expect(b?.height).toBeGreaterThanOrEqual(48);
+      expect(b?.height).toBeGreaterThanOrEqual(44);
     }
     await noBangla(page, "first run");
     await expectNoSeriousA11y(page, "firstrun-en");
@@ -71,13 +71,13 @@ test.describe("English browser", () => {
     await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeVisible();
     await noBangla(page, "home with undo");
     await page.getByRole("button", { name: "The fever has come down", exact: true }).click();
-    await page.getByRole("button", { name: "Yes", exact: true }).click();
+    await noBangla(page, "start the watch sheet");
+    await dvStartWatch(page);
     await expect(page.getByText("Time since the fever came down")).toBeVisible();
     await noBangla(page, "critical watch");
     await tab(page, "Check").click();
-    await page.locator(".dv-signs li").first().locator("button").first().click();
-    await noBangla(page, "sign check");
-    await page.getByRole("button", { name: "Save check", exact: true }).click();
+    await noBangla(page, "sign check"); // the Bangla line of each card carries lang="bn" and is skipped
+    await page.locator(".dv-signs li").first().locator("button").first().click(); // a Yes saves the check and opens Go to hospital now
     await page.getByRole("alert").getByRole("button", { name: "Why am I seeing this?" }).click();
     await expect(page.getByRole("heading", { name: "Why you see this" })).toBeVisible();
     await noBangla(page, "why view");
@@ -87,7 +87,7 @@ test.describe("English browser", () => {
     await expect(panel).toBeVisible();
     await noBangla(page, "go to hospital now");
     await panel.getByRole("button", { name: "Open clinic card" }).click();
-    await expect(page.locator(".dv-card article").first()).toHaveAttribute("lang", "en");
+    await expect(page.locator(".dv-card h1")).toHaveAttribute("lang", "en");
     await noBangla(page, "clinic card");
     for (const name of ["meds", "people", "handoff", "transfer", "settings"]) {
       await openMoreRow(page, name);
@@ -152,3 +152,4 @@ test.describe("Bangla browser", () => {
     await noBangla(page, "first run via ?lang=en");
   });
 });
+

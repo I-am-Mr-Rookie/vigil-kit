@@ -7,7 +7,7 @@
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousA11y, helpButton } from "../../../tools/e2e/helpers.mjs";
+import { dvAnswerAllNo, dvStartWatch, expectNoSeriousA11y, helpButton } from "../../../tools/e2e/helpers.mjs";
 
 const OUT = fileURLToPath(new globalThis.URL("../../../docs/design/ui-v2/compare/run-c2/", import.meta.url));
 const START = new Date("2026-11-29T03:00:00+06:00"); // Sunday, illness day 1
@@ -35,7 +35,7 @@ async function setTheme(page, mode) {
  */
 async function seed(page, { mode = "day", sinceBreakMin = 31 * 60 + 12, sinceCheckMin = 42, interval = 1, brk = true, breakAfterMin = 65 * 60 + 40 } = {}) {
   await page.clock.install({ time: START });
-  await page.goto("./");
+  await page.goto("watch/");
   await page.locator(".vk-frame").waitFor();
   await page.locator("main section.vk-panel > .vk-primary").click();
   await page.locator("button.dv-circle").click();
@@ -49,16 +49,16 @@ async function seed(page, { mode = "day", sinceBreakMin = 31 * 60 + 12, sinceChe
   if (!brk) return null;
   await page.clock.fastForward(breakAfterMin * MIN); // default: Tue 8:40 pm
   await page.locator(".dv-hero .dv-primary").click();
-  await page.locator(".dv-confirm .vk-primary").click();
+  await dvStartWatch(page, interval); // the Start the watch sheet; the chip is picked in it
   await page.locator(".dv-wbox").waitFor();
   const brokeAt = await nowMs(page);
-  if (interval !== null) await page.locator(".dv-hero .vk-pill").nth(interval).click();
   await clearToasts(page);
   const end = brokeAt + sinceBreakMin * MIN + 30_000;
   if (sinceCheckMin !== null) {
     await ffTo(page, end - sinceCheckMin * MIN - 40_000);
     await page.locator('[data-dock="signs"]').click();
-    await page.locator(".dv-check .dv-cta").click();
+    await dvAnswerAllNo(page);
+    await page.locator(".dv-check .dv-save").click();
     await page.locator('[data-dock="home"]').click();
     await clearToasts(page);
   }
@@ -144,7 +144,8 @@ test.describe("English, 390 x 844", () => {
     await shotScrolled(page, ".dv-tiles", "dv-s4-tiles-390x844-en-day");
     // Q-001 is the timeline label; Q-004 is on the check screen, one tap away; Q-003 and Q-008 are on the Go screen.
     await page.locator(".dv-primary").click();
-    await expect(page.locator(".dv-check blockquote")).toBeVisible();
+    await expect(page.locator(".dv-check blockquote").first()).toContainText("watch for severe symptoms"); // Q-004, then Q-003 and Q-008 in the closing prompt
+    await expect(page.locator(".dv-check .dv-close blockquote")).toHaveCount(2);
     await helpButton(page).click();
     await expect(page.getByRole("region", { name: "Go to hospital now" })).toContainText("People with these severe symptoms should seek care immediately.");
   });

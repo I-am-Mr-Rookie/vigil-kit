@@ -29,6 +29,8 @@ export function Dock(props: {
   items: readonly DockItem[];
   active: string | null;
   moreOpen: boolean;
+  /** More opens a page (`UiConfig.morePage`), not a sheet: it is a current-page item, not a popup. */
+  morePage?: boolean;
   label: string;
   t: Translate;
   glyphs: Readonly<Record<string, string>>;
@@ -44,9 +46,9 @@ export function Dock(props: {
             type="button"
             class="vk-dock-item"
             data-dock={i.id}
-            aria-current={!more && props.active === i.id ? "page" : undefined}
-            aria-haspopup={more ? "dialog" : undefined}
-            aria-expanded={more ? props.moreOpen : undefined}
+            aria-current={(!more || props.morePage === true) && props.active === i.id ? "page" : undefined}
+            aria-haspopup={more && props.morePage !== true ? "dialog" : undefined}
+            aria-expanded={more && props.morePage !== true ? props.moreOpen : undefined}
             onClick={() => props.onPick(i.id)}
           >
             <Glyph d={glyphOf(props.glyphs, i.glyph)} />
