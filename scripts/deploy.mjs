@@ -8,9 +8,9 @@ import { join } from "node:path";
 
 const PROJECT = "1a26de4a-9de5-4990-960a-afd9965c9261"; // Railway project "vigil-kit" (an id, not a secret)
 const APPS = {
-  wh: { service: "witching-hour", dir: "apps/witching-hour", url: "https://witching-hour-production-abcea114.up.railway.app" },
+  wh: { service: "witching-hour", dir: "apps/witching-hour", url: "https://witching-hour.up.railway.app" },
   // `routes`: paths that must answer 200 with the app page (UI v2: one index.html serves every route).
-  dv: { service: "dengue-vigil", dir: "apps/dengue-vigil", url: "https://dengue-vigil-production.up.railway.app", routes: ["/watch/", "/demo/", "/hospital/"], startUrl: "/watch/" },
+  dv: { service: "dengue-vigil", dir: "apps/dengue-vigil", url: "https://dengue-vigil.up.railway.app", routes: ["/watch/", "/demo/", "/hospital/"], startUrl: "/watch/" },
 };
 const args = process.argv.slice(2);
 const smokeOnly = args.includes("--smoke-only");

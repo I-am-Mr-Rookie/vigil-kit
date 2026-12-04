@@ -4,12 +4,12 @@ Voiceover is in [`SCRIPT.md`](SCRIPT.md). Setup is in [`RECORDING-CHECKLIST.md`]
 
 Live URLs (checked 2026-12-03):
 
-- Witching Hour: https://witching-hour-production-abcea114.up.railway.app
-- Witching Hour demo night: https://witching-hour-production-abcea114.up.railway.app/?demo=1
-- Dengue Vigil home page: https://dengue-vigil-production.up.railway.app/
-- Dengue Vigil demo (Day 4, the fever breaks): https://dengue-vigil-production.up.railway.app/demo/?lang=en
-- Dengue Vigil (English): https://dengue-vigil-production.up.railway.app/watch/?lang=en
-- Dengue Vigil (Bangla): https://dengue-vigil-production.up.railway.app/watch/?lang=bn
+- Witching Hour: https://witching-hour.up.railway.app
+- Witching Hour demo night: https://witching-hour.up.railway.app/?demo=1
+- Dengue Vigil home page: https://dengue-vigil.up.railway.app/
+- Dengue Vigil demo (Day 4, the fever breaks): https://dengue-vigil.up.railway.app/demo/?lang=en
+- Dengue Vigil (English): https://dengue-vigil.up.railway.app/watch/?lang=en
+- Dengue Vigil (Bangla): https://dengue-vigil.up.railway.app/watch/?lang=bn
 
 | # | Time | Show (exact URL or file) | Click | Say |
 |---|---|---|---|---|

@@ -7,8 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const URLS = {
-  wh: "https://witching-hour-production-abcea114.up.railway.app",
-  dv: "https://dengue-vigil-production.up.railway.app",
+  wh: "https://witching-hour.up.railway.app",
+  dv: "https://dengue-vigil.up.railway.app",
 };
 const phase = process.argv[2];
 const dir = join(tmpdir(), "rd-fg1-sw");

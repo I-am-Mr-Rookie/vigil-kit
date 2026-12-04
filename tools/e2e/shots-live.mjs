@@ -4,8 +4,8 @@ import { chromium } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 import { langButtons, navButtons, openSettings } from "./helpers.mjs";
 
-const WH = "https://witching-hour-production-abcea114.up.railway.app/";
-const DV = "https://dengue-vigil-production.up.railway.app/";
+const WH = "https://witching-hour.up.railway.app/";
+const DV = "https://dengue-vigil.up.railway.app/";
 const out = (n) => fileURLToPath(new URL(`../../docs/demo/screens/live-${n}.png`, import.meta.url));
 const SIZES = [
   ["390x844", { width: 390, height: 844 }],
