@@ -1,0 +1,611 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Witching Hour in Stoic Style</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=Fredoka:wght@500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+:root{--bg:#F6F6F7;--fg:#141414;--muted:#6E6E73;--panel:#FFFFFF;--hair:#E4E4E8;--seg:#E9E9EC;--segOn:#141414;--segOnInk:#fff;--bezel:#2A2A2E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0D0F;--fg:#F2F2F3;--muted:#9C9CA2;--panel:#18181B;--hair:#2A2A2E;--seg:#232327;--segOn:#F2F2F3;--segOnInk:#111;--bezel:#3A3A3F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D0D0F;--fg:#F2F2F3;--muted:#9C9CA2;--panel:#18181B;--hair:#2A2A2E;--seg:#232327;--segOn:#F2F2F3;--segOnInk:#111;--bezel:#3A3A3F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Figtree,system-ui,sans-serif;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.wrap{padding-block:40px 8px}
+h1.pg{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 18px;font-size:16px}
+.changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 8px}
+.changes div{background:var(--panel);border-radius:20px;padding:14px 16px;font-size:14px;line-height:1.45}
+.changes b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+section.wrap{padding-block:28px}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.secsub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:18px;align-items:center}
+.seg{display:inline-flex;background:var(--seg);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--fg);font:600 13.5px/1 Figtree,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--segOn);color:var(--segOnInk)}
+.seg-l{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.proto{display:grid;grid-template-columns:410px minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:860px){.proto{grid-template-columns:minmax(0,1fr)}}
+.stage{min-width:0}
+.fit{position:relative;margin:10px}
+.notes{background:var(--panel);border-radius:24px;padding:20px 22px;min-width:0}
+.notes h3{font-size:20px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.notes p{margin:0 0 10px;color:var(--muted)}
+.notes ul{margin:0 0 12px;padding-left:18px}
+.notes li{margin:3px 0}
+.notes .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.jump button{border:1px solid var(--hair);background:transparent;color:var(--fg);border-radius:999px;padding:7px 12px;font:600 13px/1 Figtree,sans-serif;cursor:pointer}
+.meas{font-variant-numeric:tabular-nums;background:var(--seg);border-radius:14px;padding:10px 12px;font-size:13.5px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px}
+.gal figure{margin:0;min-width:0}
+.gal figcaption{font-size:13px;font-weight:600;margin-top:10px;line-height:1.35}
+.gal figcaption span{display:block;color:var(--muted);font-weight:400}
+.mini{position:relative;overflow:visible}
+.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--panel);border-radius:24px;padding:20px;min-width:0}
+.box h3{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.sw{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;margin-bottom:8px;font-size:13.5px}
+.sw i{width:44px;height:44px;border-radius:14px;border:1px solid var(--hair)}
+.sw b{display:block;font-weight:600}
+.sw span{color:var(--muted)}
+.spec{margin:0 0 12px}
+.spec small{display:block;font-size:12px;color:var(--muted);font-family:Figtree,sans-serif;letter-spacing:0;text-transform:none;font-weight:500;font-style:normal}
+.ghosts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;color:#9B9BA1;background:#000;border-radius:20px;padding:10px 6px}
+.icons{display:flex;flex-wrap:wrap;gap:12px}
+.icons div{width:64px;text-align:center;font-size:11.5px;color:var(--muted)}
+.icons i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto 4px;color:#111}
+table.mo{width:100%;border-collapse:collapse;font-size:13.5px}
+table.mo td{padding:7px 0;border-top:1px solid var(--hair);vertical-align:top}
+table.mo td:first-child{font-weight:600;padding-right:10px;width:38%}
+.tbl{overflow-x:auto}
+.cost li{margin:4px 0}
+.fine2{font-size:12.5px;color:var(--muted);line-height:1.45;margin:10px 0 0}
+footer.wrap{padding-block:10px 60px;color:var(--muted);font-size:13px}
+
+/* ===== phone (Witching Hour is night only) ===== */
+.ph{--page:#EFF0F2;--card:#FFFFFF;--ink:#141414;--ink2:#77777D;--ink3:#B4B4B9;--line:#E2E3E7;--chip:#E3E4E8;--tab:rgba(255,255,255,.94);--tabOn:#ECEDF0;--btn:#141414;--btnInk:#FFFFFF;--track:#E7E8EB;--edge:#FFFFFF;--sheetBg:#F7F7F8;--mob:#141414;--shadow:0 10px 30px rgba(20,20,20,.05);--warnLine:#F0D9A8;--warnInk:#9A6A10;--glowA:.75;
+--candle:#F2A33A;--candleCore:#FFD98C;--cream:#F1E3D0;--eye:#141110;--hl:#FFF8EE;--cheek:#F2A08A;
+--feed:#F5B57A;--diaper:#8FD3C7;--sleep:#B9A8F0;
+--red:#E2362B;--redSoft:#FCE9E7;--redInk:#B3261E;
+position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--page);color:var(--ink);font-family:Figtree,system-ui,sans-serif;border-radius:44px;box-shadow:0 0 0 9px var(--bezel),0 30px 60px rgba(0,0,0,.3);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.35}
+.ph.night{--page:#000000;--card:#1C1C1E;--ink:#F2F2F3;--ink2:#9B9BA1;--ink3:#55555A;--line:#2E2E31;--chip:#2C2C2E;--tab:rgba(28,28,30,.94);--tabOn:#3A3A3D;--btn:#EDEDEE;--btnInk:#111111;--track:#2C2C2F;--edge:#1E1E20;--sheetBg:#141416;--mob:#F2F2F3;--shadow:none;--warnLine:#5A4A22;--warnInk:#E8B04F;--glowA:1;--red:#D4382D;--redSoft:#3A1A16;--redInk:#FF9A8C}
+.ph button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:12px 16px 176px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.fix{display:flex;flex-direction:column;overflow:hidden;padding-bottom:142px}
+.ph.s .scr.fix{padding-bottom:134px}
+.scr.in-r{animation:inR .28s cubic-bezier(.2,.8,.2,1)}
+.scr.in-l{animation:inL .28s cubic-bezier(.2,.8,.2,1)}
+.scr.in-up{animation:inUp .26s cubic-bezier(.2,.8,.2,1)}
+.scr.in-f{animation:inF .18s ease-out}
+.scr.out{animation:out .18s ease-in forwards;pointer-events:none}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}}
+@keyframes inUp{from{opacity:0;transform:translateY(36px)}}
+@keyframes inF{from{opacity:0}}
+@keyframes out{to{opacity:0}}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:10px;gap:8px;flex:none}
+.pw{height:44px;min-width:44px;padding:0 14px;border-radius:22px;background:var(--card);border:0;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px}
+.circ{width:44px;height:44px;padding:0;border-radius:50%;background:var(--card);border:0;color:var(--ink);display:grid;place-items:center;flex:none}
+.who{text-align:center;min-width:0}
+.who b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.who span{font-size:12.5px;color:var(--ink2);font-weight:500}
+.hero{position:relative;background:var(--card);box-shadow:var(--shadow);border-radius:32px;padding:14px 14px 16px;text-align:center;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ph.night .hero{background:linear-gradient(165deg,#2C2C2F,#19191B)}
+.ph:not(.night) .hero .caps.feed,.ph:not(.night) .plan .caps{color:#B5651D}
+.ph:not(.night) .feedrow .sw2{color:var(--ink)}
+.dialw{position:relative;flex:none}
+.mob{position:absolute;top:0;width:28px;transform-origin:50% 0;animation:sway 8s ease-in-out infinite alternate;pointer-events:none}
+.mob i{display:block;width:1.2px;margin:0 auto;background:var(--ink3)}
+.mob svg{display:block;margin:-1px auto 0;fill:var(--mob)}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.dialw svg.dl{position:absolute;inset:0;overflow:visible}
+.dialw .gh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.presence{transition:opacity .6s ease,r .6s ease}
+.ev{transform-box:fill-box;transform-origin:center}
+.ev.pop{animation:pop .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.35)}}
+.hand{transition:transform .3s ease}
+.dim .evs{opacity:.55;transition:opacity .3s}
+.caps{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ink2);text-transform:uppercase;margin:22px 16px 10px}
+.hero .caps{margin:6px 0 2px}
+.hero .caps.feed{color:var(--feed)}
+.big{font-family:Fredoka,Figtree,sans-serif;font-size:48px;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:2px 0 2px;font-variant-numeric:tabular-nums}
+.big i{font-style:normal;font-size:24px;font-weight:500;color:var(--ink);letter-spacing:0;margin:0 8px 0 2px}
+.big i:last-child{margin-right:0}
+.l2{font-size:13.5px;color:var(--ink2)}
+.legend{display:flex;justify-content:center;gap:14px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;flex:none}
+.tile{height:74px;border-radius:22px;background:var(--card);border:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;transition:transform .12s,box-shadow .2s}
+.tile .ci{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#111}
+.tile.run{box-shadow:inset 0 0 0 2px var(--sleep)}
+.tile:active,.row:active,.btn:active,.sq:active{transform:scale(.97)}
+.ph.s .tile{height:56px;gap:3px;font-size:12.5px;border-radius:18px}
+.ph.s .tile .ci{width:24px;height:24px}
+.ph.s .tile .ci svg{width:15px;height:15px}
+.btn{height:54px;border-radius:27px;background:var(--btn);color:var(--btnInk);font-weight:600;font-size:16.5px;border:0;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s ease,opacity .2s}
+.btn.w{width:100%}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.txt{background:transparent;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;height:44px}
+.feedrow{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px;flex:none}
+.feedrow .btn{height:64px;border-radius:32px}
+.feedrow .sw2{background:var(--card);color:var(--feed)}
+.ph.s .feedrow .btn{height:56px}
+.tabs{position:absolute;left:14px;right:14px;bottom:14px;height:66px;border-radius:33px;background:var(--tab);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border:1px solid var(--line);z-index:5}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--page) 62%);pointer-events:none;z-index:4}
+.ph.s::after{height:140px}
+.tab{border:0;background:transparent;color:var(--ink);border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;transition:background .2s}
+.tab.on{background:var(--tabOn)}
+.open{position:absolute;left:14px;right:14px;bottom:14px;height:66px;border-radius:33px;background:var(--btn);color:var(--btnInk);border:0;font-size:17px;font-weight:700;z-index:5}
+.help{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);height:46px;padding:0 20px 0 7px;border-radius:23px;background:var(--red);color:#fff;border:0;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;box-shadow:0 8px 22px rgba(226,54,43,.32);white-space:nowrap;z-index:10;transition:transform .12s,box-shadow .2s}
+.help:active{transform:translateX(-50%) scale(.97)}
+.help .hi{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.ph.night .help{box-shadow:0 6px 18px rgba(0,0,0,.6)}
+.help.here{box-shadow:0 0 0 3px var(--page),0 0 0 5px var(--red)}
+.toast{position:absolute;left:16px;right:16px;top:62px;min-height:50px;border-radius:25px;background:var(--btn);color:var(--btnInk);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 20px;font-size:14.5px;font-weight:500;opacity:0;transform:translateY(-12px);transition:opacity .22s,transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:7}
+.ph.s .toast{top:58px}
+.toast.on{opacity:1;transform:none;pointer-events:auto}
+.toast button{background:transparent;color:inherit;font-weight:700;font-size:14.5px;border:0;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s;pointer-events:none;z-index:8}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:93%;overflow-y:auto;background:var(--sheetBg);border-radius:32px 32px 0 0;padding:10px 18px 150px;transform:translateY(102%);transition:transform .34s cubic-bezier(.2,.8,.2,1);z-index:9;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--ink3);margin:0 auto 16px}
+.pt{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:6px 4px 4px;line-height:1.1}
+.ttl{font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.18;margin:4px 4px 6px;text-wrap:balance}
+.cap{font-size:13.5px;color:var(--ink2)}
+.card,.grp,.qc,.plan,.sq,.tile,.stepper,.wheel{box-shadow:var(--shadow)}
+.card{background:var(--card);border-radius:28px;padding:18px 18px 16px;margin-bottom:14px}
+.grp{background:var(--card);border-radius:24px;overflow:hidden;margin-bottom:14px}
+.row{width:100%;border:0;background:transparent;color:var(--ink);text-align:left;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:58px;border-top:1px solid var(--line);transition:transform .12s}
+.row:first-child{border-top:0}
+.row .tx{flex:1;min-width:0}
+.row b{display:block;font-size:16px;font-weight:500}
+.row .tx span{display:block;font-size:13px;color:var(--ink2);margin-top:1px}
+.row em{font-style:normal;font-weight:700;font-size:15px;color:var(--ink2)}
+.row .chev{color:var(--ink3)}
+.row .ci{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#111;flex:none}
+.lrow{animation:rowIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes rowIn{from{opacity:0;transform:translateY(-8px)}}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.sq{background:var(--card);border-radius:24px;padding:14px 12px;text-align:left;border:0;color:var(--ink)}
+.sq .ci{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#111;margin-bottom:10px}
+.sq b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sq b i{font-style:normal;font-size:14px;font-weight:500;color:var(--ink2);margin:0 3px 0 1px;letter-spacing:0}
+.sq span{font-size:12.5px;color:var(--ink2)}
+.fine{font-size:12.5px;color:var(--ink2);line-height:1.45;margin:8px 4px 0}
+.q{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:18.5px;line-height:1.38;margin:0}
+.q::before{content:"\201C"}.q::after{content:"\201D"}
+.src{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:10px 0 0}
+.gohead{background:var(--red);color:#fff;border-radius:0 0 32px 32px;padding:12px 20px 26px;margin:-12px -16px 16px}
+.gohead .top .circ,.gohead .gi{background:rgba(255,255,255,.18);color:inherit}
+.ph.night .gohead{background:var(--redSoft);color:var(--redInk)}
+.ph.night .gohead .top .circ,.ph.night .gohead .gi{background:rgba(255,154,140,.14)}
+.gohead .gi{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;margin:8px 0 14px}
+.gohead h1{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+.gohead p{margin:10px 0 0;font-size:15px;font-weight:600;opacity:.92}
+.qc{background:var(--card);border-radius:26px;padding:18px;margin-bottom:10px;position:relative}
+.qc .n{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--red);margin-bottom:6px}
+.plan{background:var(--card);border-radius:28px;padding:18px;margin:12px 0 10px}
+.plan .caps{margin:0 0 8px;color:var(--feed)}
+.plan .nm{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.warn{background:var(--card);border-radius:28px;padding:18px;margin-bottom:14px;box-shadow:inset 0 0 0 1.5px var(--warnLine)}
+.warn .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:var(--warnInk);margin-bottom:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.split div{background:var(--page);border-radius:18px;padding:12px}
+.split b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.split span{font-size:12px;color:var(--ink2)}
+.reason{display:none;margin-top:10px}
+.reason.on{display:block;animation:rowIn .3s}
+.field{width:100%;min-height:88px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font:500 15px/1.4 Figtree,sans-serif;padding:14px;margin:8px 0 10px;resize:none}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.kv:first-child{border-top:0}
+.kv .kk{font-size:14px;color:var(--ink2)}
+.kv .vv{font-size:15px;font-weight:700;text-align:right}
+.chipsel{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 18px}
+.chipsel button{height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:600;font-size:15px;transition:background .16s,color .16s}
+.chipsel button.sel{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.segp{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;gap:2px}
+.segp button{border:0;background:transparent;color:var(--ink);font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px}
+.segp button.on{background:var(--tabOn)}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:28px;padding:16px;margin:14px 0 6px}
+.stepper button{width:64px;height:64px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:30px;font-weight:500;display:grid;place-items:center;transition:transform .12s}
+.stepper button:active{transform:scale(.94)}
+.stepper .v{text-align:center}
+.stepper .v b{display:block;font-size:46px;font-weight:700;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.stepper .v b i{font-style:normal;font-size:21px;font-weight:500;color:var(--ink2);margin-left:4px;letter-spacing:0}
+.stepper .v span{font-size:12.5px;color:var(--ink2)}
+.wheel{display:flex;justify-content:center;align-items:center;gap:2px;height:200px;position:relative;background:var(--card);border-radius:26px;margin:14px 0 12px;overflow:hidden}
+.band{position:absolute;left:14px;right:14px;top:50%;height:50px;margin-top:-25px;border-radius:16px;background:var(--chip)}
+.col{height:200px;overflow-y:auto;scroll-snap-type:y mandatory;width:74px;position:relative;z-index:1;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+.col::-webkit-scrollbar{display:none}
+.col div{height:50px;display:grid;place-items:center;scroll-snap-align:center;font-size:23px;font-weight:600;color:var(--ink2);transition:color .15s,font-size .15s}
+.col .pad{height:75px;scroll-snap-align:none}
+.col div.on{color:var(--ink);font-size:30px;font-weight:700}
+.dotc{position:relative;z-index:1;font-size:30px;font-weight:700}
+.unit{position:relative;z-index:1;font-size:18px;font-weight:600;color:var(--ink2);margin-left:6px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin:10px 4px 4px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink2)}
+.bars i{display:block;width:100%;border-radius:8px;background:var(--sleep);opacity:.85}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
+.two .btn{height:64px;border-radius:32px}
+.land h1{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:18px 4px 10px;text-wrap:balance}
+.land .lead{font-size:16px;color:var(--ink2);margin:0 4px 18px;line-height:1.45}
+.wm{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.guide{position:absolute;left:0;right:0;border-top:2px dashed #E2362B;z-index:20;pointer-events:none}
+.guide span{position:absolute;right:8px;top:-20px;font:700 11px/1 Figtree,sans-serif;color:#E2362B;background:#fff;padding:3px 6px;border-radius:6px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.95,1.06) skewX(-2.5deg)}62%{transform:scale(1.03,.97) skewX(1.8deg)}}
+.ph.rm *,.ph.rm *::before,.ph.rm *::after,.static *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.ph *,.ph *::before,.ph *::after{animation:none!important;transition:none!important}}
+.ph.s .who b{font-size:17px}
+.ph.s .big{font-size:40px}
+.ph.s .big i{font-size:18px}
+.ph.s .hero{padding:10px 12px 12px;border-radius:28px}
+.ph.s .hero .caps{font-size:11px;margin:4px 0 0}
+.ph.s .l2{font-size:12.5px}
+.ph.s .legend{margin-top:4px;font-size:11.5px}
+.ph.s .tabs{height:62px;bottom:12px}
+.ph.s .help{bottom:82px;height:44px}
+.ph.s .open{height:62px;bottom:12px}
+.ph.s .top{margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<header class="wrap">
+  <h1 class="pg">Witching Hour, the stoic. layout</h1>
+  <p class="lede">The same system as the approved Dengue Vigil, with night and day like it. Night is the default. One layout. Tap through it like the app: log a feed, a diaper, a sleep; open medicine, get help, the crying sheet. The State control moves the clock so you can watch the ghost's glow grow with time since the last feed.</p>
+  <div class="changes">
+    <div><b>Color</b>Night and day, as in Dengue Vigil. Night: true black, dark grey cards, white type. Day: pale grey page, white cards, black type. Three soft category colors stay, but only on small marks: feeds, diapers, sleep. Amber only for the candle and the "now" hand. Red only for Get help now.</div>
+    <div><b>Type</b>Figtree, like Dengue Vigil, with the same weights. The big "2h 10m" number keeps Fredoka 600. Newsreader italic only for NHS and RCH quotes.</div>
+    <div><b>Ghost</b>Your approved ghost, always solid cream, with black eyes and their white dots. Time since the last feed is shown by the candle glow behind it, not by fading the ghost.</div>
+    <div><b>Mobile</b>The hanging stars and moon are back over the dial, in the card's top corners so they never touch the ring. White at night, black by day.</div>
+    <div><b>Bottom</b>The same floating tab bar as Dengue Vigil, with Get help now floating above it. The one-tap grid sits right above that, inside thumb reach.</div>
+  </div>
+</header>
+
+<section class="wrap" id="proto">
+  <h2 class="sec">Prototype</h2>
+  <p class="secsub">Tap through the phone like the app. The panel beside it says what you are looking at and how it moves. The clock is fixed at 2:31 am so the screens match.</p>
+  <div class="controls" id="controls">
+    <div><span class="seg-l">State</span><div class="seg" data-g="scen"><button data-v="fed">Just fed</button><button data-v="mid" class="on">2 h 10 m since feed</button><button data-v="long">6 h since feed</button><button data-v="feeding">Feed running</button><button data-v="sleeping">Sleep running</button></div></div>
+    <div><span class="seg-l">Theme</span><div class="seg" data-g="night"><button data-v="1" class="on">Night</button><button data-v="0">Day</button></div></div>
+    <div><span class="seg-l">Size</span><div class="seg" data-g="size"><button data-v="l" class="on">390 × 844</button><button data-v="s">360 × 640</button></div></div>
+    <div><span class="seg-l">Motion</span><div class="seg" data-g="motion"><button data-v="1" class="on">On</button><button data-v="0">Reduced</button></div></div>
+  </div>
+  <div class="proto">
+    <div class="stage" id="stage"><div class="fit" id="fit"></div></div>
+    <aside class="notes" id="notes"></aside>
+  </div>
+</section>
+
+<section class="wrap" id="gallery">
+  <h2 class="sec">Every screen</h2>
+  <p class="secsub">The same screens, laid flat. The last one is the small phone with the 384 px line: both tile rows must start below it and sit fully above Get help now.</p>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="wrap" id="system">
+  <h2 class="sec">The parts</h2>
+  <p class="secsub">What Kiro builds from. Shared with Dengue Vigil except the ghost, the night dial and the three category colors.</p>
+  <div class="ds" id="ds"></div>
+</section>
+<footer class="wrap">Design mock for review. stoic. is a third-party app used as the visual reference only; none of its art or code is used. Health copy is the app's existing verified NHS and RCH quotes, word for word.</footer>
+
+<script>
+(function(){
+const T={
+tonight:'tonight.',night:'night.',more:'more.',medicine:'medicine.',navTonight:'Tonight',navNight:'Night',navMed:'Medicine',navMore:'More',
+baby:'Baby',weeks:'5 weeks',handOver:'Hand over',sinceFeed:'Since the last feed',noFeed:'No feed logged yet',feedingNow:'Feeding now',started:'Started {time}',at:'{what} at {when}',
+feedL:'Feed left',feedR:'Feed right',bottle:'Bottle',wet:'Wet diaper',dirty:'Dirty diaper',sleepS:'Sleep starts',woke:'Woke',feedDone:'Feed done',sw:'Switch',
+feeds:'feeds',diapers:'diapers',sleep:'sleep',logged:'{event} logged, {time}',startedT:'{event} started, {time}',undo:'Undo',undone:'Undone',
+help:'Get help now',helpTitle:'Get help now if your baby:',lead:'A health service (NHS) says:',notfull:'This is not a full list. If in doubt, seek care now.',local:'Call your local emergency number',source:'Where this list comes from',
+tonightT:'Tonight',weekNote:'Counts from your own log. Nothing here is a target or a norm.',asleep:'asleep',
+fromLabel:'From your prescription/label',planCheck:'Check with your doctor or pharmacist.',blocked:'Too soon. {who} gave a dose at {when}. Next dose allowed at {next}.',tooSoon:'Too soon',doNot:'Do not log it',anyway:'Log it anyway',why:'Why are you logging it anyway?',nextAllowed:'Next allowed',lastBy:'Last dose',
+guard:'Changing of the guard',guardS:'Hand over to the next person',cry:'Crying',cryS:'Crying, calm again, woke, and ways to cope',temp:'Temperature',tempS:'Enter what the thermometer shows',transfer:'Send to the other phone',transferS:"Transfer tonight's log",settings:'Settings',settingsS:"Baby's birth date, language",about:'About',aboutS:'What it does, and what it does not do',demo:'Demo night for judges',
+amount:'Amount you measured',optional:'Amount is optional',when:'When did it happen?',now:'Now',logBottle:'Log bottle, {v}',
+calm:'Calm again',crying:'Crying',week:'Crying minutes per day',coping:'Need a break?',copy:'Copy as text',
+under3:'Is the baby under 3 months old?',yesNS:'Yes, or not sure',no:'No',method:'How it was taken',tempHint:'Enter what the thermometer shows.',saveTemp:'Save {v}',
+tagline:'A quiet night log for new parents.',landLead:'Log a feed, diaper or sleep in one or two taps. Your log stays on this phone.',openTonight:'Open tonight',does:'What it does',doesNot:'What it does not do',
+d2:'Show time since the last feed, with a candle glow that grows as time passes.',d3:'Stop a medicine entry that comes too soon, using the gap from your label.',d4:'Make a short summary to hand over to the next person.',
+appDoesNot:'It does not diagnose, give advice, or say what a dose should be. Alerts work only while the app is open. Your log stays on this phone.',
+lastFeed:'Last feed',lastDiaper:'Last diaper',lastSleep:'Last sleep'};
+const t=(k,v={})=>{let s=T[k]??k;for(const a in v)s=s.split('{'+a+'}').join(v[a]);return s};
+const Q={q11:['is under 3 months old and has a temperature of 38C or higher, or you think they have a high temperature','NHS: High temperature (fever) in children'],q12:["is dehydrated – such as nappies that are not very wet, sunken eyes, and no tears when they're crying",'NHS: High temperature (fever) in children'],q24:["If you do not have anyone who can take care of your baby for a short time and the crying is making you stressed, put your baby in their cot or pram, make sure they're safe, close the door, go into another room and try to calm yourself down.",'NHS: Soothing a crying baby'],q39:['No matter how frustrated you feel, you must never shake your baby.','NHS: Soothing a crying baby'],q15:['Excessive crying is a risk factor for abusive head trauma','RCH: Crying baby, infant distress']};
+
+// clock: minutes since 20:00. now = 2:31 am.
+const NOW=6*60+31;
+const tm=m=>{const a=((m+20*60)%1440+1440)%1440,h=Math.floor(a/60),mi=a%60;return `${((h+11)%12)+1}:${String(mi).padStart(2,'0')} ${h<12?'am':'pm'}`};
+const dur=m=>{const h=Math.floor(m/60),mi=m%60;return h?`${h}<i>h</i>${String(mi).padStart(2,'0')}<i>m</i>`:`${mi}<i>m</i>`};
+const durT=m=>{const h=Math.floor(m/60),mi=m%60;return h?`${h}h ${mi}m`:`${mi}m`};
+const SC={fed:{lastFeed:NOW-4},mid:{lastFeed:NOW-130},long:{lastFeed:NOW-380},feeding:{lastFeed:NOW-130,feeding:{side:'left',start:NOW-12,sec:40}},sleeping:{lastFeed:NOW-130,sleepFrom:NOW-20}};
+const baseEvents=()=>[{k:'feed',at:40,side:'left'},{k:'diaper',at:90,sub:'wet'},{k:'sleep',at:55,end:160},{k:'feed',at:175,side:'right'},{k:'diaper',at:262,sub:'dirty'},{k:'sleep',at:280,end:365}];
+const smooth=x=>x*x*(3-2*x);
+const presence=st=>st.feeding?0.15:0.15+0.85*smooth(Math.min((NOW-st.lastFeed)/360,1));
+
+const P='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+const IC={moon:'<path d="M19 14.5A7.5 7.5 0 119.5 5a6 6 0 009.5 9.5z"/>',list:'<path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/>',pill:'<rect x="3" y="9" width="18" height="6.5" rx="3.25" transform="rotate(-35 12 12)"/><path d="M9.6 8.2l4.8 7.6"/>',more:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
+help:'<path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4M12 17.3v.2"/>',person:'<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/>',back:'<path d="M14.5 6l-6 6 6 6"/>',chev:'<path d="M9.5 6l6 6-6 6"/>',
+halfL:'<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15A7.5 7.5 0 0112 4.5z" fill="currentColor"/>',halfR:'<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15A7.5 7.5 0 0012 4.5z" fill="currentColor"/>',bottle:'<path d="M10 3h4M10.5 3v3.5L9 9v10a2 2 0 002 2h2a2 2 0 002-2V9l-1.5-2.5V3"/><path d="M9 13h6"/>',drop:'<path d="M12 4c3 4 5.5 6.6 5.5 9.8a5.5 5.5 0 01-11 0C6.5 10.6 9 8 12 4z"/>',dia:'<path d="M4 8h16v3a8 8 0 01-16 0z"/><path d="M8 8c0 2 1.8 3.5 4 3.5S16 10 16 8"/>',zz:'<path d="M17.5 13.5A6.5 6.5 0 1110.5 5a5 5 0 007 8.5z"/><path d="M15 4h3l-3 3.5h3"/>',
+sun:'<path d="M12 6V4M12 20v-2M6 12H4M20 12h-2"/>',tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',swap2:'<path d="M7 9h12l-3-3M17 15H5l3 3"/>',therm:'<path d="M10 14V6a2 2 0 014 0v8a4 4 0 11-4 0z"/><path d="M12 10v6.5"/>',cry:'<circle cx="12" cy="12" r="8"/><path d="M9 15.5c1.8-1.4 4.2-1.4 6 0M9 10h.01M15 10h.01"/>',hand:'<path d="M7 11V6.5a1.5 1.5 0 013 0V11M10 10V5a1.5 1.5 0 013 0v5M13 10V6a1.5 1.5 0 013 0v6c0 4-2.5 7-6 7-2.5 0-4-1.5-5.5-4L3 12.5a1.4 1.4 0 012.2-1.6L7 13"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',phone:'<path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 6a2 2 0 012-2z"/>',link:'<path d="M10 14l4-4M8.5 11.5l-2 2a3 3 0 004.2 4.2l2-2M15.5 12.5l2-2a3 3 0 00-4.2-4.2l-2 2"/>'};
+const ic=(n,s=22,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" ${P} stroke-width="${w}" aria-hidden="true">${IC[n]}</svg>`;
+const CAT={feed:'var(--feed)',diaper:'var(--diaper)',sleep:'var(--sleep)',med:'#E8B04F',temp:'#F5B27A',cry:'var(--sleep)'};
+const ci=(cat,n,s=18)=>`<span class="ci" style="background:${CAT[cat]}">${ic(n,s,2)}</span>`;
+
+// The ghost: approved v3. Solid cream body, black eyes WITH white highlight dots, cheeks, smile, one arm out, candle held low on the right.
+function ghost(size,p){
+ return `<svg class="gh-svg" viewBox="0 0 150 180" width="${size}" height="${size*1.2}" aria-hidden="true">
+ <path d="M24 114 C10 114 6 128 11 136" fill="none" stroke="var(--cream)" stroke-width="10" stroke-linecap="round"/>
+ <path d="M22 72 C22 34 46 10 75 10 C104 10 128 34 128 72 L128 152 L117 142 L106 152 L95 142 L84 152 L75 143 L66 152 L55 142 L44 152 L33 142 L22 152 Z" fill="var(--cream)" stroke="var(--cream)" stroke-width="6" stroke-linejoin="round"/>
+ <ellipse cx="57" cy="73" rx="6.6" ry="8.2" fill="var(--eye)"/><ellipse cx="93" cy="73" rx="6.6" ry="8.2" fill="var(--eye)"/>
+ <circle cx="59.6" cy="69.6" r="2.4" fill="var(--hl)"/><circle cx="95.6" cy="69.6" r="2.4" fill="var(--hl)"/>
+ <ellipse cx="44" cy="89" rx="8" ry="4.6" fill="var(--cheek)" opacity=".75"/><ellipse cx="106" cy="89" rx="8" ry="4.6" fill="var(--cheek)" opacity=".75"/>
+ <path d="M66 91 Q75 99 84 91" fill="none" stroke="var(--eye)" stroke-width="3.6" stroke-linecap="round"/>
+ <circle cx="133" cy="118" r="17" fill="var(--candle)" opacity="${(0.08+0.22*p).toFixed(2)}" class="presence"/>
+ <rect x="126" y="122" width="14" height="22" rx="3" fill="#F6E7B8"/>
+ <path d="M126 122 C122 122 120 128 123 132" fill="none" stroke="var(--cream)" stroke-width="9" stroke-linecap="round"/>
+ <g class="flame"><path d="M133 104 C137.5 110 139 115 133 120 C127 115 128.5 110 133 104Z" fill="var(--candle)"/><path d="M133 111 C135 114 135.5 116.5 133 118.5 C130.5 116.5 131 114 133 111Z" fill="var(--candleCore)"/></g>
+ </svg>`;
+}
+// Night dial: 8 pm at 9 o'clock, clockwise 22.5 degrees per hour to 8 am at 6 o'clock.
+const ang=m=>(270+22.5*m/60)%360;
+const pt=(m,r)=>{const a=ang(m)*Math.PI/180;return[160+r*Math.sin(a),160-r*Math.cos(a)]};
+const arcP=(m1,m2,r)=>{const[a,b]=pt(m1,r),[c,d]=pt(m2,r),large=(m2-m1)*22.5/60>180?1:0;return `M${a.toFixed(1)} ${b.toFixed(1)} A${r} ${r} 0 ${large} 1 ${c.toFixed(1)} ${d.toFixed(1)}`};
+function dial(st,size){
+ const R=122,p=presence(st);
+ const evs=st.events.map(e=>{
+  if(e.k==='sleep'){const end=e.end??NOW;return `<path class="ev" d="${arcP(e.at,end,R)}" stroke="var(--sleep)" stroke-width="14" stroke-linecap="round" fill="none" opacity=".9"/>`}
+  const[x,y]=pt(e.at,R);
+  return e.k==='feed'?`<circle class="ev ${e.fresh?'pop':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="var(--feed)" stroke="var(--edge)" stroke-width="2"/>`
+   :`<path class="ev ${e.fresh?'pop':''}" d="M${x.toFixed(1)} ${(y-9.5).toFixed(1)}L${(x+9.5).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(y+9.5).toFixed(1)}L${(x-9.5).toFixed(1)} ${y.toFixed(1)}Z" fill="var(--diaper)" stroke="var(--edge)" stroke-width="2" stroke-linejoin="round"/>`}).join('');
+ const run=st.feeding?`<path d="${arcP(st.feeding.start,NOW+0.01,R)}" stroke="var(--feed)" stroke-width="14" stroke-linecap="round" fill="none"/>`:'';
+ const sl=st.sleepFrom!=null?`<path class="ev" d="${arcP(st.sleepFrom,NOW+0.01,R)}" stroke="var(--sleep)" stroke-width="14" stroke-linecap="round" fill="none"/>`:'';
+ const[nx,ny]=pt(NOW,R),[hx,hy]=pt(NOW,R-30);
+ const lab=[[0,'8p'],[240,'12a'],[480,'4a'],[720,'8a']].map(([m,l])=>{const[x,y]=pt(m,R+24);return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink2)" font-family="Figtree">${l}</text>`}).join('');
+ const gr=(70+60*p).toFixed(0),go=(0.18+0.62*p).toFixed(2);
+ return `<div class="dialw ${st.feeding?'dim':''}" style="width:${size}px;height:${size}px"><svg class="dl" viewBox="0 0 320 320" width="${size}" height="${size}" aria-hidden="true">
+ <defs><radialGradient id="gl${size}"><stop offset="0" stop-color="#F2A33A" stop-opacity=".55"/><stop offset=".55" stop-color="#F2A33A" stop-opacity=".14"/><stop offset="1" stop-color="#F2A33A" stop-opacity="0"/></radialGradient></defs>
+ <circle class="presence" cx="160" cy="166" r="${gr}" fill="url(#gl${size})" style="opacity:calc(${go} * var(--glowA))"/>
+ <path d="${arcP(0,720,R)}" stroke="var(--track)" stroke-width="14" stroke-linecap="round" fill="none"/>
+ <path d="${arcP(720,960,R)}" stroke="var(--ink3)" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>
+ <g class="evs">${evs}</g>${sl}${run}
+ <line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--candle)" stroke-width="3" stroke-linecap="round"/><circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="6" fill="var(--candle)" stroke="var(--edge)" stroke-width="2"/>
+ ${lab}</svg><div class="gh"><div class="float">${ghost(Math.round(size*.4),p)}</div></div></div>`;
+}
+const STAR='<path d="M12 2.5l2.8 6 6.6.7-4.9 4.5 1.4 6.5L12 16.8l-5.9 3.4 1.4-6.5-4.9-4.5 6.6-.7z" stroke-linejoin="round"/>',MOON='<path d="M20.5 13.2A8.6 8.6 0 1110.8 3.5a6.8 6.8 0 009.7 9.7z"/>';
+const mobile=small=>{const k=small?.8:1,m=(pos,len,shape,sz,op,delay)=>`<div class="mob" style="${pos};animation-delay:-${delay}s"><i style="height:${Math.round(len*k)}px"></i><svg viewBox="0 0 24 24" width="${Math.round(sz*k)}" height="${Math.round(sz*k)}" style="opacity:${op}">${shape}</svg></div>`;
+ return m('left:22px',40,STAR,30,.9,0)+m('left:68px',18,MOON,24,.85,1.3)+m('right:24px',46,STAR,26,.85,2.6)};
+const legend=()=>`<div class="legend"><span><svg width="10" height="10"><circle cx="5" cy="5" r="4.5" fill="var(--feed)"/></svg>${t('feeds')}</span><span><svg width="10" height="10"><rect x="1.8" y="1.8" width="6.4" height="6.4" rx="1.2" transform="rotate(45 5 5)" fill="var(--diaper)"/></svg>${t('diapers')}</span><span><svg width="16" height="8"><rect x="0" y="1" width="16" height="6" rx="3" fill="var(--sleep)"/></svg>${t('sleep')}</span></div>`;
+const topRow=(st,mid)=>`<div class="top"><button class="pw" data-a="go:guard">${ic('swap2',18,2)}${t('handOver')}</button>${mid}<button class="circ" data-a="go:settings" aria-label="Baby">${ic('person',22)}</button></div>`;
+const who=()=>`<div class="who"><b>${t('baby')}</b><span>${t('weeks')}</span></div>`;
+
+function scrTonight(st){
+ const small=st.size==='s',ds=small?166:296;
+ let block,bottom;
+ if(st.feeding){const f=st.feeding,el=NOW-f.start;
+  block=`<div class="caps feed">${t('feedingNow')} · ${f.side==='left'?'Left':'Right'}</div><div class="big" id="runT">${el}<i>m</i>${String(f.sec).padStart(2,'0')}<i>s</i></div><div class="l2">${t('started',{time:tm(f.start)})}</div>`;
+  bottom=`<div class="feedrow"><button class="btn" data-a="feedDone" data-tile>${ic('tick',20,2.2)}${t('feedDone')}</button><button class="btn sw2" data-a="switch">${ic(f.side==='left'?'halfR':'halfL',20,2)}${t('sw')}</button></div>`;
+ }else{
+  const since=NOW-st.lastFeed,last=st.events.filter(e=>e.k==='feed').slice(-1)[0];
+  block=`<div class="caps">${t('sinceFeed')}</div><div class="big">${dur(since)}</div><div class="l2">${last?t('at',{what:last.side==='left'?t('feedL'):last.side==='right'?t('feedR'):t('bottle'),when:tm(st.lastFeed)}):t('noFeed')}</div>${legend()}`;
+  const tile=(cat,i,k,act,cls='')=>`<button class="tile ${cls}" data-a="${act}" data-tile>${ci(cat,i,small?15:18)}${t(k)}</button>`;
+  bottom=`<div class="grid">${tile('feed','halfL','feedL','feed:left')}${tile('feed','halfR','feedR','feed:right')}${tile('feed','bottle','bottle','sheet:bottle')}${tile('diaper','drop','wet','log:wet')}${tile('diaper','dia','dirty','log:dirty')}${st.sleepFrom!=null?tile('sleep','zz','woke','woke','run'):tile('sleep','zz','sleepS','sleep')}</div>`;
+ }
+ return `<p class="sr">${st.feeding?'Feeding now.':`${Math.floor((NOW-st.lastFeed)/60)} hours ${(NOW-st.lastFeed)%60} minutes since the last feed.`}</p>${topRow(st,who())}<div class="hero">${mobile(small)}${dial(st,ds)}${block}</div>${bottom}`;
+}
+function scrNight(st){
+ const feeds=st.events.filter(e=>e.k==='feed').length,dia=st.events.filter(e=>e.k==='diaper').length,sl=st.events.filter(e=>e.k==='sleep').reduce((a,e)=>a+((e.end??NOW)-e.at),0)+(st.sleepFrom!=null?NOW-st.sleepFrom:0);
+ const rows=[...st.events].map(e=>({...e})).sort((a,b)=>b.at-a.at).map((e,i)=>{const [cat,icn,title]=e.k==='feed'?['feed',e.side==='left'?'halfL':e.side==='right'?'halfR':'bottle',e.side==='left'?t('feedL'):e.side==='right'?t('feedR'):t('bottle')+(e.ml?` · ${e.ml} ${e.u||'ml'}`:'')]:e.k==='diaper'?['diaper',e.sub==='wet'?'drop':'dia',e.sub==='wet'?t('wet'):t('dirty')]:['sleep','zz',`${t('sleep').replace(/^./,c=>c.toUpperCase())} · ${durT((e.end??NOW)-e.at)}`];
+  return `<div class="row ${e.fresh?'lrow':''}">${ci(cat,icn,17)}<span class="tx"><b>${title}</b><span>by ${e.by||'Sam'}</span></span><em>${tm(e.at)}</em></div>`}).join('');
+ return `<div class="top"><h1 class="pt" style="margin:0 4px">${t('night')}</h1><button class="pw" data-a="go:guard">${ic('swap2',18,2)}${t('handOver')}</button></div>
+ <div class="sums"><div class="sq">${ci('feed','halfL',15)}<b>${feeds}</b><span>${t('feeds')}</span></div><div class="sq">${ci('diaper','drop',15)}<b>${dia}</b><span>${t('diapers')}</span></div><div class="sq">${ci('sleep','zz',15)}<b>${dur(sl)}</b><span>${t('asleep')}</span></div></div>
+ <p class="fine">${t('weekNote')}</p><div class="caps">${t('tonightT')} · 8 pm to now</div><div class="grp">${rows}</div>`;
+}
+function scrMed(st){
+ return `<div class="top"><h1 class="pt" style="margin:0 4px">${t('medicine')}</h1><button class="circ" aria-label="Plan">${ic('pill',20,2)}</button></div>
+ <div class="plan"><div class="caps">${t('fromLabel')}</div><div class="nm">Demo medicine</div><div class="cap" style="margin-top:4px">Shortest gap 240 min · most doses in 24 hours: 4</div><div class="cap" style="margin-top:8px;color:var(--ink)">${t('planCheck')}</div></div>
+ <div class="warn"><div class="hd">${ic('help',20,2.2)}${t('tooSoon')}</div><div style="font-size:15px;line-height:1.45">${t('blocked',{who:'Sam',when:'12:50 am',next:'4:50 am'})}</div><div class="split"><div><span>${t('lastBy')}</span><b>12:50 am</b><span>by Sam</span></div><div><span>${t('nextAllowed')}</span><b>4:50 am</b><span>in 2h 19m</span></div></div></div>
+ <button class="btn w" data-a="nav:tonight">${t('doNot')}</button>
+ <button class="btn txt w" data-a="anyway">${t('anyway')}</button>
+ <div class="reason ${st.anyway?'on':''}"><div class="cap" style="margin:0 4px">${t('why')}</div><textarea class="field" aria-label="${t('why')}"></textarea><button class="btn ghost w" data-a="overrideLog">${t('anyway')}</button><p class="fine">The handoff summary shows a dose logged past the block.</p></div>`;
+}
+function scrHelp(st){
+ return `<div class="gohead"><div class="top"><button class="circ" data-a="back" aria-label="Back">${ic('back',22,2)}</button></div><div class="gi">${ic('help',32,2.2)}</div><h1>${t('helpTitle')}</h1><p>${t('lead')}</p></div>
+ <div class="qc"><p class="q">${Q.q11[0]}</p><p class="src">${Q.q11[1]}</p></div>
+ <div class="qc"><p class="q">${Q.q12[0]}</p><p class="src">${Q.q12[1]}</p></div>
+ <p style="font-weight:600;font-size:15.5px;margin:16px 6px 14px">${t('notfull')}</p>
+ <button class="btn ghost w">${ic('phone',20,2)}${t('local')}</button>
+ <div class="grp" style="margin-top:14px"><button class="row"><span class="tx"><b>${t('source')}</b><span>nhs.uk · fever in children</span></span><span class="chev">${ic('link',20,2)}</span></button></div>`;
+}
+function scrMore(st){const r=(cat,i,k,sub,act='')=>`<button class="row" data-a="${act}">${ci(cat,i,17)}<span class="tx"><b>${t(k)}</b><span>${t(sub)}</span></span><span class="chev">${ic('chev',20,2)}</span></button>`;
+ const r2=(k,sub,act='')=>`<button class="row" data-a="${act}"><span class="tx"><b>${t(k)}</b>${sub?`<span>${t(sub)}</span>`:''}</span><span class="chev">${ic('chev',20,2)}</span></button>`;
+ return `<div class="top"><h1 class="pt" style="margin:0 4px">${t('more')}</h1></div>
+ <div class="grp" style="margin-top:12px">${r('feed','swap2','guard','guardS','go:guard')}${r('cry','cry','cry','cryS','sheet:cry')}${r('temp','therm','temp','tempS','sheet:temp')}</div>
+ <div class="grp">${r2('transfer','transferS')}${r2('settings','settingsS','go:settings')}${r2('about','aboutS')}</div><div class="grp">${r2('demo','')}</div>`;
+}
+function scrGuard(st){const last=k=>st.events.filter(e=>e.k===k).slice(-1)[0];const lf=last('feed'),ld=last('diaper'),ls=last('sleep');
+ const kv=(k,v)=>`<div class="kv"><div class="kk">${k}</div><div class="vv">${v}</div></div>`;
+ return `<div class="top"><button class="circ" data-a="back" aria-label="Back">${ic('back',22,2)}</button></div><h1 class="ttl">${t('guard')}</h1><p class="cap" style="margin:0 4px 14px">Tonight from 8 pm · ${tm(NOW)}</p>
+ <div class="card">${kv(t('lastFeed'),lf?`${tm(lf.at)} · ${lf.side||'bottle'}`:'none yet')}${kv(t('lastDiaper'),ld?`${tm(ld.at)} · ${ld.sub}`:'none yet')}${kv(t('lastSleep'),ls?`${tm(ls.at)} to ${tm(ls.end??NOW)}`:'none yet')}${kv('Demo medicine','last dose 12:50 am. Next allowed 4:50 am.')}</div>
+ <button class="btn w" data-a="nav:tonight">${t('handOver')}</button><button class="btn ghost w" style="margin-top:10px">${ic('copy',20,2)}${t('copy')}</button>`;
+}
+function scrSettings(st){return `<div class="top"><button class="circ" data-a="back" aria-label="Back">${ic('back',22,2)}</button></div><h1 class="pt">settings.</h1>
+ <div class="caps">${t('baby')}</div><div class="grp"><button class="row"><span class="tx"><b>Baby's birth date</b><span>Optional. Fills in the age question on the temperature screen.</span></span><em>Oct 29</em><span class="chev">${ic('chev',20,2)}</span></button><button class="row"><span class="tx"><b>Age</b></span><em>5 weeks</em></button></div>
+ <div class="caps">Screen</div><div class="grp">${[['auto','Automatic','Night from 6 pm to 6 am'],['day','Day',''],['night','Night','']].map(([v,l,sub])=>`<button class="row" data-a="theme:${v}"><span class="tx"><b>${l}</b>${sub?`<span>${sub}</span>`:''}</span>${st.themePick===v?`<span style="color:var(--ink)">${ic('tick',20,2.4)}</span>`:''}</button>`).join('')}</div>
+ <div class="grp"><button class="row"><span class="tx"><b>Language</b></span><em>English</em><span class="chev">${ic('chev',20,2)}</span></button></div>`}
+function scrLanding(st){const p={...st,lastFeed:NOW-300};
+ const row=(cat,i,k)=>`<div class="row">${ci(cat,i,17)}<span class="tx"><b style="font-size:15px">${t(k)}</b></span></div>`;
+ return `<div class="top"><div class="wm">${ghost(26,1)}witching hour.</div><button class="pw">${t('demo').replace(' for judges','')}</button></div>
+ <div class="hero" style="flex:none">${mobile(st.size==='s')}${dial(p,st.size==='s'?250:300)}</div>
+ <div class="land"><h1>${t('tagline')}</h1><p class="lead">${t('landLead')}</p><button class="btn ghost w">${t('demo')}</button></div>
+ <div class="caps">${t('does')}</div><div class="grp">${row('feed','moon','d2')}${row('med','pill','d3')}${row('sleep','swap2','d4')}</div>
+ <div class="caps">${t('doesNot')}</div><div class="card"><div style="font-size:15px;line-height:1.45">${t('appDoesNot')}</div></div>
+ <p class="fine" style="margin-bottom:12px">Not medical advice. Kiroween 2026, built with Kiro. Sources · About · GitHub · Dengue Vigil</p>`;
+}
+function sheetBottle(st){return `<div class="grab"></div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px"><h2 class="ttl" style="margin:0">${t('bottle')}</h2><div class="segp"><button class="${st.unit==='ml'?'on':''}" data-a="unit:ml">ml</button><button class="${st.unit==='oz'?'on':''}" data-a="unit:oz">oz</button></div></div>
+ <div class="stepper"><button data-a="amt:-1" aria-label="Take away">−</button><div class="v"><b id="amt">${st.amt}<i>${st.unit}</i></b><span>${t('amount')}</span></div><button data-a="amt:1" aria-label="Add">+</button></div>
+ <div class="caps" style="margin:16px 4px 10px">${t('when')}</div><div class="chipsel">${['now','5 min','15 min','30 min'].map(w=>`<button class="${st.when===w?'sel':''}" data-a="when:${w}">${w==='now'?t('now'):w}</button>`).join('')}</div>
+ <button class="btn w" data-a="logBottle">${t('logBottle',{v:st.amt+' '+st.unit})}</button>`}
+function sheetTemp(st){const w=[];for(let i=35;i<=42;i++)w.push(i);const f=[0,1,2,3,4,5,6,7,8,9];
+ const col=(arr,id,sel)=>`<div class="col" data-col="${id}"><div class="pad"></div>${arr.map(v=>`<div class="${v===sel?'on':''}" data-v="${v}">${v}</div>`).join('')}<div class="pad"></div></div>`;
+ return `<div class="grab"></div><h2 class="ttl" style="margin:0 4px 2px">${t('temp')}</h2><p class="cap" style="margin:0 4px">${t('tempHint')}</p><div class="wheel"><div class="band"></div>${col(w,'w',st.tw)}<span class="dotc">.</span>${col(f,'f',st.tf)}<span class="unit">°C</span></div>
+ <div class="caps" style="margin:6px 4px 10px">${t('under3')}</div><div class="chipsel"><button class="sel">${t('yesNS')}</button><button>${t('no')}</button></div>
+ <div class="caps" style="margin:0 4px 10px">${t('method')}</div><div class="chipsel"><button>Mouth</button><button>Ear</button><button class="sel">Armpit</button><button>Forehead</button></div>
+ <button class="btn w" data-a="tempSave">${t('saveTemp',{v:`${st.tw}.${st.tf} °C`})}</button>`}
+function sheetCry(st){const d=[38,55,72,40,95,61,48];
+ return `<div class="grab"></div><h2 class="ttl" style="margin:0 4px 12px">${t('cry')}</h2><div class="two"><button class="btn" data-a="cry:start">${t('crying')}</button><button class="btn ghost" data-a="cry:end">${t('calm')}</button></div>
+ <div class="card"><div class="caps" style="margin:0 0 4px">${t('week')}</div><div class="bars">${d.map((v,i)=>`<div><i style="height:${v}px"></i>${i===6?'24 h':(6-i)+' d'}</div>`).join('')}</div><p class="fine" style="margin:8px 0 0">${t('weekNote')}</p></div>
+ <div class="caps" style="margin:18px 4px 10px">${t('coping')}</div>
+ <div class="qc"><p class="q" style="font-size:17px">${Q.q24[0]}</p><p class="src">${Q.q24[1]}</p></div>
+ <div class="qc"><p class="q" style="font-size:17px">${Q.q39[0]}</p><p class="src">${Q.q39[1]}</p></div>
+ <div class="qc"><p class="q" style="font-size:17px">${Q.q15[0]}</p><p class="src">${Q.q15[1]}</p></div>`}
+
+const SCR={tonight:scrTonight,night:scrNight,med:scrMed,more:scrMore,help:scrHelp,guard:scrGuard,settings:scrSettings,landing:scrLanding};
+const SH={bottle:sheetBottle,temp:sheetTemp,cry:sheetCry};
+const TAB={tonight:'tonight',night:'night',med:'med',more:'more',guard:'more',settings:'more',help:''};
+function chrome(st){if(st.screen==='landing')return `<button class="open" data-a="nav:tonight">${t('openTonight')}</button><button class="help" data-a="go:help"><span class="hi">${ic('help',18,2.4)}</span>${t('help')}</button>`;
+ const tab=TAB[st.screen];const it=(k,i,l)=>`<button class="tab ${tab===k?'on':''}" data-a="nav:${k}">${ic(i,21,1.8)}<span>${t(l)}</span></button>`;
+ return `<nav class="tabs">${it('tonight','moon','navTonight')}${it('night','list','navNight')}${it('med','pill','navMed')}${it('more','more','navMore')}</nav><button class="help ${st.screen==='help'?'here':''}" data-a="go:help"><span class="hi">${ic('help',18,2.4)}</span>${t('help')}</button>`}
+function phoneHTML(st){const W=st.size==='s'?360:390,H=st.size==='s'?640:844;
+ return `<div class="ph ${st.size==='s'?'s':''} ${st.night?'night':''} ${st.motion===false?'rm':''}" lang="en" style="width:${W}px;height:${H}px"><div class="scr ${st.screen==='tonight'?'fix':''}">${SCR[st.screen](st)}</div>${chrome(st)}<div class="toast" role="status"><span></span><button data-a="undo">${t('undo')}</button></div><div class="scrim" data-a="closeSheet"></div><div class="sheet">${st.sheet?SH[st.sheet](st):''}</div></div>`}
+
+// ===== interactive prototype =====
+const evFor=lf=>[...baseEvents().filter(e=>!(e.k==='feed'&&e.at>=lf)),{k:'feed',at:lf,side:'right'}].sort((a,b)=>a.at-b.at);
+const base=(scen='mid')=>{const s=SC[scen];return {scen,size:'l',night:true,themePick:'night',motion:true,screen:'tonight',sheet:null,events:evFor(s.lastFeed),lastFeed:s.lastFeed,feeding:s.feeding?{...s.feeding}:null,sleepFrom:s.sleepFrom??null,amt:90,unit:'ml',when:'now',tw:37,tf:4,anyway:false}};
+let S=base(),hist=[],undoStack=[];
+const fit=document.getElementById('fit'),stage=document.getElementById('stage'),notes=document.getElementById('notes');
+let ph,scale=1,toastT,tick;
+const W=()=>S.size==='s'?360:390,H=()=>S.size==='s'?640:844;
+function doScale(){const avail=Math.max(200,stage.clientWidth-20);scale=Math.min(1,avail/W());fit.style.width=W()*scale+'px';fit.style.height=H()*scale+'px';if(ph)ph.style.transform=`scale(${scale})`}
+function mount(){fit.innerHTML=phoneHTML(S);ph=fit.firstElementChild;doScale();afterRender();bindPhone()}
+function afterRender(){ph.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.a==='nav:'+TAB[S.screen]));const h=ph.querySelector('.help');if(h)h.classList.toggle('here',S.screen==='help');if(S.sheet==='temp')bindWheel();runTimer();renderNotes()}
+function runTimer(){clearInterval(tick);if(!S.feeding||S.screen!=='tonight')return;tick=setInterval(()=>{const f=S.feeding;if(!f)return clearInterval(tick);f.sec++;if(f.sec>=60){f.sec=0;f.start--}const el=ph.querySelector('#runT');if(el)el.innerHTML=`${NOW-f.start}<i>m</i>${String(f.sec).padStart(2,'0')}<i>s</i>`},1000)}
+function nav(screen,dir){const prev=S.screen;S.screen=screen;if(prev==='landing'||screen==='landing'){mount();return}ph.querySelector('.toast').classList.remove('on');const old=ph.querySelector('.scr:not(.out)');
+ const el=document.createElement('div');el.className='scr'+(screen==='tonight'?' fix':'');el.innerHTML=SCR[screen](S);
+ if(S.motion){el.classList.add(dir==='back'?'in-l':dir==='up'?'in-up':dir==='fade'?'in-f':'in-r');old.classList.add('out');setTimeout(()=>old.remove(),200)}else old.remove();
+ ph.insertBefore(el,ph.querySelector('.tabs,.open'));
+ afterRender()}
+function refresh(){const s=ph.querySelector('.scr:not(.out)');const y=s.scrollTop;s.innerHTML=SCR[S.screen](S);s.scrollTop=y;afterRender()}
+function toast(msg,undo){const e=ph.querySelector('.toast');e.querySelector('span').textContent=msg;e.querySelector('button').hidden=!undo;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3200)}
+function openSheet(k){S.sheet=k;const sh=ph.querySelector('.sheet');sh.innerHTML=SH[k](S);sh.scrollTop=0;ph.querySelector('.scrim').classList.add('on');requestAnimationFrame(()=>sh.classList.add('on'));if(k==='temp')bindWheel();renderNotes()}
+function closeSheet(){S.sheet=null;ph.querySelector('.sheet').classList.remove('on');ph.querySelector('.scrim').classList.remove('on');renderNotes()}
+const snap=()=>JSON.parse(JSON.stringify({events:S.events,lastFeed:S.lastFeed,feeding:S.feeding,sleepFrom:S.sleepFrom}));
+function commit(msg){S.events.forEach(e=>delete e.fresh);toast(msg,true)}
+function bindPhone(){ph.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!ph.contains(b))return;const [a,x]=b.dataset.a.split(':');e.stopPropagation();
+ switch(a){
+ case 'nav':hist.length=0;if(S.sheet)closeSheet();if(x!==S.screen)nav(x,S.screen==='landing'?'fwd':'fade');break;
+ case 'go':if(S.sheet)closeSheet();hist.push(S.screen);nav(x,x==='help'?'up':'fwd');break;
+ case 'back':nav(hist.pop()||'tonight','back');break;
+ case 'sheet':openSheet(x);break;
+ case 'closeSheet':closeSheet();break;
+ case 'feed':undoStack.push(snap());S.feeding={side:x,start:NOW,sec:0};refresh();toast(t('startedT',{event:t(x==='left'?'feedL':'feedR'),time:tm(NOW)}),true);break;
+ case 'switch':undoStack.push(snap());S.events.push({k:'feed',at:S.feeding.start,side:S.feeding.side});S.feeding={side:S.feeding.side==='left'?'right':'left',start:NOW,sec:0};refresh();toast(t('startedT',{event:t(S.feeding.side==='left'?'feedL':'feedR'),time:tm(NOW)}),true);break;
+ case 'feedDone':{undoStack.push(snap());const sd=S.feeding.side;S.events.push({k:'feed',at:S.feeding.start,side:sd,fresh:true});S.lastFeed=NOW;S.feeding=null;refresh();commit(t('logged',{event:t(sd==='left'?'feedL':'feedR'),time:tm(NOW)}));}break;
+ case 'log':undoStack.push(snap());S.events.push({k:'diaper',at:NOW,sub:x,fresh:true});refresh();commit(t('logged',{event:t(x==='wet'?'wet':'dirty'),time:tm(NOW)}));break;
+ case 'sleep':undoStack.push(snap());S.sleepFrom=NOW-1;refresh();toast(t('startedT',{event:'Sleep',time:tm(NOW)}),true);break;
+ case 'woke':undoStack.push(snap());S.events.push({k:'sleep',at:S.sleepFrom,end:NOW});S.sleepFrom=null;refresh();commit(t('logged',{event:t('woke'),time:tm(NOW)}));break;
+ case 'undo':{const p=undoStack.pop();if(p){Object.assign(S,p);refresh()}ph.querySelector('.toast').classList.remove('on');break}
+ case 'unit':S.unit=x;S.amt=x==='ml'?90:3;ph.querySelector('.sheet').innerHTML=sheetBottle(S);break;
+ case 'amt':S.amt=Math.max(0,S.amt+(+x)*(S.unit==='ml'?10:0.5));ph.querySelector('.sheet').innerHTML=sheetBottle(S);break;
+ case 'when':S.when=b.dataset.a.slice(5);ph.querySelector('.sheet').innerHTML=sheetBottle(S);break;
+ case 'logBottle':{undoStack.push(snap());const off=S.when==='now'?0:parseInt(S.when);S.events.push({k:'feed',at:NOW-off,ml:S.amt,u:S.unit,fresh:true});S.lastFeed=NOW-off;closeSheet();refresh();commit(t('logged',{event:`${t('bottle')}, ${S.amt} ${S.unit}`,time:tm(NOW-off)}));break}
+ case 'tempSave':undoStack.push(snap());closeSheet();toast(t('logged',{event:`${t('temp')} ${S.tw}.${S.tf} °C`,time:tm(NOW)}),true);break;
+ case 'cry':undoStack.push(snap());closeSheet();toast(t('logged',{event:x==='start'?t('crying'):t('calm'),time:tm(NOW)}),true);break;
+ case 'theme':S.themePick=x;if(x!=='auto'){S.night=x==='night';syncCtl();mount()}else refresh();break;
+ case 'anyway':S.anyway=!S.anyway;refresh();break;
+ case 'overrideLog':undoStack.push(snap());S.anyway=false;refresh();toast(t('logged',{event:'Dose, past the block',time:tm(NOW)}),true);break;
+ }})}
+function bindWheel(){ph.querySelectorAll('.col').forEach(c=>{const items=[...c.querySelectorAll('div[data-v]')];const sel=c.querySelector('.on');if(sel)c.scrollTop=sel.offsetTop-75;let tmr;
+ c.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const i=Math.round(c.scrollTop/50);items.forEach((d,j)=>d.classList.toggle('on',j===i));const v=+items[Math.max(0,Math.min(items.length-1,i))].dataset.v;if(c.dataset.col==='w')S.tw=v;else S.tf=v;ph.querySelector('[data-a="tempSave"]').textContent=t('saveTemp',{v:`${S.tw}.${S.tf} °C`})},90)});
+ items.forEach((d,j)=>d.addEventListener('click',()=>c.scrollTo({top:j*50,behavior:S.motion?'smooth':'auto'})))})}
+
+const NOTES={
+tonight:['Tonight','The stars and moon hang over the dial again, white at night and black by day. The big number is back in Fredoka. The dial is tonight from 8 pm to 8 am, drawn as one thin track. Feeds are dots, diapers are diamonds, sleep is a band, so shape tells them apart as well as color. The amber hand is now. The ghost always looks the same; the glow behind it grows with the time since the last feed (R2.2). A running feed drops the glow to its floor.',['Mobile sways ±3° over 8 s, the three strings 1.3 s apart','Ghost floats 4 px, 6 s loop; candle flame flickers 2.6 s','Glow grows over 600 ms when the time changes','A new event pops onto the dial, 420 ms','Toast with Undo drops in at the top, 220 ms, stays 3 s, never over the tiles','Tiles press to 97%']],
+night:['Night','Counts only, from your own log, with the "not a target or a norm" line. Every row has its time and who logged it.',['Tab switch fades, 180 ms','A new row slides in from above']],
+med:['Medicine, too soon','Plan from the label at the top. The block says who gave the last dose and when the next is allowed. "Do not log it" is the main button; "Log it anyway" is a text button that asks why.',['Reason field slides open, 300 ms']],
+help:['Get help now','The one red screen, kept dark red at night. Only the two verified NHS lines, word for word, then "not a full list" and the local-number button. No phone numbers.',['Rises from below, 260 ms','Get help now gets a ring while you are here']],
+more:['More','stoic. settings rows. Handoff, crying and temperature keep their category color dots.',['Push from the right, 280 ms']],
+guard:['Changing of the guard','The handoff summary: last feed, diaper, sleep and medicine, then Hand over and Copy as text.',['Push from the right']],
+settings:['Settings','Birth date, the Dengue Vigil theme picker with a tick, and language. Automatic is night from 6 pm to 6 am, as in Dengue Vigil.',['Tick moves, no animation']],
+landing:['Home page (P0)','The dial and ghost as the hero, the tagline in Figtree 800, then what it does and does not do. "Open tonight" takes the tab bar\'s place; Get help now floats above it.',['Glow and flame run as on Tonight']],
+bottle:['Bottle','Amount is optional. Big − and + buttons, the number in the middle, ml or oz, then when. Get help now stays above the sheet.',['Sheet slides up, 340 ms']],
+temp:['Temperature','The same wheel as Dengue Vigil, then the under-3-months question and how it was taken.',['Wheel snaps to each value']],
+cry:['Crying','One-tap Crying and Calm again, the last 7 days as bars from your own log, then the coping lines from NHS and RCH.',['Sheet slides up, 340 ms']]};
+function renderNotes(){const k=S.sheet||S.screen,n=NOTES[k];let meas='';
+ if(S.screen==='tonight'&&!S.sheet){const tiles=[...ph.querySelectorAll('.scr:not(.out) [data-tile]')],help=ph.querySelector('.help'),tabs=ph.querySelector('.tabs');
+  if(tiles.length){const r0=ph.getBoundingClientRect(),f=v=>Math.round(v/scale),tops=tiles.map(e=>f(e.getBoundingClientRect().top-r0.top)),bots=tiles.map(e=>f(e.getBoundingClientRect().bottom-r0.top)),ht=f(help.getBoundingClientRect().top-r0.top),tt=f(tabs.getBoundingClientRect().top-r0.top);
+   const top=Math.min(...tops),bot=Math.max(...bots);
+   meas=`<div class="k">Thumb-zone check at ${W()} × ${H()}</div><div class="meas">Top tile row starts at ${top} px ${top>=384?'≥ 384 ✓':'< 384 ✗'} · last row ends at ${bot} px, ${bot<ht?'above Get help now ('+ht+') ✓':'overlaps Get help now ✗'} · tab bar starts at ${tt}</div>`}}
+ const pr=presence(S);
+ notes.innerHTML=`<h3>${n[0]}</h3><p>${n[1]}</p><div class="k">Motion</div><ul>${n[2].map(x=>`<li>${x}</li>`).join('')}</ul>${S.screen==='tonight'?`<div class="k">Presence now</div><div class="meas">${S.feeding?'Feed running: floor, 0.15':`${durT(NOW-S.lastFeed)} since the last feed → ${pr.toFixed(2)}`} · glow ${(70+60*pr).toFixed(0)} px radius at ${Math.round((0.18+0.62*pr)*100)}% · the ghost itself never changes</div>`:''}${meas}<div class="k">Jump to</div><div class="jump">${[['landing','Home page'],['tonight','Tonight'],['night','Night'],['med','Medicine'],['help','Get help now'],['more','More'],['guard','Handoff']].map(([k,l])=>`<button data-j="${k}">${l}</button>`).join('')}<button data-j="sheet:bottle">Bottle</button><button data-j="sheet:cry">Crying</button><button data-j="sheet:temp">Temperature</button></div>`;
+}
+notes.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const [a,x]=b.dataset.j.split(':');if(S.sheet)closeSheet();
+ if(a==='sheet'){if(S.screen==='landing'){S.screen='tonight';mount()}openSheet(x);return}
+ hist.length=0;if(a!=='tonight'&&a!=='landing')hist.push('tonight');S.screen=a;mount()});
+function syncCtl(){document.querySelectorAll('#controls .seg').forEach(g=>{const k=g.dataset.g;const v=k==='motion'?(S.motion?'1':'0'):k==='night'?(S.night?'1':'0'):String(S[k]);g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))})}
+document.getElementById('controls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.g,v=b.dataset.v;
+ if(k==='night'){S.night=v==='1';S.themePick=S.night?'night':'day'}else if(k==='scen'){const keep={size:S.size,motion:S.motion,night:S.night,themePick:S.themePick};S=Object.assign(base(v),keep);hist=[];undoStack=[]}else if(k==='motion')S.motion=v==='1';else S[k]=v;
+ syncCtl();mount()});
+addEventListener('resize',()=>{doScale();renderNotes()});
+
+// ===== gallery =====
+function gal(){const cases=[
+ ['Home page','P0 · the only P0 Witching Hour screen',{screen:'landing'}],
+ ['Tonight','2 h 10 m since the last feed',{}],
+ ['Tonight, just fed','4 min · the glow at its floor',{scen:'fed'}],
+ ['Tonight, 6 hours','The glow at full strength',{scen:'long'}],
+ ['Feed running','Glow drops to the floor; timer ticks',{scen:'feeding'}],
+ ['Sleep running','"Sleep starts" reads "Woke"; the band grows',{scen:'sleeping'}],
+ ['Bottle','Sheet · Get help now stays above it',{sheet:'bottle'}],
+ ['Night','Counts and tonight\'s list',{screen:'night'}],
+ ['Medicine, too soon','"Do not log it" first',{screen:'med'}],
+ ['Get help now','Two NHS lines, word for word',{screen:'help'}],
+ ['More','Every screen two taps away',{screen:'more'}],
+ ['Crying','One tap, 7 days, ways to cope',{sheet:'cry'}],
+ ['Temperature','Wheel and the age question',{sheet:'temp'}],
+ ['Changing of the guard','Handoff summary',{screen:'guard'}],
+ ['Tonight at 360 × 640','The dashed line is y = 384',{size:'s',guide:true}],
+ ['Tonight, day','Day mode, as Dengue Vigil',{night:false}],
+ ['Home page, day','',{screen:'landing',night:false}],
+ ['Feed running, day','',{scen:'feeding',night:false}],
+ ['Get help now, day','Red header by day, as Dengue Vigil',{screen:'help',night:false}],
+ ['Medicine, day','',{screen:'med',night:false}],
+ ['Settings','The theme picker',{screen:'settings'}],
+ ['Tonight at 360 × 640, day','',{size:'s',guide:true,night:false}],
+ ['Feed running at 360 × 640','Feed done stays above Get help now',{scen:'feeding',size:'s',guide:true}]];
+ const g=document.getElementById('gal');
+ g.innerHTML=cases.map(([a,b],i)=>`<figure><div class="mini" id="m${i}"></div><figcaption>${a}<span>${b}</span></figcaption></figure>`).join('');
+ const mk=o=>Object.assign(base(o.scen||'mid'),o);
+ const sizeAll=()=>cases.forEach(([, ,o],i)=>{const st=mk(o),w=st.size==='s'?360:390,h=st.size==='s'?640:844;const box=document.getElementById('m'+i);const cw=box.parentElement.clientWidth-14;const sc_=Math.min(.6,cw/w);box.style.width=w*sc_+'px';box.style.height=h*sc_+'px';box.style.margin='7px';const p=box.firstElementChild;if(p)p.style.transform=`scale(${sc_})`});
+ cases.forEach(([, ,o],i)=>{const st=mk(o);const box=document.getElementById('m'+i);box.innerHTML=phoneHTML(st);const p=box.firstElementChild;p.classList.add('static');
+  if(st.sheet){p.querySelector('.scrim').classList.add('on');p.querySelector('.sheet').classList.add('on')}
+  if(st.guide){const gd=document.createElement('div');gd.className='guide';gd.style.top='384px';gd.innerHTML='<span>384</span>';p.appendChild(gd)}
+  if(st.sheet==='temp')p.querySelectorAll('.col').forEach(c=>{const s=c.querySelector('.on');if(s)c.scrollTop=s.offsetTop-75})});
+ sizeAll();addEventListener('resize',sizeAll);
+}
+
+// ===== parts =====
+function ds(){const box=(h,b)=>`<div class="box"><h3>${h}</h3>${b}</div>`;
+ const sw=(c,n,u)=>`<div class="sw"><i style="background:${c}"></i><div><b>${n} · ${c}</b><span>${u}</span></div></div>`;
+ const gp=(p,l)=>{const r=Math.round(30+26*p),o=0.18+0.62*p;return `<div style="--cream:#F1E3D0;--eye:#141110;--hl:#FFF8EE;--cheek:#F2A08A;--candle:#F2A33A;--candleCore:#FFD98C"><div style="display:grid;place-items:center;height:104px;background:radial-gradient(circle ${r}px at 50% 54%,rgba(242,163,58,${(.55*o).toFixed(2)}),rgba(242,163,58,${(.14*o).toFixed(2)}) 55%,transparent)">${ghost(56,p)}</div>${l}</div>`};
+ document.getElementById('ds').innerHTML=
+ box('Night colors (default)',sw('#000000','Page','true black, as Dengue Vigil at night')+sw('#1C1C1E','Card','dark grey; the Tonight card is a soft gradient')+sw('#F2F2F3','Ink','text, icons, and the stars and moon')+sw('#EDEDEE','Button','light pill with black text')+sw('#9B9BA1','Grey','subtitles and captions')+sw('#D4382D','Red','Get help now only'))+
+ box('Day colors',sw('#EFF0F2','Page','pale grey, as Dengue Vigil by day')+sw('#FFFFFF','Card','white with a faint shadow')+sw('#141414','Ink','text, icons, and the stars and moon')+sw('#141414','Button','black pill with white text')+sw('#77777D','Grey','subtitles and captions')+sw('#F2A33A','Candle','the candle, its glow and the now hand, nothing else')+sw('#D4382D','Red','Get help now only'))+
+ box('Category marks',sw('#F5B57A','Feeds','dots on the dial, icon circles')+sw('#8FD3C7','Diapers','diamonds on the dial, icon circles')+sw('#B9A8F0','Sleep','bands on the dial, icon circles')+'<p class="fine2">Only small marks get these colors, never large fills. Feeds, diapers and sleep also differ by shape on the dial, and the legend names them.</p>')+
+ box('Type',`<div class="spec" style="font:800 32px/1.1 Figtree;letter-spacing:-.03em">tonight.<small>Page titles · Figtree 800 · 32, lowercase with a period, as in Dengue Vigil</small></div><div class="spec" style="font:600 48px/1 Fredoka,Figtree,sans-serif;letter-spacing:-.01em">2<span style="font-size:24px;font-weight:500">h</span> 10<span style="font-size:24px;font-weight:500">m</span><small>Big number · Fredoka 600 · 48 (40 at 360), units 500 · 24</small></div><div class="spec" style="font:700 12px Figtree;letter-spacing:.16em;color:var(--muted)">SINCE THE LAST FEED<small>Caps label · 700 · 12, tracked 0.16 em</small></div><div class="spec" style="font:600 14px Figtree">Wet diaper<small>Tile label · 600 · 14 (12.5 at 360)</small></div><div class="spec" style="font:italic 400 18.5px/1.38 Newsreader,Georgia,serif">No matter how frustrated you feel, you must never shake your baby.<small>NHS and RCH quotes only · Newsreader italic</small></div>`)+
+ box('The ghost and its glow',`<div class="ghosts">${gp(0.15,'0.15 · just fed or feeding')}${gp(0.40,'0.40 · 2 h 10 m')}${gp(0.575,'0.575 · 3 h')}${gp(1,'1.00 · 6 h and more')}</div><p class="fine2">Your approved ghost, unchanged at every value: solid cream body, black eyes each with a white dot, pink cheeks, a smile, one arm out, the candle held low. Presence (R2.2, same formula) sets only the glow behind it: radius 70 + 60 × presence and strength 18% + 62% × presence. The candle's own halo follows it. It never goes down while time passes, the time is always shown as text, and it still updates with reduced motion on.</p><div style="background:#000;border-radius:20px;margin-top:10px;display:grid;place-items:center;padding:14px;--cream:#F1E3D0;--eye:#141110;--hl:#FFF8EE;--cheek:#F2A08A;--candle:#F2A33A;--candleCore:#FFD98C">${ghost(180,1)}</div>`)+
+ box('The night dial',`<table class="mo"><tr><td>Span</td><td>8 pm at 9 o'clock, clockwise to 8 am at 6 o'clock, 22.5° per hour; the daytime quarter is a dotted line</td></tr><tr><td>Track</td><td>14 px, #2C2C2F, round ends</td></tr><tr><td>Feeds</td><td>8 px dots with a 2 px black edge</td></tr><tr><td>Diapers</td><td>13 px diamonds, same edge</td></tr><tr><td>Sleep</td><td>14 px band at 90%; a running sleep grows live</td></tr><tr><td>Running feed</td><td>full-strength feed band; other marks dim to 55%</td></tr><tr><td>Now</td><td>3 px amber hand on the outer ring with a 6 px dot, moves once a minute</td></tr><tr><td>Mobile</td><td>three strings from the card's top edge: a 30 px star on 40 px, a 24 px moon on 18 px (left), a 26 px star on 46 px (right); 80% at 360; white at night, black by day; strings in grey</td></tr><tr><td>Labels</td><td>8p, 12a, 4a, 8a in grey 12 / 600</td></tr><tr><td>Size</td><td>296 at 390 × 844, 166 at 360 × 640; ghost is 40% of it</td></tr></table>`)+
+ box('Shapes and the bottom',`<table class="mo"><tr><td>Cards</td><td>radius 28 to 32, dark grey, no border</td></tr><tr><td>One-tap tiles</td><td>3 × 2, 74 tall (56 at 360), radius 22, icon in a category-color circle</td></tr><tr><td>Feed running</td><td>"Feed done" light pill and "Switch", 2 : 1, 64 tall</td></tr><tr><td>Tab bar</td><td>the Dengue Vigil one: floats 14 from the edges, 66 tall, radius 33</td></tr><tr><td>Get help now</td><td>red pill centered above the tab bar, ringed on its own screen, above sheets</td></tr><tr><td>Home page</td><td>"Open tonight" takes the tab bar's place</td></tr></table>`)+
+ box('Motion',`<div class="tbl"><table class="mo"><tr><td>Push</td><td>280 ms, 28 px slide plus fade</td></tr><tr><td>Tab switch</td><td>180 ms fade</td></tr><tr><td>Get help now</td><td>260 ms rise from below</td></tr><tr><td>Sheet</td><td>340 ms; scrim 250 ms</td></tr><tr><td>Ghost</td><td>floats 4 px over 6 s; flame flickers 2.6 s</td></tr><tr><td>Glow</td><td>eases to its new size in 600 ms when time moves</td></tr><tr><td>New event</td><td>pops onto the dial, 420 ms</td></tr><tr><td>Toast</td><td>drops in at the top 220 ms, stays 3 s, Undo; never covers the tiles</td></tr><tr><td>Reduced motion</td><td>all of it off; the glow still changes</td></tr></table></div>`)+
+ box('What Kiro would rebuild',`<ul class="cost"><li><b>Shared with the Dengue Vigil run:</b> Figtree and Newsreader, the floating tab bar with the pill above it (so no "beside" option is needed), sheets, toast, rows.</li><li><b>WH tokens:</b> night (default) and day, as Dengue Vigil, with the same theme picker; drop the brown candlelit palette; Fredoka stays for the big numbers only; keep the three category colors for marks only.</li><li><b>Tonight:</b> dial restyle (thin track, shapes per category, amber now hand, the mobile moved to the card corners in ink color), the ghost spec change S2 with the glow as presence, the number card, the 3 × 2 grid.</li><li><b>Home page (P0):</b> restyle with the same parts.</li><li><b>Night, Medicine, Get help now, More, Handoff, sheets (P1 and P2):</b> restyle only, same structure and copy.</li><li><b>New copy (English):</b> "{event} started, {time}", "Started {time}", "Switch", "Too soon", "in {d}", "Log bottle, {v}", "Save {v}", the home page line "A quiet night log for new parents." <b>Changed copy:</b> firstrun.does.2 and wh.signature.alt still say the ghost "grows clearer"; with the glow they must say the candle glow grows. Example medicine is the app's own "Demo medicine" (240 min gap, 4 a day).</li><li><b>Cost and time:</b> about 1,740 credits were left before the Dengue Vigil fix run now going and the freeze is 18:00 tomorrow. The Dengue Vigil run goes first. A WH run for the home page, Tonight, the dial and the ghost is the realistic part; the P1 and P2 restyles only if credits and time remain after that.</li></ul>`);
+}
+mount();gal();ds();
+})();
+</script>
