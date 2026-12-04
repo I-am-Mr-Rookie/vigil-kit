@@ -193,7 +193,9 @@ html[data-vk-theme="dengue-vigil"] .dv-hospital-head .dv-pill{background:rgba(25
 .dv-hospital-head .dv-draftmark,.dv-hospital-head .dv-demotag{width:max-content;margin-top:10px}
 html[data-vk-theme="dengue-vigil"] .dv-hospital-head{background:var(--dv-urgent-tint);color:var(--dv-urgent-text)}
 .dv-hospital-back{box-sizing:border-box;display:grid;place-items:center;justify-self:start;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:color-mix(in oklab,currentColor 18%,transparent);color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
-.dv-hospital-icon{display:grid;place-items:center;width:60px;height:60px;margin:8px 0 14px;border-radius:20px;background:color-mix(in oklab,currentColor 18%,transparent)}
+.dv-hospital-head{position:relative}
+/* Compact header (UI v2 Run F): the icon sits between the back button and the language pill, so the call rows end above the hospital pill at 390x844. */
+.dv-hospital-icon{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:grid;place-items:center;width:44px;height:44px;margin:0;border-radius:16px;background:color-mix(in oklab,currentColor 18%,transparent)}
 .dv-hospital-head h2,.dv-hospital-head h2:lang(bn){margin:0;font-size:33px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:inherit}
 .dv-hospital-other{margin:6px 0 10px;font-size:18px;font-weight:700;line-height:1.4}
 .dv-hospital-bring{margin:0;font-size:15px;font-weight:600;line-height:1.4}
@@ -260,6 +262,10 @@ h1.dv-pt,h1.dv-pt:lang(bn){margin:6px 4px 4px;font-size:32px;font-weight:800;let
 @media (max-height:700px){.dv-wheel{height:180px}.dv-col{height:180px}.dv-col>.dv-pad{height:65px}}
 /* Settings: the title, then the Screen group (Auto, Day, Night, tick on the right), then Language and Check every as chevron rows, then the rest. */
 .vk-main>.dv-set-title{order:-5}
+/* Run F: title at x 20 like More and Check; Digits and Motion legends match the Screen caps (x 32). */
+.vk-main>h1.dv-pt.dv-set-title,.vk-main>h1.dv-pt.dv-set-title:lang(bn){margin:6px 4px 4px}
+.vk-main>.vk-field>legend{margin:6px 16px 10px;padding:0;font-size:12px;font-weight:700;letter-spacing:.16em;line-height:1.4;color:var(--dv-muted);text-transform:uppercase}
+:lang(bn) .vk-main>.vk-field>legend{letter-spacing:.02em;font-size:13px;text-transform:none}
 .vk-main>.vk-field:has(.vk-choice-text){order:-4;margin:0}
 .vk-main>.dv-set-rows{order:-3}
 .vk-main>.vk-field:has(.vk-choice-text)>legend{margin:6px 16px 10px;padding:0;font-size:12px;font-weight:700;letter-spacing:.16em;line-height:1.4;color:var(--dv-muted);text-transform:uppercase}
