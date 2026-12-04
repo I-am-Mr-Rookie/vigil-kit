@@ -1,0 +1,578 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dengue Vigil in Stoic Style</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=Noto+Sans+Bengali:wght@400..800&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+:root{--bg:#F6F6F7;--fg:#141414;--muted:#6E6E73;--panel:#FFFFFF;--hair:#E4E4E8;--seg:#E9E9EC;--segOn:#141414;--segOnInk:#fff;--bezel:#161618;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0D0F;--fg:#F2F2F3;--muted:#9C9CA2;--panel:#18181B;--hair:#2A2A2E;--seg:#232327;--segOn:#F2F2F3;--segOnInk:#111;--bezel:#3A3A3F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D0D0F;--fg:#F2F2F3;--muted:#9C9CA2;--panel:#18181B;--hair:#2A2A2E;--seg:#232327;--segOn:#F2F2F3;--segOnInk:#111;--bezel:#3A3A3F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Figtree,'Noto Sans Bengali',system-ui,sans-serif;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.wrap{padding-block:40px 8px}
+h1.pg{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 18px;font-size:16px}
+.changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 8px}
+.changes div{background:var(--panel);border-radius:20px;padding:14px 16px;font-size:14px;line-height:1.45}
+.changes b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+section.wrap{padding-block:28px}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.secsub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:18px;align-items:center}
+.seg{display:inline-flex;background:var(--seg);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--fg);font:600 13.5px/1 Figtree,'Noto Sans Bengali',sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--segOn);color:var(--segOnInk)}
+.seg-l{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.proto{display:grid;grid-template-columns:410px minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:860px){.proto{grid-template-columns:minmax(0,1fr)}}
+.stage{min-width:0}
+.fit{position:relative;margin:10px}
+.notes{background:var(--panel);border-radius:24px;padding:20px 22px;min-width:0}
+.notes h3{font-size:20px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.notes p{margin:0 0 10px;color:var(--muted)}
+.notes ul{margin:0 0 12px;padding-left:18px}
+.notes li{margin:3px 0}
+.notes .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.jump button{border:1px solid var(--hair);background:transparent;color:var(--fg);border-radius:999px;padding:7px 12px;font:600 13px/1 Figtree,sans-serif;cursor:pointer}
+.meas{font-variant-numeric:tabular-nums;background:var(--seg);border-radius:14px;padding:10px 12px;font-size:13.5px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px}
+.gal figure{margin:0;min-width:0}
+.gal figcaption{font-size:13px;font-weight:600;margin-top:10px;line-height:1.35}
+.gal figcaption span{display:block;color:var(--muted);font-weight:400}
+.mini{position:relative;overflow:visible}
+.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--panel);border-radius:24px;padding:20px;min-width:0}
+.box h3{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.sw{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;margin-bottom:8px;font-size:13.5px}
+.sw i{width:44px;height:44px;border-radius:14px;border:1px solid var(--hair)}
+.sw b{display:block;font-weight:600}
+.sw span{color:var(--muted)}
+.spec{margin:0 0 12px}
+.spec small{display:block;font-size:12px;color:var(--muted);font-family:Figtree,sans-serif;letter-spacing:0;text-transform:none;font-weight:500;font-style:normal}
+.batis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12.5px;color:var(--muted)}
+.batis div{border-radius:20px;padding:12px 4px 8px}
+.icons{display:flex;flex-wrap:wrap;gap:12px}
+.icons div{width:64px;text-align:center;font-size:11.5px;color:var(--muted)}
+.icons i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--fg);color:var(--bg);margin:0 auto 4px}
+table.mo{width:100%;border-collapse:collapse;font-size:13.5px}
+table.mo td{padding:7px 0;border-top:1px solid var(--hair);vertical-align:top}
+table.mo td:first-child{font-weight:600;padding-right:10px;width:38%}
+.tbl{overflow-x:auto}
+.cost li{margin:4px 0}
+footer.wrap{padding-block:10px 60px;color:var(--muted);font-size:13px}
+
+/* ===== phone ===== */
+.ph{--page:#EFF0F2;--card:#FFFFFF;--ink:#141414;--ink2:#77777D;--ink3:#B4B4B9;--line:#E2E3E7;--chip:#E3E4E8;--tab:rgba(255,255,255,.94);--tabOn:#ECEDF0;--btn:#141414;--btnInk:#FFFFFF;--track:#E7E8EB;--flame:#F2A33A;--flameCore:#FFD98C;--red:#E2362B;--redSoft:#FCE9E7;--redInk:#FFFFFF;--cut:var(--card);--shadow:0 10px 30px rgba(20,20,20,.05);
+position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--page);color:var(--ink);font-family:Figtree,'Noto Sans Bengali',system-ui,sans-serif;border-radius:44px;box-shadow:0 0 0 9px var(--bezel),0 30px 60px rgba(0,0,0,.22);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.35}
+.ph.night{--page:#000000;--card:#1C1C1E;--ink:#F2F2F3;--ink2:#9B9BA1;--ink3:#55555A;--line:#2E2E31;--chip:#2C2C2E;--tab:rgba(28,28,30,.94);--tabOn:#3A3A3D;--btn:#EDEDEE;--btnInk:#111111;--track:#2C2C2F;--red:#D4382D;--redSoft:#3A1A16;--redInk:#FF9A8C;--shadow:none}
+.ph button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph .bn,.ph[lang="bn"] .lc{font-family:'Noto Sans Bengali',Figtree,sans-serif}
+.ph[lang="bn"]{line-height:1.5}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:12px 16px 176px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.in-r{animation:inR .28s cubic-bezier(.2,.8,.2,1)}
+.scr.in-l{animation:inL .28s cubic-bezier(.2,.8,.2,1)}
+.scr.in-up{animation:inUp .26s cubic-bezier(.2,.8,.2,1)}
+.scr.in-f{animation:inF .18s ease-out}
+.scr.out{animation:out .18s ease-in forwards;pointer-events:none}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}}
+@keyframes inUp{from{opacity:0;transform:translateY(36px)}}
+@keyframes inF{from{opacity:0}}
+@keyframes out{to{opacity:0}}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:10px;gap:8px}
+.pw{height:44px;min-width:44px;padding:0 14px;border-radius:22px;background:var(--card);border:0;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px;box-shadow:var(--shadow)}
+.circ{width:44px;height:44px;padding:0;border-radius:50%;background:var(--card);border:0;color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow);flex:none}
+.who{text-align:center;min-width:0}
+.who b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.who span{font-size:12.5px;color:var(--ink2);font-weight:500}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 12px}
+.d{height:58px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid transparent}
+.d small{font-size:11.5px;color:var(--ink2);font-weight:500}
+.d b{font-size:17px;font-weight:600}
+.d i{width:4px;height:4px;border-radius:2px;background:var(--ink);margin-top:2px}
+.d.fut small,.d.fut b{color:var(--ink3)}
+.d.now{border-color:var(--ink3);background:var(--card)}
+.hero{background:var(--card);border-radius:32px;padding:20px 18px 18px;text-align:center;box-shadow:var(--shadow);--cut:var(--card)}
+.ph.night .hero{background:linear-gradient(165deg,#343437,#1D1D1F);--cut:#2C2C2E}
+.ring{position:relative;margin:0 auto 12px}
+.ring svg.rg{position:absolute;inset:0}
+.ring .bati{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%)}
+.arc{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.spark{transform-box:fill-box;transform-origin:center;animation:sparkIn .3s .85s both,pulse 2.4s 1.2s ease-in-out infinite}
+@keyframes sparkIn{from{opacity:0;transform:scale(.2)}}
+@keyframes pulse{50%{transform:scale(1.45);opacity:.65}}
+.l1{font-size:16px;font-weight:600;letter-spacing:-.005em;display:flex;align-items:center;justify-content:center;gap:6px}
+.l2{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.btn{height:54px;border-radius:27px;background:var(--btn);color:var(--btnInk);font-weight:600;font-size:16.5px;border:0;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s ease,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.w{width:100%}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.dim{opacity:.35}
+.hero .btn{margin-top:16px}
+.say{display:flex;gap:8px;justify-content:center;align-items:center;font-size:14.5px;font-weight:600;margin:16px 8px 22px;text-align:center}
+.say .rd{width:22px;height:22px;border-radius:7px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.h2{font-size:18px;font-weight:700;margin:0 4px 10px;letter-spacing:-.01em}
+.card{background:var(--card);border-radius:28px;padding:18px 18px 16px;box-shadow:var(--shadow);margin-bottom:22px}
+.cap{font-size:13.5px;color:var(--ink2)}
+.big{font-size:46px;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.big i{font-style:normal;font-size:21px;font-weight:500;color:var(--ink2);letter-spacing:0;margin:0 8px 0 3px}
+.tl{position:relative;height:44px;margin:16px 6px 4px}
+.tl .tr{position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:var(--track)}
+.tl .fi{position:absolute;left:0;top:10px;height:4px;border-radius:2px;background:var(--ink)}
+.tl .tk{position:absolute;top:5px;width:2px;height:14px;border-radius:1px;background:var(--ink3);margin-left:-1px}
+.tl .tkl{position:absolute;top:24px;font-size:12px;color:var(--ink2);transform:translateX(-50%);white-space:nowrap}
+.tl .nw{position:absolute;top:4px;width:16px;height:16px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--card);margin-left:-8px}
+.fine{font-size:12.5px;color:var(--ink2);line-height:1.45;margin:8px 0 0}
+.tiles{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 6px;padding:0 16px 6px;scrollbar-width:none}
+.tiles::-webkit-scrollbar{display:none}
+.tile{flex:0 0 122px;min-height:156px;border-radius:26px;background:var(--card);border:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:12px 10px;box-shadow:var(--shadow);transition:transform .12s}
+.tile:active,.sq:active,.row:active{transform:scale(.97)}
+.ic{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;flex:none}
+.tile b,.sq b{font-size:14px;font-weight:600;line-height:1.2}
+.tile span,.sq span{font-size:12.5px;color:var(--ink2);line-height:1.3}
+.tabs{position:absolute;left:14px;right:14px;bottom:14px;height:66px;border-radius:33px;background:var(--tab);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(4,1fr);padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.08);border:1px solid var(--line);z-index:5}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--page) 62%);pointer-events:none;z-index:4}
+.ph.s::after{height:140px}
+.tab{border:0;background:transparent;color:var(--ink);border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;transition:background .2s}
+.tab.on{background:var(--tabOn)}
+.hosp{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);height:46px;padding:0 20px 0 7px;border-radius:23px;background:var(--red);color:#fff;border:0;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;box-shadow:0 8px 22px rgba(226,54,43,.32);white-space:nowrap;z-index:10;transition:transform .12s,box-shadow .2s}
+.hosp:active{transform:translateX(-50%) scale(.97)}
+.hosp .hi{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.hosp.here{box-shadow:0 0 0 3px var(--page),0 0 0 5px var(--red)}
+.ph.night .hosp{box-shadow:0 6px 18px rgba(0,0,0,.6)}
+.ph.night .hosp.here{box-shadow:0 0 0 3px var(--page),0 0 0 5px var(--red)}
+.toast{position:absolute;left:16px;right:16px;bottom:146px;min-height:50px;border-radius:25px;background:var(--btn);color:var(--btnInk);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 20px;font-size:14.5px;font-weight:500;opacity:0;transform:translateY(12px);transition:opacity .22s,transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:7}
+.toast.on{opacity:1;transform:none;pointer-events:auto}
+.toast button{background:transparent;color:inherit;font-weight:700;font-size:14.5px;border:0;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.3);opacity:0;transition:opacity .25s;pointer-events:none;z-index:8}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:93%;overflow-y:auto;background:var(--page);border-radius:32px 32px 0 0;padding:10px 18px 150px;transform:translateY(102%);transition:transform .34s cubic-bezier(.2,.8,.2,1);z-index:9;scrollbar-width:none;--cut:var(--page)}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--ink3);margin:0 auto 16px}
+.caps{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ink2);text-transform:uppercase;margin:22px 16px 10px}
+.ph[lang="bn"] .caps{letter-spacing:.02em;font-size:13px}
+.pt{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:6px 4px 4px;line-height:1.1}
+.ttl{font-size:26px;font-weight:700;text-align:center;letter-spacing:-.015em;line-height:1.18;margin:4px 8px 6px;text-wrap:balance}
+.tsub{font-size:14px;color:var(--ink2);text-align:center;margin:0 10px}
+.prog{display:flex;gap:4px;margin:16px 4px 18px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--track);transition:background .2s}
+.prog i.on{background:var(--ink)}
+.q{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:18.5px;line-height:1.38;margin:0 8px}
+.q::before{content:"\201C"}.q::after{content:"\201D"}
+.ph[lang="bn"] .q.bn{font-family:'Noto Sans Bengali',sans-serif;font-style:normal;font-size:15.5px}
+.src{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:8px 8px 18px}
+.sg{background:var(--card);border-radius:26px;padding:16px;margin-bottom:10px;box-shadow:var(--shadow);outline:2px dashed transparent;outline-offset:-3px;transition:outline-color .2s}
+.sg.miss{outline-color:var(--ink)}
+.sg .no{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--ink3)}
+.sg h3{font-size:19px;font-weight:600;margin:4px 0 2px;letter-spacing:-.01em;line-height:1.25}
+.sg p{font-size:14.5px;color:var(--ink2);margin:0 0 12px}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ab{height:50px;border-radius:25px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .16s,color .16s,border-color .16s,transform .12s}
+.ab:active{transform:scale(.96)}
+.ab.sel{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.ab .tk{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .22s .05s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.gohead{background:var(--red);color:#fff;border-radius:0 0 32px 32px;padding:12px 20px 46px;margin:-12px -16px 0}
+.ph.night .gohead{background:var(--redSoft);color:var(--redInk)}
+.gohead .top .circ,.gohead .top .pw{background:rgba(255,255,255,.18);color:inherit;box-shadow:none}
+.gohead .gi{width:60px;height:60px;border-radius:20px;background:rgba(255,255,255,.18);display:grid;place-items:center;margin:8px 0 14px}
+.gohead h1{font-size:33px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
+.gohead .gbn{font-family:'Noto Sans Bengali',sans-serif;font-size:18px;font-weight:700;margin:6px 0 10px;opacity:.95}
+.gohead p{margin:0;font-size:15px;font-weight:600;opacity:.92}
+.reasons{background:var(--card);border:2px solid var(--red);border-radius:26px;padding:16px 18px;margin:-30px 6px 18px;position:relative}
+.reasons .caps{margin:0 0 8px;color:var(--red)}
+.ph.night .reasons .caps{color:var(--redInk)}
+.rs{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+.rs:first-of-type{border-top:0}
+.rs span{color:var(--ink2);font-weight:500;white-space:nowrap}
+.grp{background:var(--card);border-radius:24px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
+.row{width:100%;border:0;background:transparent;color:var(--ink);text-align:left;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:58px;border-top:1px solid var(--line);transition:transform .12s}
+.row:first-child{border-top:0}
+.row .tx{flex:1;min-width:0}
+.row b{display:block;font-size:16px;font-weight:500}
+.row .tx span{display:block;font-size:13px;color:var(--ink2);margin-top:1px}
+.row em{font-style:normal;font-weight:700;font-size:15px}
+.row .chev{color:var(--ink3)}
+.row .ck{color:var(--ink)}
+.row .ic{width:40px;height:40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.sq{min-height:164px;border-radius:26px;background:var(--card);border:0;color:var(--ink);padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;box-shadow:var(--shadow);transition:transform .12s}
+.pill-o{height:34px;border-radius:17px;border:1.5px solid var(--line);padding:0 12px;font-size:13px;font-weight:600;background:transparent;color:var(--ink);margin-top:4px}
+.lrow{animation:rowIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes rowIn{from{opacity:0;transform:translateY(-8px)}}
+.saved{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 6px 0;--cut:var(--page)}
+.saved>*{animation:fu .42s cubic-bezier(.2,.8,.2,1) both}
+.saved>*:nth-child(2){animation-delay:.08s}.saved>*:nth-child(3){animation-delay:.16s}.saved>*:nth-child(4){animation-delay:.24s}.saved>*:nth-child(5){animation-delay:.32s}.saved>*:nth-child(6){animation-delay:.4s}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}}
+.mix{font-size:27px;line-height:1.2;letter-spacing:-.02em;margin:18px 0 8px}
+.mix span{font-weight:400;display:block}
+.mix b{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 18px}
+.chip{height:34px;border-radius:17px;background:var(--chip);padding:0 14px;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600}
+.cc{background:var(--card);border-radius:26px;padding:18px;text-align:left;width:100%;margin-bottom:18px}
+.cc b{display:block;font-size:17px;font-weight:700;line-height:1.3;margin-bottom:6px}
+.wheel{display:flex;justify-content:center;align-items:center;gap:2px;height:220px;position:relative;background:var(--card);border-radius:26px;margin:14px 0 12px;overflow:hidden}
+.band{position:absolute;left:14px;right:14px;top:50%;height:50px;margin-top:-25px;border-radius:16px;background:var(--chip)}
+.col{height:220px;overflow-y:auto;scroll-snap-type:y mandatory;width:74px;position:relative;z-index:1;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+.col::-webkit-scrollbar{display:none}
+.col div{height:50px;display:grid;place-items:center;scroll-snap-align:center;font-size:23px;font-weight:600;color:var(--ink2);transition:color .15s,font-size .15s}
+.col .pad{height:85px;scroll-snap-align:none}
+.col div.on{color:var(--ink);font-size:30px;font-weight:700}
+.dotc{position:relative;z-index:1;font-size:30px;font-weight:700}
+.unit{position:relative;z-index:1;font-size:18px;font-weight:600;color:var(--ink2);margin-left:6px}
+.chipsel{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 18px}
+.chipsel button{height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:600;font-size:15px;transition:background .16s,color .16s}
+.chipsel button.sel{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.kv:first-child{border-top:0}
+.kv .kk{font-size:13.5px;color:var(--ink2)}
+.kv .kk small{display:block;font-family:'Noto Sans Bengali',sans-serif;font-size:12.5px}
+.kv .vv{font-size:15px;font-weight:700;text-align:right}
+.guide{position:absolute;left:0;right:0;border-top:2px dashed #E2362B;z-index:20;pointer-events:none}
+.guide span{position:absolute;right:8px;top:-20px;font:700 11px/1 Figtree,sans-serif;color:#E2362B;background:#fff;padding:3px 6px;border-radius:6px}
+.bati{overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite}
+.flame.doze{animation:flickD 4.2s ease-in-out infinite}
+.glow{transform-box:fill-box;transform-origin:center;animation:glow 2.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.95,1.06) skewX(-2.5deg)}62%{transform:scale(1.03,.97) skewX(1.8deg)}}
+@keyframes flickD{0%,100%{transform:scale(1)}50%{transform:scale(.92,1.04)}}
+@keyframes glow{50%{opacity:.28;transform:scale(1.1)}}
+.ph.rm *,.ph.rm *::before,.ph.rm *::after,.static *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.ph *,.ph *::before,.ph *::after{animation:none!important;transition:none!important}}
+.ph.s .hero{padding:16px 16px 14px;border-radius:28px;display:flex;flex-direction:column;min-height:336px}
+.ph.s .hero .btn{margin-top:auto}
+.ph.s .hero .l1{margin-top:2px}
+.ph.s .d{height:50px}
+.ph.s .who b{font-size:17px}
+.ph.s .l1{font-size:15px}
+.ph.s .l2{font-size:12.5px}
+.ph.s .btn{height:50px;font-size:15.5px}
+.ph.s .say{margin:14px 8px 20px}
+.ph.s .big{font-size:40px}
+.ph.s .tabs{height:62px;bottom:12px}
+.ph.s .hosp{bottom:82px;height:44px}
+.ph.s .strip{margin-bottom:10px}
+.ph.s .top{margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<header class="wrap">
+  <h1 class="pg">Dengue Vigil, the stoic. layout</h1>
+  <p class="lede">One layout, built only from stoic. Tap through it like the app: check warning signs, log, go to hospital, settings. Switch day and night, English and Bangla, and the four watch states. Below the phone, every screen is laid flat, then the parts they are made from.</p>
+  <div class="changes">
+    <div><b>Color</b>No green. Black, white and stoic.'s grey. Amber only for Bati's flame. Red only for the hospital and warning signs.</div>
+    <div><b>Type</b>One grotesk, Figtree, with stoic.'s weight contrast. Newsreader italic only for WHO and CDC quotes. Noto Sans Bengali for Bangla.</div>
+    <div><b>Bottom</b>stoic.'s floating tab bar. The hospital button floats centered above it, where stoic. puts its black +.</div>
+    <div><b>Bati</b>Redrawn as a clay prodip in stoic.'s black-silhouette style, with white cut lines and one amber flame.</div>
+  </div>
+</header>
+
+<section class="wrap" id="proto">
+  <h2 class="sec">Prototype</h2>
+  <p class="secsub">Everything in the phone is tappable. The panel beside it says what you are looking at and how it moves.</p>
+  <div class="controls" id="controls">
+    <div><span class="seg-l">State</span><div class="seg" data-g="scen"><button data-v="before">Before fever breaks</button><button data-v="open" class="on">Watch open</button><button data-v="due">Check due</button><button data-v="past">Past 48 h</button></div></div>
+    <div><span class="seg-l">Theme</span><div class="seg" data-g="night"><button data-v="0" class="on">Day</button><button data-v="1">Night</button></div></div>
+    <div><span class="seg-l">Language</span><div class="seg" data-g="lang"><button data-v="en" class="on">English</button><button data-v="bn">বাংলা</button></div></div>
+    <div><span class="seg-l">Size</span><div class="seg" data-g="size"><button data-v="l" class="on">390 × 844</button><button data-v="s">360 × 640</button></div></div>
+    <div><span class="seg-l">Motion</span><div class="seg" data-g="motion"><button data-v="1" class="on">On</button><button data-v="0">Reduced</button></div></div>
+  </div>
+  <div class="proto">
+    <div class="stage" id="stage"><div class="fit" id="fit"></div></div>
+    <aside class="notes" id="notes"></aside>
+  </div>
+</section>
+
+<section class="wrap" id="gallery">
+  <h2 class="sec">Every screen</h2>
+  <p class="secsub">The same screens, laid flat. The last one is the small phone with the 384 px line: the check button must start below it and sit fully above the hospital button.</p>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="wrap" id="system">
+  <h2 class="sec">The parts</h2>
+  <p class="secsub">What Kiro builds from. Nothing here is new to stoic. except Bati and the red.</p>
+  <div class="ds" id="ds"></div>
+</section>
+<footer class="wrap">Design mock for review. stoic. is a third-party app used as the visual reference only; none of its art or code is used. Clinical copy is the app's existing verified quotes and reviewed strings; Bangla stays DRAFT.</footer>
+
+<script>
+(function(){
+const BND='০১২৩৪৫৬৭৮৯';
+const STR={
+en:{today:'today.',log:'log.',more:'more.',settings:'settings.',navToday:'Today',navCheck:'Check',navLog:'Log',navMore:'More',
+day:'Illness day {n}',since:'since the fever came down, {wd} {time}',checkNow:'Check warning signs now',nextCheck:'Next warning-sign check in {n} min',nextShort:'Next check in {n} min',lastLine:'Last check {time} · every {n} min, your choice',lastShort:'Last check {time} · every {n} min',everyLine:'Every {n} min, your choice',due:'Time to check for warning signs.',first:'Do the first warning-sign check now.',choose:'Choose how often to check',
+seek:'If in doubt, go to hospital now.',keep:'Keep watching until a clinician confirms recovery.',watch:'The watch',window:'24 h and 48 h: typical window (CDC), not a safe-after time.',elapsed:'Time since the fever came down',notStarted:'The watch starts when you record that the fever has come down.',feverDown:'The fever has come down',
+logNow:'Log now',urine:'Passed urine',urineSince:'Since last urine',vomit:'Vomited',withBlood:'Vomited, blood seen',blood:'With blood',v6:'Last 6 hours: {n}',temp:'Temperature',meds:'Medicines',nextAllowed:'Next allowed time',card:'Clinic card',cardOpen:'Open clinic card',asOf:'As of {time} · English and Bangla',
+help:'Go to hospital now',bring:'Bring this phone. Show the clinic card.',reasons:'Reasons recorded',goNone:'Go to hospital now if you are worried',call:'Call {n}',l999:'Emergency (999)',l16263:'Health helpline (DGHS), advice only',bloodRec:'Blood in vomit was recorded.',
+checkTitle:'Check for warning signs',progress:'Answer what you see now · {name} · {a} of {t}',yes:'Yes',no:'No',unsure:'Not sure',close:'If any warning sign appears, seek care now.',answerAll:'Answer every item first',save:'Save check',
+savedA:'Check saved,',savedBody:'Added to the clinic card. Next check at {time}.',back:'Back to Today',complete:'Every item answered',nextChk:'Next check',
+logged:'{event} logged, {time}',undo:'Undo',undone:'Undone',confirm:'Start the 48-hour watch?',breakNow:'The fever has come down · {time}',every:'Check every',choice:'Your choice',start:'Start the watch',
+saveVal:'Save {v}',
+mMeds:'Plans from your label',mCard:'English and Bangla, for the doctor',mPeople:'Patients and family',mPeopleS:'Rename or remove the person you are watching',mHand:'Handoff summary',mHandS:'For the next person on watch',mMove:'Move to another phone',mMoveS:'Transfer this record',mSet:'Settings',mSetS:'Language, digits, day or night colors',mAbout:'About and sources',mAboutS:'What this app does and does not do',
+screen:'Screen',auto:'Auto',dayT:'Day',nightT:'Night',lang:'English',langOther:'বাংলা',
+cdStart:'Fever started',cdDay:'Illness day',cdBreak:'Fever came down',cdUrine:'Last urine',cdV6:'Vomits, last 6 hours',cdSigns:'Warning signs reported',cdNone:'None recorded',copy:'Copy card text',evCheck:'Warning-sign check',evBreak:'Fever came down',name:'Rahim',carer:'Ayesha',min:'min'},
+bn:{today:'আজ',log:'লিখুন',more:'আরও',settings:'সেটিংস',navToday:'আজ',navCheck:'লক্ষণ',navLog:'লিখুন',navMore:'আরও',
+day:'অসুস্থতার {n} নম্বর দিন',since:'জ্বর কমার পর, {wd} {time} থেকে',checkNow:'এখন বিপদ-লক্ষণ দেখুন',nextCheck:'পরের বিপদ-লক্ষণ দেখা {n} মিনিট পরে',nextShort:'পরের দেখা {n} মিনিট পরে',lastLine:'শেষ দেখা {time} · আপনার ঠিক করা প্রতি {n} মিনিটে',lastShort:'শেষ দেখা {time} · প্রতি {n} মিনিটে',everyLine:'আপনার ঠিক করা প্রতি {n} মিনিটে',due:'বিপদ-লক্ষণ দেখার সময় হয়েছে।',first:'এখনই প্রথম বিপদ-লক্ষণ দেখুন।',choose:'কতক্ষণ পরপর দেখবেন বেছে নিন',
+seek:'সন্দেহ হলে এখনই হাসপাতালে যান।',keep:'চিকিৎসক সুস্থতা নিশ্চিত না করা পর্যন্ত নজর রাখুন।',watch:'নজরদারি',window:'২৪ ও ৪৮ ঘণ্টা: সাধারণ সময়সীমা (CDC), এর পরেও ঝুঁকি থাকতে পারে।',elapsed:'জ্বর কমার পর কত সময় গেছে',notStarted:'জ্বর কমেছে লিখলে নজরদারি শুরু হবে।',feverDown:'জ্বর কমেছে',
+logNow:'এখন লিখুন',urine:'প্রস্রাব হয়েছে',urineSince:'শেষ প্রস্রাবের পর',vomit:'বমি হয়েছে',withBlood:'বমি হয়েছে, রক্ত দেখা গেছে',blood:'রক্তসহ',v6:'গত ৬ ঘণ্টায়: {n}',temp:'তাপমাত্রা',meds:'ওষুধ',nextAllowed:'পরের অনুমোদিত সময়',card:'ক্লিনিক কার্ড',cardOpen:'ক্লিনিক কার্ড খুলুন',asOf:'সময় {time} · ইংরেজি ও বাংলা',
+help:'এখনই হাসপাতালে যান',bring:'এই ফোন সাথে নিন। ক্লিনিক কার্ড দেখান।',reasons:'যে কারণগুলো লেখা হয়েছে',goNone:'চিন্তা হলে এখনই হাসপাতালে যান',call:'{n}-এ কল করুন',l999:'জরুরি সেবা (৯৯৯)',l16263:'স্বাস্থ্য হেল্পলাইন (ডিজিএইচএস), শুধু পরামর্শ',bloodRec:'বমিতে রক্ত লেখা হয়েছে।',
+checkTitle:'বিপদ-লক্ষণ দেখুন',progress:'এখন যা দেখছেন তার উত্তর দিন · {name} · {t}টির মধ্যে {a}টি',yes:'হ্যাঁ',no:'না',unsure:'নিশ্চিত নই',close:'কোনো বিপদ-লক্ষণ দেখা দিলে এখনই চিকিৎসা নিন।',answerAll:'আগে সবগুলোর উত্তর দিন',save:'দেখা সংরক্ষণ করুন',
+savedA:'দেখা সংরক্ষিত,',savedBody:'ক্লিনিক কার্ডে যোগ হয়েছে। পরের দেখা {time}-এ।',back:'আজ-এ ফিরুন',complete:'সবগুলোর উত্তর দেওয়া হয়েছে',nextChk:'পরের বার দেখা',
+logged:'{event} লেখা হয়েছে, {time}',undo:'ফিরিয়ে নিন',undone:'বাতিল হয়েছে',confirm:'৪৮ ঘণ্টার নজরদারি শুরু করবেন?',breakNow:'জ্বর কমেছে · {time}',every:'কত পর পর দেখবেন',choice:'আপনার পছন্দ',start:'নজরদারি শুরু করুন',
+saveVal:'{v} সংরক্ষণ করুন',
+mMeds:'আপনার লেবেল থেকে পরিকল্পনা',mCard:'ইংরেজি ও বাংলায়, চিকিৎসকের জন্য',mPeople:'রোগী ও পরিবার',mPeopleS:'যাকে দেখছেন তার নাম বদলান বা সরান',mHand:'হস্তান্তরের সারাংশ',mHandS:'পরের জন যিনি দেখবেন, তার জন্য',mMove:'অন্য ফোনে নিন',mMoveS:'এই রেকর্ড অন্য ফোনে পাঠান',mSet:'সেটিংস',mSetS:'ভাষা, অঙ্ক, দিন বা রাতের রং',mAbout:'পরিচিতি ও সূত্র',mAboutS:'এই অ্যাপ কী করে আর কী করে না',
+screen:'পর্দা',auto:'স্বয়ংক্রিয়',dayT:'দিন',nightT:'রাত',lang:'বাংলা',langOther:'English',
+cdStart:'জ্বর শুরু',cdDay:'অসুস্থতার দিন',cdBreak:'জ্বর কমেছে',cdUrine:'শেষ প্রস্রাব',cdV6:'গত ৬ ঘণ্টায় বমি',cdSigns:'জানানো বিপদ-লক্ষণ',cdNone:'কিছু লেখা নেই',copy:'কার্ডের লেখা কপি করুন',evCheck:'বিপদ-লক্ষণ দেখা',evBreak:'জ্বর কমেছে',name:'রহিম',carer:'আয়েশা',min:'মিনিট'}};
+const SIGNS=[['abdominal','severe abdominal pain','তীব্র পেটে ব্যথা'],['vomiting','persistent vomiting','ক্রমাগত বমি, দিনে ৩ বারের বেশী'],['breathing','rapid breathing','দ্রুত শ্বাস'],['bleeding','bleeding gums or nose','মিউকোসাল রক্তপাত'],['fatigue','fatigue','ক্লান্তি'],['restless','restlessness','অলসতা, অস্থিরতা'],['blood','blood in vomit or stool','বমি বা পায়খানায় রক্ত'],['thirst','being very thirsty','খুব পিপাসা'],['skin','pale and cold skin','ফ্যাকাসে ও ঠান্ডা ত্বক'],['weak','feeling weak','দুর্বল লাগা'],['other','Something else worries me','অন্য কিছু নিয়ে আমার চিন্তা হচ্ছে']];
+const Q={q3:['People with these severe symptoms should seek care immediately.','WHO fact sheet: Dengue and severe dengue'],q4:['watch for severe symptoms and contact your doctor as soon as possible if you notice any.','WHO fact sheet: Dengue and severe dengue'],q5:['Temperature will decrease; this does not mean the person is necessarily recovering.','WHO Q&A: Dengue and severe dengue'],q2:['Warning signs of progression to severe dengue usually occur in the late febrile phase around the time of defervescence.','CDC: Clinical Features of Dengue'],q8:['Return immediately to medical care if warning signs appear','CDC: Clinical Care of Dengue']};
+const WDE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDB=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],WDS=['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'];
+// Demo clock: fever started Sunday (illness day 1). Fever came down Tue 8:40 pm in every watch state.
+const SC={before:{now:3*1440+19*60+30,watch:false},open:{now:4*1440+3*60+52,el:31*60+12,every:60,ago:42},due:{now:4*1440+4*60+15,el:31*60+35,every:60,ago:65},past:{now:5*1440+60,el:52*60+20,every:60,ago:25},fresh:{now:3*1440+19*60+31,el:1,every:null,ago:null}};
+for(const k in SC){if(SC[k].watch!==false)SC[k].watch=true}
+const dg=(s,st)=>st.lang==='bn'?String(s).replace(/\d/g,d=>BND[d]):String(s);
+const t=(st,k,v={})=>{let s=STR[st.lang][k]??STR.en[k]??k;for(const a in v)s=s.split('{'+a+'}').join(v[a]);return dg(s,st)};
+const pad=n=>String(n).padStart(2,'0');
+function tm(st,abs){const m=((abs%1440)+1440)%1440,h=Math.floor(m/60),mi=m%60,h12=((h+11)%12)+1;
+ if(st.lang==='bn'){const p=(h>=18||h<4)?'রাত':h<12?'সকাল':h<15?'দুপুর':'বিকেল';return dg(`${p} ${h12}:${pad(mi)}`,st)}
+ return `${h12}:${pad(mi)} ${h<12?'am':'pm'}`}
+const wd=(st,abs)=>{const i=Math.floor(abs/1440)%7;return st.lang==='bn'?WDB[i]:WDE[i]};
+const sc=st=>st.checked?{...SC[st.scen],ago:0}:SC[st.scen];
+const illDay=st=>Math.floor(sc(st).now/1440)+1;
+
+const P='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+const IC={today:'<rect x="4" y="5" width="16" height="15" rx="4"/><path d="M4 10h16M9 3v4M15 3v4"/>',check:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',log:'<path d="M5 20h14"/><path d="M14.5 5.5l3 3L9 17H6v-3z"/>',more:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',hosp:'<path d="M12 7.5v9M7.5 12h9"/><rect x="3.5" y="3.5" width="17" height="17" rx="5.5"/>',person:'<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/>',back:'<path d="M14.5 6l-6 6 6 6"/>',chev:'<path d="M9.5 6l6 6-6 6"/>',close:'<path d="M7 7l10 10M17 7L7 17"/>',phone:'<path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 6a2 2 0 012-2z"/>',drop:'<path d="M12 4c3 4 5.5 6.6 5.5 9.8a5.5 5.5 0 01-11 0C6.5 10.6 9 8 12 4z"/>',therm:'<path d="M10 14V6a2 2 0 014 0v8a4 4 0 11-4 0z"/><path d="M12 10v6.5"/>',bowl:'<path d="M4.5 11.5h15l-1.6 5.7a3 3 0 01-2.9 2.3H9a3 3 0 01-2.9-2.3z"/><path d="M8.5 7.5c1.2-1.4 2.3-1.4 3.5 0s2.3 1.4 3.5 0"/>',pill:'<rect x="3" y="9" width="18" height="6.5" rx="3.25" transform="rotate(-35 12 12)"/><path d="M9.6 8.2l4.8 7.6"/>',cardI:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>',tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',warn:'<path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4M12 17.3v.2"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>'};
+const ic=(n,s=22,w=1.8,cls='')=>`<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" ${P} stroke-width="${w}" aria-hidden="true">${IC[n]}</svg>`;
+
+// Bati: a clay prodip in stoic.'s style. Solid ink body, cut lines in the background color, one amber flame.
+function bati(state,size){
+ const flame=state==='doze'
+  ?`<g class="flame doze"><path d="M100 37 C104.5 43 105.5 48 100 53 C94.5 48 95.5 43 100 37Z" fill="var(--flame)"/></g>`
+  :`<circle class="glow" cx="100" cy="35" r="21" fill="var(--flame)" opacity=".16"/><g class="flame"><path d="M100 13 C109.5 26 112.5 39 100 52 C87.5 39 90.5 26 100 13Z" fill="var(--flame)"/><path d="M100 30 C104.5 36 105.5 42 100 48.5 C94.5 42 95.5 36 100 30Z" fill="var(--flameCore)"/></g>`;
+ const eye=state==='doze'?`<path d="M40 83 q7.5 6 15 0" fill="none" stroke="var(--cut)" stroke-width="3.2" stroke-linecap="round"/>`:`<path d="M40 85 q7.5 -7 15 0" fill="none" stroke="var(--cut)" stroke-width="3.2" stroke-linecap="round"/>`;
+ const card=state==='card'?`<g transform="rotate(-14 22 58)"><rect x="5" y="33" width="32" height="42" rx="5" fill="var(--cut)" stroke="var(--ink)" stroke-width="3.2"/><path d="M12 45h18M12 53h18M12 61h11" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round"/></g>`:'';
+ return `<svg class="bati st-${state}" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">${flame}<path d="M96.5 58 L100 50.5" stroke="var(--ink)" stroke-width="3.4" stroke-linecap="round"/><path d="M8 58 C9 90 35 104 60 104 C85 104 101 86 110 53 C82 66 40 69 8 58Z" fill="var(--ink)"/><path d="M45 101 H75 L71 114 H49Z" fill="var(--ink)"/><path d="M19 66.5 C43 75 79 74 100 62.5" fill="none" stroke="var(--cut)" stroke-width="2.8" stroke-linecap="round"/><path d="M67 92 h0.01 M76 88 h0.01 M84 82.5 h0.01" stroke="var(--cut)" stroke-width="3.6" stroke-linecap="round"/>${eye}${card}</svg>`;
+}
+function ring(st,size,anim){
+ const s=sc(st),C=2*Math.PI*88;
+ const share=!s.watch?0:s.ago===null?1:!s.every?0:Math.min(1,s.ago/s.every);
+ const off=C*(1-share),a=(-90+360*share)*Math.PI/180;
+ const x=100+88*Math.cos(a),y=100+88*Math.sin(a);
+ const arc=s.watch?`<circle class="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(anim?C:off).toFixed(1)}" data-off="${off.toFixed(1)}" transform="rotate(-90 100 100)"/>`:'';
+ const spark=s.watch&&!st.night?`<circle class="spark" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--flame)"/>`:'';
+ const state=!s.watch?'doze':(share>=1&&s.ago!==null)?'card':'lit';
+ return `<div class="ring" style="width:${size}px;height:${size}px"><svg class="rg" viewBox="0 0 200 200" width="${size}" height="${size}" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--track)" stroke-width="10"/>${arc}${spark}</svg>${bati(state,Math.round(size*.56))}</div>`;
+}
+const topRow=(st,mid,left)=>`<div class="top">${left||`<button class="pw lc" data-a="lang">${STR[st.lang].langOther}</button>`}${mid}<button class="circ" data-a="nav:more" aria-label="${t(st,'mPeople')}">${ic('person',22)}</button></div>`;
+const who=st=>`<div class="who"><b>${t(st,'name')}</b><span>${t(st,'day',{n:illDay(st)})}</span></div>`;
+function strip(st){const d=illDay(st);let h='';for(let i=1;i<=7;i++){const w=(i-1)%7,cls=i<d?'past':i===d?'now':'fut';h+=`<div class="d ${cls}"><small>${st.lang==='bn'?WDS[w]:WDE[w].slice(0,2)}</small><b>${dg(i,st)}</b>${i<d?'<i></i>':''}</div>`}return `<div class="strip" role="list" aria-label="Days of illness">${h}</div>`}
+function elapsed(st,m){const h=Math.floor(m/60),mi=m%60;return `${dg(h,st)}<i>${st.lang==='bn'?'ঘণ্টা':'h'}</i>${dg(pad(mi),st)}<i>${st.lang==='bn'?'মিনিট':'m'}</i>`}
+function timeline(st){const s=sc(st),hrs=s.el/60,span=Math.max(60,hrs*1.18),p=v=>(v/span*100).toFixed(1)+'%';
+ return `<div class="tl" aria-hidden="true"><div class="tr"></div><div class="fi" style="width:${p(hrs)}"></div><div class="tk" style="left:${p(24)}"></div><div class="tkl" style="left:${p(24)}">${dg(24,st)} ${st.lang==='bn'?'ঘণ্টা':'h'}</div><div class="tk" style="left:${p(48)}"></div><div class="tkl" style="left:${p(48)}">${dg(48,st)} ${st.lang==='bn'?'ঘণ্টা':'h'}</div><div class="nw" style="left:${p(hrs)}"></div></div>`}
+
+function scrToday(st,anim){
+ const s=sc(st),small=st.size==='s';
+ let l1,l2;
+ if(!s.watch){l1='';l2=t(st,'notStarted')}
+ else if(s.ago===null){l1=t(st,'first');l2=s.every?t(st,'everyLine',{n:s.every}):t(st,'choose')}
+ else if(!s.every){l1='';l2=t(st,'choose')}
+ else if(s.ago>=s.every){l1=`${ic('warn',18,2)}<span>${t(st,'due')}</span>`;l2=t(st,small?'lastShort':'lastLine',{time:tm(st,s.now-s.ago),n:s.every})}
+ else{l1=t(st,small?'nextShort':'nextCheck',{n:s.every-s.ago});l2=t(st,small?'lastShort':'lastLine',{time:tm(st,s.now-s.ago),n:s.every})}
+ const hero=`<div class="hero">${ring(st,small?164:184,anim)}${l1?`<div class="l1">${l1}</div>`:''}<div class="l2">${l2}</div>${s.watch?`<button class="btn w" data-a="go:check" data-primary>${ic('check',20,2)}${t(st,'checkNow')}</button>`:`<button class="btn w" data-a="sheet:start" data-primary>${t(st,'feverDown')}</button>`}</div>`;
+ const say=s.watch&&s.el>=48*60?`<div class="say">${t(st,'keep')}</div>`:`<div class="say"><span class="rd">${ic('hosp',14,2.4)}</span>${t(st,'seek')}</div>`;
+ const brk=s.now-s.el;
+ const watch=s.watch?`<div class="h2">${t(st,'watch')}</div><div class="card"><div class="cap">${t(st,'elapsed')}</div><div class="big">${elapsed(st,s.el)}</div><div class="cap">${t(st,'since',{wd:wd(st,brk),time:tm(st,brk)})}</div>${timeline(st)}<p class="fine">${t(st,'window')}</p></div>`:'';
+ const tiles=s.watch
+  ?[['drop','urine',t(st,'urineSince'),dg('2h 10m',st),'log:urine'],['bowl','vomit',t(st,'v6',{n:1}),'','log:vomit'],['therm','temp','37.2 °C',tm(st,s.now-170),'sheet:temp'],['pill','meds',t(st,'nextAllowed'),tm(st,s.now+128),'nav:more'],['cardI','card',t(st,'asOf',{time:tm(st,s.now)}).split(' · ')[0],'','go:card']]
+  :[['therm','temp','38.6 °C',tm(st,s.now-80),'sheet:temp'],['drop','urine',t(st,'urineSince'),dg('1h 20m',st),'log:urine']];
+ const th=tiles.map(([i,k,a,b,act])=>`<button class="tile" data-a="${act}"><span class="ic">${ic(i,24,1.9)}</span><b>${t(st,k)}</b><span>${dg(a,st)}${b?'<br>'+b:''}</span></button>`).join('');
+ return `<p class="sr">${s.watch?`${Math.floor(s.el/60)} hours ${s.el%60} minutes since the fever came down.`:''}</p>${topRow(st,who(st))}${strip(st)}${hero}${say}${watch}<div class="h2">${t(st,'logNow')}</div><div class="tiles">${th}</div>`;
+}
+function scrCheck(st){
+ const n=SIGNS.length,a=Object.keys(st.answers).length;
+ const cards=SIGNS.map(([id,en,bn],i)=>{const v=st.answers[id];const b=(val,lab)=>`<button class="ab ${v===val?'sel':''}" data-a="ans:${id}:${val}">${v===val&&val==='no'?ic('tick',16,2.4,'tk'):''}${t(st,lab)}</button>`;
+  return `<div class="sg ${st.miss&&!v?'miss':''}" id="sg-${id}"><div class="no">${dg(pad(i+1),st)}</div><h3>${en}</h3><p class="bn">${bn}</p><div class="ans">${b('yes','yes')}${b('no','no')}${b('unsure','unsure')}</div></div>`}).join('');
+ const prog=SIGNS.map(([id])=>`<i class="${st.answers[id]?'on':''}"></i>`).join('');
+ return `${topRow(st,'',`<button class="circ" data-a="back" aria-label="Back">${ic('back',22,2)}</button>`).replace(/<button class="circ" data-a="nav:more"[^]*?<\/button><\/div>$/,`<button class="pw lc" data-a="lang">${STR[st.lang].langOther}</button></div>`)}
+ <h1 class="ttl">${t(st,'checkTitle')}</h1><p class="tsub">${t(st,'progress',{name:t(st,'name'),a,t:n})}</p><div class="prog">${prog}</div>
+ <p class="q">${Q.q4[0]}</p><p class="src">${Q.q4[1]}</p>${cards}
+ <div class="cc" style="margin-top:14px"><b>${t(st,'close')}</b><p class="q" style="margin:10px 0 0;font-size:16px">${Q.q3[0]}</p><p class="src" style="margin:6px 0 10px">WHO</p><p class="q" style="margin:0;font-size:16px">${Q.q8[0]}</p><p class="src" style="margin:6px 0 0">CDC</p></div>
+ <button class="btn w ${a<n?'dim':''}" data-a="save">${t(st,'save')}</button>`;
+}
+function scrSaved(st){const s=sc(st),now=s.now;
+ return `<div class="saved">${bati('card',150)}<h1 class="mix"><span>${t(st,'savedA')}</span><b>${tm(st,now)}</b></h1><p class="tsub" style="font-size:15.5px">${t(st,'savedBody',{time:tm(st,now+(s.every||60))})}</p><div class="chips"><span class="chip">${ic('tick',15,2.2)}${t(st,'complete')}</span><span class="chip">${ic('cardI',15,2)}${t(st,'card')}</span><span class="chip">${ic('clock',15,2)}${t(st,'nextChk')} ${tm(st,now+(s.every||60))}</span></div><div class="cc"><b>${t(st,'close')}</b><span class="src" style="margin:0">WHO · CDC</span></div><button class="btn w" data-a="nav:today">${t(st,'back')}</button></div>`}
+function scrGo(st){const s=sc(st);
+ const rs=st.reasons.length?st.reasons.map(r=>`<div class="rs"><div>${r.label}</div><span>${r.time}</span></div>`).join('')+`<p class="q" style="margin:10px 0 0;font-size:16px">${Q.q3[0]}</p><p class="src" style="margin:6px 0 0">${Q.q3[1]}</p>`
+  :`<div class="rs"><div>${t(st,'goNone')}</div></div><p class="q" style="margin:8px 0 0;font-size:16px">${Q.q3[0]}</p><p class="src" style="margin:6px 0 8px">WHO</p><p class="q" style="margin:0;font-size:16px">${Q.q8[0]}</p><p class="src" style="margin:6px 0 0">CDC</p>`;
+ return `<div class="gohead">${topRow(st,'',`<button class="circ" data-a="back" aria-label="Back">${ic('back',22,2)}</button>`).replace(/<button class="circ" data-a="nav:more"[^]*?<\/button><\/div>$/,`<button class="pw lc" data-a="lang">${STR[st.lang].langOther}</button></div>`)}<div class="gi">${ic('hosp',34,2.2)}</div><h1>${STR.en.help}</h1><div class="gbn">${STR.bn.help}</div><p>${t(st,'bring')}</p></div>
+ <div class="reasons"><div class="caps">${t(st,'reasons')}</div>${rs}</div>
+ <div class="grp"><button class="row"><span class="ic">${ic('phone',20,2)}</span><span class="tx"><b>${t(st,'call',{n:999})}</b><span>${t(st,'l999')}</span></span><span class="chev">${ic('chev',20,2)}</span></button><button class="row"><span class="ic">${ic('phone',20,2)}</span><span class="tx"><b>${t(st,'call',{n:16263})}</b><span>${t(st,'l16263')}</span></span><span class="chev">${ic('chev',20,2)}</span></button></div>
+ <div class="grp"><button class="row" data-a="go:card"><span class="ic">${ic('cardI',20,2)}</span><span class="tx"><b>${t(st,'cardOpen')}</b><span>${t(st,'asOf',{time:tm(st,s.now)})}</span></span><span class="chev">${ic('chev',20,2)}</span></button></div>`}
+function scrLog(st){const s=sc(st);
+ const sq=(i,k,sub,act,extra='')=>`<button class="sq" data-a="${act}"><span class="ic">${ic(i,24,1.9)}</span><b>${t(st,k)}</b><span>${sub}</span>${extra}</button>`;
+ const rows=st.log.map((r,i)=>`<div class="row ${i===0&&st.fresh?'lrow':''}"><span class="ic">${ic(r.i,18,2)}</span><span class="tx"><b>${t(st,r.k)}${r.v?' · '+dg(r.v,st):''}</b><span>${t(st,'carer')}</span></span><em style="color:var(--ink2)">${tm(st,r.at)}</em></div>`).join('');
+ return `${topRow(st,'',`<h1 class="pt" style="margin:0 4px">${t(st,'log')}</h1>`).replace(/<button class="circ"/,'<span style="flex:1"></span><button class="circ"')}
+ <div class="grid2" style="margin-top:12px">${sq('therm','temp',dg('37.2 °C',st)+'<br>'+tm(st,s.now-170),'sheet:temp')}${sq('drop','urine',t(st,'urineSince')+'<br>'+dg('2h 10m',st),'log:urine')}${sq('bowl','vomit',t(st,'v6',{n:1}),'log:vomit',`<span role="button" class="pill-o" data-a="log:blood" style="display:inline-flex;align-items:center">${t(st,'blood')}</span>`)}${sq('pill','meds',t(st,'nextAllowed')+'<br>'+tm(st,s.now+128),'nav:more')}</div>
+ <div class="caps">${t(st,'navToday')}</div><div class="grp">${rows}</div>`}
+function scrMore(st){const r=(k,sub,act='')=>`<button class="row" data-a="${act}"><span class="tx"><b>${t(st,k)}</b><span>${t(st,sub)}</span></span><span class="chev">${ic('chev',20,2)}</span></button>`;
+ return `${topRow(st,'',`<h1 class="pt" style="margin:0 4px">${t(st,'more')}</h1>`).replace(/<button class="circ"/,'<span style="flex:1"></span><button class="circ"')}
+ <div class="grp" style="margin-top:16px">${r('meds','mMeds')}${r('card','mCard','go:card')}</div><div class="grp">${r('mPeople','mPeopleS')}${r('mHand','mHandS')}${r('mMove','mMoveS')}</div><div class="grp">${r('mSet','mSetS','go:settings')}${r('mAbout','mAboutS')}</div>`}
+function scrSettings(st){const th=st.themePick||'auto',ck=v=>th===v?`<span class="ck">${ic('tick',20,2.4)}</span>`:'';
+ return `<div class="top"><button class="circ" data-a="back" aria-label="Back">${ic('back',22,2)}</button></div><h1 class="pt">${t(st,'settings')}</h1>
+ <div class="caps">${t(st,'screen')}</div><div class="grp">${['auto','day','night'].map(v=>`<button class="row" data-a="theme:${v}"><span class="tx"><b>${t(st,v==='auto'?'auto':v==='day'?'dayT':'nightT')}</b>${v==='auto'?`<span>${st.lang==='bn'?'সন্ধ্যা ৬টা থেকে সকাল ৬টা রাত':'Night from 6 pm to 6 am'}</span>`:''}</span>${ck(v)}</button>`).join('')}</div>
+ <div class="grp"><button class="row" data-a="lang"><span class="tx"><b>${st.lang==='bn'?'ভাষা':'Language'}</b></span><em>${t(st,'lang')}</em><span class="chev">${ic('chev',20,2)}</span></button><button class="row"><span class="tx"><b>${t(st,'every')}</b><span>${t(st,'choice')}</span></span><em>${dg(sc(st).every||60,st)} ${t(st,'min')}</em><span class="chev">${ic('chev',20,2)}</span></button></div>`}
+function scrCard(st){const s=sc(st),kv=(en,bn,v)=>`<div class="kv"><div class="kk">${en}<small>${bn}</small></div><div class="vv">${v}</div></div>`;
+ const signs=Object.entries(st.answers).filter(([,v])=>v!=='no');
+ return `<div class="top"><button class="circ" data-a="back" aria-label="Back">${ic('back',22,2)}</button><button class="circ" aria-label="${t(st,'copy')}">${ic('copy',20,2)}</button></div>
+ <h1 class="pt">${STR.en.card}</h1><div class="cap bn" style="margin:0 4px 14px;font-size:15px">${STR.bn.card} · ${tm(st,s.now)}</div>
+ <div class="card">${kv('Patient','রোগী',t(st,'name'))}${kv(STR.en.cdStart,STR.bn.cdStart,wd(st,0))}${kv(STR.en.cdDay,STR.bn.cdDay,dg(illDay(st),st))}${s.watch?kv(STR.en.cdBreak,STR.bn.cdBreak,`${wd(st,s.now-s.el)} ${tm(st,s.now-s.el)}`):''}${kv(STR.en.temp,STR.bn.temp,dg('37.2 °C',st)+' · '+tm(st,s.now-170))}${kv(STR.en.cdUrine,STR.bn.cdUrine,tm(st,s.now-130))}${kv('Longest gap between urine, last 24 hours','গত ২৪ ঘণ্টায় প্রস্রাবের মধ্যে সবচেয়ে বড় বিরতি',dg('5h 40m',st))}${kv('Vomits, last 24 hours','গত ২৪ ঘণ্টায় বমি',dg(2,st))}${kv(STR.en.cdV6,STR.bn.cdV6,dg(1,st))}${kv('Blood seen in vomit, last 24 hours','গত ২৪ ঘণ্টায় বমিতে রক্ত',t(st,'cdNone'))}${kv(STR.en.cdSigns,STR.bn.cdSigns,signs.length?signs.map(([id,v])=>SIGNS.find(x=>x[0]===id)[1]+' ('+t(st,v)+')').join(', '):t(st,'cdNone'))}${kv(STR.en.meds,STR.bn.meds,'Paracetamol · '+tm(st,s.now-112))}${kv('Alerts','সতর্কতা',t(st,'cdNone'))}</div>
+ <button class="btn ghost w">${ic('copy',20,2)}${t(st,'copy')}</button>`}
+function sheetStart(st){return `<div class="grab"></div><div class="caps" style="margin:0 4px 6px">${t(st,'watch')}</div><h2 class="ttl" style="text-align:left;margin:0 4px 4px">${t(st,'confirm')}</h2><p class="cap" style="margin:0 4px 16px">${t(st,'breakNow',{time:tm(st,sc(st).now)})}</p>
+ <div class="cc"><p class="q" style="margin:0;font-size:17px">${Q.q5[0]}</p><p class="src" style="margin:8px 0 0">${Q.q5[1]}</p></div><div class="cc"><p class="q" style="margin:0;font-size:17px">${Q.q2[0]}</p><p class="src" style="margin:8px 0 0">${Q.q2[1]}</p></div>
+ <div class="caps" style="margin:6px 4px 10px">${t(st,'every')} · ${t(st,'choice')}</div><div class="chipsel">${[30,60,120,180,240].map(n=>`<button class="${st.chip===n?'sel':''}" data-a="chip:${n}">${dg(n,st)} ${t(st,'min')}</button>`).join('')}</div>
+ <button class="btn w" data-a="startWatch">${t(st,'start')}</button>`}
+function sheetTemp(st){const w=[];for(let i=36;i<=42;i++)w.push(i);const f=[0,1,2,3,4,5,6,7,8,9];
+ const col=(arr,id,sel)=>`<div class="col" data-col="${id}"><div class="pad"></div>${arr.map(v=>`<div class="${v===sel?'on':''}" data-v="${v}">${dg(v,st)}</div>`).join('')}<div class="pad"></div></div>`;
+ return `<div class="grab"></div><h2 class="ttl" style="margin:0 4px 2px">${t(st,'temp')}</h2><div class="wheel"><div class="band"></div>${col(w,'w',st.tw)}<span class="dotc">.</span>${col(f,'f',st.tf)}<span class="unit">°C</span></div><button class="btn w" data-a="tempSave">${t(st,'saveVal',{v:dg(`${st.tw}.${st.tf} °C`,st)})}</button>`}
+
+const SCR={today:scrToday,check:scrCheck,saved:scrSaved,go:scrGo,log:scrLog,more:scrMore,settings:scrSettings,card:scrCard};
+const TAB={today:'today',check:'check',saved:'check',log:'log',more:'more',settings:'more',card:'more',go:''};
+function chrome(st){const tab=TAB[st.screen];const it=(k,i,l)=>`<button class="tab ${tab===k?'on':''}" data-a="nav:${k}">${ic(i,21,1.8)}<span>${t(st,l)}</span></button>`;
+ return `<nav class="tabs">${it('today','today','navToday')}${it('check','check','navCheck')}${it('log','log','navLog')}${it('more','more','navMore')}</nav><button class="hosp ${st.screen==='go'?'here':''}" data-a="go:go"><span class="hi">${ic('hosp',18,2.4)}</span>${t(st,'help')}</button>`}
+function phoneHTML(st,anim){const W=st.size==='s'?360:390,H=st.size==='s'?640:844;
+ return `<div class="ph ${st.night?'night':''} ${st.size==='s'?'s':''} ${st.motion===false?'rm':''}" lang="${st.lang}" style="width:${W}px;height:${H}px"><div class="scr">${SCR[st.screen](st,anim)}</div>${chrome(st)}<div class="toast" role="status"><span></span><button data-a="undo">${t(st,'undo')}</button></div><div class="scrim" data-a="closeSheet"></div><div class="sheet">${st.sheet==='start'?sheetStart(st):st.sheet==='temp'?sheetTemp(st):''}</div></div>`}
+
+// ===== interactive prototype =====
+const base=()=>({lang:'en',night:false,size:'l',scen:'open',screen:'today',sheet:null,answers:{},reasons:[],motion:true,chip:null,tw:37,tf:2,miss:false,themePick:'auto',
+ log:[{i:'therm',k:'temp',v:'37.2 °C',at:SC.open.now-170},{i:'check',k:'evCheck',at:SC.open.now-42},{i:'drop',k:'urine',at:SC.open.now-130},{i:'tick',k:'evBreak',at:SC.open.now-SC.open.el}]});
+let S=base();
+const fit=document.getElementById('fit'),stage=document.getElementById('stage'),notes=document.getElementById('notes');
+let ph,scale=1,toastT;
+function W(){return S.size==='s'?360:390}function H(){return S.size==='s'?640:844}
+function doScale(){const avail=Math.max(200,stage.clientWidth-20);scale=Math.min(1,avail/W());fit.style.width=W()*scale+'px';fit.style.height=H()*scale+'px';if(ph)ph.style.transform=`scale(${scale})`}
+function mount(){fit.innerHTML=phoneHTML(S,true);ph=fit.firstElementChild;doScale();afterRender(true);bindPhone()}
+function afterRender(anim){
+ const arc=ph.querySelector('.scr:not(.out) .arc');
+ if(arc){if(anim&&S.motion){setTimeout(()=>arc.setAttribute('stroke-dashoffset',arc.dataset.off),40)}else arc.setAttribute('stroke-dashoffset',arc.dataset.off)}
+ ph.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.a==='nav:'+TAB[S.screen]));
+ ph.querySelector('.hosp').classList.toggle('here',S.screen==='go');
+ if(S.sheet==='temp')bindWheel();
+ renderNotes();
+}
+function nav(screen,dir){ph.querySelector(".toast").classList.remove("on");
+ const old=ph.querySelector('.scr:not(.out)');
+ S.screen=screen;
+ const el=document.createElement('div');el.className='scr';el.innerHTML=SCR[screen](S,true);
+ if(S.motion){el.classList.add(dir==='back'?'in-l':dir==='up'?'in-up':dir==='fade'?'in-f':'in-r');old.classList.add('out');setTimeout(()=>old.remove(),200)}else old.remove();
+ ph.insertBefore(el,ph.querySelector('.tabs'));
+ afterRender(true);
+}
+function refresh(){const sc_=ph.querySelector('.scr:not(.out)');const y=sc_.scrollTop;sc_.innerHTML=SCR[S.screen](S,false);sc_.scrollTop=y;afterRender(false)}
+function toast(msg,undo){const tEl=ph.querySelector('.toast');tEl.querySelector('span').textContent=msg;tEl.querySelector('button').hidden=!undo;tEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>tEl.classList.remove('on'),3200)}
+function openSheet(k){S.sheet=k;const sh=ph.querySelector('.sheet');sh.innerHTML=k==='start'?sheetStart(S):sheetTemp(S);sh.scrollTop=0;ph.querySelector('.scrim').classList.add('on');requestAnimationFrame(()=>sh.classList.add('on'));if(k==='temp')bindWheel();renderNotes()}
+function closeSheet(){S.sheet=null;ph.querySelector('.sheet').classList.remove('on');ph.querySelector('.scrim').classList.remove('on');renderNotes()}
+const hist=[];
+function bindPhone(){ph.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!ph.contains(b))return;const [a,x,y]=b.dataset.a.split(':');e.stopPropagation();
+ switch(a){
+ case 'nav':hist.length=0;if(x!==S.screen)nav(x,'fade');break;
+ case 'go':hist.push(S.screen);if(x==='go'){if(S.screen!=='check')S.reasons=[]}nav(x,x==='go'?'up':'fwd');break;
+ case 'back':nav(hist.pop()||'today','back');break;
+ case 'lang':S.lang=S.lang==='en'?'bn':'en';syncCtl();mount();break;
+ case 'sheet':openSheet(x);break;
+ case 'closeSheet':closeSheet();break;
+ case 'chip':S.chip=S.chip===+x?null:+x;ph.querySelector('.sheet').innerHTML=sheetStart(S);break;
+ case 'startWatch':SC.fresh.every=S.chip;S.scen='fresh';closeSheet();setTimeout(()=>{const sc_=ph.querySelector('.scr:not(.out)');sc_.innerHTML=SCR[S.screen](S,S.motion);afterRender(S.motion)},S.motion?120:0);break;
+ case 'ans':{const prev=S.answers[x];if(prev===y)delete S.answers[x];else S.answers[x]=y;S.miss=false;
+   if(y==='yes'||y==='unsure'){if(prev!==y){const s=sc(S);S.reasons=Object.entries(S.answers).filter(([,v])=>v!=='no').map(([id,v])=>{const sg=SIGNS.find(q=>q[0]===id);return{label:`${S.lang==='bn'?sg[2]:sg[1]} · ${t(S,v)}`,time:tm(S,s.now)}});refresh();setTimeout(()=>{hist.push('check');nav('go','up')},S.motion?260:0);break}}
+   refresh();break}
+ case 'save':if(Object.keys(S.answers).length<SIGNS.length){S.miss=true;refresh();toast(t(S,'answerAll'));const m=SIGNS.find(q=>!S.answers[q[0]]);const el=ph.querySelector('#sg-'+m[0]);if(el)el.scrollIntoView({behavior:S.motion?'smooth':'auto',block:'center'})}else{nav('saved','fwd');S.answers={};S.checked=true}break;
+ case 'log':{const s=sc(S),k=x==='blood'?'withBlood':x;S.log.unshift({i:x==='urine'?'drop':'bowl',k,at:s.now});S.fresh=true;
+   if(x==='blood'){S.reasons=[{label:t(S,'bloodRec'),time:tm(S,s.now)}];hist.push(S.screen);nav('go','up');break}
+   if(S.screen==='log')refresh();toast(t(S,'logged',{event:t(S,k),time:tm(S,s.now)}),true);S.fresh=false;break}
+ case 'undo':if(S.log.length)S.log.shift();if(S.screen==='log')refresh();toast(t(S,'undone'));break;
+ case 'tempSave':{const s=sc(S);S.log.unshift({i:'therm',k:'temp',v:`${S.tw}.${S.tf} °C`,at:s.now});S.fresh=true;closeSheet();if(S.screen==='log')refresh();toast(t(S,'logged',{event:t(S,'temp'),time:tm(S,s.now)}),true);S.fresh=false;break}
+ case 'theme':S.themePick=x;if(x!=='auto'){S.night=x==='night';syncCtl();mount()}else refresh();break;
+ }})}
+function bindWheel(){ph.querySelectorAll('.col').forEach(c=>{const items=[...c.querySelectorAll('div[data-v]')];const sel=c.querySelector('.on');if(sel)c.scrollTop=sel.offsetTop-85;let tmr;
+ c.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const i=Math.round(c.scrollTop/50);items.forEach((d,j)=>d.classList.toggle('on',j===i));const v=+items[Math.max(0,Math.min(items.length-1,i))].dataset.v;if(c.dataset.col==='w')S.tw=v;else S.tf=v;ph.querySelector('[data-a="tempSave"]').textContent=t(S,'saveVal',{v:dg(`${S.tw}.${S.tf} °C`,S)})},90)});
+ items.forEach((d,j)=>d.addEventListener('click',()=>c.scrollTo({top:j*50,behavior:S.motion?'smooth':'auto'})))})}
+
+const NOTES={
+today:['Today','The check comes first: the ring is the time to the next check, Bati sits inside it. The watch card below holds the time since the fever came down, the 24 h and 48 h marks and the CDC line. Nothing changes color or size at 24 h or 48 h.',['Ring arc draws in, 900 ms','Amber spark at the arc tip pulses every 2.4 s (day only)','Bati\'s flame flickers, 2.6 s loop','Buttons and tiles press to 97%']],
+check:['Check for warning signs','One card per sign, in the registry order and wording, English and Bangla on every card. Yes or Not sure goes straight to Go to hospital now. Save stays grey until every card has an answer.',['Answer pill fills black in 160 ms, tick draws in','Progress bars fill as you answer','Unanswered cards get a dashed outline and the list scrolls to the first one']],
+saved:['Check saved','stoic.\'s completion screen, made calm: Bati holding the card, the time in bold, then the closing prompt as the last thing you read. No streak, no "great job", no confetti.',['Items fade up 10 px one after another, 80 ms apart','No bounce or pop']],
+go:['Go to hospital now','The one loud screen. Red block by day, dark red with red type at night. Reasons first, then the call rows, then the clinic card.',['Rises from below, 260 ms','The hospital button gets a ring while you are here']],
+log:['Log','stoic.\'s square practice cards. Urine and vomit log in one tap; temperature opens a wheel. "With blood" logs the vomit with blood and opens Go to hospital now.',['New row slides in from above','Toast with Undo rises from the bottom, 3 s']],
+more:['More','stoic.\'s settings rows: white groups, grey subtitles, chevrons. Every existing screen stays two taps away.',['Push from the right, 280 ms']],
+settings:['Settings','stoic.\'s theme picker with a tick. Auto is night from 6 pm to 6 am or when the phone is dark.',['Tick moves, no animation']],
+card:['Clinic card','A document for the doctor, so the title stays as written. English label with Bangla under it, value on the right.',['Push from the right']],
+start:['Start the watch','A stoic. sheet. Both verified quotes, then the interval chips with nothing preselected. Start is always enabled.',['Sheet slides up, 340 ms','After start, the ring arc grows from zero']],
+temp:['Temperature','stoic.\'s wheel picker: whole degrees, then tenths. One tap per group, no typing.',['Wheel snaps to each value','Sheet slides up, 340 ms']]};
+function renderNotes(){const k=S.sheet||S.screen,n=NOTES[k];
+ let meas='';if(S.screen==='today'&&!S.sheet){const btn=ph.querySelector('.scr:not(.out) [data-primary]'),hosp=ph.querySelector('.hosp'),tabs=ph.querySelector('.tabs');
+  if(btn){const r0=ph.getBoundingClientRect(),rb=btn.getBoundingClientRect(),rh=hosp.getBoundingClientRect(),rt=tabs.getBoundingClientRect(),f=v=>Math.round(v/scale);
+   const top=f(rb.top-r0.top),bot=f(rb.bottom-r0.top),ht=f(rh.top-r0.top),tt=f(rt.top-r0.top);
+   meas=`<div class="k">Rule 12.4 at ${W()} × ${H()}</div><div class="meas">Check button: top ${top} px ${top>=384?'≥ 384 ✓':'< 384 ✗'} · bottom ${bot} px, ${bot<ht?'above the hospital button ('+ht+') ✓':'overlaps the hospital button ✗'} · tab bar starts at ${tt}</div>`}}
+ notes.innerHTML=`<h3>${n[0]}</h3><p>${n[1]}</p><div class="k">Motion</div><ul>${n[2].map(x=>`<li>${x}</li>`).join('')}</ul>${meas}<div class="k">Jump to</div><div class="jump">${[['today','Today'],['check','Check'],['go','Go to hospital'],['log','Log'],['more','More'],['settings','Settings'],['card','Clinic card'],['saved','Check saved']].map(([k,l])=>`<button data-j="${k}">${l}</button>`).join('')}<button data-j="sheet:start">Start the watch</button><button data-j="sheet:temp">Temperature</button></div>`;
+}
+notes.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const [a,x]=b.dataset.j.split(':');if(S.sheet)closeSheet();
+ if(a==='sheet'){if(x==='start'){S.scen='before';syncCtl();S.screen='today';mount()}openSheet(x)}else{hist.length=0;if(a==='go')S.reasons=[];if(a!=='today')hist.push('today');nav(a,a==='go'?'up':'fwd')}});
+function syncCtl(){document.querySelectorAll('#controls .seg').forEach(g=>{const k=g.dataset.g;const v=k==='night'?(S.night?'1':'0'):k==='motion'?(S.motion?'1':'0'):String(S[k]);g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))})}
+document.getElementById('controls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.g,v=b.dataset.v;
+ if(k==='night'){S.night=v==='1';S.themePick=S.night?'night':'day'}else if(k==='motion')S.motion=v==='1';else if(k==='scen'){S.scen=v;S.screen='today';S.sheet=null;S.checked=false;hist.length=0}else S[k]=v;
+ syncCtl();mount()});
+addEventListener('resize',()=>{doScale();renderNotes()});
+
+// ===== gallery =====
+function gal(){const cases=[
+ ['Today, watch open','Day · English',{}],
+ ['Today, check due','Day · Bangla · Bati holds the card',{scen:'due',lang:'bn'}],
+ ['Today, past 48 hours','Night · the "keep watching" line',{scen:'past',night:true}],
+ ['Today, before the fever breaks','Day · Bati dozing, no arc',{scen:'before'}],
+ ['Start the watch','Sheet · no interval preselected',{scen:'before',sheet:'start'}],
+ ['Check for warning signs','Three answered',{screen:'check',answers:{abdominal:'no',vomiting:'no',breathing:'no'}}],
+ ['Check, night','Bangla first, English under it',{screen:'check',night:true,lang:'bn',answers:{abdominal:'no'}}],
+ ['Check saved','Calm completion',{screen:'saved'}],
+ ['Go to hospital now','After a Yes',{screen:'go',reasons:[{label:'rapid breathing · Yes',time:'3:52 am'}]}],
+ ['Go to hospital now, night','Dark red, no bright block',{screen:'go',night:true}],
+ ['Log','Square cards and today\'s list',{screen:'log'}],
+ ['Temperature','Wheel sheet',{screen:'log',sheet:'temp'}],
+ ['More','Every screen two taps away',{screen:'more'}],
+ ['Settings, night','Theme picker',{screen:'settings',night:true,themePick:'night'}],
+ ['Clinic card','English with Bangla labels',{screen:'card'}],
+ ['Today at 360 × 640','The dashed line is y = 384',{size:'s',guide:true}]];
+ const g=document.getElementById('gal');
+ g.innerHTML=cases.map(([a,b],i)=>`<figure><div class="mini" id="m${i}"></div><figcaption>${a}<span>${b}</span></figcaption></figure>`).join('');
+ const sizeAll=()=>cases.forEach(([, ,o],i)=>{const st=Object.assign(base(),o),w=st.size==='s'?360:390,h=st.size==='s'?640:844;const box=document.getElementById('m'+i);const cw=box.parentElement.clientWidth-14;const sc_=Math.min(.6,cw/w);box.style.width=w*sc_+'px';box.style.height=h*sc_+'px';box.style.margin='7px';const p=box.firstElementChild;if(p)p.style.transform=`scale(${sc_})`});
+ cases.forEach(([, ,o],i)=>{const st=Object.assign(base(),o);const box=document.getElementById('m'+i);box.innerHTML=phoneHTML(st,false);const p=box.firstElementChild;p.classList.add('static');
+  if(st.sheet){p.querySelector('.scrim').classList.add('on');p.querySelector('.sheet').classList.add('on')}
+  if(st.guide){const gd=document.createElement('div');gd.className='guide';gd.style.top='384px';gd.innerHTML='<span>384</span>';p.appendChild(gd)}
+  if(st.sheet==='temp')p.querySelectorAll('.col').forEach(c=>{const s=c.querySelector('.on');if(s)c.scrollTop=s.offsetTop-85})});
+ sizeAll();addEventListener('resize',sizeAll);
+}
+
+// ===== design system =====
+function ds(){const box=(h,b)=>`<div class="box"><h3>${h}</h3>${b}</div>`;
+ const sw=(c,n,u)=>`<div class="sw"><i style="background:${c}"></i><div><b>${n} · ${c}</b><span>${u}</span></div></div>`;
+ const lamp=(st,bg,ink,cut)=>`<div style="background:${bg};--ink:${ink};--cut:${cut};--flame:#F2A33A;--flameCore:#FFD98C">${bati(st,92)}<br>${st==='lit'?'lit':st==='doze'?'dozing':'holding the card'}</div>`;
+ document.getElementById('ds').innerHTML=
+ box('Day colors',sw('#EFF0F2','Page','stoic.\'s light grey')+sw('#FFFFFF','Card','white, no border, soft shadow')+sw('#141414','Ink','text, primary buttons, selected answers, Bati')+sw('#77777D','Grey','subtitles and captions')+sw('#E7E8EB','Track','ring track, timeline, progress')+sw('#F2A33A','Flame','Bati\'s flame and the ring spark, nothing else')+sw('#E2362B','Red','hospital button, Go screen, warning-sign reasons'))+
+ box('Night colors',sw('#000000','Page','true black, like stoic. night')+sw('#1C1C1E','Card','dark grey; the Today card is a soft gradient')+sw('#F2F2F3','Ink','text, Bati')+sw('#EDEDEE','Button','light pill with black text')+sw('#9B9BA1','Grey','subtitles')+sw('#3A1A16','Red tint','Go header at night, with #FF9A8C type')+'<p class="fine" style="color:var(--muted);margin-top:10px">No spark at night. No pure white light at night.</p>')+
+ box('Type',`<div class="spec" style="font:800 32px/1.1 Figtree;letter-spacing:-.03em">log.<small>Page titles · Figtree 800 · 32, lowercase with a period, like stoic.</small></div><div class="spec" style="font:700 46px/1 Figtree;letter-spacing:-.035em">31<span style="font-size:21px;font-weight:500;color:var(--muted)">h</span> 12<span style="font-size:21px;font-weight:500;color:var(--muted)">m</span><small>Big number · 700 · 46, units 500 · 21 grey</small></div><div class="spec" style="font:700 26px/1.2 Figtree">Check for warning signs<small>Screen title · 700 · 26, centered</small></div><div class="spec" style="font:27px/1.2 Figtree"><span style="font-weight:400">Check saved,</span> <b>3:52 am</b><small>Mixed weight, stoic.\'s completion line · 400 then 700</small></div><div class="spec" style="font:600 16px Figtree">Next warning-sign check in 18 min<small>Body strong · 600 · 16</small></div><div class="spec" style="font:400 13.5px Figtree;color:var(--muted)">Last check 3:10 am · every 60 min, your choice<small>Grey line · 400 · 13.5</small></div><div class="spec" style="font:700 12px Figtree;letter-spacing:.16em;color:var(--muted)">REASONS RECORDED<small>Caps label · 700 · 12, tracked 0.16 em</small></div><div class="spec" style="font:italic 400 18.5px/1.38 Newsreader,Georgia,serif">watch for severe symptoms and contact your doctor as soon as possible if you notice any.<small>WHO and CDC quotes only · Newsreader italic · 18.5</small></div><div class="spec" style="font:600 17px/1.5 'Noto Sans Bengali'">সন্দেহ হলে এখনই হাসপাতালে যান।<small>Bangla · Noto Sans Bengali, already bundled in Run B</small></div>`)+
+ box('Bati, the prodip',`<div class="batis">${lamp('lit','#FFFFFF','#141414','#FFFFFF')}${lamp('doze','#FFFFFF','#141414','#FFFFFF')}${lamp('card','#FFFFFF','#141414','#FFFFFF')}${lamp('lit','#1C1C1E','#F2F2F3','#1C1C1E')}${lamp('doze','#1C1C1E','#F2F2F3','#1C1C1E')}${lamp('card','#1C1C1E','#F2F2F3','#1C1C1E')}</div><p class="fine" style="color:var(--muted);margin-top:10px">A Bangladeshi clay lamp drawn the way stoic. draws its bird: one solid shape, white cut lines for the oil rim, an eye and three dots, and a single amber flame. Lit while the watch runs, dozing before it starts, holding the clinic card when a check is due or saved. Its look never depends on 24 h or 48 h.</p><div style="background:#FFFFFF;border-radius:20px;margin-top:10px;display:grid;place-items:center;padding:10px;--ink:#141414;--cut:#FFFFFF;--flame:#F2A33A;--flameCore:#FFD98C">${bati('lit',220)}</div>`)+
+ box('Icons',`<div class="icons">${[['today','Today'],['check','Check'],['log','Log'],['more','More'],['hosp','Hospital'],['phone','Call'],['drop','Urine'],['bowl','Vomit'],['therm','Temp'],['pill','Medicine'],['cardI','Card'],['warn','Due']].map(([k,l])=>`<div><i>${ic(k,22,1.9)}</i>${l}</div>`).join('')}</div><p class="fine" style="color:var(--muted);margin-top:12px">Line icons, 1.8 stroke, round caps, in solid black circles like stoic.\'s practice cards.</p>`)+
+ box('Shapes and the bottom',`<table class="mo"><tr><td>Cards</td><td>radius 28 to 32, white, no border</td></tr><tr><td>Square tiles</td><td>radius 26, icon in a 54 black circle</td></tr><tr><td>Pills and buttons</td><td>fully round; primary 54 tall, black (light at night)</td></tr><tr><td>Tab bar</td><td>floats 14 from the edges, 66 tall, radius 33; active tab gets a grey pill</td></tr><tr><td>Hospital button</td><td>red pill centered 8 above the tab bar, where stoic.\'s + sits; ringed on the Go screen</td></tr><tr><td>Spacing</td><td>16 side gutter, 10 between tiles, 22 between sections</td></tr></table>`)+
+ box('Motion',`<div class="tbl"><table class="mo"><tr><td>Push</td><td>280 ms, 28 px slide plus fade, cubic-bezier(.2,.8,.2,1)</td></tr><tr><td>Tab switch</td><td>180 ms fade, no slide</td></tr><tr><td>Go to hospital</td><td>260 ms rise from below</td></tr><tr><td>Sheet</td><td>340 ms slide up, scrim fades in 250 ms</td></tr><tr><td>Press</td><td>scale 0.97, 120 ms</td></tr><tr><td>Ring</td><td>arc draws in 900 ms; spark appears, then pulses every 2.4 s</td></tr><tr><td>Flame</td><td>2.6 s flicker; dozing flame 4.2 s</td></tr><tr><td>Answer</td><td>fill 160 ms, tick draws in 220 ms</td></tr><tr><td>Check saved</td><td>fade up 10 px, 80 ms stagger, no bounce</td></tr><tr><td>Toast</td><td>rises 220 ms, stays 3 s</td></tr><tr><td>Reduced motion</td><td>everything above is off; the flame stands still</td></tr></table></div>`)+
+ box('What Kiro would rebuild',`<ul class="cost"><li>Tokens: swap the DV day and night colors; drop the green, peach and kantha stitch styles.</li><li>Fonts: Figtree and Newsreader in, Baloo 2 and Baloo Da 2 out; Noto Sans Bengali stays. THIRD-PARTY and the contrast test update.</li><li>Today: drop the room scene; ring plus Bati in a card, the watch card, the tiles row.</li><li>Bottom: the shared dock becomes the floating tab bar with the hospital pill above it. This changes skeleton rule R11.6 ("urgent pill beside it") for both apps.</li><li>Bati: new drawing, three states.</li><li>Check, Go, Log, More, Settings, Clinic card: restyle only, same structure and copy. The hospital button now stays above open sheets too.</li><li>New copy, English plus Bangla draft, needs R15.3: Undone; Save {value}; Last 6 hours: {n}; the short last-check line for 360 px; Night from 6 pm to 6 am; Language; Patient.</li></ul>`);
+}
+mount();gal();ds();
+})();
+</script>
+
+</body></html>

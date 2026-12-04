@@ -1,6 +1,19 @@
 // Shared e2e helpers. Apps import them from "../../../tools/e2e/helpers.mjs" in apps/*/e2e specs.
 import AxeBuilder from "@axe-core/playwright";
-import { expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+
+/**
+ * Where the working tool is, relative to the app's base URL. Dengue Vigil serves its home page at `/` and the tool at
+ * `/watch/` (UI v2 U2-E01); Witching Hour still serves the tool at `/`. Read from the running project, so a shared spec
+ * works on both apps.
+ */
+export function toolPath() {
+  try {
+    return test.info().project.metadata.appId === "dengue-vigil" ? "watch/" : "./";
+  } catch {
+    return "./";
+  }
+}
 
 /** Collects every request the page makes. `markLoaded()` splits "during load" from "after load". */
 export function watchRequests(page, baseURL) {
@@ -28,7 +41,7 @@ export function watchRequests(page, baseURL) {
  * Opens the app and waits until the shell has rendered and the service worker controls the page
  * (so offline checks work). The first install claims the page without a reload (SK-H).
  */
-export async function openApp(page, path = "./") {
+export async function openApp(page, path = toolPath()) {
   await page.goto(path);
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, { timeout: 20_000 });
   await page.locator(".vk-frame").waitFor();
@@ -45,7 +58,7 @@ export async function openMore(page) {
   await page.locator('[data-dock="more"]').click();
   await page.locator("#vk-more").waitFor();
   // Let the sheet rise (T5) finish, so checks see where things end up.
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)));
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)) && [...document.querySelectorAll(".vk-toast")].every((e) => getComputedStyle(e).opacity === "1"));
 }
 /** Opens a More sheet row by its id (for example "settings", "handoff", "transfer"). */
 export async function openMoreRow(page, id) {
@@ -69,14 +82,40 @@ export async function openSettings(page) {
 /** Language buttons in Settings: [0] English, [1] Bangla. */
 export const langButtons = (page) => page.locator("fieldset").first().locator("button");
 
+/** Sets the language in Settings: Dengue Vigil has one Language row that switches it; Witching Hour has English and Bangla buttons. */
+export async function setLang(page, lang) {
+  const row = page.locator("[data-lang-row]");
+  if (await row.count()) {
+    if ((await page.locator("html").getAttribute("lang")) !== lang) await row.click();
+    return;
+  }
+  await langButtons(page).nth(lang === "en" ? 0 : 1).click();
+}
+
 /** Fails on serious or critical axe violations. Returns all violations for logging. */
 export async function expectNoSeriousA11y(page, label) {
-  // Scan the settled screen, not a frame of a sheet rising (T5).
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)));
+  // Scan the settled screen, not a frame of a sheet rising (T5) or a toast fading in (axe measures the mid-fade colour).
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)) && [...document.querySelectorAll(".vk-toast")].every((e) => getComputedStyle(e).opacity === "1"));
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(bad.map((v) => `${label}: ${v.id} (${v.impact}) ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   return violations;
 }
 
+/**
+ * Dengue Vigil (UI v2 DV-S3b): the Start-the-watch sheet is open. Optionally picks an interval chip (index into 30, 60, 120,
+ * 180, 240 min), then taps Start. Waits until the sheet is gone.
+ */
+export async function dvStartWatch(page, chip = null) {
+  const sheet = page.locator("#dv-start");
+  await sheet.waitFor();
+  if (chip !== null) await sheet.locator(".vk-pill").nth(chip).click();
+  await sheet.locator(".dv-primary").click();
+  await sheet.waitFor({ state: "detached" });
+}
 
+/** Dengue Vigil (DV-S7): answers No on every card that has no No yet, so Save check is enabled. A chosen No is left alone (a second tap would clear it). */
+export async function dvAnswerAllNo(page) {
+  const open = page.locator('.dv-signs .dv-ans-row button:nth-child(2):not([aria-pressed="true"])');
+  for (let n = await open.count(); n > 0; n = await open.count()) await open.first().click();
+}

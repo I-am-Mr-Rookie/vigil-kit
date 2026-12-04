@@ -9,13 +9,14 @@ import type { Translate } from "../src/i18n/catalog.js";
 import { MORE_ID } from "./Dock.js";
 import { Row } from "./controls.js";
 import { FALLBACK_GLYPHS } from "./Frame.js";
+import { motionReduced } from "./motion.js";
 
 const EASE_PUSH = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 const EASE_FADE = "cubic-bezier(0.4, 0, 0.2, 1)";
 
-/** True when the user asked for reduced motion. */
+/** True when the user asked for reduced motion, on the device or with the Motion switch in Settings. */
 export function prefersReducedMotion(win: { matchMedia?: Window["matchMedia"] } | undefined = typeof window === "undefined" ? undefined : window): boolean {
-  return win?.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  return motionReduced(win);
 }
 
 type HistoryState = { vkSheet?: string } | null;
@@ -60,6 +61,8 @@ export function Sheet(props: {
   onClose: () => void;
   /** Where focus goes back to. Default: the focused element when the sheet opened (Safari does not focus a tapped button). */
   returnFocusTo?: () => Element | null;
+  /** A short label above the title (for example the name of the watch). */
+  eyebrow?: string;
   children?: ComponentChildren;
 }) {
   const open = props.open ?? true;
@@ -162,6 +165,7 @@ export function Sheet(props: {
       >
         <div class="vk-lsheet-grab" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
           <span class="vk-grabber" aria-hidden="true" />
+          {props.eyebrow === undefined ? null : <p class="vk-lsheet-eyebrow">{props.eyebrow}</p>}
           <h2 id={titleId} class="vk-lsheet-title">
             {props.title}
           </h2>
@@ -171,6 +175,37 @@ export function Sheet(props: {
     </>
   );
 }
+/** The More page (`UiConfig.morePage`): rows in grouped cards, in order. Rows without a group, or with different groups, get their own card. */
+export function MorePage(props: { rows: readonly MoreRow[]; t: Translate; glyphs: Readonly<Record<string, string>>; label: string; onPick: (row: MoreRow) => void }) {
+  const { t } = props;
+  const groups: MoreRow[][] = [];
+  for (const r of props.rows) {
+    const last = groups[groups.length - 1];
+    if (last !== undefined && r.group !== undefined && last[0]?.group === r.group) last.push(r);
+    else groups.push([r]);
+  }
+  return (
+    <section id="vk-more" class="vk-morepage" aria-label={props.label}>
+      {groups.map((g) => (
+        <ul key={g[0]?.id} class="vk-mrows vk-mgroup">
+          {g.map((r) => (
+            <li key={r.id}>
+              <Row
+                id={r.id}
+                title={t(r.labelKey)}
+                subtitle={r.subtitleKey === undefined ? undefined : t(r.subtitleKey)}
+                glyph={props.glyphs[r.glyph] ?? FALLBACK_GLYPHS[r.glyph]}
+                tone={r.tone}
+                onPress={() => props.onPick(r)}
+              />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </section>
+  );
+}
+
 /** The More sheet: one row per destination, from `AppConfig.ui.more`. */
 export function MoreSheet(props: {
   open: boolean;

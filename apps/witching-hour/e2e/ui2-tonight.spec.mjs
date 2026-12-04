@@ -118,16 +118,20 @@ test("a newly logged diaper pops on the dial, and only that mark", async ({ page
   expect(await page.locator(".wh-dial .wh-pop").count()).toBeLessThanOrEqual(1);
 });
 
-test("screen entrances: the nav direction on <html> picks push left, push right and rise", async ({ page }) => {
+test("screen entrances: the shared skeleton engine moves the screen and WH adds no second mechanism", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openApp(page);
   await startApp(page);
-  const want = { fwd: "wh-in-r", back: "wh-in-l", up: "wh-in-up", fade: "wh-in-f" };
-  for (const [dir, name] of Object.entries(want)) {
-    const got = await page.evaluate((d) => {
-      document.documentElement.dataset.vkNav = d;
-      return getComputedStyle(document.querySelector(".vk-main > *")).animationName;
-    }, dir);
-    expect(got, dir).toBe(name);
-  }
+  await page.evaluate(() => {
+    window.__moves = [];
+    const orig = window.Element.prototype.animate;
+    window.Element.prototype.animate = function (keys, opts) {
+      if (this.matches("main")) window.__moves.push({ keys, ms: opts.duration });
+      return orig.call(this, keys, opts);
+    };
+  });
+  await page.getByRole("navigation").getByRole("button", { name: "Night", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.__moves.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__moves[0].ms)).toBe(280);
+  expect(await page.evaluate(() => document.documentElement.dataset.vkNav)).toBeUndefined();
 });

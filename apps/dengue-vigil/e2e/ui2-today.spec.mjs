@@ -3,7 +3,7 @@
 // Case 1 is the PNG demo state: illness day 5, the fever came down 31 h 12 m ago, the Q-006 note ("Keep watching") open.
 // The note row must sit below the primary. Case 2 is the earlier check, with no alert open.
 import { expect, test } from "@playwright/test";
-import { helpButton, openApp, startApp } from "../../../tools/e2e/helpers.mjs";
+import { dvAnswerAllNo, dvStartWatch, helpButton, openApp, startApp } from "../../../tools/e2e/helpers.mjs";
 
 test.use({ locale: "en-US", viewport: { width: 360, height: 640 }, timezoneId: "Asia/Dhaka" });
 
@@ -32,14 +32,14 @@ test("12.4 at 360 x 640, PNG demo state (day 5, Q-006 note showing): primary top
   await page.locator(".dv-grid .dv-tile").first().click(); // illness began today, Sunday 3 am
   await page.clock.fastForward(65 * 60 * MIN + 40 * MIN); // Tue 8:40 pm
   await page.locator(".dv-hero .dv-primary").click();
-  await page.locator(".dv-confirm .vk-primary").click();
+  await dvStartWatch(page, 1); // every 60 min
   await page.locator(".dv-wbox").waitFor();
   const brokeAt = await nowMs(page);
-  await page.locator(".dv-hero .vk-pill").nth(1).click(); // every 60 min
   const end = brokeAt + (31 * 60 + 12) * MIN + 30_000;
   await page.clock.fastForward(end - 42 * MIN - 40_000 - (await nowMs(page)));
   await page.locator('[data-dock="signs"]').click();
-  await page.locator(".dv-check .dv-cta").click();
+  await dvAnswerAllNo(page);
+  await page.locator(".dv-check .dv-save").click();
   await page.locator('[data-dock="home"]').click();
   await page.clock.fastForward(Math.max(0, end - (await nowMs(page))));
   await expect(page.locator("header")).toContainText("Illness day 5");
@@ -59,10 +59,10 @@ test("12.4 at 360 x 640, no alert open: the primary's top is at y >= 384 and its
   await page.locator(".dv-setup .dv-tile").first().click();
   await page.locator(".dv-grid .dv-tile").first().click();
   await page.locator(".dv-hero .dv-primary").click();
-  await page.locator(".dv-confirm .vk-primary").click();
-  await page.locator(".dv-hero .vk-pill").nth(1).click();
+  await dvStartWatch(page, 1);
   await page.locator('[data-dock="signs"]').click();
-  await page.locator(".dv-check .dv-cta").click();
+  await dvAnswerAllNo(page);
+  await page.locator(".dv-check .dv-save").click();
   await page.locator('[data-dock="home"]').click();
   await expect(page.getByRole("alert")).toHaveCount(0);
   const { primary, pill } = await measure(page, false);

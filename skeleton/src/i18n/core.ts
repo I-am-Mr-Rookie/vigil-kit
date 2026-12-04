@@ -43,6 +43,9 @@ export const coreCatalogs: Catalogs = {
     "core.digits.label": e("Digits"),
     "core.digits.native": e("Bangla digits"),
     "core.digits.western": e("0 1 2 3"),
+    "core.motion.label": e("Motion"),
+    "core.motion.on": e("On"),
+    "core.motion.reduced": e("Reduced"),
     "core.review.pending": e("This text is a draft translation. Check it with the English text."),
     "core.firstrun.does": e("What this app does"),
     "core.firstrun.doesNot": e("What this app does not do"),
@@ -90,6 +93,7 @@ export const coreCatalogs: Catalogs = {
     "core.nav.backTo": e("Back to {place}"),
     "core.toast.logged": e("logged, {time}"),
     "core.toast.entry": e("Entry"),
+    "core.undo.undone": e("Undone"),
   },
   bn: {
     "core.ok": d("ঠিক আছে"),
@@ -129,6 +133,9 @@ export const coreCatalogs: Catalogs = {
     "core.digits.label": d("অঙ্ক"),
     "core.digits.native": d("বাংলা অঙ্ক"),
     "core.digits.western": d("0 1 2 3"),
+    "core.motion.label": d("নড়াচড়া"),
+    "core.motion.on": d("চালু"),
+    "core.motion.reduced": d("কম"),
     "core.review.pending": d("এই লেখা খসড়া অনুবাদ। ইংরেজি লেখার সঙ্গে মিলিয়ে নিন।"),
     "core.firstrun.does": d("এই অ্যাপ কী করে"),
     "core.firstrun.doesNot": d("এই অ্যাপ কী করে না"),
@@ -176,6 +183,7 @@ export const coreCatalogs: Catalogs = {
     "core.nav.backTo": d("{place}-এ ফিরে যান"),
     "core.toast.logged": d("লেখা হয়েছে, {time}"),
     "core.toast.entry": d("এন্ট্রি"),
+    "core.undo.undone": d("বাতিল হয়েছে"),
   },
 };
 
@@ -184,3 +192,5 @@ export function withCore(app: Catalogs): Catalogs {
   const merge = (a: Catalog, b: Catalog): Catalog => ({ ...a, ...b });
   return { en: merge(coreCatalogs.en, app.en), bn: merge(coreCatalogs.bn, app.bn) };
 }
+
+

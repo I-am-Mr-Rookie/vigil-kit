@@ -104,10 +104,12 @@ ${H} .vk-dockbar-above>.vk-urgent.is-current{box-shadow:0 0 0 3px var(--wh-bg),0
 ${H} .vk-dock-item{transition:background .2s}
 
 /* ===== More sheet: the Get help pill floats over its bottom, so it scrolls clear of the pill ===== */
+/* WH sheet stops above the dock, so the dock stays on top of it (main put the dock at z 39, under the sheet). */
+${H} .vk-dockbar-above>.vk-dock{z-index:50}
 ${H} .vk-lsheet{padding-bottom:calc(104px + 56px + 16px + env(safe-area-inset-bottom,0px))}
 
 /* ===== toast: drops in at the top, never over the tiles ===== */
-${H} .vk-toast{top:calc(62px + env(safe-area-inset-top,0px));bottom:auto;min-height:50px;border-radius:25px;font-size:14.5px;font-weight:500;box-shadow:none}
+${H} .vk-toast,${H} .vk-frame:has(.vk-dockbar-above) .vk-toast{top:calc(62px + env(safe-area-inset-top,0px));bottom:auto;min-height:50px;border-radius:25px;font-size:14.5px;font-weight:500;box-shadow:none}
 ${H} .vk-frame:has(.wh-home-sheet) .vk-toast{visibility:hidden}
 @media ${COMPACT}{${H} .vk-toast{top:calc(58px + env(safe-area-inset-top,0px))}}
 ${H} .vk-toast-btn>span{text-decoration:underline;text-underline-offset:3px;background:transparent;font-weight:700}
@@ -160,11 +162,6 @@ ${H} .wh-qc a{color:var(--wh-text)}
 
 /* ===== motion (all off under reduced motion; the glow value still updates) ===== */
 @media (prefers-reduced-motion:no-preference){
-  ${H} .vk-main>*{animation:wh-in-f .18s ease-out}
-  html[data-vk-nav="fwd"] body .vk-main>*{animation:wh-in-r .28s var(--wh-ease-out)}
-  html[data-vk-nav="back"] body .vk-main>*{animation:wh-in-l .28s var(--wh-ease-out)}
-  html[data-vk-nav="up"] body .vk-main>*{animation:wh-in-up .26s var(--wh-ease-out)}
-  html[data-vk-nav="fade"] body .vk-main>*{animation:wh-in-f .18s ease-out}
   ${H} .wh-layer{animation:wh-in-up .26s var(--wh-ease-out)}
   ${H} .wh-mob{animation:wh-sway 8s ease-in-out infinite alternate}
   ${H} .wh-float{animation:wh-float 6s ease-in-out infinite}
@@ -174,13 +171,10 @@ ${H} .wh-qc a{color:var(--wh-text)}
   ${H} .wh-blocked{animation:wh-row-in .3s var(--wh-ease-out)}
   ${H} .vk-toast{animation:wh-toast-in .22s var(--wh-ease-out)}
   ${H} .vk-scrim{animation-duration:250ms}
-  @keyframes wh-in-r{from{opacity:0;transform:translateX(28px)}}
-  @keyframes wh-in-l{from{opacity:0;transform:translateX(-28px)}}
-  @keyframes wh-in-up{from{opacity:0;transform:translateY(36px)}}
-  @keyframes wh-in-f{from{opacity:0}}
   @keyframes wh-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
   @keyframes wh-float{50%{transform:translateY(-4px)}}
   @keyframes wh-flick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.95,1.06) skewX(-2.5deg)}62%{transform:scale(1.03,.97) skewX(1.8deg)}}
+  @keyframes wh-in-up{from{opacity:0;transform:translateY(36px)}}
   @keyframes wh-pop{from{transform:scale(0)}60%{transform:scale(1.35)}}
   @keyframes wh-row-in{from{opacity:0;transform:translateY(-8px)}}
   @keyframes wh-toast-in{from{opacity:0;transform:translateY(-12px)}}
