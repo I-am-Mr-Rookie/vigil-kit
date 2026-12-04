@@ -143,7 +143,6 @@ function LogBody(props: { ctx: ScreenContext }) {
   const blood = (): void => void logNow(ctx, "vomit", { blood: true }).then(() => ctx.openHelp?.());
   return (
     <Frame ctx={ctx}>
-      <h1 class="dv-pt">{t("dv.page.log")}</h1>
       {!started ? (
         <Setup ctx={ctx} onLogged={() => undefined} />
       ) : (

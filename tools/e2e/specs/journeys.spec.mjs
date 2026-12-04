@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { firstRunStart, helpButton, langButtons, navButtons, openApp, openSettings, startApp } from "../helpers.mjs";
+import { firstRunStart, helpButton, setLang, navButtons, openApp, openSettings, startApp } from "../helpers.mjs";
 
 test("first run: what it does, what it does not do, Start", async ({ page }) => {
   await openApp(page);
@@ -28,13 +28,13 @@ test("language choice survives a reload", async ({ page }) => {
   await openApp(page);
   await startApp(page);
   await openSettings(page);
-  await langButtons(page).nth(0).click();
+  await setLang(page, "en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.reload();
   await page.locator(".vk-frame").waitFor();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await openSettings(page);
-  await langButtons(page).nth(1).click();
+  await setLang(page, "bn");
   await expect(page.locator("html")).toHaveAttribute("lang", "bn");
   await page.reload();
   await page.locator(".vk-frame").waitFor();

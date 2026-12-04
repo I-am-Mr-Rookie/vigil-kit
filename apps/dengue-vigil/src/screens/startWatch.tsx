@@ -16,8 +16,9 @@ function StartBody(props: { ctx: ScreenContext; onStart: (min: number | null) =>
   return (
     <div class="dv-start">
       <p class="dv-cap">{`${ctx.t("dv.break.manual")} \u00B7 ${time}`}</p>
-      <Quote ctx={ctx} id="Q-005" textKey="dv.fever.dropQuote" />
-      <Quote ctx={ctx} id="Q-002" />
+      <Quote ctx={ctx} id="Q-005" textKey="dv.fever.dropQuote" card />
+      <Quote ctx={ctx} id="Q-002" card />
+      <p class="dv-caps dv-start-caps">{`${ctx.t("dv.check.interval")} \u00B7 ${ctx.t("dv.check.fromLabel")}`}</p>
       <IntervalChoice t={ctx.t} fmt={ctx.fmt} valueMin={chip} onChoose={(m) => setChip((c) => (c === m ? null : m))} />
       <button type="button" class="dv-primary" onClick={() => props.onStart(chip)}>
         {ctx.t("dv.watch.start")}
@@ -41,7 +42,7 @@ export function FeverBreak(props: { ctx: ScreenContext; onChoose: (min: number) 
       <button type="button" class={props.cls ?? "dv-primary"} onClick={() => setOpen(true)}>
         {ctx.t("dv.break.manual")}
       </button>
-      <Sheet id="dv-start" title={ctx.t("dv.break.confirm")} open={open} onClose={() => setOpen(false)}>
+      <Sheet id="dv-start" title={ctx.t("dv.break.confirm")} eyebrow={ctx.t("dv.watch.title")} open={open} onClose={() => setOpen(false)}>
         {open ? <StartBody ctx={ctx} onStart={start} /> : null}
       </Sheet>
     </>

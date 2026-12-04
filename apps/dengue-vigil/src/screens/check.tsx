@@ -190,11 +190,14 @@ function Saved(props: { ctx: ScreenContext; at: number }) {
       <div class="dv-close">
         <p class="dv-close-t">{t("dv.check.close")}</p>
         <p class="dv-close-src">
-          {links.map((c) =>
+          {links.map((c, i) =>
             c === undefined ? null : (
-              <a key={c.sourceId + c.locator} href={c.url} target="_blank" rel="noopener noreferrer">
-                {c.sourceName}
-              </a>
+              <span key={c.sourceId + c.locator}>
+                {i === 0 ? null : <span aria-hidden="true">{" \u00B7 "}</span>}
+                <a href={c.url} target="_blank" rel="noopener noreferrer" aria-label={c.sourceName}>
+                  {c.sourceName.split(/[ :]/)[0]}
+                </a>
+              </span>
             ),
           )}
         </p>

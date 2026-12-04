@@ -6,6 +6,7 @@ import { withCore } from "@vigil/core/ui";
 import { emergencyNumbers } from "../data/emergency.js";
 import { clock12 } from "../logic/clock.js";
 import { flaggedSigns, goNowReasons, type GoNowReason } from "../logic/goNow.js";
+import { DemoTag, DraftMark, LangPill } from "./langBar.js";
 import { Quote } from "./quote.js";
 import { G } from "./today.js";
 
@@ -47,9 +48,12 @@ function HospitalNow(props: { ctx: ScreenContext; onClose: () => void; onLink: (
   return (
     <section class="dv-hospital" aria-labelledby="vk-help-title">
       <div class="dv-hospital-head">
-        <button type="button" class="dv-hospital-back" aria-label={t("core.why.back")} onClick={props.onClose}>
-          <G id="back" size={22} />
-        </button>
+        <div class="dv-toprow dv-top-inner">
+          <button type="button" class="dv-hospital-back" aria-label={t("core.why.back")} onClick={props.onClose}>
+            <G id="back" size={22} />
+          </button>
+          {ctx.setLang === undefined ? null : <LangPill lang={ctx.lang} setLang={ctx.setLang} catalogs={withCore(ctx.vigil.config.catalogs)} />}
+        </div>
         <span class="dv-hospital-icon" aria-hidden="true">
           <G id="hospital" size={34} />
         </span>
@@ -60,6 +64,8 @@ function HospitalNow(props: { ctx: ScreenContext; onClose: () => void; onLink: (
           {tOther("help.title")}
         </p>
         <p class="dv-hospital-bring">{t("dv.go.bring")}</p>
+        {DemoTag({ t })}
+        {DraftMark({ lang: ctx.lang, t })}
       </div>
       <Reasons ctx={ctx} reasons={reasons} />
       {numbers.length === 0 ? (

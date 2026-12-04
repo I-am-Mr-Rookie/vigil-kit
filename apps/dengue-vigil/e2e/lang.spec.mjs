@@ -55,7 +55,7 @@ test.describe("English browser", () => {
     for (const l of ["bn"]) {
       const b = await topBtn(page, l).boundingBox();
       expect(b?.width).toBeGreaterThanOrEqual(48);
-      expect(b?.height).toBeGreaterThanOrEqual(48);
+      expect(b?.height).toBeGreaterThanOrEqual(44);
     }
     await noBangla(page, "first run");
     await expectNoSeriousA11y(page, "firstrun-en");

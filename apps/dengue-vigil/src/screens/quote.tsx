@@ -6,12 +6,12 @@ import { CITATIONS } from "../data/citations.js";
 import { BN_OFFICIAL } from "../data/warningSigns.js";
 import { bn } from "../i18n/bn.js";
 
-export function Quote(props: { ctx: ScreenContext; id: string; textKey?: string }) {
+export function Quote(props: { ctx: ScreenContext; id: string; textKey?: string; card?: boolean }) {
   const c = CITATIONS[props.id];
   if (!c?.verified) return null;
   const { ctx } = props;
   return (
-    <blockquote class="dv-quote">
+    <blockquote class={props.card === true ? "dv-quote dv-quote-card" : "dv-quote"}>
       <p lang={c.quoteLang}>{c.quote}</p>
       <cite>
         <a href={c.url} target="_blank" rel="noopener noreferrer">

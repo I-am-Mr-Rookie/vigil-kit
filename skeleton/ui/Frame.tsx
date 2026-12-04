@@ -64,6 +64,15 @@ export function BackChip(props: { label: string; name: string; glyph?: string | 
   );
 }
 
+/** Round Back button (a 44 px circle with a chevron), for apps that use `UiConfig.morePage`. The accessible name says where it goes. */
+export function BackCircle(props: { name: string; glyph?: string | undefined; onBack: () => void }) {
+  return (
+    <button type="button" class="vk-backcircle" aria-label={props.name} onClick={props.onBack}>
+      <Glyph d={props.glyph ?? FALLBACK_GLYPHS["back"]} size={22} />
+    </button>
+  );
+}
+
 /** Top bar: left (wordmark or back chip), right (app controls), an optional second row. Scrolls with the page. */
 export function TopBar(props: { left: ComponentChildren; right?: ComponentChildren; below?: ComponentChildren }) {
   return (
