@@ -21,6 +21,7 @@ export function HelpPanel(props: {
   onClose: () => void;
 }) {
   const { help } = props.config;
+  if (help.screen !== undefined && props.ctx !== null) return help.screen(props.ctx, { onClose: props.onClose, onLink: props.onLink });
   const title = <h2 id="vk-help-title">{props.t(help.titleKey)}</h2>;
   // Optional header block (back button, title, lead line). Apps that set neither get the plain title.
   const head =

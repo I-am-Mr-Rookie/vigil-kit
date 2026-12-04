@@ -66,7 +66,7 @@ export const FRAME_NARROW = {
 /** Sheet (SK-4): a downward drag longer than this closes it; CSS px. */
 export const SHEET_SWIPE_CLOSE_PX = 64;
 /** Sheet rise (T5); UI timing. */
-export const SHEET_OPEN_MS = 350;
+export const SHEET_OPEN_MS = 340;
 /** Sheet close (reverse T5); UI timing. */
 export const SHEET_CLOSE_MS = 250;
 /** Toast countdown ring radius in its 30 x 30 box (SK-5). */

@@ -61,8 +61,7 @@ for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
       await page.locator(".dv-tile").first().click();
       await page.locator(".dv-tile").first().click();
       await page.locator("nav button").nth(1).click();
-      await page.locator(".dv-signs li").first().locator("button").first().click();
-      await page.locator(".dv-check .dv-cta").click();
+      await page.locator(".dv-signs li").first().locator("button").first().click(); // a Yes saves the check and opens Go to hospital now
       await expect(page.locator(".vk-alert-urgent").first()).toBeVisible();
       await openSettings(page);
       const pill = await helpButton(page).boundingBox();
