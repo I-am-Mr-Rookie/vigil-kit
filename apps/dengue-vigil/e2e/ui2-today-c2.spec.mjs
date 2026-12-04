@@ -1,6 +1,6 @@
 // UI v2 Run C2 (UI2-06, DV revision R2): Today journeys in English and Bangla, day and night; changing the check
 // interval from Today; 360 x 640 reachability of the primary button (DV-S4s); axe; and the demo-state screenshots into
-// docs/design/ui-v2/compare/run-c2/ (names {app}-{screen}-{w}x{h}-{lang}-{theme}.png).
+// docs/design/ui-v2/compare/run-c2/ (names {app}-{screen}-{w}x{h}-{lang}-{theme}.png), written only with E2E_SHOTS=1.
 // Demo state, as in the reference PNGs: Rahim, illness day 5 (fever started Sun 03:00), the fever came down 31 h 12 m
 // ago (Tue 8:40 pm), checks every 60 min, last check 42 min ago. DV-S6 is the same watch at 52 h 20 m.
 // The clock is faked (Asia/Dhaka); the theme is chosen in Settings so day shots stay day at night hours.
@@ -75,6 +75,7 @@ async function shot(page, name) {
   await page.evaluate(() => globalThis.document.fonts.ready);
   await page.waitForTimeout(1500);
   await page.evaluate(() => globalThis.scrollTo(0, 0));
+  if (!globalThis.process.env.E2E_SHOTS) return;
   mkdirSync(OUT, { recursive: true });
   await page.screenshot({ path: `${OUT}${name}.png` });
 }
@@ -86,6 +87,7 @@ async function shotScrolled(page, selector, name) {
     globalThis.scrollBy(0, r.top + r.height / 2 - globalThis.innerHeight / 2);
   });
   await page.waitForTimeout(400);
+  if (!globalThis.process.env.E2E_SHOTS) return;
   mkdirSync(OUT, { recursive: true });
   await page.screenshot({ path: `${OUT}${name}.png` });
 }
