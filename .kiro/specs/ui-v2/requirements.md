@@ -179,19 +179,19 @@ The existing specs keep their rules. This spec adds presentation only. It never 
 
 ### Requirement U2-R7: Witching Hour look
 
-**Priority:** P1 · DESIGN-SPEC 3.5 · `wh-tonight.png`, `wh-landing.png`
+**Priority:** P0 for the home page, Tonight, the dial, the ghost and the themes; P1 and P2 for the other screens. WH-REVISION sections 1 to 3 and 7. `wh-tonight.png`, `wh-landing.png`
 
-**User Story:** As a parent at 3 a.m., I want a soft, round face and colors that tell feeds, diapers and sleep apart at a glance, always with a word.
+**User Story:** As a parent at 3 a.m., I want a calm, dim face and marks that tell feeds, diapers and sleep apart at a glance, always with a word.
 
 #### Acceptance Criteria
 
-1. THE WH SHALL use Fredoka (variable, `wght` 300 to 700, OFL-1.1, via `@fontsource-variable/fredoka`, verified on npm). Display weight 600, body 400 to 500. It replaces Fraunces and Plus Jakarta Sans, whose packages SHALL be removed from the app and from `docs/THIRD-PARTY.md`.
-2. THE WH tokens SHALL be: bg `#14100D`, surface `#1F1915`, s2 `#2A221C`, line `#3A2F27`, line-strong `#6F5D50`, text `#F3E7D9`, muted `#C2AE9A`, accent `#F2A65A`, on-accent `#14100D`, accent-tint `#3A2A1B`, due `#E8B04F`, due-tint `#33261A`, urgent `#FF9580`, urgent-tint `#3A1D17`, toast `#F3E7D9` with `#14100D` text, scrim `rgba(5,3,2,.62)`.
-3. THE WH category colors (text / tile) SHALL be: feed `#F8C48C` / `#3B2A1B` (8.7), diaper `#9FD6CC` / `#1C302E` (8.6), sleep `#C6B6F2` / `#29233F` (8.1), temperature `#F5B27A` / `#3A2616` (7.9), medicine `#E8B04F` / `#33261A` (7.5).
-4. THE data test SHALL confirm: text on bg 15.5, muted on bg 8.8, muted on surface 8.1, accent on bg 9.4, bg text on accent 9.4, urgent on bg 8.9, urgent on surface 8.2, bg text on feed color 12.0, dial labels on the dial track 6.1.
-5. THE WH SHALL use no pure white and no large bright fills. Bright fills are allowed only on buttons up to 64 tall.
-6. Type SHALL be: wordmark 20/600; H1 30/600; timer 52/600, units 24 (360 px: 40); eyebrow 12/600 uppercase, tracking 0.05em; tile label 14/500; dock label 11.5/500.
-
+1. THE WH SHALL use Figtree (the DV package) for all UI text, Newsreader italic (the DV package) for NHS and RCH quotes only, and Fredoka 600 (`@fontsource-variable/fredoka`, OFL-1.1) only for the big elapsed numbers. `@fontsource-variable/fraunces` and `@fontsource-variable/plus-jakarta-sans` SHALL be removed from the app and from `docs/THIRD-PARTY.md`.
+2. THE WH tokens SHALL be the DV night and DV day tokens (DV-REVISION section 1, including `red`, `redSoft` and `redInk`), with the WH grey line `#9B9BA1` at night and `#77777D` by day, plus the extra WH tokens of WH-REVISION section 1 (candle, cream, eye, hl, cheek, feed, diaper, sleep, feedText, edge, mob, warnLine, warnInk, glowA, hero). The brown candlelit palette is removed.
+3. THE WH SHALL offer the DV theme picker in Settings (Automatic, Day, Night). Automatic means night from 6 pm to 6 am and day otherwise. Night SHALL be the default.
+4. THE feed, diaper and sleep colors SHALL appear only on dial marks, the legend and icon circles holding an ink icon. They SHALL NOT be large fills or text on a light background. Feed-colored caps text on day cards SHALL use `feedText` `#A25A1A`.
+5. THE data test SHALL confirm the DV pairs for WH (ink on page, card, chip, tabOn; ink2 on page, card and hero; btnInk on btn; white on red; redInk on redSoft), and add: feedText on card (day) 5.23; ink on feed, diaper and sleep 10.33, 10.80 and 8.70; feed on card (night) 9.54.
+6. `#FFFFFF` SHALL be allowed in WH day on the same terms as DV day (card, hero, dock, button ink, text on red, edge).
+7. Type SHALL follow WH-REVISION section 2: page title 32/800 lowercase with a period; big number Fredoka 48/600 (40 at 360), units 24/500; caps label 12/700 tracking 0.16em; second line 13.5; tile label 14/600 (12.5 at 360).
 ### Requirement U2-R8: SK-1 Page frame
 
 **Priority:** P0 · DESIGN-SPEC SK-1 · all PNGs
@@ -430,36 +430,34 @@ The existing specs keep their rules. This spec adds presentation only. It never 
 
 ### Requirement U2-R22: WH ghost
 
-**Priority:** P0 (drawn on WH-S1) · DESIGN-SPEC 5.5 · `wh-tonight.png`, `wh-landing.png`, `wh-feeding.png`
+**Priority:** P0 (drawn on WH-S1) · WH-REVISION section 4 · `wh-tonight.png`, `wh-landing.png`, `wh-feeding.png`
 
-**User Story:** As a parent, I want the ghost to grow clearer as time since the last feed grows, while always staying readable.
+**User Story:** As a parent, I want a friendly ghost, with a candle glow that grows as time since the last feed grows, while the time is always shown as text.
 
 #### Acceptance Criteria
 
-1. ViewBox `0 0 150 180`. Size 148 x 178 centered at x195, top 186 (360 x 640: 100 x 120, top 136).
-2. Body path: a rounded dome from (75,8) down to y150 with a five-scallop hem, plus arms (stroke 10) curving out at y112. Fill `#F1E3D0`.
-3. Presence (witching-hour R2.2, existing formula in witching-hour design 7): `presence = 0.15 + 0.85 x smooth(min(elapsed / 6 h, 1))` with `smooth(x) = x²(3 − 2x)`. Examples: 0 min gives 0.15; 2 h 10 m gives 0.40; 3 h gives 0.575; 6 h or more gives 1.00.
-4. Presence SHALL change only the body fill opacity. These stay at full strength: the outline (same path, stroke 3, `#F1E3D0` at 70%); the eyes (sclera ellipses 7 x 9 `#F3E7D9` with pupils 5 x 7 `#14100D` at (57,71) and (93,71)); the cheeks (`#F2A08A` at 75%); the smile (stroke 3.5 `#F3E7D9`).
-5. Candle, always full strength: holder rect x122 y118 w14 h22 r3 `#F6E7B8`, flame teardrop at (129,104) `#F2A65A`, halo r22 `#FFC768` at 16%.
-6. Behind the Ghost: a glow circle r118 at the Dial center, `#F2A65A` from 30% to 0%.
-
+1. THE ghost SHALL be `assets/wh/ghost.svg` (viewBox 150 x 180), drawn as it is: solid cream `#F1E3D0` body at full strength in both themes, black eyes with white highlight dots, pink cheeks, a smile, one arm out to the left and the candle held low on the right. It is 40% of the dial size.
+2. THE ghost SHALL float 4 px over 6 s and the flame SHALL flicker over 2.6 s. Both are off under Reduced_Motion.
+3. Presence (witching-hour R2.2, same formula): `presence = 0.15 + 0.85 x smooth(min(elapsed / 6 h, 1))` with `smooth(x) = x²(3 − 2x)`. Examples: 0 min gives 0.15; 2 h 10 m gives 0.40; 3 h gives 0.575; 6 h or more gives 1.00. A running feed sets presence to its 0.15 floor.
+4. Presence SHALL drive only the amber glow behind the ghost and the candle halo. THE glow is a circle centred at (160, 166) in the 320 x 320 dial box with radius `70 + 60 x presence` and opacity `(0.18 + 0.62 x presence) x glowA` (glowA 0.75 by day, 1 at night), filled with a radial gradient of `#F2A33A` at opacity 0.55, 0.14 at 55% and 0 at the edge. The candle halo opacity is `0.08 + 0.22 x presence`. The ghost body, eyes, cheeks and smile never change.
+5. THE glow SHALL ease to a new value over 600 ms and SHALL still update under Reduced_Motion, without the easing. Presence is continuous and non-decreasing while time passes, and the time is always shown as text.
 ### Requirement U2-R23: WH night dial
 
-**Priority:** P0 for the drawing on WH-S1 (sample events); P1 for tonight's live events on WH-S3 · DESIGN-SPEC 5.6 · `wh-tonight.png`, `wh-tonight-s.png`, `wh-landing.png`, `wh-feeding.png`
+**Priority:** P0 for the drawing on WH-S1 (sample events) and for tonight's live events on Tonight · WH-REVISION sections 5 and 6 · `wh-tonight.png`, `wh-tonight-s.png`, `wh-landing.png`, `wh-feeding.png`
 
 **User Story:** As a parent, I want tonight's feeds, diapers and sleep on one clock face.
 
 #### Acceptance Criteria
 
-1. ViewBox `0 0 390 520`, at top 0, 390 x 520 (360 x 640: 300 x 400 at left 30, top −22). Center (195,270), radius 150.
-2. Track: circle r150, stroke 22, `#3A2F27`; plus a dotted inner line r150, stroke 1.5, `#4A3D33`, dash 3 gap 9.
-3. Time mapping: 8 pm at 9 o'clock, clockwise to 8 am at 6 o'clock, 22.5 degrees per hour, 270 degrees in all. The quarter from 6 o'clock to 9 o'clock is daytime and stays an empty track. Angle from 12 o'clock, clockwise: `θ = (270 + 22.5 x hoursSince20:00) mod 360`. Point: `x = 195 + r sin θ`, `y = 270 − r cos θ`. Examples: 8 pm gives 270° (left); midnight gives 0° (top); 2:31 am gives 56.6°, point (320.4, 187.6) on r150; 4 am gives 90° (right); 4:41 am gives 105.4°; 8 am gives 180° (bottom).
-4. Labels "8p", "12a", "4a", "8a" at r178 to r184, Fredoka 12/500, `muted`.
-5. Events tonight (20:00 to now): feed dot r9 `#F8C48C`; diaper dot r7 `#9FD6CC`; sleep arc on the track from start to end, stroke 22, round caps, `#C6B6F2` at 90%; a running feed arc from its start to now in `#F8C48C` at full strength. WHILE a feed runs, the other events dim to 55 to 60%. Events before 20:00 or after 08:00 are not drawn.
-6. Now_Hand: from the center to r118 at the current angle, stroke 3 `#F2A65A` at 90%, ending in a dot r7. It moves once a minute (300 ms ease).
-7. Hanging mobile above the Dial: three strings from y0 (x120 to y54, x195 to y34, x270 to y62, stroke 1.2 `#6F5D50`): a star 26 px `#F6E7B8` at 90%, a crescent r10 `#F6E7B8` at 85%, a star 22 px `#F2A65A` at 85%.
-8. Legend under the number: three dots (9 px) with the words feeds, diapers, sleep, 13 `muted`. It is required, because color is not the only cue.
-
+1. THE dial box SHALL be a 320 x 320 viewBox, drawn 296 px at 390 x 844 and 166 px at 360 x 640, with ring radius R = 122.
+2. Time mapping: 8 pm at 9 o'clock, clockwise, 22.5 degrees per hour, to 8 am at 6 o'clock. Angle from 12 o'clock: `(270 + 22.5 x minutesSince8pm / 60) mod 360`. Examples: 8 pm gives 270; midnight gives 0; 2:31 am gives 56.6; 8 am gives 180.
+3. Track: 14 px `track`, round ends, from 8 pm to 8 am. The 8 am to 8 pm quarter is a dotted line: 2 px `ink3`, dash 1 gap 8, round caps.
+4. Marks, each with a 2 px `edge` stroke: feeds are 8 px-radius dots in `feed`; diapers are diamonds 19 px across in `diaper`; sleep is a 14 px band in `sleep` at 90% (a running sleep grows live).
+5. Running feed: a full-strength `feed` band from its start to now; the other marks dim to 55%.
+6. Now hand: amber (`candle`), a 3 px line from R − 30 to R and a 6 px-radius dot on the ring with a 2 px `edge`. It moves once a minute.
+7. Labels 8p, 12a, 4a and 8a at R + 24, Figtree 12/600 `ink2`. A new mark pops onto the dial over 420 ms (off under Reduced_Motion).
+8. THE hanging mobile (WH-REVISION section 6): three strings from the hero card's top edge in its corners (left x 22, a 30 px star on a 40 px string; left x 68, a 24 px crescent on an 18 px string; right 24 from the edge, a 26 px star on a 46 px string; 80% size at 360). Shapes are `mob`, strings 1.2 px `ink3`. Each sways ±3 degrees over 8 s, ease-in-out, alternate, delays 0, 1.3 and 2.6 s, off under Reduced_Motion.
+9. Legend under the number: feeds dot, diapers diamond, sleep band, 12.5 `ink2`. It is required, because color is not the only cue.
 ### Requirement U2-R24: DV-S1 Home page (mobile)
 
 **Priority:** P0 · DESIGN-SPEC 6 DV-S1 · `dv-landing.png`, `film-T7.png`
@@ -719,32 +717,28 @@ The existing specs keep their rules. This spec adds presentation only. It never 
 2. The Dial at 540 x 720 on the right (x700, y40), with the Ghost 204 x 245 at (868,290).
 3. Left column at x72, width 540: H1 64/600; lead 19 `muted`; buttons Open tonight, Demo night, and Get help now (outlined urgent); small does-not line.
 
-### Requirement U2-R42: WH-S3 Tonight (signature) and WH-S3s at 360 x 640
+### Requirement U2-R42: WH-S3 Tonight (signature) and the 360 x 640 layout
 
-**Priority:** P1 · DESIGN-SPEC 6 WH-S3, WH-S3s · `wh-tonight.png`, `wh-tonight-s.png`, `wh-tonight-s-guide.png`
+**Priority:** P0 · WH-REVISION section 7 · `wh-tonight.png`, `wh-tonight-s.png`, `wh-tonight-s-guide.png`
 
 #### Acceptance Criteria
 
-1. Dial with tonight's events and the Now_Hand; mobile above; the Ghost with Presence for the time since the last feed (witching-hour R2.2).
-2. Floating wordmark and baby chip.
-3. Number block at top 468, centered: eyebrow `wh.home.since_feed` "Since the last feed", then "2h 10m" 52/600 (units 24), then the legend.
-4. One-tap grid at bottom 96: 3 x 2 tiles, 74 tall, radius 22, gap 8, each with a 24 icon over a 14/500 label and a dashed inner border: Feed left, Feed right, Bottle (feed colors); Wet diaper, Dirty diaper (diaper colors); Sleep starts (sleep colors). Feed left and right start a feed (T8). Bottle opens WH-S9 (until it lands, the existing bottle sheet). The others log in one tap with the Toast.
-5. WHILE a sleep is running, the "Sleep starts" tile SHALL read "Woke" (`wh.type.sleep_end`) and end it; the sleep arc grows live until then.
-6. Dock (Tonight active), Get help pill. Less common logs (crying, calm again, woke, temperature) are in More.
-7. WH-S3s: Dial at 300 x 400 (left 30, top −22); Ghost 100 x 120 at top 136; number at top 338 (40, eyebrow 11); no legend; tiles at bottom 82, 62 tall, 13 px labels; the wordmark gets a dark pill behind it (`#14100D` at 90%, radius 999, padding 4 12 4 6), so the mobile never crosses the text.
-8. At 360 x 640 every tile's top SHALL be at y ≥ 384 (tiles start at about y 426).
+1. Tonight SHALL be a no-scroll flex column: a 44 tall top row (a "Hand over" pill, "Baby" with the age, a 44 px person circle to Settings); a hero card taking the remaining space (radius 32; night uses the `hero` gradient, day a white card with a shadow) holding the mobile, the dial with the ghost, the caps label, the big number, `wh.night.at` and the legend; then a one-tap grid.
+2. THE grid SHALL be 3 x 2 with gap 8: Feed left, Feed right and Bottle (feed); Wet diaper and Dirty diaper (diaper); Sleep starts (sleep, reading "Woke" while a sleep runs, with a 2 px inset `sleep` ring). Tiles are 74 tall with radius 22 at 390, each with a 30 px category circle holding an ink icon. At 360 they are 52 tall with radius 18 and a 24 px circle.
+3. At 360 x 640, in every state, the top tile row SHALL start at y ≥ 384 and the last row SHALL end at least 8 px above Get help now (pill 56 tall, 6 above the 60 px dock). Get help now stays 56 tall (R16.6).
+4. WHILE a sleep is running, the "Sleep starts" tile SHALL read "Woke" (`wh.type.sleep_end`) and end it.
+5. The toast SHALL drop in at the top (top 62, 58 at 360) over 220 ms with Undo, and SHALL never cover the tiles. The undo window is the core window, unchanged.
 
 ### Requirement U2-R43: WH-S4 While a feed runs
 
-**Priority:** P1 · DESIGN-SPEC 6 WH-S4 · `wh-feeding.png`, `film-T8.png`
+**Priority:** P0 · WH-REVISION sections 4, 5 and 7 · `wh-feeding.png`
 
 #### Acceptance Criteria
 
-1. The Dial dims past events to 55 to 60% and draws the running feed arc. The Ghost drops to the floor Presence 0.15, because a feed is happening.
-2. Eyebrow "Feeding now · {side}" in the feed color; the running time "12m 40s" 52/600; "Started {time}" 14 `muted`.
-3. Buttons at bottom 156, in a 2 : 1 grid: "Feed done" (`wh.type.feed_end`), 64 tall, `c-feed` fill, `bg` text, 17/600, tick icon; "Switch", `c-feed-bg` fill, `c-feed` text.
-4. The Toast "Feed left started, 2:31 am" with Undo.
-
+1. The dial SHALL dim past marks to 55% and draw the running feed band. The glow SHALL drop to presence 0.15.
+2. The hero SHALL show "FEEDING NOW · LEFT" in the feed color (`feedText` by day), the running time "12m 40s" in Fredoka and "Started {time}".
+3. The grid SHALL be replaced by a 2 : 1 row, 64 tall (56 at 360): "Feed done" (a `btn` pill with a tick) and "Switch" (a card pill in the feed color; `ink` by day).
+4. The toast "Feed left started, 2:31 am" with Undo.
 ### Requirement U2-R44: WH-S5 Night log
 
 **Priority:** P2 · DESIGN-SPEC 6 WH-S5 · `wh-night.png`
@@ -1066,3 +1060,4 @@ Format: `date time (Asia/Dhaka) | requirement ids | change | why | impact on des
 2026-12-04 00:24 | U2-R21, P-U2-4, P-U2-19 | New test ui2-timeline.prop.test.ts (FC_RUNS, 1,000 in the full suite). The 52.3 h example is checked at 0.051 points: the exact 48 h position is 74.65%, which the spec prints as 74.6. | DV revision R2 | apps/dengue-vigil/test/ui2-timeline.prop.test.ts.
 2026-12-04 00:24 | U2-R9, U2-R10.2 | e2e ui2-frame: one new DV check (pill 56 tall, centred above the dock). DV e2e specs that addressed the removed Today parts were pointed at their new places: the log buttons and the urine and vomit counters are on the Log tab (p0, journeys, ui2-reach, lang), the first check is on the Check tab (journeys), the top row has one language pill (lang, ui2-reach), the people switcher is behind the top-row person button (subjects, ui2-reach), the pill keeps its icon at 360 and sits above the dock (polish), Figtree replaces Baloo (ui2-look; Noto Sans Bengali digits are one width, so the unboxed control now expects equal widths). catalog.test.ts allows the one required phrase "not a safe-after time" (dengue-vigil R3.4). New e2e apps/dengue-vigil/e2e/ui2-today.spec.mjs measures 12.4. | DV revision R2 | Listed specs.
 2026-12-04 07:55 | DV-S3 notes, U2-R3a | Koushik's decision 2026-12-04: note-level alerts, including the cited Q-006 note, stay on Today below the main content (DESIGN-SPEC 5, notes below). They do not move to More, because the note is cited clinical guidance for days 3 to 7 and More hides it. DV-REVISION 4 items 1 and 3 changed to say so. | Koushik's decision 2026-12-04. | Implemented by UI2-06 (ui.notesInScreen); no further code change.
+2026-12-04 12:00 | PENDING S2, U2-R7, U2-R22, U2-R23, U2-R40, U2-R42, U2-R43 | Resolved PENDING S2 (the ghost): the ghost is `assets/wh/ghost.svg`, always solid cream. Presence (R2.2, same formula, same worked values 0.15, 0.40, 0.575, 1.00) now drives only the glow behind it (radius and opacity) and the candle halo, not the body opacity. WH look rewritten as the DV R2 family (WH-REVISION.md): Figtree, Newsreader italic, Fredoka 600 for big numbers, DV night and day tokens, theme picker, dock above, new dial and mobile. DESIGN-SPEC 3.5, 5.5 and 5.6 now point to WH-REVISION. | Koushik's decision 2026-12-04. | design.md P-U2-6 and tasks U2-H01 to U2-H04, U2-E04 follow; code in task UI2-WH1.

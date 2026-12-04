@@ -1,4 +1,4 @@
-import type { Citation, HelpConfig, Translate } from "@vigil/core";
+﻿import type { Citation, HelpConfig, Translate } from "@vigil/core";
 import { enabledBlocks, type CitedBlock } from "../data/citedBlocks.js";
 
 /** One cited block: optional lead line, the verbatim quote, and a link to the source page. */
@@ -6,7 +6,7 @@ export function Cited(props: { block: CitedBlock; t: Translate }) {
   const { block: b, t } = props;
   if (!b.citation) return null;
   return (
-    <div>
+    <div class="wh-qc">
       {b.leadKey ? <p class="wh-note">{t(b.leadKey)}</p> : null}
       <blockquote class="wh-quote" lang={b.citation.quoteLang}>
         {b.citation.quote}

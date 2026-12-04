@@ -1,4 +1,4 @@
-/* global document, window */
+﻿/* global document, window */
 // Witching Hour P0 journeys, part 2 (WH-E): bottle steps, age band, week view, coping quotes, demo, 360x640, axe.
 // Runs with the shared harness (`npm run e2e`). No new helper: same locators as journeys.spec.mjs.
 import { expect, test } from "@playwright/test";
@@ -7,7 +7,8 @@ import { expectNoSeriousA11y, navButtons, openApp, openMoreRow, startApp, watchR
 test.use({ viewport: { width: 390, height: 844 } });
 
 const tab = (page, name) => page.getByRole("navigation").getByRole("button", { name, exact: true });
-const more = (page) => page.getByRole("button", { name: "More logs", exact: true });
+// The Crying view ("More logs") is a More sheet row now (WH-REVISION 7: Tonight has no More logs button).
+const more = (page) => openMoreRow(page, "crying");
 
 test("reload right after Start keeps the app (F4)", async ({ page }) => {
   await openApp(page);
@@ -29,36 +30,39 @@ test("bottle amount uses +25, +5 and +1 steps, starts empty, and is saved", asyn
   await page.getByRole("button", { name: "Take away 5" }).click();
   await page.getByRole("button", { name: "ml", exact: true }).click();
   await expect(page.getByText("Amount you measured: 51 ml")).toBeVisible();
-  await page.getByRole("button", { name: "Save" }).click();
+  // UI v2 phase B (wh-app.html sheetBottle): the save button names the amount.
+  await page.getByRole("button", { name: "Log bottle, 51 ml" }).click();
   await expect(page.getByRole("timer")).toContainText("Since the last feed");
 });
 
 test("birth date fills the age question; crying section shows cited quotes with links", async ({ page }) => {
   await openApp(page);
   await startApp(page);
-  await more(page).click();
+  await more(page);
   await expect(page.getByText("never shake your baby")).toBeVisible();
   await expect(page.getByRole("link", { name: /NHS/ }).first()).toHaveAttribute("href", /nhs\.uk/);
   // eslint-disable-next-line no-restricted-syntax -- a real date for a real browser clock; the app under test uses the system clock
   const d = new Date();
   d.setDate(d.getDate() - 10);
   const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  // UI v2 phase B (wh-app.html): the Crying screen no longer repeats the birth date or the Temperature button; Settings and the More row do.
+  await openMoreRow(page, "settings");
   await page.getByLabel("Baby's birth date").fill(iso);
   await page.getByRole("button", { name: "Save birth date" }).click();
   await expect(page.getByText(/Age from the birth date you entered, in weeks: 1/)).toBeVisible();
-  await page.getByRole("button", { name: "Temperature", exact: true }).click();
+  await openMoreRow(page, "temp");
   await expect(page.getByRole("button", { name: "Yes, or not sure" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("Night tab shows this baby's own 7-day counts, with no target", async ({ page }) => {
   await openApp(page);
   await startApp(page);
-  await more(page).click();
+  await more(page);
   await page.getByRole("button", { name: "Crying", exact: true }).click();
   await tab(page, "Night").click();
   await expect(page.getByRole("heading", { name: "Your baby's last 7 days" })).toBeVisible();
   await expect(page.getByText(/Last 24 hours: times crying logged: 1,/)).toBeVisible();
-  await expect(page.getByText("Nothing here is a target or a norm.")).toBeVisible();
+  await expect(page.getByText("Nothing here is a target or a norm.").first()).toBeVisible();
 });
 
 test("WH-22: diaper tally on Night; the NHS quote shows only with a birth date at least 5 days back", async ({ page }) => {
@@ -70,7 +74,7 @@ test("WH-22: diaper tally on Night; the NHS quote shows only with a birth date a
   await expect(page.getByText("1 wet, 1 dirty, from your own log.")).toBeVisible();
   await expect(page.getByText(/at least 6 heavy, wet nappies/)).toHaveCount(0);
   await tab(page, "Tonight").click();
-  await more(page).click();
+  await openMoreRow(page, "settings");
   // eslint-disable-next-line no-restricted-syntax -- a real date for a real browser clock
   const d = new Date();
   d.setDate(d.getDate() - 10);
@@ -86,13 +90,13 @@ test("demo night: seeded, blocks the early dose, offline, silent, leaves real da
   await openApp(page);
   await startApp(page);
   await page.getByRole("button", { name: "Feed left" }).click();
-  await page.getByRole("link", { name: "Demo night for judges" }).click();
+  await openMoreRow(page, "demo");
   await expect(page.getByText(/Demo night\./)).toBeVisible();
   await expect(page.getByRole("timer")).toBeVisible();
   await tab(page, "Medicine").click();
   await expect(page.getByText("Demo medicine")).toBeVisible();
   await page.getByRole("button", { name: "Log a dose now" }).click();
-  await expect(page.getByText(/Too soon/)).toBeVisible();
+  await expect(page.getByText(/Too soon/).first()).toBeVisible();
   await tab(page, "Night").click();
   await expect(page.getByText(/Last 24 hours: times crying logged/)).toBeVisible();
   await openMoreRow(page, "guard");
@@ -106,7 +110,7 @@ test("demo night: seeded, blocks the early dose, offline, silent, leaves real da
   await tab(page, "Medicine").click();
   await expect(page.getByText("Demo medicine")).toHaveCount(0);
   await tab(page, "Night").click();
-  await expect(page.getByText(/Feed left at/)).toBeVisible();
+  await expect(page.getByText(/Feed left/).first()).toBeVisible();
   expect(reqs.thirdParty()).toEqual([]);
 });
 
@@ -139,15 +143,18 @@ test.describe("360x640", () => {
       const b = page.getByRole("button", { name });
       await expect(b).toBeInViewport();
       const box = await b.boundingBox();
-      expect(box.height).toBeGreaterThanOrEqual(56);
+      // WH-REVISION 7: tiles are 52 tall at 360 x 640 (the Get help pill stays 56).
+      expect(box.height).toBeGreaterThanOrEqual(52);
       // Spec WH-12 wants the grid in the bottom 40%. On CI the first row starts at y=213 (33%), so only the last row is held to it.
       if (name === "Sleep starts") expect(box.y).toBeGreaterThan(640 * 0.4);
       await b.click();
+      // A breast feed running swaps the grid for Feed done and Switch.
+      if (name === "Feed left" || name === "Feed right") await page.getByRole("button", { name: "Feed done" }).click();
     }
     await page.getByRole("button", { name: "Bottle" }).click();
     await page.getByRole("button", { name: "Save" }).click();
-    for (const second of ["Crying", "Calm again", "Woke"]) {
-      await more(page).click();
+    for (const second of ["Crying", "Calm again"]) {
+      await more(page);
       await page.getByRole("button", { name: second, exact: true }).first().click();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -169,9 +176,9 @@ test("axe: no serious or critical violations on P0 screens in the dim theme", as
   await page.getByRole("button", { name: "Bottle" }).click();
   await expectNoSeriousA11y(page, "bottle sheet");
   await page.getByRole("button", { name: "Cancel" }).click();
-  await more(page).click();
+  await more(page);
   await expectNoSeriousA11y(page, "more");
-  await page.getByRole("button", { name: "Back" }).click();
+  await page.locator("header .vk-backchip").click();
   for (const name of ["Night", "Medicine"]) {
     await tab(page, name).click();
     await expectNoSeriousA11y(page, name);

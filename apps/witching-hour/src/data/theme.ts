@@ -1,33 +1,41 @@
 import type { ThemeTokens } from "@vigil/core";
 import { glyphs } from "../glyphs/index.js";
+import { COLORS, type WhColors } from "../tokens.js";
 
-// Warm, dim palette: candle amber on warm near-black, bone text. The only claim is less glare for the caregiver.
-// Fonts are self-hosted (see styles.ts @font-face); the fallbacks only cover the first paint.
-export const candleTheme: ThemeTokens = {
-  id: "candle",
-  color: {
-    bg: "#14100D",
-    surface: "#1F1915",
-    text: "#F3E7D9",
-    textDim: "#C2AE9A",
-    accent: "#F2A65A",
-    urgent: "#FF9580",
-    due: "#EEC46A",
-    info: "#A9C3D3",
-    focus: "#FFD59A",
-    border: "#6F5D50",
-  },
-  font: {
-    body: '"WH Text", "Segoe UI", sans-serif',
-    display: '"WH Display", Georgia, serif',
-    numeric: '"WH Display", Georgia, serif',
-    scale: 1,
-  },
-  radius: 18,
-  spacing: 8,
-  motion: { slow: 1200, reduced: false },
-  glyphs,
-};
+// Witching Hour themes (WH-REVISION 1): night by default, day as in Dengue Vigil. Values live in tokens.ts; this file maps them onto
+// the 10 core color keys. Fonts are self-hosted (see styles.ts @font-face); the fallbacks only cover the first paint.
+// The only claim for the night palette is less glare for the caregiver.
+const FALLBACK = "ui-sans-serif, system-ui, sans-serif";
+const FONT_BODY = `"WH Text", ${FALLBACK}`;
+
+function make(id: string, c: WhColors): ThemeTokens {
+  return {
+    id,
+    color: {
+      bg: c.bg,
+      surface: c.surface,
+      text: c.text,
+      textDim: c.muted,
+      accent: c.btn,
+      urgent: c.urgentText,
+      due: c.text,
+      info: c.muted,
+      focus: c.text,
+      border: c.line,
+    },
+    font: { body: FONT_BODY, display: FONT_BODY, numeric: `"WH Number", ${FONT_BODY}`, scale: 1 },
+    radius: 24,
+    spacing: 8,
+    motion: { slow: 1200, reduced: false },
+    glyphs,
+  };
+}
+
+/** Night: black page, dark cards, pale ink. The default. */
+export const nightTheme: ThemeTokens = make("witching-hour", COLORS.night);
+
+/** Day: grey page, white cards, black ink. */
+export const dayTheme: ThemeTokens = make("witching-hour-day", COLORS.day);
 
 /** Visual only, no clinical meaning. Not tied to any rule or alert. */
 export const GHOST = { floor: 0.15, fullAfterHours: 6 } as const;
