@@ -6,7 +6,7 @@ The look is the same family as Dengue Vigil R2 ([`DV-REVISION.md`](DV-REVISION.m
 
 **Reference images:** copy `final/wh-*.png` into `docs/design/ui-v2/screens/`, replacing the old WH files. They are 2x renders: 780 x 1690 for 390 x 844, and 720 x 1282 for 360 x 640. **Drawings:** copy `assets/wh/ghost.svg`, `mobile-star.svg` and `mobile-moon.svg` into `docs/design/ui-v2/assets/wh/` and use them exactly as they are. The old `ref/wh-ghost-approved.png` is superseded by `ghost.svg`.
 
-**Priority:** only the WH home page is P0. A realistic run covers the home page, Tonight, the dial, the ghost and the themes. The P1 and P2 restyles (section 7) are done only if credits and time remain after DV.
+**Priority:** only the WH home page is P0. A realistic run covers the home page, Tonight, the dial, the ghost and the themes. The P1 and P2 restyles (section 7) are done only if time remains after DV.
 
 ## 1. Themes and tokens
 

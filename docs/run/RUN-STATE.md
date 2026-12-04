@@ -19,7 +19,6 @@ Pending: G6 category decision (12-04 12:00), G7 freeze (12-04 18:00), G8 release
 ## Top alerts
 - RD-FG1 WebKit finding: a fresh install shows a false "Update ready" and closes an open sheet (`skeleton/ui/registerSw.ts`). SK-UPD is in flight (worktree `.worktrees/SK-UPD`, no PR yet).
 - CI on main (`gh run list`): 3fae357 failure, e249076 success, ef4ca38 success. The 3fae357 failure was not diagnosed here. RD-FG1 ran the full gate locally on that commit and it passed.
-- Kiro credits: unknown (no tool shows it). Machine memory is low and many worktrees exist.
 - `check:citations` does not scan for runs of `?` (CL-03 report suggests `?{3,}`; Guardrails lane).
 
 ## Lanes
@@ -64,9 +63,7 @@ Design lanes (DS-WH, DS-DV, DS-WH2, DS-DV2) ran in Kiro Crew on the Claude Opus 
 4. 999 and 16263 policy as shown: 999 as emergency number via Q-023 only; 16263 labelled advice line. Confirm.
 5. Devpost video must be public on YouTube and under 3 minutes. You record and upload it.
 6. Bonus categories are left blank (autonomy rule). Decide in the form.
-7. Check Kiro credits balance; this run cannot see it.
-8. Keep the laptop awake and on until 2026-12-05 04:00. Memory and disk pressure risk on this machine.
-9. Design direction chosen: widest-appeal (warm, calm, clean) per app, see DECISIONS 10:45.
+7. Design direction chosen: widest-appeal (warm, calm, clean) per app, see DECISIONS 10:45.
 
 ## Tools
 Tools: exa about 16/~150 (OR-01 2, CL-03 11, CL-03b 3; CL-01 and CL-02 counts not in their reports). Mobbin: DS-WH 5 searches, DS-DV 3 of 15 per their reports, about 8/~30; other lanes not counted. context7: no report mentions it, not counted. playwright MCP used by WH-B, WH-C, WH-D, DV-C, DV-D, DS-DV2 (localhost and live URLs only). Skills read: search-first, systematic-debugging, ponytail, design-taste-frontend, frontend-design, accessibility, bengali-nlp.

@@ -5,5 +5,5 @@
 - RUNS: DV-E, WH-E, CTRL-01 rows closed; added WH-F, SK-J, QA-WH-G4, QA-DV-G5, CL-03b, DS-WH, DS-DV, WH-BINS, DS-DV2, DS-WH2, RD-FG1, SK-UPD, SCRIBE-3. Times from PR created/merged (Dhaka).
 - DECISIONS: design-overhaul order and widest-appeal direction; Bangla '?' corruption root cause (non-UTF-8 save path, per CL-03 report); WH-BINS real bug, property kept.
 - Devlog: added the missing WH-F entry (taken from the uncommitted line in the main checkout, which was not touched); QA catches entry (labelled QA, not hooks); P-WH-5 property catch (seed -1302283137, shrunk input, fix 3a32033, 1000-run rerun 8/8).
-- Not verified: why 3fae357 CI failed; SK-UPD scope (no report, inferred from RD-FG1 finding); Mobbin counts for other lanes; credits.
+- Not verified: why 3fae357 CI failed; SK-UPD scope (no report, inferred from RD-FG1 finding); Mobbin counts for other lanes.
 - Risk: the main checkout still has its uncommitted WH-F devlog line; discarding it is safe once this PR merges.
