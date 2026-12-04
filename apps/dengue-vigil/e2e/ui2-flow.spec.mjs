@@ -70,6 +70,8 @@ test.describe("English, 390 x 844", () => {
   });
 
   test("DV-S7: progress, stitches, Q-004, one card per item with Bangla; No fills with a tick, tapping again clears", async ({ page }) => {
+    // The Automatic theme follows the Dhaka clock (night from 6 pm): pin a daytime so the day ink is asserted at any hour.
+    await page.clock.setFixedTime(new Date("2026-12-04T11:00:00+06:00"));
     await setup(page);
     await openWatch(page, 1);
     await page.locator(".dv-hero .dv-primary").click();
