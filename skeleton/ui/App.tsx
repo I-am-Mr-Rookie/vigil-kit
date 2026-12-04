@@ -358,7 +358,7 @@ export function App(props: AppProps) {
   const banner = firstRun ? null : (
     <>
       {subjects && config.ui?.peopleInTopBar !== true ? <SubjectBar all={all} current={watchId} t={t} onPick={pick} onAdd={() => void addSubject()} /> : null}
-      {snap === null ? null : <AlertStack alerts={notesInScreen ? snap.eval.alerts.filter((a) => a.severity !== "info") : snap.eval.alerts} t={t} onAck={ack} onWhy={showWhy} />}
+      {snap === null ? null : <AlertStack alerts={config.ui?.notesInScreen === true ? snap.eval.alerts.filter((a) => a.severity !== "info") : snap.eval.alerts} t={t} onAck={ack} onWhy={showWhy} />}
       {/* Other people's alerts stay on screen, under their name, so none is hidden by the open person. */}
       {subjects
         ? all

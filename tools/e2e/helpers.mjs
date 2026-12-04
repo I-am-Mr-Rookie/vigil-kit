@@ -58,7 +58,7 @@ export async function openMore(page) {
   await page.locator('[data-dock="more"]').click();
   await page.locator("#vk-more").waitFor();
   // Let the sheet rise (T5) finish, so checks see where things end up.
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)));
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)) && [...document.querySelectorAll(".vk-toast")].every((e) => getComputedStyle(e).opacity === "1"));
 }
 /** Opens a More sheet row by its id (for example "settings", "handoff", "transfer"). */
 export async function openMoreRow(page, id) {
@@ -94,8 +94,8 @@ export async function setLang(page, lang) {
 
 /** Fails on serious or critical axe violations. Returns all violations for logging. */
 export async function expectNoSeriousA11y(page, label) {
-  // Scan the settled screen, not a frame of a sheet rising (T5).
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)));
+  // Scan the settled screen, not a frame of a sheet rising (T5) or a toast fading in (axe measures the mid-fade colour).
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)) && [...document.querySelectorAll(".vk-toast")].every((e) => getComputedStyle(e).opacity === "1"));
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(bad.map((v) => `${label}: ${v.id} (${v.impact}) ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
