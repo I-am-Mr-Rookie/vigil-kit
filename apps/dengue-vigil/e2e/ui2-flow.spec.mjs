@@ -1,6 +1,8 @@
 // UI v2 Run D (U2-G01 to G05, U2-I03), Dengue Vigil: the Start the watch sheet, the check (Yes, No, Not sure), the end of
 // the list, Check saved, and Go to hospital now. Every verified quote stays reachable. English and Bangla, day and night,
-// 390 x 844 and 360 x 640. Screenshots of the screens go to docs/design/ui-v2/compare/run-d/ for the visual review.
+// 390 x 844 and 360 x 640. Screenshots of the screens go to docs/design/ui-v2/compare/run-d/ for the visual review, only
+// with E2E_SHOTS=1. The clock is pinned to 11:00 Dhaka because the Automatic theme follows it (night from 6 pm), so a day
+// shot is day at any hour; a dark scheme is night at any hour.
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
@@ -10,9 +12,14 @@ const OUT = fileURLToPath(new globalThis.URL("../../../docs/design/ui-v2/compare
 const main = (page) => page.locator("main");
 const dock = (page, id) => page.locator(`[data-dock="${id}"]`);
 
+test.beforeEach(({ page }) => page.clock.install({ time: new Date("2026-12-04T11:00:00+06:00") }));
+
 async function shot(page, name) {
   await page.evaluate(() => globalThis.document.fonts.ready);
   await page.waitForTimeout(700);
+  const theme = await page.evaluate(() => globalThis.document.documentElement.dataset.vkTheme);
+  expect(theme, `${name}: the label must match the theme drawn`).toBe(/-(day|light)$/.test(name) ? "dengue-vigil-day" : "dengue-vigil");
+  if (!globalThis.process.env.E2E_SHOTS) return;
   mkdirSync(OUT, { recursive: true });
   await page.screenshot({ path: `${OUT}${name}.png` });
 }
@@ -70,8 +77,6 @@ test.describe("English, 390 x 844", () => {
   });
 
   test("DV-S7: progress, stitches, Q-004, one card per item with Bangla; No fills with a tick, tapping again clears", async ({ page }) => {
-    // The Automatic theme follows the Dhaka clock (night from 6 pm): pin a daytime so the day ink is asserted at any hour.
-    await page.clock.setFixedTime(new Date("2026-12-04T11:00:00+06:00"));
     await setup(page);
     await openWatch(page, 1);
     await page.locator(".dv-hero .dv-primary").click();
