@@ -6,8 +6,8 @@
 
 | App | Who it is for | Live (no login, works offline after the first visit) |
 |---|---|---|
-| **Witching Hour** | Parents of a baby aged 0 to 3 months, often two adults on night shifts | https://witching-hour-production-abcea114.up.railway.app |
-| **Dengue Vigil** | Families in Bangladesh watching a dengue patient at home. Bangla and English | https://dengue-vigil-production.up.railway.app/ (open the tool: [`/watch/`](https://dengue-vigil-production.up.railway.app/watch/), demo: [`/demo/`](https://dengue-vigil-production.up.railway.app/demo/); English: [`?lang=en`](https://dengue-vigil-production.up.railway.app/watch/?lang=en), Bangla: [`?lang=bn`](https://dengue-vigil-production.up.railway.app/watch/?lang=bn)) |
+| **Witching Hour** | Parents of a baby aged 0 to 3 months, often two adults on night shifts | https://witching-hour.up.railway.app |
+| **Dengue Vigil** | Families in Bangladesh watching a dengue patient at home. Bangla and English | https://dengue-vigil.up.railway.app/ (open the tool: [`/watch/`](https://dengue-vigil.up.railway.app/watch/), demo: [`/demo/`](https://dengue-vigil.up.railway.app/demo/); English: [`?lang=en`](https://dengue-vigil.up.railway.app/watch/?lang=en), Bangla: [`?lang=bn`](https://dengue-vigil.up.railway.app/watch/?lang=bn)) |
 
 | Witching Hour | Dengue Vigil |
 |---|---|
