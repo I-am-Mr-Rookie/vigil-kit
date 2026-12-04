@@ -203,4 +203,15 @@ export const en: Catalog = {
   "dv.go.none": r("Go to hospital now if you are worried"),
   "dv.go.call": r("Call {n}"),
   "dv.go.cardRow": r("As of {time} \u00B7 English and Bangla"),
+  // UI v2 Run D2 (U2-D01, K06, D02, G06): Log, temperature sheet, Settings, clinic card. New copy; Bangla is a draft.
+  "dv.vomit.withBloodShort": r("With blood"),
+  "dv.log.recent": r("Last 24 hours"),
+  "dv.log.by": r("by {who}"),
+  "dv.temp.save": r("Save {v}"),
+  "dv.temp.whole": r("Degrees"),
+  "dv.temp.tenth": r("Tenths"),
+  "dv.card.patient": r("Patient"),
+  "dv.card.print": r("Print"),
+  "dv.settings.autoNote": r("Auto uses night colors from {a} pm to {b} am, or when the phone is dark."),
 };
+

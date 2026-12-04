@@ -200,6 +200,78 @@ html[data-vk-theme="dengue-vigil"] .dv-hospital-head{background:var(--dv-urgent-
 .dv-hospital-tx span{display:block;margin-top:1px;font-size:13px;line-height:1.35;color:var(--dv-muted)}
 .dv-hospital-chev{flex:none;color:var(--dv-muted)}
 `;
+const logCss = `
+/* Log (DV-S8), Temperature sheet (DV-S8b), Settings (DV-S11), Clinic card (DV-S10): the approved prototype's shapes. */
+h1.dv-pt,h1.dv-pt:lang(bn){margin:6px 4px 4px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.dv .dv-caps,.dv-caps{margin:22px 16px 10px;font-size:12px;font-weight:700;letter-spacing:.16em;line-height:1.4;color:var(--dv-muted);text-transform:uppercase}
+:lang(bn) .dv-caps,.dv-caps:lang(bn){letter-spacing:.02em;font-size:13px;text-transform:none}
+.dv-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+.dv-sq{box-sizing:border-box;min-height:164px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 10px;border-radius:26px;background:var(--dv-surface);box-shadow:var(--dv-shadow);color:var(--dv-text);text-align:center}
+.dv-sq-main{box-sizing:border-box;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;touch-action:manipulation;transition:transform .12s}
+.dv-sq-main:active{transform:scale(.97)}
+.dv-sq-ic{width:54px;height:54px;border-radius:50%;background:var(--dv-btn);color:var(--dv-btn-ink);display:grid;place-items:center;flex:none}
+.dv-sq b{font-size:14px;font-weight:600;line-height:1.2}
+.dv-sq-main>span:not(.dv-sq-ic){font-size:12.5px;line-height:1.3;color:var(--dv-muted)}
+.dv-pill-o{position:relative;box-sizing:border-box;height:34px;margin-top:4px;padding:0 12px;border:1.5px solid var(--dv-line);border-radius:17px;background:transparent;color:var(--dv-text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.dv-pill-o::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:48px;transform:translateY(-50%)}
+.dv-cap{margin:0 4px;font-size:13.5px;line-height:1.4;color:var(--dv-muted)}
+.dv-grp{list-style:none;margin:0 0 14px;padding:0;overflow:hidden;border-radius:24px;background:var(--dv-surface);box-shadow:var(--dv-shadow)}
+.dv-grp>li,.dv-grp>li+li{margin:0}
+.dv-row{display:flex;align-items:center;gap:14px;min-height:58px;padding:14px 16px;border-top:1px solid var(--dv-line)}
+.dv-grp>li:first-child{border-top:0}
+.dv-row-ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--dv-btn);color:var(--dv-btn-ink);display:grid;place-items:center}
+.dv-row-tx{flex:1;min-width:0}
+.dv-row-tx b{display:block;font-size:16px;font-weight:500;line-height:1.3}
+.dv-row-tx span{display:block;margin-top:1px;font-size:13px;line-height:1.35;color:var(--dv-muted)}
+.dv-row-time{flex:none;font-size:15px;font-weight:700;color:var(--dv-muted);white-space:nowrap}
+.dv-ghost{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 16px;border:1.5px solid var(--dv-line);border-radius:28px;background:transparent;color:var(--dv-text);font:inherit;font-size:16px;font-weight:600;cursor:pointer;touch-action:manipulation;transition:transform .12s}
+.dv-ghost:active{transform:scale(.97)}
+/* The temperature sheet: two wheels inside a white card. Item 50 px, pads 85 px, so a value rests under the band. */
+.dv-temp{display:flex;flex-direction:column;gap:12px}
+.dv-temp .vk-seg{align-self:center}
+.dv-wheel{position:relative;display:flex;justify-content:center;align-items:center;gap:2px;height:220px;margin:2px 0;overflow:hidden;border-radius:26px;background:var(--dv-surface)}
+.dv-band{position:absolute;left:14px;right:14px;top:50%;height:50px;margin-top:-25px;border-radius:16px;background:var(--dv-chip)}
+.dv-col{position:relative;z-index:1;width:74px;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+.dv-col::-webkit-scrollbar{display:none}
+.dv-col>div{height:50px;display:grid;place-items:center;scroll-snap-align:center;font-size:23px;font-weight:600;color:var(--dv-muted);cursor:pointer;transition:color .15s,font-size .15s}
+.dv-col>.dv-pad{height:85px;scroll-snap-align:none;cursor:default}
+.dv-col>div.on{font-size:30px;font-weight:700;color:var(--dv-text)}
+.dv-dotc{position:relative;z-index:1;font-size:30px;font-weight:700}
+.dv-unit2{position:relative;z-index:1;margin-left:6px;font-size:18px;font-weight:600;color:var(--dv-text)}
+.dv-temp .vk-seg-item{color:var(--dv-text)}
+@media (max-height:700px){.dv-wheel{height:180px}.dv-col{height:180px}.dv-col>.dv-pad{height:65px}}
+/* Settings: the core choices become grouped rows; Screen first, then the note, the interval, Language and the rest. */
+.vk-main:has(.dv-set-note)>.vk-field:last-of-type{order:-3}
+.vk-main>.dv-set-note{order:-2;margin:-8px 4px 0;font-size:13px;line-height:1.4;color:var(--dv-muted)}
+.vk-main>.dv-set-interval{order:-1}
+.dv-set-interval .dv-caps{margin-top:6px}
+.vk-main:has(.dv-set-note)>.vk-field>legend{margin:6px 16px 10px;padding:0;font-size:12px;font-weight:700;letter-spacing:.16em;line-height:1.4;color:var(--dv-muted);text-transform:uppercase}
+.vk-main:has(.dv-set-note)>.vk-field>.vk-row{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border-radius:24px;background:var(--dv-surface);box-shadow:var(--dv-shadow)}
+.vk-main:has(.dv-set-note)>.vk-field>.vk-row>.vk-btn{justify-content:flex-start;min-height:58px;padding:14px 16px;border:0;border-top:1px solid var(--dv-line);border-radius:0;background:transparent;box-shadow:none;font-family:inherit;font-size:16px;font-weight:500;text-align:start}
+.vk-main:has(.dv-set-note)>.vk-field>.vk-row>.vk-btn:first-child{border-top:0}
+.vk-main:has(.dv-set-note)>.vk-field>.vk-row>.vk-btn[aria-pressed="true"]{font-weight:700;background:transparent;box-shadow:none}
+/* Clinic card: a document. English label with the Bangla label under it, the recorded value on the right. */
+.dv-card{gap:0}
+.dv-card .dv-bncap{margin:0 4px 14px;font-size:15px;font-family:var(--vk-font-body)}
+.dv-card .dv-draft-pending{align-self:flex-start;margin:0 4px 14px}
+.dv-paper{padding:18px 18px 16px;border-radius:28px;background:var(--dv-surface);box-shadow:var(--dv-shadow);margin-bottom:18px}
+.dv-kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--dv-line)}
+.dv-kv:first-child{border-top:0}
+.dv-kk{flex:1 1 45%;min-width:0;font-size:13.5px;line-height:1.35;color:var(--dv-muted)}
+.dv-kk small{display:block;font-size:12.5px;line-height:1.45}
+.dv-vv{flex:1 1 50%;min-width:0;font-size:15px;font-weight:700;line-height:1.35;text-align:end;overflow-wrap:anywhere}
+.dv-vv small{display:block;font-size:12.5px;font-weight:500;color:var(--dv-muted)}
+.dv-vv-line{margin:0 0 6px}
+.dv-card .dv-cap{margin-bottom:10px}
+.dv-card-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+@media print{
+ .vk-dockbar,.vk-topbar,.vk-toast,.vk-lsheet,.vk-scrim,.dv-noprint{display:none!important}
+ html,body,.vk-frame{background:Canvas!important;color:CanvasText!important}
+ .dv-paper{box-shadow:none;border:1px solid CanvasText;break-inside:avoid}
+ .dv-kk,.dv-vv small{color:CanvasText}
+}
+@media (prefers-reduced-motion:reduce){.dv-col>div{transition:none}}
+`;
 export const appCss = `
 ${fontCss}
 ${tokenCss}
@@ -421,15 +493,6 @@ input:not([type="file"]):focus-visible{outline:none;border-color:var(--vk-accent
 .vk-timer-num{font-family:var(--vk-font-numeric);font-size:1.9rem;font-weight:750;line-height:1.15;color:var(--vk-text);font-variant-numeric:tabular-nums}
 .vk-tone-calm{color:var(--vk-accent)}
 
-/* Log now */
-.dv-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dv-actions>.vk-btn{flex-direction:column;gap:8px;min-height:96px;padding:14px 10px;width:auto}
-.dv-actions>.vk-btn::before{width:28px;height:28px}
-.dv-actions>.vk-btn:nth-child(1){--dv-icon:var(--dv-i-drop)}.dv-actions>.vk-btn:nth-child(2){--dv-icon:var(--dv-i-bowl)}
-.dv-actions>.vk-btn:nth-child(3){--dv-icon:var(--dv-i-dropPlus);min-height:72px}.dv-actions>.vk-btn:nth-child(4){--dv-icon:var(--dv-i-thermo);min-height:72px}
-.dv-actions>.vk-btn:nth-child(n+3)::before{width:22px;height:22px}
-.dv-wide{min-height:56px}
-
 /* Setup */
 .dv-setup .dv-tile{justify-content:flex-start;padding-inline:18px;gap:14px}
 .dv-tile.dv-i-child{--dv-icon:var(--dv-i-child)}.dv-tile.dv-i-adult{--dv-icon:var(--dv-i-adult)}
@@ -440,6 +503,7 @@ input:not([type="file"]):focus-visible{outline:none;border-color:var(--vk-accent
 
 ${todayCss}
 ${flowCss}
+${logCss}
 .dv-interval{min-width:0;font-variant-numeric:tabular-nums}
 .dv-interval-set{display:flex;flex-direction:column;gap:10px}
 .dv-interval-label{margin:0;font-weight:650}
@@ -463,12 +527,6 @@ ${flowCss}
 .dv-form{gap:16px}
 .dv-form p[role="alert"]{color:var(--vk-urgent-text);font-weight:650}
 
-/* Clinic card */
-.dv-card-cols{display:flex;flex-direction:column;gap:14px}
-.dv-paper{padding:18px 20px;border-radius:var(--dv-r-lg);background:var(--vk-surface);border:1px solid var(--dv-line);border-top:4px solid var(--vk-accent);box-shadow:var(--dv-shadow)}
-.dv-card>.vk-btn{width:100%}
-@media (min-width:600px){.dv-card-cols{display:grid;grid-template-columns:1fr 1fr}}
-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.vk-btn:active{transform:none}}
 html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important}
 html[data-motion="reduced"] .vk-btn:active{transform:none}
@@ -479,3 +537,6 @@ export function injectAppCss(): void {
   el.textContent = appCss;
   document.head.appendChild(el);
 }
+
+
+

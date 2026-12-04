@@ -63,8 +63,8 @@ test("go to hospital now is on every tab and shows only verified call rows, else
 test("urine and vomit logs update the counters", async ({ page }) => {
   await start(page);
   await page.locator('[data-dock="log"]').click(); // the log buttons and counters are on the Log tab (DV revision R2)
-  await page.getByRole("button", { name: "বমি", exact: true }).click();
-  await expect(page.getByText("গত ১ ঘণ্টা: ১")).toBeVisible();
+  await page.locator(".dv-actions [data-sq=vomit]").click();
+  await expect(page.getByText("গত ৬ ঘণ্টা: ১")).toBeVisible();
 });
 
 test("language toggle switches to English", async ({ page }) => {
@@ -91,3 +91,4 @@ test("works offline after the first visit", async ({ page, context }) => {
   await page.reload();
   await expect(page.getByText(/অসুস্থতার .* নম্বর দিন/)).toBeVisible();
 });
+

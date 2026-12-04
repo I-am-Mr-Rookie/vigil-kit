@@ -205,4 +205,15 @@ export const bn: Catalog = {
   "dv.go.none": dc("চিন্তা হলে এখনই হাসপাতালে যান"),
   "dv.go.call": d("{n}-এ কল করুন"),
   "dv.go.cardRow": d("সময় {time} \u00B7 ইংরেজি ও বাংলা"),
+  // UI v2 Run D2: new copy, Bangla draft until reviewed.
+  "dv.vomit.withBloodShort": d("রক্তসহ"),
+  "dv.log.recent": d("গত ২৪ ঘণ্টা"),
+  "dv.log.by": d("{who} লিখেছেন"),
+  "dv.temp.save": d("{v} সংরক্ষণ করুন"),
+  "dv.temp.whole": d("ডিগ্রি"),
+  "dv.temp.tenth": d("দশমাংশ"),
+  "dv.card.patient": d("রোগী"),
+  "dv.card.print": d("প্রিন্ট করুন"),
+  "dv.settings.autoNote": d("স্বয়ংক্রিয় মোডে সন্ধ্যা {a}টা থেকে সকাল {b}টা পর্যন্ত রাতের রং, অথবা ফোন ডার্ক থাকলে।"),
 };
+

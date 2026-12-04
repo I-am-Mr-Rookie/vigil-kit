@@ -87,7 +87,7 @@ test.describe("English browser", () => {
     await expect(panel).toBeVisible();
     await noBangla(page, "go to hospital now");
     await panel.getByRole("button", { name: "Open clinic card" }).click();
-    await expect(page.locator(".dv-card article").first()).toHaveAttribute("lang", "en");
+    await expect(page.locator(".dv-card h1")).toHaveAttribute("lang", "en");
     await noBangla(page, "clinic card");
     for (const name of ["meds", "people", "handoff", "transfer", "settings"]) {
       await openMoreRow(page, name);
@@ -152,3 +152,4 @@ test.describe("Bangla browser", () => {
     await noBangla(page, "first run via ?lang=en");
   });
 });
+
