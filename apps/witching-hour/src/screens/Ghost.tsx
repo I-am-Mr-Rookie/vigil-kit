@@ -1,4 +1,5 @@
 import { asDuration, MS_PER_MINUTE, type ScreenContext, type Translate } from "@vigil/core";
+import { useEffect, useState } from "preact/hooks";
 import { clock12, dialMarks } from "../domain/dial.js";
 import { lastFeed, runningFeed } from "../domain/feed.js";
 import { presenceNow } from "../domain/ghost.js";
@@ -55,18 +56,25 @@ function Parts(props: { big: number; bigUnit: string; small: number; smallUnit: 
 export function Ghost(props: { ctx: ScreenContext }) {
   const { snapshot, t, fmt, vigil } = props.ctx;
   const tz = vigil.clock.tzOffsetMin();
+  // The timers tick once a second from the injected clock (UI2-WH2): the snapshot time only changes when the log does.
+  const [tickNow, setTickNow] = useState<number>(() => vigil.clock.now());
+  useEffect(() => {
+    const id = setInterval(() => setTickNow(vigil.clock.now()), MS_PER_SECOND);
+    return () => clearInterval(id);
+  }, [vigil]);
+  const now = Math.max(tickNow, snapshot.now);
   const feed = lastFeed(snapshot.events);
-  const elapsed = feed === null ? null : Math.max(0, snapshot.now - feed.occurredAt);
+  const elapsed = feed === null ? null : Math.max(0, now - feed.occurredAt);
   const running = runningFeed(snapshot.events);
   const presence = presenceNow(elapsed, running !== null);
-  const marks = dialMarks(snapshot.events, snapshot.now, tz);
+  const marks = dialMarks(snapshot.events, now, tz);
 
   let caps: string;
   let big;
   let l2: string | null;
   let label: string;
   if (running !== null) {
-    const ms = Math.max(0, snapshot.now - running.occurredAt);
+    const ms = Math.max(0, now - running.occurredAt);
     const m = Math.floor(ms / MS_PER_MINUTE);
     const s = Math.floor((ms % MS_PER_MINUTE) / MS_PER_SECOND);
     const side = t(SIDE[running.type] ?? "wh.side.left");

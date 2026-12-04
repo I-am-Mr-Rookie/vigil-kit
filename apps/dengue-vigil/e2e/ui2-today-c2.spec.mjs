@@ -7,7 +7,7 @@
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
-import { dvAnswerAllNo, dvStartWatch, expectNoSeriousA11y, helpButton } from "../../../tools/e2e/helpers.mjs";
+import { dvAnswerAllNo, dvStartWatch, expectNoSeriousA11y, helpButton, chooseBangla } from "../../../tools/e2e/helpers.mjs";
 
 const OUT = fileURLToPath(new globalThis.URL("../../../docs/design/ui-v2/compare/run-c2/", import.meta.url));
 const START = new Date("2026-11-29T03:00:00+06:00"); // Sunday, illness day 1
@@ -194,6 +194,7 @@ test.describe("English night, 390 x 844", () => {
 
 test.describe("Bangla, 390 x 844", () => {
   test.use({ locale: "bn-BD", viewport: M, deviceScaleFactor: 2, colorScheme: "light", timezoneId: "Asia/Dhaka" });
+    test.beforeEach(({ page }) => chooseBangla(page));
 
   test("DV-S5 check due, day: Bati holds the clinic card, the ring is full, the draft chip shows, the new window line", async ({ page }) => {
     await seed(page, { sinceBreakMin: 31 * 60 + 12, sinceCheckMin: 72 });
@@ -249,6 +250,7 @@ test.describe("360 x 640", () => {
 
 test.describe("Bangla night, 360 x 640", () => {
   test.use({ locale: "bn-BD", viewport: S, deviceScaleFactor: 2, colorScheme: "dark", timezoneId: "Asia/Dhaka" });
+    test.beforeEach(({ page }) => chooseBangla(page));
 
   test("Today in Bangla at night: with no alert the primary stays above the pill and the dock; axe", async ({ page }) => {
     await seed(page, { mode: "night", breakAfterMin: 60 });

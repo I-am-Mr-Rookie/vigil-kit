@@ -2,12 +2,15 @@
 // BASE_URL defaults to a local `npm run preview:dv`. Time travel uses page.clock; storage is fresh per test context.
 // Status: written against the Playwright API and not yet run by a harness (Playwright is not installed in the repo yet).
 import { expect, test, type Page } from "@playwright/test";
+// @ts-expect-error -- plain .mjs helper without types
+import { chooseBangla } from "../../../tools/e2e/helpers.mjs";
 
 // The harness (tools/e2e/playwright.config.mjs) sets baseURL per app, local or live.
 const BASE = "watch/";
 const HOUR = 3_600_000;
 // These journeys are the Bangla-first flow: a Bangla browser opens the app in Bangla (DV-LANG).
 test.use({ locale: "bn-BD" });
+test.beforeEach(({ page }) => chooseBangla(page));
 
 const start = async (page: Page, daysAgoLabel = "আজ") => {
   await page.goto(BASE);

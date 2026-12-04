@@ -1,4 +1,5 @@
-import { asInstant, type Alert, type Formatter, type Translate, type WatchSnapshot } from "@vigil/core";
+import { type Alert, type Formatter, type Translate, type WatchSnapshot } from "@vigil/core";
+import { clock12 } from "./dial.js";
 import { latestOf, lastFeed } from "./feed.js";
 
 const DIAPER = new Set(["wh.diaper_wet", "wh.diaper_dirty"]);
@@ -10,8 +11,8 @@ const SLEEP = new Set(["wh.sleep_start", "wh.sleep_end"]);
  */
 export type HandoffInput = Pick<WatchSnapshot, "events" | "plans"> & { eval: { alerts: readonly Alert[] } };
 
-export function handoffLines(s: HandoffInput, fmt: Formatter, t: Translate, tzOffsetMin: number): string[] {
-  const at = (n: number): string => fmt.absolute(asInstant(n), tzOffsetMin);
+export function handoffLines(s: HandoffInput, _fmt: Formatter, t: Translate, tzOffsetMin: number): string[] {
+  const at = (n: number): string => clock12(n, tzOffsetMin);
   const out: string[] = [];
   for (const a of s.eval.alerts) if (a.state !== "resolved") out.push(`${t(`core.sev.${a.severity}`)}: ${t(a.messageKey)}`);
   for (const p of s.plans.filter((x) => !x.archived)) {

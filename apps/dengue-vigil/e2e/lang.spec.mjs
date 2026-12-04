@@ -3,7 +3,7 @@
 // half of the bilingual clinic card and the language option named in its own language).
 import { URL } from "node:url";
 import { expect, test } from "@playwright/test";
-import { dvStartWatch, expectNoSeriousA11y, firstRunStart, helpButton, openApp, openMoreRow, startApp } from "../../../tools/e2e/helpers.mjs";
+import { dvStartWatch, expectNoSeriousA11y, firstRunStart, helpButton, openApp, openMoreRow, startApp, chooseBangla } from "../../../tools/e2e/helpers.mjs";
 
 const top = (page) => page.locator("header.vk-topbar");
 const topBtn = (page, l) => top(page).locator(`button[lang=${l}]`);
@@ -125,8 +125,17 @@ test.describe("English browser", () => {
   });
 });
 
-test.describe("Bangla browser", () => {
+test.describe("Bangla browser, no choice yet", () => {
   test.use({ locale: "bn-BD" });
+  test("opens in English (Koushik 2026-12-04: English is the default for a new visitor)", async ({ page }) => {
+    await openApp(page);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  });
+});
+
+test.describe("Bangla browser, Bangla chosen", () => {
+  test.use({ locale: "bn-BD" });
+  test.beforeEach(({ page }) => chooseBangla(page));
 
   test("opens in Bangla with Bangla digits, no broken characters", async ({ page }) => {
     await openApp(page);

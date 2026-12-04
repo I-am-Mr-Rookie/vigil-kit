@@ -1,4 +1,5 @@
 import type { AppConfig, Catalog } from "@vigil/core";
+import { h, type VNode } from "preact";
 import { en } from "./copy/en.js";
 import { citedBlocks, enabledBlocks } from "./data/citedBlocks.js";
 import { eventTypes } from "./data/eventTypes.js";
@@ -6,6 +7,7 @@ import { rules } from "./data/rules.js";
 import { dayTheme, nightTheme } from "./data/theme.js";
 import { screens } from "./screens/index.js";
 import { helpExtras } from "./screens/Cited.js";
+import { HelpScreen } from "./screens/Help.js";
 import { ui } from "./nav.js";
 
 // Get help items come from enabled cited blocks only. Disabled blocks never render.
@@ -44,6 +46,7 @@ export const config: AppConfig = {
     leadKey: "wh.lead.nhs",
     backKey: "wh.help.back",
     itemSources: true,
+    screen: (ctx, api) => h(HelpScreen, { ctx, items: helpItems, source: helpSource, onClose: api.onClose }) as VNode,
   },
   firstRun: {
     titleKey: "app.title",

@@ -1,4 +1,4 @@
-﻿import { MS_PER_MINUTE, type VigilEvent } from "@vigil/core";
+import { MS_PER_MINUTE, type VigilEvent } from "@vigil/core";
 import { spans } from "./bins.js";
 import { windowStart } from "./dial.js";
 

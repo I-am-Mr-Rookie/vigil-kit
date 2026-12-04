@@ -1,33 +1,69 @@
-﻿import type { EventData, ScreenContext } from "@vigil/core";
+import type { EventData, ScreenContext } from "@vigil/core";
 import type { ComponentChildren } from "preact";
-import { useState } from "preact/hooks";
+import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import { prefersReducedMotion } from "@vigil/core/ui";
 import { ageBand, birthDateOf } from "../domain/ageBand.js";
 
 // Form limits only, taken from the event type's own min and max. Not clinical numbers.
-const START_DEG = 37;
+const START_DEG = 37; // wheel resting position only
 const TENTHS_PER_DEG = 10;
 
-function Step(props: { label: string; value: number | null; min: number; max: number; show: (n: number) => string; set: (n: number) => void }) {
+const ITEM_PX = 50;
+const SETTLE_MS = 90;
+
+/** One scroll wheel (wh-app.html .col): snap scroll, tap a row, or arrow keys. A spinbutton with aria-valuenow. */
+function Wheel(props: { label: string; value: number; min: number; max: number; show: (n: number) => string; set: (n: number) => void }) {
   const { value, min, max } = props;
-  const clamp = (n: number): number => Math.min(max, Math.max(min, n));
+  const items = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+  const col = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (col.current) col.current.scrollTop = (value - min) * ITEM_PX;
+  }, []);
+  const to = (n: number): void => {
+    const v = Math.min(max, Math.max(min, n));
+    col.current?.scrollTo({ top: (v - min) * ITEM_PX, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    props.set(v);
+  };
+  const settle = (): void => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      const c = col.current;
+      if (c) props.set(Math.min(max, Math.max(min, min + Math.round(c.scrollTop / ITEM_PX))));
+    }, SETTLE_MS);
+  };
   return (
-    <div role="group" aria-label={props.label}>
-      <div class="wh-cap">{props.label}</div>
-      <div class="wh-stepper">
-        <button type="button" class="vk-btn" aria-label={`${props.label} -`} onClick={() => props.set(value === null ? clamp(START_DEG) : clamp(value - 1))}>
-          {"\u2212"}
-        </button>
-        <output class="wh-stepv">
-          {value === null ? "\u2013" : props.show(value)}
-        </output>
-        <button type="button" class="vk-btn" aria-label={`${props.label} +`} onClick={() => props.set(value === null ? clamp(START_DEG) : clamp(value + 1))}>
-          +
-        </button>
-      </div>
+    <div
+      ref={col}
+      class="wh-col"
+      role="spinbutton"
+      tabIndex={0}
+      aria-label={props.label}
+      aria-valuenow={value}
+      aria-valuemin={min}
+      aria-valuemax={max}
+      aria-valuetext={props.show(value)}
+      onScroll={settle}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          to(value + 1);
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          to(value - 1);
+        }
+      }}
+    >
+      <div class="wh-pad" aria-hidden="true" />
+      {items.map((v) => (
+        <div key={v} aria-hidden="true" class={v === value ? "on" : ""} onClick={() => to(v)}>
+          {props.show(v)}
+        </div>
+      ))}
+      <div class="wh-pad" aria-hidden="true" />
     </div>
   );
 }
-
 /** Whole degrees plus tenths, so nobody taps 80 times. Saves one `tenthsC` number. */
 export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) => void; onCancel: () => void; when?: ComponentChildren }) {
   const { ctx } = props;
@@ -36,12 +72,14 @@ export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) 
   const tf = def?.fields.find((f) => f.name === "tenthsC");
   const lo = tf !== undefined && "min" in tf ? tf.min : 0;
   const hi = tf !== undefined && "max" in tf ? tf.max : 0;
-  const [deg, setDeg] = useState<number | null>(null);
-  const [tenth, setTenth] = useState<number | null>(null);
+  const last = ctx.snapshot.events.filter((e) => e.type === "wh.temp" && typeof e.data["tenthsC"] === "number").pop();
+  const startT = last !== undefined ? Number(last.data["tenthsC"]) : START_DEG * TENTHS_PER_DEG;
+  const [deg, setDeg] = useState<number>(Math.floor(startT / TENTHS_PER_DEG));
+  const [tenth, setTenth] = useState<number>(startT % TENTHS_PER_DEG);
   const [method, setMethod] = useState<string | null>(null);
   // Filled in from the caregiver-entered birth date when there is one. Still changeable.
   const [band, setBand] = useState<string | null>(() => ageBand(birthDateOf(ctx.snapshot.events), ctx.snapshot.now, ctx.vigil.clock.tzOffsetMin()));
-  const total = deg === null ? null : deg * TENTHS_PER_DEG + (tenth ?? 0);
+  const total: number | null = deg * TENTHS_PER_DEG + tenth;
   const ok = total !== null && total >= lo && total <= hi && method !== null && band !== null;
   const options = (name: string): readonly string[] => {
     const f = def?.fields.find((x) => x.name === name);
@@ -63,11 +101,13 @@ export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) 
     <section class="vk-sheet vk-panel" aria-labelledby="wh-temp-title">
       <h2 id="wh-temp-title">{t("wh.type.temp")}</h2>
       <p class="wh-note">{t("wh.temp.hint")}</p>
-      <div class="wh-temp-steps">
-        <Step label={t("wh.temp.deg")} value={deg} min={Math.floor(lo / TENTHS_PER_DEG)} max={Math.floor(hi / TENTHS_PER_DEG)} show={(n) => fmt.number(n)} set={setDeg} />
-        <Step label={t("wh.temp.tenth")} value={tenth ?? (deg === null ? null : 0)} min={0} max={TENTHS_PER_DEG - 1} show={(n) => fmt.number(n)} set={(n) => setTenth(Math.min(TENTHS_PER_DEG - 1, Math.max(0, n === START_DEG ? 0 : n)))} />
+      <div class="wh-wheel">
+        <div class="wh-band" aria-hidden="true" />
+        <Wheel label={t("wh.temp.deg")} value={deg} min={Math.floor(lo / TENTHS_PER_DEG)} max={Math.floor(hi / TENTHS_PER_DEG) - 1} show={(n) => fmt.number(n)} set={setDeg} />
+        <span class="wh-dotc" aria-hidden="true">.</span>
+        <Wheel label={t("wh.temp.tenth")} value={tenth} min={0} max={TENTHS_PER_DEG - 1} show={(n) => fmt.number(n)} set={setTenth} />
+        <span class="wh-unit" aria-hidden="true">{t("wh.temp.unit")}</span>
       </div>
-      {total !== null ? <p role="status" class="wh-tempval">{t("wh.temp.value", { v: `${fmt.number(Math.floor(total / TENTHS_PER_DEG))}.${fmt.number(total % TENTHS_PER_DEG)}` })}</p> : null}
       {choice("ageBand", band, setBand)}
       {choice("method", method, setMethod)}
       {props.when}

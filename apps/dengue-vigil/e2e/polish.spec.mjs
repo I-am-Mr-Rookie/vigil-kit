@@ -1,13 +1,14 @@
 // DV-POL3 (G6 critic fixes): the Bangla draft mark shows in Bangla on first run, home and settings and never in
 // English; every tab fits at 360 px with a full label, no sideways scroll; the desktop context panel is present.
 import { expect, test } from "@playwright/test";
-import { expectNoSeriousA11y, helpButton, openApp, openSettings, startApp } from "../../../tools/e2e/helpers.mjs";
+import { expectNoSeriousA11y, helpButton, openApp, openSettings, startApp, chooseBangla } from "../../../tools/e2e/helpers.mjs";
 
 const mark = (page) => page.locator("header.vk-topbar .dv-draftmark");
 
 for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
   test.describe(`${lang} at 360x640`, () => {
     test.use({ locale, viewport: { width: 360, height: 640 } });
+    if (lang === "bn") test.beforeEach(({ page }) => chooseBangla(page));
 
     test(`draft mark ${lang === "bn" ? "shown" : "hidden"} on first run, home and settings`, async ({ page }) => {
       await openApp(page);
@@ -76,6 +77,7 @@ for (const [lang, locale] of [["bn", "bn-BD"], ["en", "en-US"]]) {
   });
   test.describe(`${lang} desktop`, () => {
     test.use({ locale, viewport: { width: 1280, height: 800 } });
+    if (lang === "bn") test.beforeEach(({ page }) => chooseBangla(page));
 
     test("context panel beside the app, with demo links", async ({ page }) => {
       await openApp(page);

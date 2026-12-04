@@ -119,3 +119,13 @@ export async function dvAnswerAllNo(page) {
   const open = page.locator('.dv-signs .dv-ans-row button:nth-child(2):not([aria-pressed="true"])');
   for (let n = await open.count(); n > 0; n = await open.count()) await open.first().click();
 }
+/** A visitor who picked Bangla (Koushik 2026-12-04: a new visitor opens in English, whatever the browser language). Adds ?lang=bn before the app boots. */
+export const chooseBangla = (page) =>
+  page.addInitScript(() => {
+    const u = new URL(globalThis.location.href);
+    if (!u.searchParams.has("lang") && globalThis.sessionStorage.getItem("e2e.bn") === null) {
+      globalThis.sessionStorage.setItem("e2e.bn", "1");
+      u.searchParams.set("lang", "bn");
+      globalThis.history.replaceState(null, "", u.toString());
+    }
+  });
