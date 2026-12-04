@@ -65,7 +65,11 @@ export function settleRoute(url: RouteInput, env: RouteEnv, routes: AppRoutes): 
   let cur: RouteInput = url;
   for (let i = 0; i < 4; i++) {
     const r = resolveRoute(cur, env, routes);
-    if ("render" in r) return { href: `${cur.pathname}${cur.search}${cur.hash}`, route: r.render };
+    if ("render" in r) {
+      // Serialise the way the browser does, so the result is already in the form it would read back from the address bar.
+      const c = new URL(`${cur.pathname}${cur.search}${cur.hash}`, "http://x.invalid");
+      return { href: `${c.pathname}${c.search}${c.hash}`, route: r.render };
+    }
     const u = new URL(r.redirect, "http://x.invalid");
     cur = { pathname: u.pathname, search: u.search, hash: u.hash };
   }
