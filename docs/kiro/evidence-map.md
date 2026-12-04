@@ -26,10 +26,12 @@ Log of all uses: [`devlog.md`](devlog.md). Dispatch ledger: [`../run/RUNS.md`](.
 | 16 | MCP: Playwright | WH-B, WH-C, WH-D, DV-C, DV-D, DS-DV2 | Local browser runs at 390x844 that found real UI bugs (for example a sticky bar hiding the hospital button, a duplicate ghost, white inputs) | Fixed before commit | [`devlog.md`](devlog.md), [`../run/runs/WH-C.md`](../run/runs/WH-C.md), [`../run/runs/DV-C.md`](../run/runs/DV-C.md) |
 | 17 | MCP: Mobbin and skills (guidance only) | DS-WH, DS-DV | References searched for ideas and logged. Skills read, no code copied | Design direction | [`../design/references.md`](../design/references.md), [`../design/witching-hour.md`](../design/witching-hour.md), [`../design/dengue-vigil.md`](../design/dengue-vigil.md) |
 | 18 | Provenance | G0-01 | What was prepared outside Kiro is listed, including the mid-run tools steering | Honest scope of Kiro's work | [`../PROVENANCE.md`](../PROVENANCE.md) |
+| 19 | Custom agents | UI2-K0 | Four agents (orchestrator, builder, designer, tester) with their own hooks ran the UI v2 work | Lanes with fixed roles and gates | [`../../.kiro/agents/`](../../.kiro/agents/) |
+| 20 | Kiro IDE, final pass | KIRO-IDE-FINAL | Last Kiro session: live screenshots, README numbers, `Co-authored-by: Kiro` on every Kiro-made commit | The repo shows Kiro's share of the work | [`../run/stress-test/2026-12-04-kiro-ide.md`](../run/stress-test/2026-12-04-kiro-ide.md) |
 
 ## Not used, or not shown
 
-- **Custom agents and Kiro powers:** none used in this run.
+- **Kiro powers:** none used in this run. Custom agents were used from UI2-K0 on (row 19).
 - **A hook catching a real problem:** has not happened. Rows 5 and 6 say what exists and what is only a test.
 - **Screenshots of Kiro itself** (spec view, hook firing, property-test output, Crew lanes): `docs/kiro/screens/` holds none yet. TODO for Koushik: capture them from the Kiro IDE and Crew dashboard. They cannot be made from the repo alone. The file list and steps are in [`../demo/KIRO-SCREENS.md`](../demo/KIRO-SCREENS.md). A staged hook trigger for the video is in [`../demo/SHOT-LIST.md`](../demo/SHOT-LIST.md); it is a demo trigger, not a catch.
 - **Which model ran each lane:** recorded only for the design lanes (Claude Opus 5.5 at high effort, [`RUN-STATE.md`](../run/RUN-STATE.md)). TODO for Koushik for the rest.

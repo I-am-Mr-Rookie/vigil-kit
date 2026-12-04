@@ -1,6 +1,6 @@
 # Vigil Kit
 
-[![CI](https://github.com/I-am-Mr-Rookie/vigil-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/I-am-Mr-Rookie/vigil-kit/actions/workflows/ci.yml)
+[![CI](https://github.com/I-am-Mr-Rookie/vigil-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/I-am-Mr-Rookie/vigil-kit/actions/workflows/ci.yml) [![Built with Kiro](https://img.shields.io/badge/built%20with-Kiro-7B3FE4)](https://kiro.dev) [![Kiroween 2026](https://img.shields.io/badge/Kiroween-2026-F26B1D)](https://kiroween.devpost.com/)
 
 **An open-source, offline foundation for night-watch caregiving apps, shown by two apps built on it.** At 3 a.m. a tired caregiver runs on memory. Vigil Kit keeps a record, shows what is due, and blocks a second dose given too soon (the caregiver can still log it, with a reason). It is a record, not a diagnosis.
 
@@ -11,9 +11,22 @@
 
 | Witching Hour | Dengue Vigil |
 |---|---|
-| ![Witching Hour home: ghost timer showing time since the last feed, one-tap log buttons, Get help now](docs/demo/screens/live-wh-tab1-390x844.png) | ![Dengue Vigil home: the watch card, illness day strip, Go to hospital now](docs/demo/screens/live-dv-en-tab1-390x844.png) |
+| ![Witching Hour Tonight: the ghost inside a 24-hour dial of feeds, diapers and sleep, time since the last feed, one-tap log buttons, Get help now](docs/demo/screens/live-wh-tab1-390x844.png) | ![Dengue Vigil Watch: illness day strip, the watch card, Log now, Go to hospital now in English and Bangla](docs/demo/screens/live-dv-en-tab1-390x844.png) |
 
-Both screenshots come from the live apps (`docs/demo/screens/live-*`, taken by `tools/e2e/shots-live.mjs`). Witching Hour is in its demo night.
+Both screenshots were taken from the live apps on 2026-12-04 at 21:57 Dhaka by `tools/e2e/shots-live.mjs` (all of them are in `docs/demo/screens/live-*`). Witching Hour is in its demo night. Dengue Vigil shows its first-visit "Ready to use without internet" notice.
+
+## Built with Kiro, by the numbers
+
+| | |
+|---|---|
+| Commits on `main` made in Kiro | 251 of the 265 before the final pass, plus every commit of the final pass. Each carries `Co-authored-by: Kiro`. The other 14 are listed in [`docs/PROVENANCE.md`](docs/PROVENANCE.md): the input drafts and license (2), Claude (6, plus the 4 merges of those PRs) and Factory Droid (2) |
+| Pull requests merged | 79 |
+| Kiro Crew dispatches with a written report | 51 ([`docs/run/RUNS.md`](docs/run/RUNS.md), [`docs/run/runs/`](docs/run/runs/)) |
+| Specs | 6 in [`.kiro/specs/`](.kiro/specs/), each with requirements, design, tasks and a Kiro review log |
+| Steering files | 9 in [`.kiro/steering/`](.kiro/steering/) |
+| Hooks | 6 in 3 files in [`.kiro/hooks/`](.kiro/hooks/) |
+| Custom agents | 4 in [`.kiro/agents/`](.kiro/agents/): orchestrator, builder, designer, tester |
+| Final pass | In Kiro IDE, 2026-12-04, [described below](#final-pass-in-kiro-ide-2026-12-04-dhaka) |
 
 ## Why this matters
 
@@ -74,7 +87,7 @@ flowchart TB
 | Supplies | Mechanism | Event types, cited rules, copy, theme, screens | Event types, cited rules, copy (en, bn), theme, screens |
 | Imports | No app code | `@vigil/core` only | `@vigil/core` only |
 
-Counts were measured on `main` at 01427a8 (2026-12-03): `.ts`, `.tsx`, `.css`, `.mjs` files under `skeleton/`, `apps/witching-hour/src/`, `apps/dengue-vigil/src/`, excluding test, e2e, and script folders. Export counts are the entries in `skeleton/api-surface.snap.txt` (180 lines, 176 entries).
+Counts were measured on `main` at 01427a8 (2026-12-03), before UI v2, and were not re-measured after it. Commit ids in this README and the run docs refer to the history kept on `backup/pre-kiro-rewrite-675ffa1`: `.ts`, `.tsx`, `.css`, `.mjs` files under `skeleton/`, `apps/witching-hour/src/`, `apps/dengue-vigil/src/`, excluding test, e2e, and script folders. Export counts are the entries in `skeleton/api-surface.snap.txt` (180 lines, 176 entries).
 
 - Each app supplies only event types, cited rules, copy, and a theme. Apps use the skeleton through its public interface only ([`skeleton/CONTRACT.md`](skeleton/CONTRACT.md)). The skeleton never imports an app, and the apps never import each other.
 - The log is event-sourced. Times are UTC epoch milliseconds. The core reads time only from an injectable clock, so the same inputs give the same outputs.
@@ -99,9 +112,10 @@ Official sources only: WHO, DGHS and IEDCR (Bangladesh), NHS, CDC. The registry 
 
 The full map, with a link for every claim, is [`docs/kiro/evidence-map.md`](docs/kiro/evidence-map.md). Summary:
 
-- **Specs.** Five specs in [`.kiro/specs/`](.kiro/specs/): vigil-skeleton, witching-hour, dengue-vigil, clinical-guardrails, release-and-demo. Each has a Kiro review log, correctness properties mapped to requirement ids, and tasks tagged P0, P1, P2. The critic review of the specs is [`docs/run/reviews/G1-critic.md`](docs/run/reviews/G1-critic.md).
+- **Specs.** Six specs in [`.kiro/specs/`](.kiro/specs/): vigil-skeleton, witching-hour, dengue-vigil, clinical-guardrails, release-and-demo, and ui-v2 (the redesign). Each has a Kiro review log, correctness properties mapped to requirement ids, and tasks tagged P0, P1, P2. The critic review of the specs is [`docs/run/reviews/G1-critic.md`](docs/run/reviews/G1-critic.md).
 - **Steering.** Nine files in [`.kiro/steering/`](.kiro/steering/), always included. Clinical safety, design language, and the build system steered every lane.
-- **Hooks.** Three hooks in [`.kiro/hooks/`](.kiro/hooks/) run the skeleton vocabulary check, the copy lint, and the citation check on save. No hook has fired on a real problem so far. The checks they run are covered by tests ([`docs/run/runs/GQ-01.md`](docs/run/runs/GQ-01.md)).
+- **Hooks.** Six hooks in three files in [`.kiro/hooks/`](.kiro/hooks/): the skeleton vocabulary check, the copy lint and the citation check on save, a typecheck gate and a copy gate for the builder agent, and a branch-and-changes report at session start. No hook has fired on a real problem so far.
+- **Custom agents.** Four agents in [`.kiro/agents/`](.kiro/agents/) (orchestrator, builder, designer, tester) ran the UI v2 work. The checks they run are covered by tests ([`docs/run/runs/GQ-01.md`](docs/run/runs/GQ-01.md)).
 - **Property tests with real catches.**
   - Witching Hour 7-day bins: fast-check found and shrank a counterexample (seed -1302283137). A crying start exactly at the window edge fell in no bin. The bug was real and was fixed in the app code ([`docs/run/runs/WH-BINS.md`](docs/run/runs/WH-BINS.md)).
   - A second failure (seed 1509973262) in the voided-events property was a bad test oracle, not an app bug. Ids were not order-preserving, and the core breaks time ties by id. The test was fixed and the property was not loosened ([`docs/run/runs/WH-VOID.md`](docs/run/runs/WH-VOID.md)). This is a test fix, not a product catch.
@@ -109,6 +123,16 @@ The full map, with a link for every claim, is [`docs/kiro/evidence-map.md`](docs
 - **Crew.** The run was orchestrated in Kiro Crew with lanes (Core, Witching Hour, Dengue Vigil, Clinical sources, Guardrails and QA, Release, Spec steward, Critic). [`docs/run/RUNS.md`](docs/run/RUNS.md) lists 51 dispatches as of 2026-12-03 10:45, each with its report. Lanes ran in parallel in separate worktrees and merged one at a time.
 
 What was prepared outside Kiro before the first commit (idea, draft requirements, draft steering) is listed in [`docs/PROVENANCE.md`](docs/PROVENANCE.md). No code was.
+
+### Final pass in Kiro IDE (2026-12-04, Dhaka)
+
+The last session on this repo ran in Kiro IDE, from 21:48 Dhaka, a few hours before the submission lock. Kiro acted as a neutral judge, scored the submission against a fixed rubric, and patched what fell short:
+
+- Took fresh screenshots from the live apps. The README had still shown the Witching Hour home from before UI v2.
+- Added the numbers above and brought the specs, hooks and agents counts up to date.
+- Added a `Co-authored-by: Kiro` line to every commit made in Kiro, so GitHub shows Kiro as a contributor. Only commit messages changed. Every file tree, author and date is the same. The history before this change is kept on the branch [`backup/pre-kiro-rewrite-675ffa1`](https://github.com/I-am-Mr-Rookie/vigil-kit/tree/backup/pre-kiro-rewrite-675ffa1), so commit ids quoted in the run docs still resolve.
+
+Scores, evidence and every change are in [`docs/run/stress-test/2026-12-04-kiro-ide.md`](docs/run/stress-test/2026-12-04-kiro-ide.md).
 
 ## Install, test, build
 
@@ -144,7 +168,7 @@ An app is a folder under `/apps` with event types, cited rules (each pointing at
 
 ## Built with
 
-Kiro (Crew, specs, steering, hooks), TypeScript 5, Vite 6, Preact 10, Vitest, fast-check, Playwright, axe-core, Railway. MCP servers used in the run, per [`docs/kiro/devlog.md`](docs/kiro/devlog.md): exa (official source pages), Playwright (local and live browser checks), Mobbin (design references, logged in [`docs/design/references.md`](docs/design/references.md)). Skills read as guidance, with no code copied: search-first, systematic-debugging, test-driven-development, ponytail, design-taste-frontend, frontend-design, accessibility, bengali-nlp. Design lanes ran on Claude Opus 5.5 at high effort, through Kiro Crew ([`docs/run/RUN-STATE.md`](docs/run/RUN-STATE.md)). The models used by the other lanes are not recorded in the repo.
+Kiro (Crew, Kiro IDE, specs, steering, hooks, custom agents), TypeScript 5, Vite 6, Preact 10, Vitest, fast-check, Playwright, axe-core, Railway. MCP servers used in the run, per [`docs/kiro/devlog.md`](docs/kiro/devlog.md): exa (official source pages), Playwright (local and live browser checks), Mobbin (design references, logged in [`docs/design/references.md`](docs/design/references.md)). Skills read as guidance, with no code copied: search-first, systematic-debugging, test-driven-development, ponytail, design-taste-frontend, frontend-design, accessibility, bengali-nlp. Design lanes ran on Claude Opus 5.5 at high effort, through Kiro Crew ([`docs/run/RUN-STATE.md`](docs/run/RUN-STATE.md)). The models used by the other lanes are not recorded in the repo.
 
 ## License
 
