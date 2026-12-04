@@ -1,4 +1,5 @@
-import type { EventData, ScreenContext } from "@vigil/core";
+﻿import type { EventData, ScreenContext } from "@vigil/core";
+import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
 import { ageBand, birthDateOf } from "../domain/ageBand.js";
 
@@ -12,11 +13,11 @@ function Step(props: { label: string; value: number | null; min: number; max: nu
   return (
     <div role="group" aria-label={props.label}>
       <div class="wh-cap">{props.label}</div>
-      <div class="vk-row">
+      <div class="wh-stepper">
         <button type="button" class="vk-btn" aria-label={`${props.label} -`} onClick={() => props.set(value === null ? clamp(START_DEG) : clamp(value - 1))}>
           {"\u2212"}
         </button>
-        <output class="vk-timer-num" style={{ minWidth: "56px", textAlign: "center" }}>
+        <output class="wh-stepv">
           {value === null ? "\u2013" : props.show(value)}
         </output>
         <button type="button" class="vk-btn" aria-label={`${props.label} +`} onClick={() => props.set(value === null ? clamp(START_DEG) : clamp(value + 1))}>
@@ -28,7 +29,7 @@ function Step(props: { label: string; value: number | null; min: number; max: nu
 }
 
 /** Whole degrees plus tenths, so nobody taps 80 times. Saves one `tenthsC` number. */
-export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) => void; onCancel: () => void }) {
+export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) => void; onCancel: () => void; when?: ComponentChildren }) {
   const { ctx } = props;
   const { t, fmt } = ctx;
   const def = ctx.vigil.config.eventTypes.find((d) => d.type === "wh.temp");
@@ -47,11 +48,11 @@ export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) 
     return f !== undefined && "options" in f ? f.options : [];
   };
   const choice = (name: string, cur: string | null, set: (v: string) => void) => (
-    <fieldset class="vk-field">
+    <fieldset class="vk-field wh-choice">
       <legend>{t(`wh.field.${name}`)}</legend>
-      <div class="vk-row vk-wrap">
+      <div class="wh-chips">
         {options(name).map((o) => (
-          <button key={o} type="button" class="vk-btn" aria-pressed={cur === o} onClick={() => set(o)}>
+          <button key={o} type="button" class="wh-chip" aria-pressed={cur === o} onClick={() => set(o)}>
             {t(`wh.field.${name}.${o}`)}
           </button>
         ))}
@@ -66,22 +67,21 @@ export function TempSheet(props: { ctx: ScreenContext; onSubmit: (d: EventData) 
         <Step label={t("wh.temp.deg")} value={deg} min={Math.floor(lo / TENTHS_PER_DEG)} max={Math.floor(hi / TENTHS_PER_DEG)} show={(n) => fmt.number(n)} set={setDeg} />
         <Step label={t("wh.temp.tenth")} value={tenth ?? (deg === null ? null : 0)} min={0} max={TENTHS_PER_DEG - 1} show={(n) => fmt.number(n)} set={(n) => setTenth(Math.min(TENTHS_PER_DEG - 1, Math.max(0, n === START_DEG ? 0 : n)))} />
       </div>
-      {total !== null ? <p role="status">{t("wh.temp.value", { v: `${fmt.number(Math.floor(total / TENTHS_PER_DEG))}.${fmt.number(total % TENTHS_PER_DEG)}` })}</p> : null}
-      {choice("method", method, setMethod)}
+      {total !== null ? <p role="status" class="wh-tempval">{t("wh.temp.value", { v: `${fmt.number(Math.floor(total / TENTHS_PER_DEG))}.${fmt.number(total % TENTHS_PER_DEG)}` })}</p> : null}
       {choice("ageBand", band, setBand)}
-      <div class="vk-row">
-        <button type="button" class="vk-btn" onClick={props.onCancel}>
-          {t("core.cancel")}
-        </button>
-        <button
-          type="button"
-          class="vk-btn vk-primary"
-          disabled={!ok}
-          onClick={() => total !== null && method !== null && band !== null && props.onSubmit({ tenthsC: total, method, ageBand: band })}
-        >
-          {t("core.log.save")}
-        </button>
-      </div>
+      {choice("method", method, setMethod)}
+      {props.when}
+      <button
+        type="button"
+        class="vk-btn vk-primary wh-wide"
+        disabled={!ok}
+        onClick={() => total !== null && method !== null && band !== null && props.onSubmit({ tenthsC: total, method, ageBand: band })}
+      >
+        {total !== null ? t("wh.sheet.saveTemp", { v: `${fmt.number(Math.floor(total / TENTHS_PER_DEG))}.${fmt.number(total % TENTHS_PER_DEG)} \u00b0C` }) : t("core.log.save")}
+      </button>
+      <button type="button" class="wh-anyway" onClick={props.onCancel}>
+        {t("core.cancel")}
+      </button>
     </section>
   );
 }

@@ -23,3 +23,10 @@ export function runningFeed(events: readonly VigilEvent[]): VigilEvent | null {
   const end = latestOf(events, new Set(["wh.feed_end"]));
   return start !== null && (end === null || compareEvents(start, end) > 0) ? start : null;
 }
+
+/** A sleep with no later "woke". */
+export function runningSleep(events: readonly VigilEvent[]): VigilEvent | null {
+  const start = latestOf(events, new Set(["wh.sleep_start"]));
+  const end = latestOf(events, new Set(["wh.sleep_end"]));
+  return start !== null && (end === null || compareEvents(start, end) > 0) ? start : null;
+}

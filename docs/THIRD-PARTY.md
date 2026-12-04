@@ -5,8 +5,9 @@ Runtime dependencies (shipped to users). Keep this list minimal.
 | Package | Version range | License | Used by | Why |
 |---|---|---|---|---|
 | preact | ^10.25.4 | MIT | `@vigil/core` | UI runtime, about 4 KB gzip |
-| @fontsource-variable/fraunces | ^5.3.0 | OFL-1.1 | `@vigil/witching-hour` | Display and timer face. Only the latin SOFT file (62 KB woff2) is bundled and precached; no remote fonts |
-| @fontsource-variable/plus-jakarta-sans | ^5.3.0 | OFL-1.1 | `@vigil/witching-hour` | Text face. Only the latin file (27 KB woff2) is bundled and precached |
+| @fontsource-variable/figtree | ^5.3.0 | OFL-1.1 | `@vigil/witching-hour` | All UI text (dev dependency, bundled by Vite), file `figtree-latin-wght-normal.woff2`, 20,156 B |
+| @fontsource-variable/newsreader | ^5.3.0 | OFL-1.1 | `@vigil/witching-hour` | NHS and RCH quotes, italic, file `newsreader-latin-wght-italic.woff2`, 64,520 B |
+| @fontsource-variable/fredoka | ^5.3.0 | OFL-1.1 | `@vigil/witching-hour` | The big elapsed numbers only, file `fredoka-latin-wght-normal.woff2`, 29,732 B |
 
 Dev dependencies (build, test, lint; never shipped): typescript (Apache-2.0), vite (MIT), vitest (MIT), fast-check (MIT), eslint and @eslint/js (MIT), typescript-eslint (MIT/BSD-2-Clause), @types/node (MIT).
 

@@ -64,7 +64,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 #### Acceptance Criteria
 
 1. THE Witching_Hour home screen SHALL show the time since the last Feed as its largest element (at least twice the text size of any other timer), together with the time since the last diaper and the current or last sleep. "Last Feed" means the latest of left, right, and bottle Feeds.
-2. WHILE the time since the last Feed grows, THE Witching_Hour SHALL make the ghost gradually more present, as a purely visual cue. The ghost's presence SHALL be a continuous, non-decreasing function of elapsed time, with a fixed upper bound. The numeric time SHALL always be shown as text as well.
+2. WHILE the time since the last Feed grows, THE Witching_Hour SHALL make the candle glow behind the ghost gradually larger and brighter (glow radius and opacity), as a purely visual cue. The presence driving the glow SHALL be a continuous, non-decreasing function of elapsed time, with a fixed upper bound, and it SHALL stay at its floor while a feed runs. The ghost itself SHALL NOT change. The numeric time SHALL always be shown as text as well.
 3. THE ghost and timers SHALL NOT change to warning colors, flash, or imply a threshold unless a cited Rule defines one.
 4. WHEN a caregiver taps a timer, THE Witching_Hour SHALL show the exact time, the caregiver who logged it, and the side or type.
 5. WHEN no Feed is logged, THE Witching_Hour SHALL show a plain empty state and SHALL NOT show a time.
@@ -171,7 +171,7 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 2. THE Witching_Hour SHALL be silent by default, and SHALL confirm actions only with a gentle vibration where supported.
 3. THE Witching_Hour SHALL make no claim that its colors or light help babies sleep. Its palette is described only as reduced glare for the caregiver.
 4. THE Witching_Hour SHALL use no pure white, no large bright fills, and no full-screen flash. All text SHALL meet WCAG 2.2 AA contrast. Urgent red SHALL appear only on urgent Alerts and the Get_Help_Now control.
-5. THE Witching_Hour SHALL respect reduced motion: the ghost SHALL not move, and presence SHALL still change.
+5. THE Witching_Hour SHALL respect reduced motion: the ghost and the mobile SHALL not move, and the glow SHALL still change, without easing.
 6. Primary controls SHALL be at least 56 by 56 CSS px and sit in the bottom 40% of a 360 by 640 screen. Other controls SHALL be at least 48 by 48.
 
 ### Requirement 10: Safety framing
@@ -245,3 +245,5 @@ Priorities: **P0** is required for submission; **P1** is strongly wanted; **P2**
 
 2026-12-03 16:07 (Asia/Dhaka) | R9.1 | Kept the candlelit identity. Added: typeface Fredoka; category colors for feeds (amber), diapers (teal) and sleep (lavender), each with a word and an icon. | UI v2, Koushik's decision 2026-12-03. | ui-v2 U2-R7; tasks U2-H01, U2-H02.
 2026-12-03 16:07 (Asia/Dhaka) | design 7 (fonts) | Typography changed to Fredoka (DESIGN-SPEC section 3.5). The design line still said "system serif stack" although DS-WH had shipped Fraunces and Plus Jakarta Sans; both packages are to be removed from the app and from docs/THIRD-PARTY.md by a code task, not by this spec change. | UI v2, Koushik's decision 2026-12-03. | ui-v2 task U2-H02.
+
+2026-12-04 12:00 (Asia/Dhaka) | R2.2, R2.5, R9.1 | Presence now drives the glow radius and opacity behind the ghost, not the ghost's opacity. Same formula, same worked values (0.15, 0.40, 0.575, 1.00). The brown candlelit palette is replaced by the DV R2 family (night default, day as DV). | Koushik's decision 2026-12-04 (docs/design/ui-v2/WH-REVISION.md). | ui-v2 U2-R22, P-U2-6; P-WH-2 still holds (smoothstep is monotone).
