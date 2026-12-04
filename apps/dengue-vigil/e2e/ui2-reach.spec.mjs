@@ -3,7 +3,7 @@
 // in at most 2 taps; the undo toast; axe on every screen in day and night, English and Bangla (12.6).
 // Paths match test/ui2-reach.test.ts. Taps are counted, not assumed.
 import { expect, test } from "@playwright/test";
-import { dvStartWatch, expectNoSeriousA11y, helpButton, openApp, openMore, startApp } from "../../../tools/e2e/helpers.mjs";
+import { dvStartWatch, expectNoSeriousA11y, helpButton, openApp, openMore, startApp, chooseBangla } from "../../../tools/e2e/helpers.mjs";
 
 const main = (page) => page.locator("main");
 const btn = (page, name) => main(page).getByRole("button", { name, exact: true });
@@ -108,6 +108,7 @@ test("toast: one at a time, role status, event name and time, Undo removes the l
 for (const [lang, scheme] of [["en", "light"], ["en", "dark"], ["bn", "light"], ["bn", "dark"]]) {
   test.describe(`axe ${lang} ${scheme === "dark" ? "night" : "day"}`, () => {
     test.use({ colorScheme: scheme, locale: lang === "bn" ? "bn-BD" : "en-US" });
+    if (lang === "bn") test.beforeEach(({ page }) => chooseBangla(page));
     test("zero serious or critical on every screen, the More sheet and help", async ({ page }) => {
       test.setTimeout(180_000);
       await openApp(page);

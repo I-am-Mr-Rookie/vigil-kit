@@ -1,4 +1,4 @@
-import { asInstant, FakeClock, makeTranslator, memoryStore, openIdbStore, SystemClock, type EventStore } from "@vigil/core";
+import { asInstant, makeTranslator, memoryStore, openIdbStore, SystemClock, type EventStore } from "@vigil/core";
 import { applyTheme, devicePrefersDark, localMinutes, mountApp, resolveTheme, THEME_META_KEY, type ThemeChoice } from "@vigil/core/ui";
 import { h, render } from "preact";
 import { config } from "./config.js";
@@ -44,7 +44,10 @@ async function mountDemo(root: HTMLElement): Promise<void> {
   leave.style.cssText = "min-height:48px;display:inline-flex;align-items:center";
   bar.append(text, leave);
   root.before(bar);
-  await mountApp(config, root, { store, clock: new FakeClock(asInstant(DEMO_NOW), DEMO_TZ_MIN) });
+  // The demo night starts at its fixed 3 a.m. and then runs in real time, so the timers move (UI2-WH2).
+  const t0 = SystemClock.now();
+  const clock = { now: () => asInstant(DEMO_NOW + (SystemClock.now() - t0)), tzOffsetMin: () => DEMO_TZ_MIN };
+  await mountApp(config, root, { store, clock });
 }
 
 // The home page (WH-S1): its own page, no store, no log. `?home=1` until the routes land (ui-v2 U2-E01 moves it to `/`).

@@ -11,9 +11,9 @@ describe("pickLang", () => {
     expect(pickLang(null, "en", ["bn-BD"])).toEqual({ lang: "en", save: false });
     expect(pickLang("xx", "bn", ["en-US"])).toEqual({ lang: "bn", save: false });
   });
-  it("first run: any bn* browser language gives Bangla, anything else English", () => {
-    expect(pickLang(null, null, ["en-US", "bn-BD"])).toEqual({ lang: "bn", save: true });
-    expect(pickLang(null, null, ["BN"])).toEqual({ lang: "bn", save: true });
+  it("first run: English, whatever the browser languages (Koushik 2026-12-04)", () => {
+    expect(pickLang(null, null, ["en-US", "bn-BD"])).toEqual({ lang: "en", save: true });
+    expect(pickLang(null, null, ["BN"])).toEqual({ lang: "en", save: true });
     expect(pickLang(null, null, ["en-GB", "hi-IN"])).toEqual({ lang: "en", save: true });
     expect(pickLang(null, undefined, [])).toEqual({ lang: "en", save: true });
   });

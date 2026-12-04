@@ -112,7 +112,7 @@ ${H} .vk-lsheet{padding-bottom:calc(104px + 56px + 16px + env(safe-area-inset-bo
 ${H} .vk-toast,${H} .vk-frame:has(.vk-dockbar-above) .vk-toast{top:calc(62px + env(safe-area-inset-top,0px));bottom:auto;min-height:50px;border-radius:25px;font-size:14.5px;font-weight:500;box-shadow:none}
 ${H} .vk-frame:has(.wh-home-sheet) .vk-toast{visibility:hidden}
 @media ${COMPACT}{${H} .vk-toast{top:calc(58px + env(safe-area-inset-top,0px))}}
-${H} .vk-toast-btn>span{text-decoration:underline;text-underline-offset:3px;background:transparent;font-weight:700}
+${H} .vk-toast-btn>span{text-decoration:none;background:transparent;font-weight:700}
 
 /* ===== home page ===== */
 ${H} .wh-land{box-sizing:border-box;max-width:440px;margin:0 auto;min-height:100dvh;padding:12px 16px calc(66px + 14px + 56px + 40px);display:flex;flex-direction:column}

@@ -1,4 +1,4 @@
-﻿// App-level CSS for Witching Hour. Injected before the core shell CSS, so every rule starts with `html body` to win.
+// App-level CSS for Witching Hour. Injected before the core shell CSS, so every rule starts with `html body` to win.
 // Design: docs/design/ui-v2/WH-REVISION.md (the Dengue Vigil R2 family). Colours come from the theme variables in tokens.ts,
 // so day and night follow the theme switch. Red (--vk-urgent) is only for Get help now and urgent alerts.
 // Type: Figtree for all UI text, Newsreader italic for NHS and RCH quotes, Fredoka 600 for the big elapsed numbers only.
@@ -54,7 +54,7 @@ ${H} .vk-main dt{font-size:12px;font-weight:700;letter-spacing:.16em;text-transf
 ${H} .vk-main dd{margin:4px 0 0;font-size:15px;line-height:1.55}
 ${H} .vk-main blockquote,${H} .wh-quote{margin:8px 0;padding:14px 16px;border:0;border-radius:20px;background:var(--wh-chip);font-family:"WH Quote",Georgia,serif;font-style:italic;font-size:18px;line-height:1.38;font-weight:400}
 ${H} .vk-main pre{font-family:var(--vk-font-body)!important;font-size:15px;line-height:1.6;margin:0 0 16px}
-${H} .vk-main a{color:var(--vk-text);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:6px}
+${H} .vk-main a{color:var(--vk-text);text-decoration:none;border-radius:6px}
 ${H} .vk-main a:hover{text-decoration-thickness:2.5px}
 ${H} a:focus-visible{outline:3px solid var(--vk-focus);outline-offset:3px}
 ${H} legend{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--vk-textDim);padding:0;margin-bottom:8px}
@@ -188,9 +188,9 @@ ${H} .wh-wide{width:100%}
 ${H} .wh-handoff>li{font-size:16px}
 
 /* Demo */
-${H} .wh-demo-link{align-self:center;font-size:14px;font-weight:600;color:var(--vk-textDim);min-height:48px;display:inline-flex;align-items:center;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+${H} .wh-demo-link{align-self:center;font-size:14px;font-weight:600;color:var(--vk-textDim);min-height:48px;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;}
 ${H} .wh-demo-banner{box-sizing:border-box;height:52px;overflow:hidden;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;line-height:1.25;max-width:416px;padding:2px 6px 2px 14px;margin:10px auto 0;border-radius:999px;background:var(--wh-chip);color:var(--vk-text)}
-${H} .wh-demo-banner a{color:var(--vk-text);font-weight:700;white-space:nowrap;padding:0 12px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
+${H} .wh-demo-banner a{color:var(--vk-text);font-weight:700;white-space:nowrap;padding:0 14px;border-radius:22px;text-decoration:none;background:var(--wh-surface);height:40px;min-height:40px!important}
 ${H} .wh-demo-banner+#app .vk-frame{min-height:calc(100dvh - 62px)}
 ${H} .wh-ctx{display:none}
 
