@@ -28,6 +28,7 @@ import { SubjectBar, SubjectManage } from "./Subjects.js";
 export const FIRST_RUN_META_KEY = "core.firstrun.done";
 export const SUBJECT_META_KEY = "core.subject.selected";
 const THEME_RECHECK_MS = 60_000;
+const UNDONE_MS = 2200;
 const SETTINGS_TAB = "core.settings";
 const HANDOFF_TAB = "core.handoff";
 const TRANSFER_TAB = "core.transfer";
@@ -90,6 +91,13 @@ export function App(props: AppProps) {
   const [snap, setSnap] = useState<WatchSnapshot | null>(null);
   const [undo, setUndo] = useState<VigilEvent | null>(null);
   const [noticeShown, setNoticeShown] = useState(true);
+  // T6: after Undo the toast says "Undone" for a moment.
+  const [undone, setUndone] = useState(false);
+  useEffect(() => {
+    if (!undone) return undefined;
+    const id = setTimeout(() => setUndone(false), UNDONE_MS);
+    return () => clearTimeout(id);
+  }, [undone]);
   const [motion, setMotion] = useState<Motion>(props.motion ?? "on");
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>(props.themeChoice ?? "auto");
   // Frame state (config.ui): the More sheet, the help panel behind the urgent pill, and the last dock tab.
@@ -337,6 +345,7 @@ export function App(props: AppProps) {
   );
   const onUndo = (e: VigilEvent): void => {
     setUndo(null);
+    setUndone(true);
     void vigil.undo(e.id);
   };
 
@@ -361,6 +370,10 @@ export function App(props: AppProps) {
         toast={
           undo !== null ? (
             <Toast key={undo.id} event={undo} label={eventLabel(config, snap, t, undo)} time={clockPart(fmt.absolute(undo.occurredAt, vigil.clock.tzOffsetMin()))} t={t} fmt={fmt} onUndo={onUndo} onExpire={() => setUndo(null)} />
+          ) : undone ? (
+            <div class="vk-toast" role="status">
+              <span class="vk-toast-text">{t("core.undo.undone")}</span>
+            </div>
           ) : props.onUpdate ? (
             <Notice button={t("core.update")} onPress={props.onUpdate} />
           ) : props.offlineReady && noticeShown ? (
@@ -549,3 +562,4 @@ function FramedApp(p: {
     </Frame>
   );
 }
+

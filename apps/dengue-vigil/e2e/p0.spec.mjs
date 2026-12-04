@@ -43,7 +43,7 @@ test(`sign-check buttons meet target size and axe is clean (${lng})`, async ({ p
 }
 
 // The log buttons and the urine and vomit counters moved from Today to the Log tab (DV revision R2).
-const actions = (page) => page.locator(".dv-actions button");
+const sq = (page, id) => page.locator(`.dv-actions [data-sq=${id}]`);
 const toLog = (page) => tab(page, "Log").click();
 
 test("fever breaks: the 48-hour watch opens and asks for a first sign check", async ({ page }) => {
@@ -85,7 +85,7 @@ test("urine: counter, then the urgent alert after the cited gap, with a Why view
   await page.locator("main").getByRole("button", { name: "Today", exact: true }).click();
   await toLog(page);
   await expect(page.getByText("No urine recorded yet.")).toBeVisible();
-  await actions(page).nth(0).click();
+  await sq(page, "urine").click();
   await expect(page.getByText("No urine recorded yet.")).toHaveCount(0);
   await expect(page.getByRole("alert")).toHaveCount(0);
   await page.clock.fastForward(4 * HOUR + 60_000);
@@ -99,8 +99,8 @@ test("urine: counter, then the urgent alert after the cited gap, with a Why view
 test("vomit: counters, and the urgent alert at 3 in 1 hour", async ({ page }) => {
   await setup(page);
   await toLog(page);
-  for (let i = 0; i < 3; i++) await actions(page).nth(1).click();
-  await expect(page.getByText("Last 1 hour: 3")).toBeVisible();
+  for (let i = 0; i < 3; i++) await sq(page, "vomit").click();
+  await expect(page.getByText("Last 6 hours: 3")).toBeVisible();
   await expect(page.getByRole("alert")).toContainText("Vomiting 3 times in 1 hour was recorded. Go to hospital now.");
   await page.getByRole("alert").getByRole("button", { name: "Why am I seeing this?" }).click();
   await expect(page.locator("blockquote").first()).toContainText("episodes");
@@ -127,11 +127,11 @@ test("Go to hospital now: on every tab; 999 and 16263 come from verified records
   await expect(page.getByRole("heading", { name: "Clinic card" })).toBeVisible();
 });
 
-test("clinic card shows Bangla and English side by side", async ({ page }) => {
+test("clinic card shows the English label with the Bangla label under it", async ({ page }) => {
   await setup(page);
   await openMoreRow(page, "card");
-  await expect(page.locator(".dv-card article[lang=bn]")).toBeVisible();
-  await expect(page.locator(".dv-card article[lang=en]")).toContainText("Illness day");
+  await expect(page.locator(".dv-card .dv-kk small[lang=bn]").first()).toBeVisible();
+  await expect(page.locator(".dv-card .dv-kk span[lang=en]", { hasText: "Illness day" })).toBeVisible();
 });
 
 test("Bangla sign check shows official IEDCR text with its source link; other items are tagged DRAFT", async ({ page }) => {
@@ -156,15 +156,17 @@ test("handoff and transfer screens work", async ({ page }) => {
 test("offline reload keeps the patient, urine and vomit records", async ({ page, context }) => {
   await setup(page);
   await toLog(page);
-  await actions(page).nth(0).click();
-  await actions(page).nth(1).click();
-  await expect(page.getByText("Last 1 hour: 1")).toBeVisible();
+  await sq(page, "urine").click();
+  await sq(page, "vomit").click();
+  await expect(page.getByText("Last 6 hours: 1")).toBeVisible();
   await page.waitForTimeout(500);
   await context.setOffline(true);
   await page.reload();
   await page.locator(".vk-frame").waitFor();
   await expect(page.getByText("Illness day 1")).toBeVisible();
   await toLog(page);
-  await expect(page.getByText("Last 1 hour: 1")).toBeVisible();
+  await expect(page.getByText("Last 6 hours: 1")).toBeVisible();
   await expect(page.getByText("No urine recorded yet.")).toHaveCount(0);
 });
+
+

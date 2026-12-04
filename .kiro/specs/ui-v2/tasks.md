@@ -42,10 +42,10 @@ Deadline: P0 (Runs A to F) green on live by 2026-12-04 15:00, or apply the fallb
 
 ## Run D (P0): DV-S8 Log, DV-S12 More, WH-S8 More
 
-- [ ] **U2-D01 P0** DV-S8 Log: 2 x 2 category grid (Temperature, Passed urine, Vomited with "With blood" chip, Medicine), stitched list with category dots and "by {who}", Toast after each log, secondary "The fever has come down" before the watch. Dep: U2-C01, U2-A05. Req: U2-R34, U2-R59 (`dv.toast.*`, `dv.vomit.withBloodShort`). DESIGN-SPEC: 6 DV-S8. PNG: `dv-log.png`. Acceptance: one-tap urine and vomit; With blood raises the existing urgent alert; 12.2, 12.6, 12.7.
-- [ ] **U2-D02 P0** DV-S12 More_Sheet rows: Medicines, Clinic card, Patients and family, Handoff summary, Move to another phone, Settings (language, Day / Night / Auto, digits, check interval), About and sources; replaces the interim sheet. Dep: U2-D01, U2-B04. Req: U2-R39, U2-R59 (`dv.more.*`). DESIGN-SPEC: 6 DV-S12. PNG: `dv-more.png`. Acceptance: 12.1, 12.2, 12.5 (pill above the scrim).
+- [x] **U2-D01 P0** DV-S8 Log: 2 x 2 category grid (Temperature, Passed urine, Vomited with "With blood" chip, Medicine), stitched list with category dots and "by {who}", Toast after each log, secondary "The fever has come down" before the watch. Dep: U2-C01, U2-A05. Req: U2-R34, U2-R59 (`dv.toast.*`, `dv.vomit.withBloodShort`). DESIGN-SPEC: 6 DV-S8. PNG: `dv-log.png`. Acceptance: one-tap urine and vomit; With blood raises the existing urgent alert; 12.2, 12.6, 12.7.
+- [x] **U2-D02 P0** DV-S12 More_Sheet rows: Medicines, Clinic card, Patients and family, Handoff summary, Move to another phone, Settings (language, Day / Night / Auto, digits, check interval), About and sources; replaces the interim sheet. Dep: U2-D01, U2-B04. Req: U2-R39, U2-R59 (`dv.more.*`). DESIGN-SPEC: 6 DV-S12. PNG: `dv-more.png`. Acceptance: 12.1, 12.2, 12.5 (pill above the scrim).
 - [ ] **U2-D03 P0** WH-S8 More_Sheet rows: Changing of the guard, Crying (sheet with one-tap Crying and Calm again, the 7 days, the coping card), Temperature, Send to the other phone, Settings (birth date, language), About, Demo night for judges. Dep: U2-A08, U2-C01. Req: U2-R47. DESIGN-SPEC: 6 WH-S8. PNG: `wh-more.png`. Acceptance: 12.1, 12.2, 12.5.
-- [ ] **U2-D04 P0** Reachability recheck after the real sheets replace the interim ones. Dep: U2-D01 to U2-D03. Req: U2-R1. Prop: P-U2-12. Acceptance: every U2-R1.3 item in at most 2 taps (e2e, both apps).
+- [x] **U2-D04 P0** Reachability recheck after the real sheets replace the interim ones. Dep: U2-D01 to U2-D03. Req: U2-R1. Prop: P-U2-12. Acceptance: every U2-R1.3 item in at most 2 taps (e2e, both apps).
 
 ## Run E (P0): routes, home pages, redirects, manifest and service worker
 
@@ -68,7 +68,7 @@ Deadline: P0 (Runs A to F) green on live by 2026-12-04 15:00, or apply the fallb
 - [x] **U2-G03 P1** DV-S7b end of list: closing prompt with Q-003 and Q-008, Save check enabled only when all answered, `due` rings and "Answer every item first". Dep: U2-G02. Req: U2-R32, dengue-vigil R4.3, R4.4. DESIGN-SPEC: 6 DV-S7b. PNG: `dv-check-end.png`. Acceptance: 12.2, 12.12.
 - [x] **U2-G04 P1** SK-9 `Breather` and DV-S7c check saved: glow and stitch ring, Bati with card, three badges, title, body, closing-prompt card, Back to Today; never after Yes or Not sure; forbidden words absent. Dep: U2-G03. Req: U2-R16, U2-R33, U2-R59 (`dv.saved.*`). DESIGN-SPEC: 4 SK-9, 6 DV-S7c. PNG: `dv-check-saved.png`. Acceptance: 12.2, 12.12.
 - [x] **U2-G05 P1** DV-S9 Go to hospital now (layer and `/hospital/` page): red header (night: `urgent-tint`), reasons card or the no-reason text with Q-003 and Q-008, call rows only for verified numbers else `help.fallback`, clinic-card row, current-place ring on the pill. Dep: U2-A03, U2-E01. Req: U2-R36, U2-R54.1, dengue-vigil R9. DESIGN-SPEC: 6 DV-S9, 8. PNG: `dv-go.png`. Acceptance: opens in under 1 s offline; no hospital names; 12.2, 12.5, 12.6.
-- [ ] **U2-G06 P1** DV-S10 clinic card: title row, bilingual rows in R10.1 order, pending-review chip, Copy text and Print. Dep: U2-C01. Req: U2-R37, dengue-vigil R10, U2-R59 (`dv.card.*`). DESIGN-SPEC: 6 DV-S10. PNG: `dv-card.png`. Acceptance: no interpretation words; print preview screenshot; 12.2.
+- [x] **U2-G06 P1** DV-S10 clinic card: title row, bilingual rows in R10.1 order, pending-review chip, Copy text and Print. Dep: U2-C01. Req: U2-R37, dengue-vigil R10, U2-R59 (`dv.card.*`). DESIGN-SPEC: 6 DV-S10. PNG: `dv-card.png`. Acceptance: no interpretation words; print preview screenshot; 12.2.
 
 ## Run H (P1): Witching Hour look, Tonight dial, feeding
 
@@ -101,11 +101,11 @@ Deadline: P0 (Runs A to F) green on live by 2026-12-04 15:00, or apply the fallb
 - [ ] **U2-K03 P2** WH-S6 medicine too soon: plan card, dashed due alert, Do not log it, Log it anyway with reason. Dep: Run H. Req: U2-R45, witching-hour R3. DESIGN-SPEC: 6 WH-S6. PNG: `wh-medicine.png`. Acceptance: P-WH-1 still green; 12.2.
 - [ ] **U2-K04 P2** WH-S7 Get help now: verified quote blocks (Q-011, Q-012), not-full line, local emergency button with no digits, pill current-place state. Dep: Run H. Req: U2-R46, witching-hour R5. DESIGN-SPEC: 6 WH-S7. PNG: `wh-help.png`. Acceptance: citation check; 12.2, 12.5.
 - [ ] **U2-K05 P2** DV-S11 medicines: plan tile, blocked state with next allowed and last-dose cards, Log it anyway with reason sheet, note line. Dep: Run G. Req: U2-R38, dengue-vigil R7. DESIGN-SPEC: 6 DV-S11. PNG: `dv-meds.png`. Acceptance: no dose fields or units; 12.2.
-- [ ] **U2-K06 P2** DV-S8b temperature sheet: digit-group wheel inside the existing field range, °C / °F, When row, Save {value}. Dep: Run D. Req: U2-R35, dengue-vigil R3.1, R3.2. DESIGN-SPEC: 6 DV-S8b. PNG: `dv-temp.png`. Acceptance: no free text; never says the fever has broken; 12.2.
+- [x] **U2-K06 P2** DV-S8b temperature sheet: digit-group wheel inside the existing field range, °C / °F, When row, Save {value}. Dep: Run D. Req: U2-R35, dengue-vigil R3.1, R3.2. DESIGN-SPEC: 6 DV-S8b. PNG: `dv-temp.png`. Acceptance: no free text; never says the fever has broken; 12.2.
 
 ## Run L (P2): transitions T6 to T8, scroll collapse, loader
 
-- [ ] **U2-L01 P2** T6 logged row and toast drain (window scaled to the existing undo window), Undone state. Dep: U2-I01, U2-D01. Req: U2-R51.1. Filmstrip: `film-T6.png`. Acceptance: 12.3, 12.10.
+- [x] **U2-L01 P2** T6 logged row and toast drain (window scaled to the existing undo window), Undone state. Dep: U2-I01, U2-D01. Req: U2-R51.1. Filmstrip: `film-T6.png`. Acceptance: 12.3, 12.10.
 - [ ] **U2-L02 P2** T7 home page to Today (`room`), sheet rise, ring and dock arrival. Dep: U2-I01, U2-E03. Req: U2-R51.2. Filmstrip: `film-T7.png`. Acceptance: 12.3, 12.10.
 - [ ] **U2-L03 P2** T8 feed started and its reverse. Dep: U2-I01, U2-H04. Req: U2-R51.3. Filmstrip: `film-T8.png`. Acceptance: 12.3, 12.10.
 - [ ] **U2-L04 P2** Today scroll collapse (M13) compact bar. Dep: Run C, U2-I01. Req: U2-R52.1. Acceptance: tied to scroll position; reduced motion still shows the compact bar without parallax.

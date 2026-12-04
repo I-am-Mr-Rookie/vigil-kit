@@ -6,15 +6,15 @@
 import { useEffect, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { effectiveEvents, type Formatter, type Lang, type ScreenContext, type Translate, type VigilEvent } from "@vigil/core";
-import { ChoiceRow, Digits, LogSheet, type ControlOption } from "@vigil/core/ui";
+import { ChoiceRow, Digits, type ControlOption } from "@vigil/core/ui";
 import { CITATIONS } from "../data/citations.js";
 import { INTERVAL_CHOICES_MIN, MS_PER_HOUR, RING } from "../data/constants.js";
-import { EVENT_TYPES } from "../events/eventTypes.js";
 import { DV_GLYPHS } from "../glyphs.js";
 import { clock12, stripCells, weekdayShort, dayOfWeek } from "../logic/clock.js";
 import { batiSize, timelineView, type BatiState, type TodayView } from "../logic/today.js";
 import type { ThemeMode } from "../tokens.js";
 import { logNow } from "./common.js";
+import { TempSheet } from "./temp.js";
 
 const DAY_THEME_ID = "dengue-vigil-day";
 const modeNow = (): ThemeMode => (document.documentElement.dataset["vkTheme"] === DAY_THEME_ID ? "day" : "night");
@@ -345,7 +345,6 @@ export function LogNowTiles(props: { ctx: ScreenContext; watching: boolean; tzOf
   const urine = last("urine");
   const temp = last("temperature");
   const vomit6 = events.filter((e) => e.type === "vomit" && e.occurredAt <= now && now - e.occurredAt <= 6 * MS_PER_HOUR).length;
-  const tempDef = EVENT_TYPES.find((d) => d.type === "temperature");
   const tempLines: string[] = [];
   if (temp !== undefined) {
     const v = Number(temp.data["value"]);
@@ -374,9 +373,7 @@ export function LogNowTiles(props: { ctx: ScreenContext; watching: boolean; tzOf
       <h2 id="dv-lognow-title" class="dv-sec">
         {t("dv.home.actions")}
       </h2>
-      {tempDef && sheet ? (
-        <LogSheet def={tempDef} t={t} onCancel={() => setSheet(false)} onSubmit={(data) => void logNow(ctx, "temperature", data).then(() => setSheet(false))} />
-      ) : null}
+      <TempSheet ctx={ctx} open={sheet} onClose={() => setSheet(false)} />
       <div class="dv-tiles">
         {tiles.map((x) => (
           <button key={x.id} type="button" class="dv-logtile" data-tile={x.id} onClick={x.onPress}>
@@ -395,3 +392,4 @@ export function LogNowTiles(props: { ctx: ScreenContext; watching: boolean; tzOf
     </section>
   );
 }
+

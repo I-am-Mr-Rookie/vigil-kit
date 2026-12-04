@@ -12,9 +12,9 @@ const btn = (page, name) => main(page).getByRole("button", { name, exact: true }
 const ITEMS = [
   ["temperature", [], (p) => btn(p, "Temperature")],
   // DV revision R2: the log buttons are on the Log tab, one tap from Today.
-  ["urine", ["dock:log"], (p) => p.locator(".dv-actions button").nth(0)],
-  ["vomit", ["dock:log"], (p) => p.locator(".dv-actions button").nth(1)],
-  ["vomit with blood", ["dock:log"], (p) => btn(p, "Vomited, blood seen")],
+  ["urine", ["dock:log"], (p) => p.locator(".dv-actions [data-sq=urine]")],
+  ["vomit", ["dock:log"], (p) => p.locator(".dv-actions [data-sq=vomit]")],
+  ["vomit with blood", ["dock:log"], (p) => p.locator(".dv-actions [data-sq=blood]")],
   ["fever break", [], (p) => btn(p, "The fever has come down")],
   ["warning-sign check", ["dock:signs"], (p) => p.locator(".dv-signs li").first()],
   ["medicine dose and override (plan form, dose button once a plan exists)", ["dock:more", "more:meds"], (p) => main(p).getByText("Add a medicine plan")],
@@ -25,6 +25,7 @@ const ITEMS = [
   ["transfer", ["dock:more", "more:transfer"], (p) => btn(p, "Save a copy to a file")],
   ["settings: language (top bar)", [], (p) => p.locator("header .dv-pill")],
   ["settings: language, digits (Settings)", ["dock:more", "more:settings"], (p) => main(p).locator("fieldset").nth(1)],
+  ["settings: check interval (Settings)", ["dock:more", "more:settings"], (p) => p.locator(".dv-set-interval")],
   ["settings: theme", ["dock:more", "more:settings"], (p) => main(p).getByRole("button", { name: /Auto/ })],
   ["about and sources", ["dock:more", "more:about"], (p) => main(p).getByRole("heading", { name: "About" })],
   ["log tab", ["dock:log"], (p) => main(p).getByRole("heading", { name: "Log" })],
@@ -90,17 +91,17 @@ test("toast: one at a time, role status, event name and time, Undo removes the l
   await btn(page, "A child").click();
   await btn(page, "Today").click();
   await page.locator('[data-dock="log"]').click();
-  await page.locator(".dv-actions button").nth(0).click();
+  await page.locator(".dv-actions [data-sq=urine]").click();
   const toast = page.locator(".vk-toast");
   await expect(toast).toHaveCount(1);
   await expect(toast).toHaveAttribute("role", "status");
   await expect(toast).toContainText(/logged, \d{2}:\d{2}/);
-  await page.locator(".dv-actions button").nth(1).click();
+  await page.locator(".dv-actions [data-sq=vomit]").click();
   await expect(toast).toHaveCount(1);
   await expect(toast).toContainText(/Vomit/);
   await toast.getByRole("button", { name: "Undo" }).click();
   await expect(page.locator(".vk-toast", { hasText: "logged" })).toHaveCount(0);
-  await expect(page.getByText("Last 1 hour: 0")).toBeVisible();
+  await expect(page.getByText("Last 6 hours: 0")).toBeVisible();
 });
 
 for (const [lang, scheme] of [["en", "light"], ["en", "dark"], ["bn", "light"], ["bn", "dark"]]) {
@@ -130,9 +131,12 @@ for (const [lang, scheme] of [["en", "light"], ["en", "dark"], ["bn", "light"], 
       await helpButton(page).click();
       await expectNoSeriousA11y(page, `${where} help`);
       await page.locator('[data-dock="log"]').click();
-      await page.locator(".dv-actions button").nth(0).click();
+      await page.locator(".dv-actions [data-sq=urine]").click();
       await expect(page.locator(".vk-toast")).toBeVisible();
+      await expect(page.locator(".dv-grp .dv-lrow")).toHaveCount(1); // the new row slides in; the scan waits for it
       await expectNoSeriousA11y(page, `${where} toast`);
     });
   });
 }
+
+

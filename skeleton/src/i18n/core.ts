@@ -93,6 +93,7 @@ export const coreCatalogs: Catalogs = {
     "core.nav.backTo": e("Back to {place}"),
     "core.toast.logged": e("logged, {time}"),
     "core.toast.entry": e("Entry"),
+    "core.undo.undone": e("Undone"),
   },
   bn: {
     "core.ok": d("ঠিক আছে"),
@@ -182,6 +183,7 @@ export const coreCatalogs: Catalogs = {
     "core.nav.backTo": d("{place}-এ ফিরে যান"),
     "core.toast.logged": d("লেখা হয়েছে, {time}"),
     "core.toast.entry": d("এন্ট্রি"),
+    "core.undo.undone": d("বাতিল হয়েছে"),
   },
 };
 
@@ -190,3 +192,5 @@ export function withCore(app: Catalogs): Catalogs {
   const merge = (a: Catalog, b: Catalog): Catalog => ({ ...a, ...b });
   return { en: merge(coreCatalogs.en, app.en), bn: merge(coreCatalogs.bn, app.bn) };
 }
+
+

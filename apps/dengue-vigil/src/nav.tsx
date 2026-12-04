@@ -6,6 +6,7 @@ import { bn } from "./i18n/bn.js";
 import { en } from "./i18n/en.js";
 import { DV_GLYPHS } from "./glyphs.js";
 import { DraftMark, makeTopRow } from "./screens/langBar.js";
+import { SettingsTop } from "./screens/settings.js";
 
 export const ui: UiConfig = {
   dock: [
@@ -31,4 +32,6 @@ export const ui: UiConfig = {
   glyphs: DV_GLYPHS,
   wordmark: makeTopRow(withCore({ en, bn })),
   topBelow: DraftMark,
+  settings: (ctx) => <SettingsTop ctx={ctx} />,
 };
+
