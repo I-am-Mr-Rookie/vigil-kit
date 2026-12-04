@@ -10,5 +10,7 @@ export const isLang = (v: unknown): v is Lang => v === "en" || v === "bn";
 export function pickLang(query: string | null, saved: unknown, languages: readonly string[]): { lang: Lang; save: boolean } {
   if (isLang(query)) return { lang: query, save: true };
   if (isLang(saved)) return { lang: saved, save: false };
-  return { lang: languages.some((l) => l.toLowerCase().startsWith("bn")) ? "bn" : "en", save: true };
+  // Koushik 2026-12-04: a new visitor always starts in English; Bangla is one tap away on the EN | Bangla switch.
+  void languages;
+  return { lang: "en", save: true };
 }

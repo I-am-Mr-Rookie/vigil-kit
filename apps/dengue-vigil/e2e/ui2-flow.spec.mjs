@@ -4,7 +4,7 @@
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
-import { dvAnswerAllNo, dvStartWatch, expectNoSeriousA11y, helpButton, openApp, startApp } from "../../../tools/e2e/helpers.mjs";
+import { dvAnswerAllNo, dvStartWatch, expectNoSeriousA11y, helpButton, openApp, startApp, chooseBangla } from "../../../tools/e2e/helpers.mjs";
 
 const OUT = fileURLToPath(new globalThis.URL("../../../docs/design/ui-v2/compare/run-d/", import.meta.url));
 const main = (page) => page.locator("main");
@@ -70,6 +70,8 @@ test.describe("English, 390 x 844", () => {
   });
 
   test("DV-S7: progress, stitches, Q-004, one card per item with Bangla; No fills with a tick, tapping again clears", async ({ page }) => {
+    // The Automatic theme follows the Dhaka clock (night from 6 pm): pin a daytime so the day ink is asserted at any hour.
+    await page.clock.setFixedTime(new Date("2026-12-04T11:00:00+06:00"));
     await setup(page);
     await openWatch(page, 1);
     await page.locator(".dv-hero .dv-primary").click();
@@ -230,6 +232,7 @@ test.describe("360 x 640", () => {
 for (const [lang, scheme] of [["bn", "light"], ["en", "dark"], ["bn", "dark"]]) {
   test.describe(`${lang} ${scheme === "dark" ? "night" : "day"}, 390 x 844`, () => {
     test.use({ locale: lang === "bn" ? "bn-BD" : "en-US", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: scheme });
+    if (lang === "bn") test.beforeEach(({ page }) => chooseBangla(page));
 
     test("start sheet, check, saved and Go to hospital now: no serious axe violation; Bangla lines carry lang", async ({ page }) => {
       test.setTimeout(120_000);

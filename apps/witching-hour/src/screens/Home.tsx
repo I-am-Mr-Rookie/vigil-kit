@@ -1,4 +1,4 @@
-﻿import { asInstant, MS_PER_HOUR, MS_PER_MINUTE, type EventData, type ScreenContext } from "@vigil/core";
+import { asInstant, MS_PER_HOUR, MS_PER_MINUTE, type EventData, type ScreenContext } from "@vigil/core";
 import { LogSheet } from "@vigil/core/ui";
 import { useState } from "preact/hooks";
 import { citedBlocks } from "../data/citedBlocks.js";
@@ -158,7 +158,7 @@ export function Home(props: ScreenContext & { start?: View }) {
           <button type="button" class="wh-done" onClick={() => tap("wh.feed_end")}>
             {t("wh.type.feed_end")}
           </button>
-          <button type="button" class="wh-switch" onClick={() => tap(other)}>
+          <button type="button" class={`wh-switch ${other === "wh.feed_left" ? "wh-sw-l" : "wh-sw-r"}`} onClick={() => tap(other)}>
             {t("wh.feed.switch")}
           </button>
         </div>

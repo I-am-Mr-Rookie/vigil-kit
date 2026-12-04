@@ -32,6 +32,7 @@ const Ico = (props: { d: string; size: number; sw?: number }) => (
 /** The top row (WH-REVISION 7): the Hand over pill, who and the age, and the person circle to Settings. Text only, no norm. */
 function TopRow(c: TopBarContext) {
   const { t, ctx } = c;
+  if (c.screen?.id === "core.more") return <h1 class="wh-pt wh-more-title">{t("wh.page.more")}</h1>;
   let age: string | null = null;
   if (ctx !== null) {
     const b = birthDateOf(ctx.snapshot.events);
@@ -65,13 +66,13 @@ export const ui: UiConfig = {
     { id: "more", labelKey: "wh.nav.more", glyph: "more" },
   ],
   more: [
-    { id: "guard", labelKey: "wh.handoff.title", subtitleKey: "wh.more.guard.sub", glyph: "guard", tone: "feed", target: { kind: "tab", id: "handoff" } },
-    { id: "crying", labelKey: "wh.tab.crying", subtitleKey: "wh.more.crying.sub", glyph: "cry", tone: "sleep", target: { kind: "tab", id: "crying" } },
-    { id: "temp", labelKey: "wh.type.temp", subtitleKey: "wh.more.temp.sub", glyph: "thermometer", tone: "temp", target: { kind: "tab", id: "temp" } },
-    { id: "transfer", labelKey: "wh.more.transfer", subtitleKey: "wh.more.transfer.sub", glyph: "send", target: { kind: "core", id: "transfer" } },
-    { id: "settings", labelKey: "wh.more.settings", subtitleKey: "wh.more.settings.sub", glyph: "settings", target: { kind: "core", id: "settings" } },
-    { id: "about", labelKey: "wh.nav.about", subtitleKey: "wh.more.about.sub", glyph: "book", target: { kind: "core", id: "about" } },
-    { id: "demo", labelKey: "wh.demo.link", subtitleKey: "wh.demo.title", glyph: "play", target: { kind: "href", href: "?demo=1" } },
+    { id: "guard", labelKey: "wh.handoff.title", subtitleKey: "wh.more.guard.sub", glyph: "guard", tone: "feed", group: "a", target: { kind: "tab", id: "handoff" } },
+    { id: "crying", labelKey: "wh.tab.crying", subtitleKey: "wh.more.crying.sub", glyph: "cry", tone: "sleep", group: "a", target: { kind: "tab", id: "crying" } },
+    { id: "temp", labelKey: "wh.type.temp", subtitleKey: "wh.more.temp.sub", glyph: "thermometer", tone: "temp", group: "a", target: { kind: "tab", id: "temp" } },
+    { id: "transfer", labelKey: "wh.more.transfer", subtitleKey: "wh.more.transfer.sub", glyph: "send", group: "b", target: { kind: "core", id: "transfer" } },
+    { id: "settings", labelKey: "wh.more.settings", subtitleKey: "wh.more.settings.sub", glyph: "settings", group: "b", target: { kind: "core", id: "settings" } },
+    { id: "about", labelKey: "wh.nav.about", subtitleKey: "wh.more.about.sub", glyph: "book", group: "b", target: { kind: "core", id: "about" } },
+    { id: "demo", labelKey: "wh.demo.link", subtitleKey: "wh.demo.title", glyph: "play", group: "c", target: { kind: "href", href: "?demo=1" } },
   ],
   // WH-REVISION 3: the Get help pill is centred above a full-width tab bar, 56 tall, as in Dengue Vigil.
   dockPlacement: "above",
@@ -79,4 +80,7 @@ export const ui: UiConfig = {
   glyphs: NAV_GLYPHS,
   wordmark: TopRow,
   settings: (ctx) => <BirthDate ctx={ctx} />,
+  morePage: { titleKey: "wh.page.more" },
+  themeHints: (ctx) => ({ auto: ctx.t("wh.set.autoNote") }),
+  settingsOwnsLanguage: true,
 };

@@ -20,7 +20,7 @@ ${H} .vk-main p.wh-fine{font-size:12.5px;margin:0 4px}
 ${H} .wh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 ${H} .wh-card{background:var(--wh-surface);border-radius:28px;padding:18px;box-shadow:var(--wh-shadow);margin:0}
 ${H} .wh-card>.wh-cap2{margin:0 0 4px}
-${H} .wh-anyway{align-self:center;min-height:48px;padding:0 16px;border:0;background:transparent;color:var(--wh-muted);font:600 15px var(--vk-font-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;border-radius:24px}
+${H} .wh-anyway{align-self:center;min-height:48px;padding:0 16px;border:0;background:transparent;color:var(--wh-muted);font:600 15px var(--vk-font-body);text-decoration:none;cursor:pointer;border-radius:24px}
 ${H} .wh-anyway:hover{color:var(--wh-text)}
 ${H} .wh-anyway:focus-visible{outline:3px solid var(--vk-focus);outline-offset:2px}
 ${H} textarea.wh-input{display:block;width:100%;box-sizing:border-box;min-height:88px;padding:14px 16px;margin-top:8px;font-family:var(--vk-font-body);font-size:17px;font-weight:500;line-height:1.4;color:var(--vk-text);background:var(--vk-surface);border:1.5px solid var(--wh-line);border-radius:20px;caret-color:var(--vk-text);resize:none;-webkit-appearance:none;appearance:none}
@@ -37,7 +37,7 @@ ${H} .wh-tx>b{display:block;font-size:16px;font-weight:500;line-height:1.25;colo
 ${H} .wh-tx>span{display:block;font-size:13px;line-height:1.3;color:var(--wh-muted);margin-top:1px}
 ${H} .wh-grp em{font-style:unset;font-weight:700;font-size:15px;color:var(--wh-muted);white-space:nowrap}
 ${H} .wh-ci-plain{background:var(--wh-chip);color:var(--wh-text)}
-${H} .wh-undo{flex:none;min-height:48px;min-width:48px;padding:0 10px;border:0;border-radius:24px;background:transparent;color:var(--wh-muted);font:600 13px var(--vk-font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+${H} .wh-undo{flex:none;min-height:48px;min-width:48px;padding:0 10px;border:0;border-radius:24px;background:transparent;color:var(--wh-muted);font:600 13px var(--vk-font-body);text-decoration:none;cursor:pointer}
 ${H} .wh-undo:hover{color:var(--wh-text)}
 ${H} .wh-undo:focus-visible{outline:3px solid var(--vk-focus);outline-offset:-3px}
 
@@ -191,6 +191,88 @@ ${H} .vk-main fieldset.vk-field:not(.wh-choice)>.vk-row>.vk-btn{flex:none;width:
 ${H} .vk-main fieldset.vk-field:not(.wh-choice)>.vk-row>.vk-btn:first-child{border-top:0}
 ${H} .vk-main fieldset.vk-field:not(.wh-choice)>.vk-row>.vk-btn[aria-pressed="true"]{font-weight:700;background:transparent}
 
+/* ===== UI2-WH2: prototype fixes (both themes) ===== */
+/* No underlined controls: Undo, toast Undo, Leave demo and Log it anyway are buttons or plain text; sources are captions. */
+${H} .wh-undo{min-height:36px;min-width:48px;padding:0 12px;border-radius:18px;background:var(--wh-chip);color:var(--wh-text);text-decoration:none;font-size:13px;font-weight:600}
+${H} .wh-anyway{text-decoration:none}
+/* The toast sits over the top of the page: only its Undo takes taps, so it never blocks the row under it. */
+${H} .vk-toast{pointer-events:none}${H} .vk-toast button{pointer-events:auto}
+${H} a.wh-pw{box-shadow:inset 0 0 0 1.5px var(--wh-line);text-decoration:none}
+${H} .vk-toast-btn>span{text-decoration:none!important;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:var(--wh-surface)!important;color:var(--wh-text)!important;font-weight:600}
+${H} a.wh-src,${H} .wh-qc>.wh-note:last-child a,${H} .wh-note a{color:var(--wh-muted);text-decoration:none;font:700 11px var(--vk-font-body);letter-spacing:.14em;text-transform:uppercase}
+${H} .wh-sq>span:not(.wh-ci){display:block;font-size:12.5px;color:var(--wh-muted);margin-top:4px}
+${H} .wh-sq>.wh-ci{display:grid;place-items:center;margin:0 0 10px;color:var(--wh-on-cat)}
+${H} .vk-mrows .vk-mrow-tile,${H} .wh-ci{place-items:center}
+/* Night stat tiles: icon at the prototype's 14 px top / 12 px left inset, number then label. */
+${H} .wh-sq{display:flex;flex-direction:column;align-items:flex-start}
+/* Ghost button (prototype .btn.ghost) */
+${H} .vk-btn.wh-ghostbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:27px;border:0;background:var(--wh-surface);color:var(--wh-text);box-shadow:inset 0 0 0 1.5px var(--wh-line);font-size:16.5px;font-weight:600;text-decoration:none}
+${H} .vk-btn.wh-copy::before{${icon(20)};${mask("copy")}}
+${H} .vk-btn.wh-call::before{${icon(20)};${mask("phone")}}
+/* Changing of the guard: one card of label / value rows */
+${H} .wh-kvs{padding:6px 18px}
+${H} .wh-kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--wh-line)}
+${H} .wh-kv:first-child{border-top:0}
+${H} .wh-kk{font-size:14px;color:var(--wh-muted)}
+${H} .wh-vv{font-size:15px;font-weight:700;text-align:right;color:var(--wh-text)}
+${H} .wh-guard>.vk-btn{margin:0;min-height:54px;border-radius:27px}
+/* Get help now (app screen) */
+${H} .wh-help-page{background:transparent;box-shadow:none;padding:0;gap:0;display:flex;flex-direction:column}
+${H} .wh-help-page>.vk-help-head{order:0}${H} .wh-help-page>ul{order:1}${H} .wh-help-page>.wh-notfull{order:2}${H} .wh-help-page>.wh-call{order:3}${H} .wh-help-page>.wh-srcrow{order:4}
+${H} .vk-main p.wh-notfull{margin:16px 6px 14px;padding:0;background:none;font-weight:600;font-size:15.5px;color:var(--wh-text)}
+${H} a.wh-srcrow{display:flex;align-items:center;gap:14px;min-height:58px;margin-top:14px;padding:14px 16px;border-radius:24px;background:var(--wh-surface);box-shadow:var(--wh-shadow);color:var(--wh-text);text-decoration:none}
+${H} .wh-srcrow-ico{${icon(20)};${mask("link")};color:var(--wh-ink3)}
+/* Crying bars: purple, from logged minutes */
+${H} .wh-bars i{background:var(--wh-sleep);opacity:.85}
+/* Feed running: Switch in ink with the half-circle side icon */
+${H} .wh-switch{color:var(--wh-text)}
+${H} .wh-switch.wh-sw-l::before{${mask("sideLeft")}}
+${H} .wh-switch.wh-sw-r::before{${mask("sideRight")}}
+/* Bottle: one card, round minus and plus, the big amount */
+${H} .wh-amount{display:flex;align-items:center;justify-content:space-between;background:var(--wh-bg);box-shadow:var(--wh-shadow);border-radius:28px;padding:16px;margin:14px 0 6px}
+${H} .wh-amtv{text-align:center}
+${H} .wh-stepbtn{width:64px;height:64px;border-radius:50%;border:0;background:var(--wh-chip);color:var(--wh-text);font:500 30px var(--vk-font-body);display:grid;place-items:center;cursor:pointer;flex:none}
+${H} .wh-stepbtn:focus-visible{outline:3px solid var(--vk-focus);outline-offset:2px}
+${H} .wh-segp{background:var(--wh-surface)}
+${H} .wh-segp>button[aria-pressed="true"]{background:var(--wh-dock-on)}
+/* Temperature wheel */
+${H} .wh-wheel{position:relative;display:flex;justify-content:center;align-items:center;gap:2px;height:200px;margin:14px 0 12px;overflow:hidden;border-radius:26px;background:var(--wh-bg);box-shadow:var(--wh-shadow)}
+${H} .wh-band{position:absolute;left:14px;right:14px;top:50%;height:50px;margin-top:-25px;border-radius:16px;background:var(--wh-chip)}
+${H} .wh-col{position:relative;z-index:1;width:74px;height:200px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+${H} .wh-col::-webkit-scrollbar{display:none}
+${H} .wh-col:focus-visible{outline:3px solid var(--vk-focus);outline-offset:-3px;border-radius:16px}
+${H} .wh-col>div{height:50px;display:grid;place-items:center;scroll-snap-align:center;font-size:23px;font-weight:600;color:var(--wh-muted);cursor:pointer}
+${H} .wh-col>.wh-pad{height:75px;scroll-snap-align:none;cursor:default}
+${H} .wh-col>div.on{font-size:30px;font-weight:700;color:var(--wh-text)}
+${H} .wh-dotc{position:relative;z-index:1;font-size:30px;font-weight:700;color:var(--wh-text)}
+${H} .wh-unit{position:relative;z-index:1;margin-left:6px;font-size:18px;font-weight:600;color:var(--wh-muted)}
+/* More page title in the top bar */
+${H} .vk-main h1.wh-more-title,${H} h1.wh-more-title{margin:0 4px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+${H} .vk-morepage .vk-mgroup{background:var(--wh-surface);border-radius:24px;overflow:hidden;box-shadow:var(--wh-shadow);margin:0 0 14px}
+${H} .vk-morepage .vk-mgroup>li{background:transparent;box-shadow:none;border-radius:0!important;margin:0!important}
+${H} .vk-morepage .vk-mgroup>li+li{border-top:1px solid var(--wh-line)}
+/* Settings: title, Baby, Screen (core), Language, then the rest */
+${H} .vk-main>.wh-set-title{order:-6;margin:6px 4px 4px}
+${H} .vk-main>.wh-set-cap{order:-5;margin:8px 4px 2px}
+${H} .vk-main>.wh-set-baby{order:-5}
+${H} .vk-main>.vk-field:has(.vk-choice-text){order:-4;margin:0}
+${H} .vk-main>.wh-set-lang{order:-3}
+${H} .vk-main>.vk-field>legend{margin:6px 16px 10px;padding:0;${CAPS}}
+${H} .vk-main>.vk-field:has(.vk-choice-text)>.vk-row{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border-radius:24px;background:var(--wh-surface);box-shadow:var(--wh-shadow)}
+${H} .vk-main>.vk-field:has(.vk-choice-text)>.vk-row>.vk-btn{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:14px 16px;border:0;border-top:1px solid var(--wh-line);border-radius:0;background:transparent;box-shadow:none;font-size:16px;font-weight:500;text-align:start;color:var(--wh-text)}
+${H} .vk-main>fieldset.vk-field:has(.vk-choice-text)>.vk-row>.vk-btn:first-child{border-top:1px solid var(--wh-line)}
+${H} .vk-main>fieldset.vk-field:has(.vk-choice-text)>.vk-row>.vk-btn:nth-child(3){order:-1;border-top:0}
+${H} .vk-main>.vk-field:has(.vk-choice-text)>.vk-row>.vk-btn[aria-pressed="true"]{font-weight:500;background:transparent}
+${H} .vk-choice-text{display:flex;flex-direction:column}
+${H} .vk-choice-hint{font-size:13px;color:var(--wh-muted)}
+${H} .vk-choice-tick{color:var(--wh-text)}
+${H} .wh-grp2{background:var(--wh-surface);border-radius:24px;overflow:hidden;box-shadow:var(--wh-shadow)}
+${H} .wh-setrow{box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 16px;border:0;background:transparent;color:var(--wh-text);font:inherit;text-align:start;cursor:pointer}
+${H} .wh-setrow+.wh-setrow,${H} .wh-setedit+.wh-setrow{border-top:1px solid var(--wh-line)}
+${H} .wh-setrow em{font-style:unset;font-weight:700;font-size:15px;color:var(--wh-muted);white-space:nowrap}
+${H} .wh-setrow:focus-visible{outline:3px solid var(--vk-focus);outline-offset:-3px}
+${H} .wh-chev{${icon(20)};${mask("chevron")};color:var(--wh-ink3)}
+${H} .wh-setedit{padding:0 16px 14px;display:flex;flex-direction:column;gap:8px}
 @media ${COMPACT}{
   ${H} .wh-sq b{font-size:23px}
   ${H} .wh-sq b i{font-size:13px}
@@ -202,4 +284,7 @@ ${H} .vk-main fieldset.vk-field:not(.wh-choice)>.vk-row>.vk-btn[aria-pressed="tr
 @media (prefers-reduced-motion:reduce){
   ${H} .wh-chip{transition:none}
 }
+/* First run has no dock: Get help now takes the dock's place and the fade goes, so neither covers Start. */
+${H} .vk-dockbar-above:not(:has(.vk-dock))>.vk-urgent{bottom:calc(var(--vk-dock-bottom) + env(safe-area-inset-bottom, 0px))}
+${H} .vk-dockbar-above:not(:has(.vk-dock))>.vk-fade{display:none}
 `;
