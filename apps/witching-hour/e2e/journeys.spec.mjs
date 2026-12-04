@@ -41,7 +41,7 @@ test("backdated feed is accepted", async ({ page }) => {
   // WH-REVISION 7: the grid always logs now; "When did it happen?" is in the Bottle sheet.
   await page.getByRole("button", { name: "Bottle" }).click();
   await page.getByRole("button", { name: "15 min", exact: true }).click();
-  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("button", { name: /^Log bottle/ }).click();
   await expect(page.getByRole("timer")).toContainText(/1[45]\s*m/);
 });
 
@@ -71,7 +71,7 @@ test("handoff lists the plan and the last feed", async ({ page }) => {
   await page.getByRole("button", { name: "Feed left" }).click();
   await page.locator('[data-dock="more"]').click();
   await page.locator('[data-row="guard"]').click();
-  await expect(page.getByText(/Last feed:/)).toBeVisible();
+  await expect(page.locator(".wh-kk", { hasText: "Last feed" })).toBeVisible();
 });
 
 test("Get help now is on every screen and shows cited text only", async ({ page }) => {
@@ -81,7 +81,7 @@ test("Get help now is on every screen and shows cited text only", async ({ page 
     await expect(page.getByRole("button", { name: /Get help now/ })).toBeInViewport();
   }
   await page.getByRole("button", { name: /Get help now/ }).click();
-  await expect(page.getByText("Call your local emergency number.")).toBeVisible();
+  await expect(page.getByText("Call your local emergency number")).toBeVisible();
   await expect(page.locator("body")).not.toContainText("111");
 });
 

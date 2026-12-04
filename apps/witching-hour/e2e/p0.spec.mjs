@@ -1,4 +1,4 @@
-﻿/* global document, window */
+/* global document, window */
 // Witching Hour P0 journeys, part 2 (WH-E): bottle steps, age band, week view, coping quotes, demo, 360x640, axe.
 // Runs with the shared harness (`npm run e2e`). No new helper: same locators as journeys.spec.mjs.
 import { expect, test } from "@playwright/test";
@@ -18,20 +18,18 @@ test("reload right after Start keeps the app (F4)", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Start", exact: true })).toHaveCount(0);
 });
 
-test("bottle amount uses +25, +5 and +1 steps, starts empty, and is saved", async ({ page }) => {
+test("bottle amount starts at 90 ml, steps by 10 with round minus and plus, and is saved", async ({ page }) => {
   await openApp(page);
   await startApp(page);
   await page.getByRole("button", { name: "Bottle" }).click();
-  await expect(page.getByText("Amount: not entered")).toBeVisible();
-  await page.getByRole("button", { name: "Add 25" }).click();
-  await page.getByRole("button", { name: "Add 25" }).click();
-  await page.getByRole("button", { name: "Add 5" }).click();
-  await page.getByRole("button", { name: "Add 1" }).click();
-  await page.getByRole("button", { name: "Take away 5" }).click();
-  await page.getByRole("button", { name: "ml", exact: true }).click();
-  await expect(page.getByText("Amount you measured: 51 ml")).toBeVisible();
+  // UI2-WH2 item 7 (wh-app.html sheetBottle): starts at the last bottle amount, else 90 ml; minus and plus step 10 ml.
+  await expect(page.getByText("Amount you measured: 90 ml")).toBeVisible();
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByRole("button", { name: "Take away", exact: true }).click();
+  await expect(page.getByText("Amount you measured: 100 ml")).toBeVisible();
   // UI v2 phase B (wh-app.html sheetBottle): the save button names the amount.
-  await page.getByRole("button", { name: "Log bottle, 51 ml" }).click();
+  await page.getByRole("button", { name: "Log bottle, 100 ml" }).click();
   await expect(page.getByRole("timer")).toContainText("Since the last feed");
 });
 
@@ -47,9 +45,11 @@ test("birth date fills the age question; crying section shows cited quotes with 
   const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   // UI v2 phase B (wh-app.html): the Crying screen no longer repeats the birth date or the Temperature button; Settings and the More row do.
   await openMoreRow(page, "settings");
+  // UI2-WH2 item 5: the birth date row opens the date box; the Age row shows the age.
+  await page.getByRole("button", { name: /^Baby's birth date/ }).click();
   await page.getByLabel("Baby's birth date").fill(iso);
   await page.getByRole("button", { name: "Save birth date" }).click();
-  await expect(page.getByText(/Age from the birth date you entered, in weeks: 1/)).toBeVisible();
+  await expect(page.locator("div.wh-setrow", { hasText: "Age" })).toContainText("1 week");
   await openMoreRow(page, "temp");
   await expect(page.getByRole("button", { name: "Yes, or not sure" })).toHaveAttribute("aria-pressed", "true");
 });
@@ -79,6 +79,7 @@ test("WH-22: diaper tally on Night; the NHS quote shows only with a birth date a
   const d = new Date();
   d.setDate(d.getDate() - 10);
   const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  await page.getByRole("button", { name: /^Baby's birth date/ }).click();
   await page.getByLabel("Baby's birth date").fill(iso);
   await page.getByRole("button", { name: "Save birth date" }).click();
   await tab(page, "Night").click();
@@ -100,7 +101,7 @@ test("demo night: seeded, blocks the early dose, offline, silent, leaves real da
   await tab(page, "Night").click();
   await expect(page.getByText(/Last 24 hours: times crying logged/)).toBeVisible();
   await openMoreRow(page, "guard");
-  await expect(page.getByText(/Last feed:/)).toBeVisible();
+  await expect(page.locator(".wh-kk", { hasText: "Last feed" })).toBeVisible();
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByText(/Demo night\./)).toBeVisible();
@@ -125,13 +126,13 @@ test("DS-WH2: Feed done is on Home while a breast feed runs, and ends it", async
   await expect(page.getByRole("button", { name: "Feed done" })).toHaveCount(0);
 });
 
-test("DS-WH2: Get help now names its source and shows the break quotes", async ({ page }) => {
+test("DS-WH2 / UI2-WH2: Get help now names its source as a row and keeps to the prototype (no break quotes)", async ({ page }) => {
   await openApp(page);
   await startApp(page);
   await page.getByRole("button", { name: /Get help now/ }).click();
-  await expect(page.getByRole("link", { name: /NHS: High temperature/ })).toHaveAttribute("href", /nhs\.uk/);
-  await expect(page.getByText("never shake your baby")).toBeAttached();
-  await expect(page.getByText("Call your local emergency number.")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Where this list comes from/ })).toHaveAttribute("href", /nhs\.uk/);
+  await expect(page.locator(".vk-main").getByText("never shake your baby")).toHaveCount(0);
+  await expect(page.getByText("Call your local emergency number")).toBeVisible();
 });
 
 test.describe("360x640", () => {
@@ -152,7 +153,7 @@ test.describe("360x640", () => {
       if (name === "Feed left" || name === "Feed right") await page.getByRole("button", { name: "Feed done" }).click();
     }
     await page.getByRole("button", { name: "Bottle" }).click();
-    await page.getByRole("button", { name: "Save" }).click();
+    await page.getByRole("button", { name: /^Log bottle/ }).click();
     for (const second of ["Crying", "Calm again"]) {
       await more(page);
       await page.getByRole("button", { name: second, exact: true }).first().click();
@@ -178,7 +179,7 @@ test("axe: no serious or critical violations on P0 screens in the dim theme", as
   await page.getByRole("button", { name: "Cancel" }).click();
   await more(page);
   await expectNoSeriousA11y(page, "more");
-  await page.locator("header .vk-backchip").click();
+  await page.locator("header .vk-backcircle").click();
   for (const name of ["Night", "Medicine"]) {
     await tab(page, name).click();
     await expectNoSeriousA11y(page, name);

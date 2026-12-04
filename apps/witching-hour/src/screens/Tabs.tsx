@@ -6,6 +6,7 @@ import { dayBins } from "../domain/bins.js";
 import { diaperCounts } from "../domain/diaperCounts.js";
 import { clock12 } from "../domain/dial.js";
 import { handoffLines } from "../domain/handoffLines.js";
+import { lastFeed, latestOf } from "../domain/feed.js";
 import { nightSummary } from "../domain/nightSummary.js";
 import { NAV_GLYPHS } from "../nav.js";
 import { Ci, markOf } from "./Ci.js";
@@ -177,26 +178,48 @@ export function Handoff(ctx: ScreenContext) {
   const [copied, setCopied] = useState(false);
   const tz = vigil.clock.tzOffsetMin();
   const lines = handoffLines(snapshot, fmt, t, tz);
+  const at = (n: number): string => clock12(n, tz);
+  const events = snapshot.events;
+  const feed = lastFeed(events);
+  const diaper = latestOf(events, new Set(["wh.diaper_wet", "wh.diaper_dirty"]));
+  const sleepStart = latestOf(events, new Set(["wh.sleep_start"]));
+  const sleepEnd = sleepStart === null ? null : events.filter((e) => e.type === "wh.sleep_end" && e.occurredAt >= sleepStart.occurredAt).reduce<VigilEvent | null>((m, e) => (m === null || e.occurredAt < m.occurredAt ? e : m), null);
+  const side = (type: string): string => t(type === "wh.feed_left" ? "wh.guard.left" : type === "wh.feed_right" ? "wh.guard.right" : "wh.guard.bottle");
+  const rows: Array<readonly [string, string]> = [
+    [t("wh.guard.kvFeed"), feed === null ? t("wh.guard.none") : t("wh.guard.feedSide", { t: at(feed.occurredAt), s: side(feed.type) })],
+    [t("wh.guard.kvDiaper"), diaper === null ? t("wh.guard.none") : t("wh.guard.feedSide", { t: at(diaper.occurredAt), s: t(diaper.type === "wh.diaper_wet" ? "wh.guard.wet" : "wh.guard.dirty") })],
+    [t("wh.guard.kvSleep"), sleepStart === null ? t("wh.guard.none") : t("wh.guard.span", { a: at(sleepStart.occurredAt), b: at(sleepEnd?.occurredAt ?? snapshot.now) })],
+  ];
+  for (const p of snapshot.plans.filter((x) => !x.archived)) {
+    const last = events.filter((e) => e.type === "core.dose" && e.data["planId"] === p.planId).reduce<number | null>((m, e) => (m === null || e.occurredAt > m ? e.occurredAt : m), null);
+    rows.push([p.name, last === null ? t("wh.guard.planNone") : t("wh.guard.planLast", { when: at(last), next: at(last + p.minGap) })]);
+  }
+  const alerts = lines.filter((l) => snapshot.eval.alerts.some((a) => a.state !== "resolved" && l.endsWith(t(a.messageKey))));
   return (
     <div class="wh-stack wh-guard">
       <h2 class="wh-ttl">{t("wh.handoff.title")}</h2>
       <p class="wh-cap2">{t("wh.guard.window", { time: clock12(snapshot.now, tz) })}</p>
-      {lines.length === 0 ? <p class="wh-empty vk-panel">{t("wh.handoff.empty")}</p> : null}
-      {lines.length > 0 ? (
-        <ul class="wh-handoff wh-card">
-          {lines.map((l, i) => (
-            <li key={i}>{l}</li>
-          ))}
-        </ul>
-      ) : null}
-      <button type="button" class="vk-btn vk-primary wh-wide" onClick={() => void navigator.clipboard.writeText(lines.join("\n")).then(() => setCopied(true))}>
+      {alerts.map((l, i) => (
+        <p key={i} class="wh-blocked" role="status">{l}</p>
+      ))}
+      <div class="wh-card wh-kvs">
+        {rows.map(([k, v]) => (
+          <div class="wh-kv" key={k}>
+            <div class="wh-kk">{k}</div>
+            <div class="wh-vv">{v}</div>
+          </div>
+        ))}
+      </div>
+      <button type="button" class="vk-btn vk-primary wh-wide" disabled={ctx.go === undefined} onClick={() => ctx.go?.("home")}>
+        {t("wh.handoff.confirm")}
+      </button>
+      <button type="button" class="vk-btn wh-wide wh-ghostbtn wh-copy" onClick={() => void navigator.clipboard.writeText(lines.join("\n")).then(() => setCopied(true))}>
         {t("wh.handoff.copy")}
       </button>
       {copied ? <p role="status" class="wh-note" style={{ marginTop: "4px" }}>{t("wh.handoff.copied")}</p> : null}
     </div>
   );
 }
-
 function PlanForm(props: { ctx: ScreenContext; formRef: { current: HTMLElement | null } }) {
   const { vigil, snapshot, t } = props.ctx;
   // No defaults: every box starts empty.

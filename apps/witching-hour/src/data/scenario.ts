@@ -14,15 +14,15 @@ export const demoWatch: Watch = { id: WATCH_ID, label: "Demo", createdAt: asInst
 // [type, minutes before 3 a.m., data]
 type Row = readonly [string, number, EventData?];
 const DAY = 24 * 60;
+// Crying minutes per day, 1 to 6 days ago (the prototype bar chart shape). Own made-up log, not a norm.
+const CRY_MIN = [61, 95, 40, 72, 55, 38] as const;
 const earlier = (d: number): Row[] => [
   ["wh.feed_left", d * DAY + 45],
   ["wh.diaper_wet", d * DAY + 120],
   ["wh.sleep_start", d * DAY + 300],
   ["wh.sleep_end", d * DAY + 150],
   ["wh.cry_start", d * DAY + 660],
-  ["wh.cry_end", d * DAY + 630 - d * 5],
-  ["wh.cry_start", d * DAY + 900],
-  ["wh.cry_end", d * DAY + 880],
+  ["wh.cry_end", d * DAY + 660 - (CRY_MIN[d - 1] ?? 30)],
 ];
 const rows: readonly Row[] = [
   ...[1, 2, 3, 4, 5, 6].flatMap(earlier),
@@ -30,14 +30,15 @@ const rows: readonly Row[] = [
   ["wh.sleep_end", 150],
   ["wh.diaper_dirty", 130],
   ["wh.feed_bottle", 100, { amount: 90, unit: "ml" }],
-  ["wh.cry_start", 70],
-  ["wh.cry_end", 40],
+  ["wh.cry_start", 110],
+  ["wh.cry_end", 62],
   ["wh.diaper_wet", 35],
   ["wh.feed_right", 20],
   ["wh.feed_end", 10],
   ["core.plan", 125, { planId: "demo-plan", name: "Demo medicine", minGapMin: 240, maxPer24h: 4 }],
   ["core.dose", 120, { planId: "demo-plan" }],
   ["wh.profile", 1000, DEMO_BIRTH],
+  ["wh.temp", 95, { tenthsC: 374, method: "armpit", ageBand: "under3m" }],
 ];
 
 export const demoEvents: readonly VigilEvent[] = rows.map(([type, ago, data], i) => {

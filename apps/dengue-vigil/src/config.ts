@@ -27,7 +27,7 @@ export const config: AppConfig = {
     { key: SIGN_CHECK_PARAM, labelKey: "dv.check.interval", unitKey: "dv.unit.minutes", min: 5 * MS_PER_MINUTE, max: 24 * MS_PER_HOUR, fromLabelKey: "dv.check.fromLabel" },
   ],
   catalogs: { en, bn },
-  defaultLang: "bn",
+  defaultLang: "en",
   theme: nightTheme,
   themes: { night: nightTheme, day: dayTheme },
   screens: {

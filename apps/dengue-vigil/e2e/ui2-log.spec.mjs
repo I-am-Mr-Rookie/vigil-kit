@@ -4,7 +4,7 @@
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
-import { dvStartWatch, expectNoSeriousA11y, openApp, openMore, startApp } from "../../../tools/e2e/helpers.mjs";
+import { dvStartWatch, expectNoSeriousA11y, openApp, openMore, startApp, chooseBangla } from "../../../tools/e2e/helpers.mjs";
 
 const OUT = fileURLToPath(new globalThis.URL("../../../docs/design/ui-v2/compare/run-d2/", import.meta.url));
 const main = (page) => page.locator("main");
@@ -177,6 +177,7 @@ test.describe("English night, 360 x 640", () => {
 
 test.describe("Bangla, 390 x 844", () => {
   test.use({ locale: "bn-BD", viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: "light" });
+    test.beforeEach(({ page }) => chooseBangla(page));
 
   test("Log, temperature, Settings and the card in Bangla (draft), no serious a11y findings", async ({ page }) => {
     await setup(page);

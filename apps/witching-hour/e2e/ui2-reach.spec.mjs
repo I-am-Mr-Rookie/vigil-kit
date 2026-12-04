@@ -22,7 +22,7 @@ const ITEMS = [
   ["plan", ["dock:medicine"], (p) => btn(p, "Save plan")],
   ["handoff", ["dock:more", "more:guard"], (p) => main(p).getByRole("heading", { name: "Changing of the guard" })],
   ["transfer", ["dock:more", "more:transfer"], (p) => btn(p, "Save a copy to a file")],
-  ["birth date", ["dock:more", "more:settings"], (p) => main(p).getByLabel("Baby's birth date")],
+  ["birth date", ["dock:more", "more:settings"], (p) => main(p).getByRole("button", { name: /^Baby's birth date/ })],
   ["about", ["dock:more", "more:about"], (p) => main(p).getByRole("heading", { name: "About" })],
   ["night log", ["dock:night"], (p) => main(p).getByRole("heading", { name: "Your baby's last 7 days" })],
 ];
