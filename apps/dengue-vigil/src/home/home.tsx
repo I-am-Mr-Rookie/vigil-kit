@@ -16,7 +16,7 @@ import { dayTheme, nightTheme } from "../theme.js";
 import { homeCss } from "./homeCss.js";
 
 const GITHUB = "https://github.com/I-am-Mr-Rookie/vigil-kit";
-const SIBLING = "https://witching-hour-production-abcea114.up.railway.app/";
+const SIBLING = "https://witching-hour.up.railway.app/";
 const CIRC = 2 * Math.PI * RING.r;
 /** Drawing only: how much of the ring is inked on the home page, and where the Spark sits (the same maths as Today). */
 const HOME_ARC = 0.68;
