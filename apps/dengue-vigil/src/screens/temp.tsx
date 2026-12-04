@@ -62,8 +62,13 @@ function Wheel(props: { label: string; items: readonly number[]; index: number; 
       aria-activedescendant={`dv-wh-${props.label}-${props.index}`}
       onScroll={settle}
       onKeyDown={(e) => {
-        if (e.key === "ArrowDown") (e.preventDefault(), to(props.index + 1));
-        else if (e.key === "ArrowUp") (e.preventDefault(), to(props.index - 1));
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          to(props.index + 1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          to(props.index - 1);
+        }
       }}
     >
       <div class="dv-pad" aria-hidden="true" />

@@ -17,10 +17,10 @@ async function shot(page, name) {
   await page.screenshot({ path: `${OUT}${name}.png` });
 }
 async function settle(page) {
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)));
+  await page.waitForFunction(() => globalThis.document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || !(Number(a.effect?.getTiming().duration) <= 1000)));
 }
 const noOverflow = async (page, label) => {
-  const w = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  const w = await page.evaluate(() => [globalThis.document.documentElement.scrollWidth, globalThis.innerWidth]);
   expect(w[0], `${label}: horizontal overflow`).toBeLessThanOrEqual(w[1]);
 };
 

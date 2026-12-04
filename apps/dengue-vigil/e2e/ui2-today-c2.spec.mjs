@@ -35,7 +35,7 @@ async function setTheme(page, mode) {
  */
 async function seed(page, { mode = "day", sinceBreakMin = 31 * 60 + 12, sinceCheckMin = 42, interval = 1, brk = true, breakAfterMin = 65 * 60 + 40 } = {}) {
   await page.clock.install({ time: START });
-  await page.goto("./");
+  await page.goto("watch/");
   await page.locator(".vk-frame").waitFor();
   await page.locator("main section.vk-panel > .vk-primary").click();
   await page.locator("button.dv-circle").click();

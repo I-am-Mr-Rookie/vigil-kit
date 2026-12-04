@@ -35,7 +35,7 @@ for (const [label, viewport] of SIZES) {
   for (const [lng, idx] of [["bn", 1], ["en", 0]]) {
     ctx = await browser.newContext({ viewport, reducedMotion: "reduce" });
     page = await ctx.newPage();
-    await page.goto(DV);
+    await page.goto(`${DV}watch/`);
     await page.locator(".vk-frame").waitFor();
     await start(page);
     await openSettings(page);

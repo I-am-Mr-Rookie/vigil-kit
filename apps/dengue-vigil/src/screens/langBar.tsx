@@ -53,6 +53,21 @@ export function makeTopRow(catalogs: Catalogs) {
   };
 }
 
+/** The demo page only (`/demo/`, the `data-dv-demo` mark on <html>): the Demo label. On every screen that has a top bar. */
+export function DemoTag(c: TopBarContext) {
+  return document.documentElement.dataset["dvDemo"] === "1" ? <p class="dv-demotag">{c.t("dv.demo.tag")}</p> : null;
+}
+
+/** The second top-bar row: the Demo label on the demo page, and in Bangla the draft mark. */
+export function TopBelow(c: TopBarContext) {
+  return (
+    <>
+      {DemoTag(c)}
+      {DraftMark(c)}
+    </>
+  );
+}
+
 /** Bangla only: the draft mark, as a second top-bar row. */
 export function DraftMark(c: TopBarContext) {
   return c.lang === "bn" ? (

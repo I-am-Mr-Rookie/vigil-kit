@@ -1,10 +1,10 @@
-/** Registers ./sw.js (production only). Calls `onWaiting(apply)` when a new version is ready. */
+/** Registers sw.js under the build base (production only): "./sw.js" for a relative build, "/sw.js" with scope "/" for `base: "/"`. Calls `onWaiting(apply)` when a new version is ready. */
 export function registerServiceWorker(onWaiting: (apply: () => void) => void, onReady?: () => void): void {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
   const sw = navigator.serviceWorker;
   // Read before register(): the first install claims the page, and some browsers (WebKit) report that before "installed".
   const hadController = sw.controller !== null;
-  void sw.register("./sw.js").then((reg) => watchUpdates(reg, hadController, onWaiting, onReady));
+  void sw.register(`${import.meta.env.BASE_URL}sw.js`).then((reg) => watchUpdates(reg, hadController, onWaiting, onReady));
   reloadOnUpdate(sw, () => location.reload());
 }
 

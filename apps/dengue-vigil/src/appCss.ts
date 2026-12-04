@@ -339,6 +339,7 @@ pre{font-family:var(--vk-font-body)!important;margin:0;line-height:1.65}
 /* Bangla draft mark: every Bangla screen, except Today, which shows its own chip under the hero. */
 .dv-draftmark{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:28px;margin:0;padding:0 14px;border-radius:14px;background:var(--dv-chip);color:var(--dv-text);font-size:12px;font-weight:600;line-height:1.3}
 .vk-frame:has(.dv-today) .dv-draftmark{display:none}
+.dv-demotag{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:28px;margin:0;padding:0 14px;border-radius:14px;background:var(--dv-text);color:var(--dv-btn-ink);font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.04em}
 /* Frame: the hospital pill sits above a full-width tab bar (ui.dockPlacement "above"). Page bottom padding clears it. */
 html:root{--vk-pad-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
 .vk-dock{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
