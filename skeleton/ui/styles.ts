@@ -105,7 +105,12 @@ html{scroll-padding-bottom:calc(var(--vk-dock-bottom) + var(--vk-dock-h) + 84px 
 .vk-fade{position:fixed;z-index:38;left:0;right:0;bottom:0;max-width:var(--vk-frame-max,480px);height:150px;margin:0 auto;background:linear-gradient(to bottom,transparent,var(--vk-bg) 62%);pointer-events:none}
 .vk-dockbar-above>.vk-dock{position:fixed;z-index:39;left:0;right:0;bottom:calc(var(--vk-dock-bottom) + ${SAFE_B});width:min(calc(100% - 2 * var(--vk-dock-side)),calc(var(--vk-frame-max,480px) - 2 * var(--vk-dock-side)));margin:0 auto;flex:none}
 .vk-dockbar-above>.vk-urgent{position:fixed;z-index:50;left:0;right:0;bottom:calc(var(--vk-dock-bottom) + var(--vk-dock-h) + var(--vk-dock-gap) + ${SAFE_B});width:max-content;margin:0 auto;height:${URGENT_ABOVE_H_PX}px;min-height:${URGENT_ABOVE_H_PX}px;min-width:0;border-radius:${URGENT_ABOVE_R_PX}px;gap:10px;padding:0 22px 0 8px}
+/* First run has no dock: the urgent pill takes the dock's place and the fade goes, so neither covers Start. */
+.vk-dockbar-above:not(:has(.vk-dock))>.vk-urgent{bottom:calc(var(--vk-dock-bottom) + ${SAFE_B})}
+.vk-dockbar-above:not(:has(.vk-dock))>.vk-fade{display:none}
 .vk-frame:has(.vk-dockbar-above) .vk-toast{bottom:calc(var(--vk-dock-bottom) + var(--vk-dock-h) + var(--vk-dock-gap) + ${URGENT_ABOVE_H_PX}px + 16px + ${SAFE_B})}
+/* ...and a toast sits just above that pill. :where keeps this rule's weight equal to the one above, so an app's own toast placement still wins. */
+.vk-frame:has(.vk-dockbar-above):where(:not(:has(.vk-dock))) .vk-toast{bottom:calc(var(--vk-dock-bottom) + ${URGENT_ABOVE_H_PX}px + 8px + ${SAFE_B})}
 .vk-dockbar-above .vk-urgent-icon{display:block;box-sizing:content-box;width:18px;height:18px;padding:11px;border-radius:50%;background:rgba(255,255,255,.2)}
 .vk-dockbar-above .vk-urgent-l1{max-width:none;white-space:nowrap;font-size:15px;font-weight:700;line-height:1.2}
 .vk-dockbar-above .vk-urgent-l2{white-space:nowrap;font-size:11.5px;font-weight:600;line-height:1.25}
