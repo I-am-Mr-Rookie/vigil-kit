@@ -1,6 +1,8 @@
 // UI v2 Run D2 (U2-D01, U2-K06, U2-L01, U2-D02, U2-G06, U2-D04), Dengue Vigil: Log with square cards, the temperature wheel
 // sheet, the toast and Undone, More, Settings and the clinic card. English and Bangla, day and night, 390 x 844 and 360 x 640.
-// Screenshots go to docs/design/ui-v2/compare/run-d2/ for the visual review.
+// Screenshots go to docs/design/ui-v2/compare/run-d2/ for the visual review, only with E2E_SHOTS=1. The clock is pinned to
+// 11:00 Dhaka because the Automatic theme follows it (night from 6 pm), so a day shot is day at any hour; a dark scheme is
+// night at any hour.
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
@@ -10,9 +12,14 @@ const OUT = fileURLToPath(new globalThis.URL("../../../docs/design/ui-v2/compare
 const main = (page) => page.locator("main");
 const sq = (page, id) => page.locator(`.dv-actions [data-sq=${id}]`);
 
+test.beforeEach(({ page }) => page.clock.install({ time: new Date("2026-12-04T11:00:00+06:00") }));
+
 async function shot(page, name) {
   await page.evaluate(() => globalThis.document.fonts.ready);
   await page.waitForTimeout(700);
+  const theme = await page.evaluate(() => globalThis.document.documentElement.dataset.vkTheme);
+  expect(theme, `${name}: the label must match the theme drawn`).toBe(/-(day|light)$/.test(name) ? "dengue-vigil-day" : "dengue-vigil");
+  if (!globalThis.process.env.E2E_SHOTS) return;
   mkdirSync(OUT, { recursive: true });
   await page.screenshot({ path: `${OUT}${name}.png` });
 }

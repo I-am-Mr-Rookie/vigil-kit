@@ -1,5 +1,6 @@
 // UI v2 Run B (U2-B02 to U2-B04): Bangla fonts offline with no broken conjuncts, fixed-width Bangla digits (P-U2-7),
-// and the Day / Night / Auto theme (P-U2-11). Evidence screenshots go to docs/design/ui-v2/compare/run-b/.
+// and the Day / Night / Auto theme (P-U2-11). Evidence screenshots go to docs/design/ui-v2/compare/run-b/, only with
+// E2E_SHOTS=1.
 import { mkdirSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import { expect, test } from "@playwright/test";
@@ -53,8 +54,10 @@ test.describe("Bangla type", () => {
     // DV revision R2 dropped Baloo Da 2. Noto Sans Bengali draws its digits at one width, so the unboxed control strings
     // no longer differ; the boxes still hold the width fixed for any face.
     expect(Math.abs(widths.plain[0] - widths.plain[1]), `plain ${widths.plain}`).toBeLessThanOrEqual(0.5);
-    mkdirSync(OUT, { recursive: true });
-    await page.locator("#e2e-closeup").screenshot({ path: `${OUT}dv-digits-closeup-390x844-bn-day.png` });
+    if (globalThis.process.env.E2E_SHOTS) {
+      mkdirSync(OUT, { recursive: true });
+      await page.locator("#e2e-closeup").screenshot({ path: `${OUT}dv-digits-closeup-390x844-bn-day.png` });
+    }
   });
 
   test("the elapsed number does not change width as the digits change", async ({ page }) => {
