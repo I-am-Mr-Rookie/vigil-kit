@@ -284,4 +284,7 @@ ${H} .wh-setedit{padding:0 16px 14px;display:flex;flex-direction:column;gap:8px}
 @media (prefers-reduced-motion:reduce){
   ${H} .wh-chip{transition:none}
 }
+/* First run has no dock: Get help now takes the dock's place and the fade goes, so neither covers Start. */
+${H} .vk-dockbar-above:not(:has(.vk-dock))>.vk-urgent{bottom:calc(var(--vk-dock-bottom) + env(safe-area-inset-bottom, 0px))}
+${H} .vk-dockbar-above:not(:has(.vk-dock))>.vk-fade{display:none}
 `;
