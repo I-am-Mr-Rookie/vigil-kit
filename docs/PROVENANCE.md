@@ -49,3 +49,4 @@ Read-only instruction files in `~/.kiro/skills/` on the build laptop, not copied
 | `design-taste-frontend` | Third-party "taste-skill", installed earlier by Koushik; upstream commit not recorded locally | As published by its author |
 | `myfront`, `stress-test-and-patch` | Koushik's own skills | Koushik's |
 | 2026-12-04 | `.kiro/agents/vk-*.json`, `.kiro/hooks/vk-*.json` and `.kiro/settings/mcp.json` were drafted by Claude (Anthropic) at Koushik's request. Kiro ran the agents and edited steering and docs. |
+| 2026-12-04 | `docs/devpost/kiro-writeup.md` drafted by Claude (Anthropic) at Koushik's request from repo evidence; Kiro checked every link and number. |
