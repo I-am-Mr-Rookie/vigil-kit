@@ -52,7 +52,7 @@ None on the critical path.
 4. Release: demo kit and Devpost per `docs/run/OFFICIAL-SOURCES.md`.
 
 ## Model note
-Design lanes (DS-WH, DS-DV, DS-WH2, DS-DV2) ran on Claude Opus 5.5 at high effort, at Koushik's request.
+Design lanes (DS-WH, DS-DV, DS-WH2, DS-DV2) ran in Kiro Crew on the Claude Opus 5.5 model at high effort, at Koushik's request.
 
 ## Clinical status
 49 of 49 quotes verified (`node docs/clinical/check-quotes.mjs`). 999 is shown only through verified Q-023. 16263 (Q-022) is a health advice line. Bangla warning signs come from the official IEDCR list (Q-B01..B07). All Bangla strings remain DRAFT.
