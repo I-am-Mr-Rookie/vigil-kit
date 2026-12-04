@@ -101,11 +101,11 @@ function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
               <SignSource ctx={ctx} id={id} />
             </span>
             <button type="button" class="vk-btn dv-opt dv-opt-yes" aria-pressed={flag[id] === "yes"} onClick={() => pick(id, "yes")}>
-              <span class="dv-box" aria-hidden="true" />
+              <Box on={flag[id] === "yes"} />
               {ctx.t("sign.answerYes")}
             </button>{" "}
             <button type="button" class="vk-btn dv-opt" aria-pressed={flag[id] === "unsure"} onClick={() => pick(id, "unsure")}>
-              <span class="dv-box" aria-hidden="true" />
+              <Box on={flag[id] === "unsure"} />
               {ctx.t("sign.answerUnsure")}
             </button>
           </li>
@@ -115,6 +115,19 @@ function SignCheck(props: { ctx: ScreenContext; onLogged: (e: VigilEvent | null)
         {ctx.t("dv.sign.save")}
       </button>
     </section>
+  );
+}
+
+/** The pill's round mark. A tick draws in when the answer is picked (motion off: the tick is simply there). */
+function Box(props: { on: boolean }) {
+  return (
+    <span class="dv-box" aria-hidden="true">
+      {props.on ? (
+        <svg class="dv-tick" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      ) : null}
+    </span>
   );
 }
 

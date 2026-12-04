@@ -102,13 +102,21 @@ button.dv-hero-1:focus-visible,button.dv-hero-2:focus-visible{outline:2px solid 
 @media (prefers-reduced-motion:no-preference){
  .dv-ring-arc{animation:dv-arc .9s cubic-bezier(.2,.8,.2,1) both}
  @keyframes dv-arc{from{stroke-dashoffset:var(--dv-circ)}}
- .dv-spark{transform-box:fill-box;transform-origin:center;animation:dv-spark-in .3s .85s both,dv-spark-pulse 3s 1.15s infinite}
+ .dv-spark{transform-box:fill-box;transform-origin:center;animation:dv-spark-in .3s .85s both,dv-spark-pulse 2.4s 1.2s ease-in-out infinite}
  @keyframes dv-spark-in{from{transform:scale(.2);opacity:0}}
  @keyframes dv-spark-pulse{50%{transform:scale(1.45);opacity:.65}}
  .dv-flame,.dv-glow{transform-box:fill-box;transform-origin:50% 100%}
- .dv-flame{animation:dv-flicker 3s ease-in-out infinite}
+ .dv-flame{animation:dv-flicker 2.6s ease-in-out infinite}
  @keyframes dv-flicker{0%,100%{transform:scale(1)}30%{transform:scale(.95,1.06) skewX(-2.5deg)}62%{transform:scale(1.03,.97) skewX(1.8deg)}}
- .dv-glow{transform-origin:center;animation:dv-breathe 3s ease-in-out infinite}
+ .dv-glow{transform-origin:center;animation:dv-breathe 2.6s ease-in-out infinite}
+ .dv-tick{animation:dv-draw .22s .05s both}
+ @keyframes dv-draw{from{stroke-dasharray:24;stroke-dashoffset:24}to{stroke-dasharray:24;stroke-dashoffset:0}}
+ .dv-lrow{animation:dv-row-in .32s cubic-bezier(.2,.8,.2,1)}
+ @keyframes dv-row-in{from{opacity:0;transform:translateY(-8px)}}
+ .dv-saved>*{animation:dv-fu .42s cubic-bezier(.2,.8,.2,1) both}
+ .dv-saved>*:nth-child(2){animation-delay:.08s}.dv-saved>*:nth-child(3){animation-delay:.16s}.dv-saved>*:nth-child(4){animation-delay:.24s}.dv-saved>*:nth-child(5){animation-delay:.32s}.dv-saved>*:nth-child(6){animation-delay:.4s}
+ @keyframes dv-fu{from{opacity:0;transform:translateY(10px)}}
+ .dv-signs button{transition:background-color .16s,color .16s,border-color .16s,transform .12s}
  @keyframes dv-breathe{50%{opacity:.28;transform:scale(1.1)}}
  .dv-flame-doze{animation:dv-doze 4.2s ease-in-out infinite}
  @keyframes dv-doze{50%{transform:scale(.92,1.04)}}
@@ -371,8 +379,8 @@ ${todayCss}
 .dv-confirm>p{grid-column:1 / -1;font-weight:650;font-size:1.1rem}
 
 /* Pressed-state box: hollow when off, filled with a tick when on (shape, not color alone). */
-.dv-box{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dv-line-2);transition:box-shadow .18s var(--dv-ease)}
-[aria-pressed="true"]>.dv-box{box-shadow:inset 0 0 0 6px var(--vk-accent)}
+.dv-box{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--vk-bg);box-shadow:inset 0 0 0 2px var(--dv-line-2);transition:box-shadow .18s var(--dv-ease)}
+[aria-pressed="true"]>.dv-box{box-shadow:inset 0 0 0 10px var(--vk-accent)}
 .dv-interval{min-width:0;font-variant-numeric:tabular-nums}
 .dv-interval-set{display:flex;flex-direction:column;gap:10px}
 .dv-interval-label{margin:0;font-weight:650}
@@ -387,7 +395,7 @@ ${todayCss}
 .dv-sign-name{grid-column:1 / -1;overflow-wrap:anywhere;font-weight:650;font-size:1.05rem;padding:0 2px 4px}
 .dv-signs button{min-width:56px;min-height:56px;justify-content:flex-start;padding-inline:14px}
 .dv-opt-yes[aria-pressed="true"]{border-color:var(--vk-urgent);box-shadow:inset 0 0 0 1px var(--vk-urgent);background:var(--vk-surface)}
-.dv-opt-yes[aria-pressed="true"]>.dv-box{box-shadow:inset 0 0 0 6px var(--vk-urgent)}
+.dv-opt-yes[aria-pressed="true"]>.dv-box{box-shadow:inset 0 0 0 10px var(--vk-urgent)}
 .dv-src{display:block;color:var(--vk-textDim);font-size:.82rem;font-weight:600}
 .dv-src a{color:var(--vk-accent)}
 .dv-check>.dv-cta{width:100%}
@@ -417,6 +425,8 @@ ${todayCss}
 @media (min-width:600px){.dv-card-cols{display:grid;grid-template-columns:1fr 1fr}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.vk-btn:active{transform:none}}
+html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation:none!important;transition:none!important}
+html[data-motion="reduced"] .vk-btn:active{transform:none}
 `;
 
 export function injectAppCss(): void {
