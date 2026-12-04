@@ -80,7 +80,7 @@ button.dv-hero-1:focus-visible,button.dv-hero-2:focus-visible{outline:2px solid 
 .dv-wbox{padding:18px 18px 16px;border-radius:28px;background:var(--dv-surface);box-shadow:var(--dv-shadow)}
 .dv-grey{margin:0;font-size:13.5px;line-height:1.4;color:var(--dv-muted)}
 .dv-big{margin:4px 0;font-size:46px;font-weight:700;letter-spacing:-.035em;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--dv-text)}
-.dv-unit{margin:0 8px 0 3px;font-size:21px;font-weight:500;letter-spacing:0;color:var(--dv-muted)}
+.dv-unit{margin:0 0 0 3px;font-size:21px;font-weight:500;letter-spacing:0;color:var(--dv-muted)}
 @media (max-width:379.98px){.dv-big{font-size:40px}}
 .dv-tl{position:relative;height:44px;margin:16px 6px 4px}
 .dv-tl-track,.dv-tl-fill{position:absolute;left:0;top:10px;height:4px;border-radius:2px}
@@ -148,7 +148,7 @@ h2:lang(bn){line-height:1.35}
 :lang(bn) h2{line-height:1.35}
 small,.dv-src,.vk-help-extra small{font-size:13.5px;line-height:1.4}
 :lang(bn) small,:lang(bn) .dv-src{font-size:13.5px;line-height:1.45}
-cite,.dv-quote cite{font-size:12.5px;line-height:1.35;color:var(--vk-textDim)}
+cite,.dv-quote cite{font-size:12.5px;line-height:1.35;color:var(--vk-text)}
 :lang(bn) cite,:lang(bn) .dv-quote cite{line-height:1.45}
 .dv-digits{white-space:nowrap}
 :lang(en) h1{letter-spacing:-.015em}
@@ -333,7 +333,7 @@ a[href^="tel:"]::before{color:var(--vk-urgent)}
 .dv{display:flex;flex-direction:column;gap:16px}
 .dv-head{display:flex;justify-content:space-between;align-items:center;gap:var(--vk-space)}
 .dv-q{font-size:1.15rem;font-weight:650}
-.dv-note{padding:10px 14px;border-radius:var(--dv-r);background:var(--dv-line);font-size:.9rem;color:var(--vk-textDim)}
+.dv-note{padding:10px 14px;border-radius:var(--dv-r);background:var(--dv-line);font-size:.9rem;color:var(--vk-text)}
 .dv-meta{color:var(--vk-textDim);font-weight:500}
 
 /* Urine and vomit */
@@ -394,9 +394,9 @@ ${todayCss}
 
 /* Quotes */
 .dv-quote p{font-weight:500}
-.dv-quote cite{display:block;color:var(--vk-textDim);font-size:.85rem;font-style:inherit;margin-top:6px}
+.dv-quote cite{display:block;color:var(--vk-text);font-size:.85rem;font-style:inherit;margin-top:6px}
 .dv-quote a{color:var(--vk-accent)}
-.dv-draft{margin-top:10px!important;padding-top:10px;border-top:1px dashed var(--dv-line-2);color:var(--vk-textDim)}
+.dv-draft{margin-top:10px!important;padding-top:10px;border-top:1px dashed var(--dv-line-2);color:var(--vk-text)}
 
 /* Medicines */
 .dv-plans{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}

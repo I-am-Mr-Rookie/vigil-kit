@@ -44,6 +44,7 @@ readonly ui?: {
   readonly wordmark: (ctx: { lang: Lang }) => VNode;
   readonly routes: AppRoutes;             // section 4
   readonly home: (ctx: HomeContext) => VNode;   // the `/` page
+  readonly notesInScreen?: boolean;       // opt-in: Today draws note-level alerts itself, below its main content (ScreenContext.notes); App leaves them out of the top alert stack. Dengue Vigil sets it (Koushik's decision 2026-12-04)
 };
 type Target = { kind: "tab"; id: string } | { kind: "core"; id: "settings" | "handoff" | "transfer" | "about" | "subjects" } | { kind: "sheet"; id: string } | { kind: "route"; path: string };
 ```
@@ -191,3 +192,4 @@ Traceability: every requirement with a number or formula has a property above; l
 Format: `date time (Asia/Dhaka) | section | change | why | impact`.
 
 2026-12-03 16:07 | all | Created (task UI2-02): skeleton component architecture, app mappings, routes and service worker, motion engine, 20 correctness properties traced to requirements. | UI v2, Koushik's decision 2026-12-03. | tasks.md Runs A to L.
+2026-12-04 07:55 | ui.notesInScreen | Documented the opt-in flag in the AppConfig ui block. Note-level alerts stay on Today below the main content; they do not move to More. | Koushik's decision 2026-12-04. | None; code shipped in UI2-06.
