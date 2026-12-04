@@ -143,6 +143,7 @@ AlertBanner: export function AlertBanner(props: { alert: Alert; t: Translate; on
 AlertCard: export function AlertCard(props: { severity: Severity; t: Translate; tone?: "page" | "prompt"; children?: ComponentChildren })
 AlertMark: export function AlertMark(props: { severity: Severity; t: Translate })
 AlertStack: export function AlertStack(props: { alerts: readonly Alert[]; t: Translate; onAck: (a: Alert) => void; onWhy: (a: Alert) => void })
+AppRoutes: export interface AppRoutes { /** Path to route id. Must contain `homePath`, `toolPath` and `demoPath`. */ readonly paths: Readonly<Record<string, string>>; readonly homePath: string; /** The working tool: the manifest start URL, and where an installed app opens. */ readonly toolPath: string; readonly demoPath: string; /** On the home path, a `lang` query of `en` or `bn` opens the tool (old links keep working). */ readonly langOpensTool: boolean; /** On the home path, true for the query that opened the demo before routes existed. */ readonly isDemoQuery: (q: URLSearchParams) => boolean; /** The query parameter names removed when the demo query redirects. */ readonly demoParams: readonly string[]; }
 AppShell: export function AppShell(props: { config: AppConfig; t: Translate; children?: ComponentChildren; /** Set when a new service worker is waiting. Call to apply it. */ onUpdate?: (() => void) | null; /** Pinned above the content on every screen, for example an `AlertStack`. */ banner?: ComponentChildren; /** Above the bottom bar: undo bar, offline notice. */ notice?: ComponentChildren; /** Tab row above the bottom bar. */ nav?: ComponentChildren; /** Screen context for components the app draws inside the help panel. */ helpCtx?: ScreenContext | null; /** Called when a help entry links to an app tab. The panel closes first. */ onHelpLink?: (tabId: string) => void; /** Extra controls in the bottom bar, before the help button (theme switch). */ barExtra?: ComponentChildren; })
 BackChip: export function BackChip(props: { label: string; name: string; glyph?: string | undefined; onBack: () => void })
 Chip: export function Chip(props: { label: ComponentChildren; glyph?: string | undefined; glass?: boolean; pressed?: boolean; class?: string; onPress: () => void })
@@ -157,6 +158,7 @@ DigitStyleToggle: export function DigitStyleToggle(props: { digits: DigitStyle; 
 Digits: export function Digits(props: { text: string; class?: string })
 Dock: export function Dock(props: { items: readonly DockItem[]; active: string | null; moreOpen: boolean; label: string; t: Translate; glyphs: Readonly<Record<string, string>>; onPick: (id: string) => void; })
 FALLBACK_GLYPHS: const FALLBACK_GLYPHS: Readonly<Record<string, string>>
+FIRST_RUN_META_KEY: const FIRST_RUN_META_KEY: "core.firstrun.done"
 FirstRun: export function FirstRun(props: { config: FirstRunConfig; t: Translate; onStart: () => void })
 Frame: export function Frame(props: { children?: ComponentChildren })
 FrameMetrics: export type FrameMetrics = typeof FRAME_WIDE | typeof FRAME_NARROW;
@@ -171,9 +173,12 @@ LogSheet: export function LogSheet(props: { def: EventTypeDef; t: Translate; onS
 MORE_ID: const MORE_ID: "more"
 MetaStore: export interface MetaStore { getMeta<T extends JsonValue>(key: string): Promise<T | null>; setMeta(key: string, v: JsonValue): Promise<void>; }
 MoreSheet: export function MoreSheet(props: { open: boolean; title: string; rows: readonly MoreRow[]; t: Translate; glyphs: Readonly<Record<string, string>>; onPick: (row: MoreRow) => void; onClose: () => void; })
-MountDeps: export interface MountDeps { readonly store?: EventStore; readonly clock?: Clock; }
+MountDeps: export interface MountDeps { readonly store?: EventStore; readonly clock?: Clock; /** Start with the help panel open (an app route that is the help page). */ readonly openHelp?: boolean; }
 Notice: export function Notice(props: { text?: string; button: string; onPress: () => void })
 PrimaryButton: export function PrimaryButton(props: { label: ComponentChildren; glyph?: string | undefined; disabled?: boolean; class?: string; onPress: () => void })
+RouteEnv: export interface RouteEnv { /** True when the app was opened from the home screen (display-mode: standalone). */ readonly standalone: boolean; }
+RouteInput: export interface RouteInput { readonly pathname: string; readonly search: string; readonly hash: string; }
+RouteResult: export type RouteResult = { readonly render: string } | { readonly redirect: string };
 Row: export function Row(props: { id: string; title: string; subtitle?: string | undefined; glyph: string | undefined; tone?: string | undefined; onPress: () => void })
 SEVERITY_SHAPE: const SEVERITY_SHAPE: Readonly<Record<Severity, { glyph: string; path: string; }>>
 SecondaryButton: export function SecondaryButton(props: { label: ComponentChildren; glyph?: string | undefined; onSurface?: boolean; class?: string; onPress: () => void })
@@ -209,21 +214,28 @@ digitCells: export function digitCells(text: string): readonly DigitCell[]
 dockProblems: export function dockProblems(items: readonly DockItem[], tabIds: readonly string[], more: readonly MoreRow[] = []): string[]
 frameMetrics: export function frameMetrics(viewportWidth: number): FrameMetrics
 graphemes: export function graphemes(text: string): readonly string[]
+hasThemeChoice: const hasThemeChoice: (c: AppConfig) => boolean
 loadLangPrefs: export async function loadLangPrefs(store: MetaStore, defaultLang: Lang): Promise<LangPrefs>
+loadThemeChoice: export async function loadThemeChoice(meta: MetaStore): Promise<ThemeChoice>
 localMinutes: export function localMinutes(nowMs: number, tzOffsetMin: number): number
 mountApp: export async function mountApp(config: AppConfig, root: HTMLElement, deps: MountDeps = {}): Promise<void>
 neutralTheme: const neutralTheme: ThemeTokens
+normalizePath: export function normalizePath(pathname: string): string
 prefersReducedMotion: export function prefersReducedMotion(win: { matchMedia?: Window["matchMedia"] } | undefined = typeof window === "undefined" ? undefined : window): boolean
+registerServiceWorker: export function registerServiceWorker(onWaiting: (apply: () => void) => void, onReady?: () => void): void
+resolveRoute: export function resolveRoute(url: RouteInput, env: RouteEnv, routes: AppRoutes): RouteResult
 resolveTheme: export function resolveTheme(choice: ThemeChoice, prefersDark: boolean, minutes: number): ThemeMode
 ringRemaining: export function ringRemaining(t0: number, now: number, windowMs: number): number
 saveDigits: export function saveDigits(store: MetaStore, digits: DigitStyle): Promise<void>
 saveLang: export function saveLang(store: MetaStore, lang: Lang): Promise<void>
+settleRoute: export function settleRoute(url: RouteInput, env: RouteEnv, routes: AppRoutes): { readonly href: string; readonly route: string }
+themeFor: export function themeFor(c: AppConfig, mode: ThemeMode): ThemeTokens
 truncateGraphemes: export function truncateGraphemes(text: string, max: number): string
 useVigil: export function useVigil(): VigilUi
 withCore: export function withCore(app: Catalogs): Catalogs
 ## pwa/index.ts
 PwaIcon: export interface PwaIcon { /** Path relative to the app's public folder, for example "icon.svg". */ readonly src: string; readonly sizes: string; readonly type: string; readonly purpose?: string; }
-PwaOptions: export interface PwaOptions { readonly appId: string; readonly name: string; readonly shortName: string; readonly themeColor: string; readonly backgroundColor: string; readonly icons: readonly PwaIcon[]; /** Manifest language tag, for example "en". Optional. */ readonly lang?: string; /** Short store-style description. Optional. */ readonly description?: string; }
+PwaOptions: export interface PwaOptions { readonly appId: string; readonly name: string; readonly shortName: string; readonly themeColor: string; readonly backgroundColor: string; readonly icons: readonly PwaIcon[]; /** Manifest language tag, for example "en". Optional. */ readonly lang?: string; /** Short store-style description. Optional. */ readonly description?: string; /** * Absolute mode (UI v2 U2-E02), for an app built with `base: "/"` that serves several routes from one index.html. * Sets the manifest `start_url` (the tool route, for example "/watch/"), `scope` "/", absolute precache paths and an * absolute navigation fallback. Without it the plugin keeps the relative "./" form. */ readonly startUrl?: string; }
 vigilPwa: export function vigilPwa(o: PwaOptions): Plugin
 ## testing/index.ts
 FakeClock: class FakeClock { private t: Instant;; private tz: number;; constructor(start: Instant, tzOffsetMin = 0); advance(by: Duration): void; set(to: Instant): void; setTzOffsetMin(m: number): void; now(): Instant; tzOffsetMin(): number }

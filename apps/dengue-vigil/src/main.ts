@@ -1,41 +1,44 @@
 import { memoryStore, openIdbStore, type EventStore } from "@vigil/core";
-import { LANG_META_KEY, mountApp, saveLang, withCore } from "@vigil/core/ui";
-import { config } from "./config.js";
-import { FAMILY } from "./fonts.js";
-import { injectAppCss } from "./appCss.js";
+import { LANG_META_KEY, registerServiceWorker, settleRoute } from "@vigil/core/ui";
 import { pickLang } from "./lang.js";
-import { mountContext } from "./screens/context.js";
+import { ROUTES, type DvRoute } from "./router.js";
+
+const APP_ID = "dengue-vigil";
 
 // Same fallback as the core boot: no IndexedDB (private mode, old browser) means a memory store.
 async function openStore(): Promise<EventStore> {
   if (typeof indexedDB === "undefined") return memoryStore();
   try {
-    return await openIdbStore(config.appId, config.migrations);
+    // The home page and the tool share one database. The schema is the app's own (config.ts); the home page only reads
+    // and writes meta, so it opens the same store without importing the config.
+    return await openIdbStore(APP_ID, []);
   } catch {
     return memoryStore();
   }
 }
 
+/** Opened from the home screen: the phone is running the installed app. */
+const isStandalone = (): boolean => matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
 async function boot(root: HTMLElement): Promise<void> {
+  // Redirects (old links, standalone, a missing slash) are applied before the first paint, so Back never returns to them.
+  const here = new URL(location.href);
+  const settled = settleRoute(here, { standalone: isStandalone() }, ROUTES);
+  if (settled.href !== `${here.pathname}${here.search}${here.hash}`) history.replaceState(null, "", settled.href);
+  const route = settled.route as DvRoute;
   const store = await openStore();
-  const url = new URL(location.href);
-  const langs = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
-  const { lang, save } = pickLang(url.searchParams.get("lang"), await store.getMeta<string>(LANG_META_KEY), langs);
-  if (save) await saveLang(store, lang);
-  // ?lang= is applied once and saved; drop it so a later switch is not undone by a reload.
-  if (url.searchParams.has("lang")) {
-    url.searchParams.delete("lang");
-    history.replaceState(null, "", url);
+  if (route === "home") {
+    document.getElementById("dv-ctx")?.remove();
+    const langs = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
+    const { lang } = pickLang(null, await store.getMeta<string>(LANG_META_KEY), langs);
+    const { mountHome } = await import("./home/home.js");
+    await mountHome(root, store, lang);
+    // The home page works offline too: it registers the same service worker the tool does.
+    registerServiceWorker(() => undefined);
+    return;
   }
-  document.documentElement.lang = lang;
-  // mountApp adds the shell CSS before its first await, so the app CSS added next comes later and wins at equal specificity.
-  const ready = mountApp({ ...config, defaultLang: lang }, root, { store });
-  injectAppCss();
-  // The quote face is only fetched when a quote first shows. Ask for it now, so no request is made after load (network silence).
-  void document.fonts.load(`italic 400 17px "${FAMILY.quote}"`).catch(() => undefined);
-  const side = document.getElementById("dv-ctx");
-  if (side) mountContext(side, withCore(config.catalogs));
-  await ready;
+  const { bootTool } = await import("./tool.js");
+  await bootTool(root, route, store);
 }
 
 const root = document.getElementById("app");

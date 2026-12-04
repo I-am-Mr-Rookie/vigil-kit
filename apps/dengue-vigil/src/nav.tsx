@@ -5,7 +5,7 @@ import { withCore } from "@vigil/core/ui";
 import { bn } from "./i18n/bn.js";
 import { en } from "./i18n/en.js";
 import { DV_GLYPHS } from "./glyphs.js";
-import { DraftMark, makeTopRow } from "./screens/langBar.js";
+import { makeTopRow, TopBelow } from "./screens/langBar.js";
 import { SettingsTop } from "./screens/settings.js";
 
 export const ui: UiConfig = {
@@ -31,7 +31,7 @@ export const ui: UiConfig = {
   urgent: { variant: "filled", glyph: "hospital", bilingual: true },
   glyphs: DV_GLYPHS,
   wordmark: makeTopRow(withCore({ en, bn })),
-  topBelow: DraftMark,
+  topBelow: TopBelow,
   settings: (ctx) => <SettingsTop ctx={ctx} />,
 };
 

@@ -20,6 +20,8 @@ const DEVICE_META_KEY = "core.device";
 export interface MountDeps {
   readonly store?: EventStore;
   readonly clock?: Clock;
+  /** Start with the help panel open (an app route that is the help page). */
+  readonly openHelp?: boolean;
 }
 
 async function openStore(config: AppConfig): Promise<EventStore> {
@@ -87,6 +89,7 @@ export async function mountApp(config: AppConfig, root: HTMLElement, deps: Mount
         firstRun={firstRun}
         offlineReady={offlineReady}
         onUpdate={apply}
+        openHelp={deps.openHelp === true}
       />,
       root,
     );

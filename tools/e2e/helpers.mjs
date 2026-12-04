@@ -1,6 +1,19 @@
 // Shared e2e helpers. Apps import them from "../../../tools/e2e/helpers.mjs" in apps/*/e2e specs.
 import AxeBuilder from "@axe-core/playwright";
-import { expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+
+/**
+ * Where the working tool is, relative to the app's base URL. Dengue Vigil serves its home page at `/` and the tool at
+ * `/watch/` (UI v2 U2-E01); Witching Hour still serves the tool at `/`. Read from the running project, so a shared spec
+ * works on both apps.
+ */
+export function toolPath() {
+  try {
+    return test.info().project.metadata.appId === "dengue-vigil" ? "watch/" : "./";
+  } catch {
+    return "./";
+  }
+}
 
 /** Collects every request the page makes. `markLoaded()` splits "during load" from "after load". */
 export function watchRequests(page, baseURL) {
@@ -28,7 +41,7 @@ export function watchRequests(page, baseURL) {
  * Opens the app and waits until the shell has rendered and the service worker controls the page
  * (so offline checks work). The first install claims the page without a reload (SK-H).
  */
-export async function openApp(page, path = "./") {
+export async function openApp(page, path = toolPath()) {
   await page.goto(path);
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, { timeout: 20_000 });
   await page.locator(".vk-frame").waitFor();

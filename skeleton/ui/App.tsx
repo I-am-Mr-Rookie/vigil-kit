@@ -74,6 +74,8 @@ export interface AppProps {
   readonly motion?: Motion;
   readonly offlineReady: boolean;
   readonly onUpdate: (() => void) | null;
+  /** Start with the help panel open (an app route that is the help page). Default closed. */
+  readonly openHelp?: boolean;
 }
 
 const scrollTop = (): void => {
@@ -102,7 +104,7 @@ export function App(props: AppProps) {
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>(props.themeChoice ?? "auto");
   // Frame state (config.ui): the More sheet, the help panel behind the urgent pill, and the last dock tab.
   const [moreOpen, setMoreOpen] = useState(false);
-  const [help, setHelp] = useState(false);
+  const [help, setHelp] = useState(props.openHelp === true);
   const [lastDock, setLastDock] = useState("home");
   const themed = hasThemeChoice(config);
   // Auto is re-evaluated every minute and when the page becomes visible again; the clock is the injected one.

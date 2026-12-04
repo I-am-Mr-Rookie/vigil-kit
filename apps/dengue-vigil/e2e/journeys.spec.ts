@@ -4,7 +4,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // The harness (tools/e2e/playwright.config.mjs) sets baseURL per app, local or live.
-const BASE = "./";
+const BASE = "watch/";
 const HOUR = 3_600_000;
 // These journeys are the Bangla-first flow: a Bangla browser opens the app in Bangla (DV-LANG).
 test.use({ locale: "bn-BD" });

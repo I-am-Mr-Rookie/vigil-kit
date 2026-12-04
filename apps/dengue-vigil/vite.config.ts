@@ -9,12 +9,14 @@ const FONT_FILES = [
 ];
 
 export default defineConfig({
-  base: "./",
+  // UI v2 (U2-E01): one index.html serves /, /watch/, /demo/ and /hospital/, so every asset path is absolute.
+  base: "/",
   resolve: { alias: FONT_FILES },
   esbuild: { jsx: "automatic", jsxImportSource: "preact" },
   plugins: [
     vigilPwa({
       appId: "dengue-vigil",
+      startUrl: "/watch/",
       name: "Dengue Vigil | ডেঙ্গু ভিজিল",
       shortName: "Dengue Vigil",
       themeColor: "#10150F",
